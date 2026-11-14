@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="650" viewBox="0 0 900 650" role="img" lang="fr" aria-label="Architecture du MVP de Fhemt ? : l'application Angular 22 (7 pages) choisit selon environment.apiUrl entre ApiService, qui appelle en HTTP l'API Node.js + Express 5 lancée en local (routes, contrôle d'accès requireUser / requireRole, règles de maîtrise et de parcours, stockage dans un fichier JSON créé à partir des données seed), et DemoApi, qui applique les mêmes règles dans le navigateur avec le localStorage. Le code est sur GitHub (Fhemt-), vérifié par GitHub Actions ; npm run deploy publie le site compilé dans RayenTouil.github.io, servi par GitHub Pages sur fhemt.me (DNS Namecheap).">
+  <title>Fhemt ? — architecture du MVP (objectif 3)</title>
+  <defs><marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F5FBF"/></marker><marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B85AD"/></marker><marker id="m-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7B3FC4"/></marker><marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C8102E"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B9771A"/></marker><marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E8B57"/></marker></defs>
+  <rect x="0.5" y="0.5" width="899" height="649" rx="16" fill="#FFFFFF" stroke="#DCE3EE"/>
+  <rect x="132" y="24" width="232" height="300" rx="14" fill="#F3F7FF" stroke="#1F5FBF" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="146" y="42" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F5FBF" letter-spacing="1.8">FRONTEND · ANGULAR 22</text>
+  <rect x="380" y="24" width="502" height="300" rx="14" fill="#F3F7FF" stroke="#0B2E5E" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="394" y="42" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0B2E5E" letter-spacing="1.8">BACKEND · EXPRESS 5 · EN LOCAL (PORT 3000)</text>
+  <rect x="132" y="340" width="750" height="156" rx="14" fill="#F9F5FF" stroke="#7B3FC4" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text x="146" y="358" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7B3FC4" letter-spacing="1.8">CODE, VÉRIFICATION ET MISE EN LIGNE</text>
+  <path d="M114 88 H148" fill="none" stroke="#1F5FBF" stroke-width="1.8" marker-end="url(#m-blue)" marker-start="url(#m-blue)"/>
+  <path d="M212 124 C212 150 196 152 196 174" fill="none" stroke="#1F5FBF" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <path d="M282 124 C282 150 298 152 298 174" fill="none" stroke="#1F5FBF" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <path d="M196 236 V254" fill="none" stroke="#6B85AD" stroke-width="1.8" marker-end="url(#m-slate)" marker-start="url(#m-slate)"/>
+  <path id="rest" d="M346 205 C372 205 372 96 398 96" fill="none" stroke="#1F5FBF" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <path d="M582 87 H598" fill="none" stroke="#1F5FBF" stroke-width="1.8" marker-end="url(#m-blue)"/>
+  <path d="M640 124 C640 136 560 134 560 144" fill="none" stroke="#6B85AD" stroke-width="1.8" marker-end="url(#m-slate)"/>
+  <path d="M770 124 V144" fill="none" stroke="#6B85AD" stroke-width="1.8" marker-end="url(#m-slate)"/>
+  <path d="M640 210 C640 222 560 220 560 230" fill="none" stroke="#6B85AD" stroke-width="1.8" marker-end="url(#m-slate)" marker-start="url(#m-slate)"/>
+  <path d="M598 270 H584" fill="none" stroke="#B9771A" stroke-width="1.8" marker-end="url(#m-orange)"/>
+  <path d="M800 230 V212" fill="none" stroke="#2E8B57" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#m-green)"/>
+  <path d="M322 405 H338" fill="none" stroke="#7B3FC4" stroke-width="1.8" marker-end="url(#m-purple)"/>
+  <path id="deploy" d="M236 440 V472 H594 V442" fill="none" stroke="#7B3FC4" stroke-width="1.8" marker-end="url(#m-purple)"/>
+  <path d="M680 409 H698" fill="none" stroke="#7B3FC4" stroke-width="1.8" marker-end="url(#m-purple)"/>
+  <path id="visit" d="M66 118 V522 H782 V442" fill="none" stroke="#C8102E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m-red)"/>
+  <rect x="18" y="60" width="96" height="56" rx="10" fill="#FFFFFF" stroke="#0B2E5E" stroke-width="1.8"/>
+  <text x="66.0" y="84.8" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">Utilisateur</text>
+  <text x="66.0" y="98.8" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#4A5D7E">étudiant · prof</text>
+  <rect x="150" y="52" width="196" height="72" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="248.0" y="78.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">Application Angular</text>
+  <text x="248.0" y="92.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">7 pages · router · guards</text>
+  <text x="248.0" y="105.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">signals · intercepteur HTTP</text>
+  <rect x="150" y="176" width="92" height="60" rx="10" fill="#DCEBFF" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="196.0" y="196.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">DemoApi</text>
+  <text x="196.0" y="210.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">mode démo</text>
+  <text x="196.0" y="223.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">dans le navigateur</text>
+  <rect x="252" y="176" width="94" height="60" rx="10" fill="#DCEBFF" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="299.0" y="196.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">ApiService</text>
+  <text x="299.0" y="210.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">vraie API</text>
+  <text x="299.0" y="223.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">requêtes HTTP</text>
+  <rect x="150" y="256" width="196" height="50" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <g fill="none" stroke="#1F5FBF" stroke-width="1.4"><ellipse cx="166" cy="276" rx="6" ry="2.4"/><path d="M160 276 v8 a6 2.4 0 0 0 12 0 v-8"/><path d="M160 280 a6 2.4 0 0 0 12 0"/></g>
+  <text x="248.0" y="277.8" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">localStorage</text>
+  <text x="248.0" y="291.8" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">session · progression en démo</text>
+  <rect x="400" y="52" width="182" height="72" rx="10" fill="#0F3B78" stroke="#0B2E5E" stroke-width="1.8"/>
+  <text x="491.0" y="78.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Express (server.js)</text>
+  <text x="491.0" y="92.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#C9D8F0">cors · JSON · erreurs</text>
+  <text x="491.0" y="105.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#C9D8F0">GET /api/health</text>
+  <rect x="600" y="52" width="262" height="72" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="731.0" y="78.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">routes/</text>
+  <text x="731.0" y="92.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">auth · concepts · quiz</text>
+  <text x="731.0" y="105.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">mastery · path · teacher</text>
+  <rect x="400" y="146" width="182" height="64" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="491.0" y="168.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">middleware/auth.js</text>
+  <text x="491.0" y="182.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">requireUser · requireRole</text>
+  <text x="491.0" y="195.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">rôle stocké côté serveur</text>
+  <rect x="600" y="146" width="262" height="64" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="731.0" y="168.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">services/ (règles)</text>
+  <text x="731.0" y="182.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">maîtrise : +20 / −10, maîtrisé à 70 %</text>
+  <text x="731.0" y="195.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">parcours : prérequis faible d’abord</text>
+  <rect x="400" y="232" width="182" height="72" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <g fill="none" stroke="#1F5FBF" stroke-width="1.4"><ellipse cx="416" cy="252" rx="6" ry="2.4"/><path d="M410 252 v8 a6 2.4 0 0 0 12 0 v-8"/><path d="M410 256 a6 2.4 0 0 0 12 0"/></g>
+  <text x="491.0" y="258.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">store.js → db.json</text>
+  <text x="491.0" y="272.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">fichier JSON</text>
+  <text x="491.0" y="285.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">même forme que MongoDB</text>
+  <rect x="600" y="232" width="128" height="72" rx="10" fill="#EAF2FD" stroke="#1F5FBF" stroke-width="1.8"/>
+  <text x="664.0" y="258.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0B2E5E">data/seed</text>
+  <text x="664.0" y="272.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">8 concepts</text>
+  <text x="664.0" y="285.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#35507A">24 QCM · 4 comptes</text>
+  <rect x="738" y="232" width="124" height="72" rx="10" fill="#EAF7EF" stroke="#2E8B57" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="800.0" y="258.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1D5E39">test/</text>
+  <text x="800.0" y="272.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#3C7A55">8 tests des règles</text>
+  <text x="800.0" y="285.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#3C7A55">npm test</text>
+  <rect x="150" y="376" width="172" height="64" rx="10" fill="#F3EBFD" stroke="#7B3FC4" stroke-width="1.8"/>
+  <text x="236.0" y="398.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#3E1A73">GitHub · Fhemt-</text>
+  <text x="236.0" y="412.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">code source</text>
+  <text x="236.0" y="425.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">branches main · Rayen</text>
+  <rect x="340" y="376" width="160" height="64" rx="10" fill="#F3EBFD" stroke="#7B3FC4" stroke-width="1.8"/>
+  <text x="420.0" y="398.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#3E1A73">GitHub Actions</text>
+  <text x="420.0" y="412.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">CI à chaque push</text>
+  <text x="420.0" y="425.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">build · tests · API</text>
+  <rect x="510" y="376" width="170" height="64" rx="10" fill="#F3EBFD" stroke="#7B3FC4" stroke-width="1.8"/>
+  <text x="595.0" y="398.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#3E1A73">RayenTouil.github.io</text>
+  <text x="595.0" y="412.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">site compilé (mode démo)</text>
+  <text x="595.0" y="425.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#5E3C8F">CNAME · 404.html</text>
+  <rect x="700" y="376" width="166" height="64" rx="10" fill="#C8102E" stroke="#8E0B20" stroke-width="1.8"/>
+  <text x="783.0" y="398.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">fhemt.me</text>
+  <text x="783.0" y="412.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#FBD5DB">GitHub Pages</text>
+  <text x="783.0" y="425.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#FBD5DB">DNS Namecheap</text>
+  <rect x="111.2" y="64" width="39.5" height="16" rx="8" fill="#FFFFFF" stroke="#1F5FBF" stroke-opacity="0.35"/>
+  <text x="131" y="76" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#1F5FBF">HTTP</text>
+  <rect x="194.1" y="144" width="105.8" height="16" rx="8" fill="#FFFFFF" stroke="#1F5FBF" stroke-opacity="0.35"/>
+  <text x="247" y="156" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#1F5FBF">environment.apiUrl</text>
+  <rect x="326.0" y="146" width="92.0" height="16" rx="8" fill="#FFFFFF" stroke="#1F5FBF" stroke-opacity="0.35"/>
+  <text x="372" y="158" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#1F5FBF">REST + x-user-id</text>
+  <rect x="578.1" y="128" width="43.8" height="16" rx="8" fill="#FFFFFF" stroke="#6B85AD" stroke-opacity="0.35"/>
+  <text x="600" y="140" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#6B85AD">vérifie</text>
+  <rect x="553.5" y="214" width="93.0" height="16" rx="8" fill="#FFFFFF" stroke="#6B85AD" stroke-opacity="0.35"/>
+  <text x="600" y="226" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#6B85AD">lecture / écriture</text>
+  <rect x="370.4" y="464" width="89.2" height="16" rx="8" fill="#FFFFFF" stroke="#7B3FC4" stroke-opacity="0.35"/>
+  <text x="415" y="476" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#7B3FC4">npm run deploy</text>
+  <rect x="312.6" y="389" width="36.8" height="16" rx="8" fill="#FFFFFF" stroke="#7B3FC4" stroke-opacity="0.35"/>
+  <text x="331" y="401" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#7B3FC4">push</text>
+  <rect x="334.9" y="514" width="190.2" height="16" rx="8" fill="#FFFFFF" stroke="#C8102E" stroke-opacity="0.35"/>
+  <text x="430" y="526" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#C8102E">navigateur → fhemt.me : mode démo</text>
+  <circle r="5" fill="#F5B942" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+      <animateMotion dur="3.6s" begin="0.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.35;1" calcMode="linear"><mpath xlink:href="#rest"/></animateMotion>
+      <animate attributeName="opacity" dur="3.6s" begin="0.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.35;0.351;1"/>
+    </circle>
+  <circle r="5" fill="#7B3FC4" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+      <animateMotion dur="3.6s" begin="1.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.35;1" calcMode="linear"><mpath xlink:href="#deploy"/></animateMotion>
+      <animate attributeName="opacity" dur="3.6s" begin="1.6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.35;0.351;1"/>
+    </circle>
+  <circle r="5" fill="#C8102E" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+      <animateMotion dur="5.0s" begin="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.35;1" calcMode="linear"><mpath xlink:href="#visit"/></animateMotion>
+      <animate attributeName="opacity" dur="5.0s" begin="2.6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.35;0.351;1"/>
+    </circle>
+  <rect x="24" y="552" width="14" height="14" rx="4" fill="#DCEBFF" stroke="#1F5FBF" stroke-width="1.5"/>
+  <text x="44" y="563" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#33415C">Frontend</text>
+  <rect x="113.99609375" y="552" width="14" height="14" rx="4" fill="#0F3B78" stroke="#0B2E5E" stroke-width="1.5"/>
+  <text x="133.99609375" y="563" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#33415C">Backend en local</text>
+  <rect x="241.2421875" y="552" width="14" height="14" rx="4" fill="#F3EBFD" stroke="#7B3FC4" stroke-width="1.5"/>
+  <text x="261.2421875" y="563" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#33415C">Code et mise en ligne</text>
+  <rect x="392.9921875" y="552" width="14" height="14" rx="4" fill="#C8102E" stroke="#8E0B20" stroke-width="1.5"/>
+  <text x="412.9921875" y="563" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#33415C">Site public</text>
+  <rect x="489.7421875" y="552" width="14" height="14" rx="4" fill="#EAF7EF" stroke="#2E8B57" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="509.7421875" y="563" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#33415C">Tests</text>
+  <text x="24" y="594" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0B2E5E">① En local : Angular → API Express → fichier JSON (version complète)</text>
+  <text x="470" y="594" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0B2E5E">② En ligne : fhemt.me, les mêmes règles dans le navigateur</text>
+  <text x="24" y="620" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5B6B84">Pas encore construit (architecture cible, voir plus bas) : MongoDB, Firebase, Redis, RabbitMQ, tuteur IA (FastAPI + Qdrant + Groq), Cloudinary, Mailjet.</text>
+</svg>
