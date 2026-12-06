@@ -25,7 +25,10 @@ export const COLLECTIONS = [
   'mastery',
   'messages',
   'answers',
+  'conversations',
 ];
+// Collections créées vides, sans fichier seed (données produites par l'utilisation).
+const RUNTIME_ONLY = ['answers', 'conversations'];
 
 export class JsonFileDatabase {
   #file;
@@ -105,8 +108,8 @@ export class JsonFileDatabase {
   }
 
   async #loadSeed() {
-    const seed = { answers: [] };
-    for (const name of COLLECTIONS.filter((n) => n !== 'answers')) {
+    const seed = Object.fromEntries(RUNTIME_ONLY.map((n) => [n, []]));
+    for (const name of COLLECTIONS.filter((n) => !RUNTIME_ONLY.includes(n))) {
       seed[name] = JSON.parse(await fs.readFile(path.join(this.#seedDir, `${name}.json`), 'utf8'));
     }
     return seed;

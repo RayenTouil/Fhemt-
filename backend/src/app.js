@@ -9,6 +9,7 @@ import cors from 'cors';
 import { createAuthMiddleware } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { aiRoutes } from './routes/ai.js';
+import { assistantRoutes } from './routes/assistant.js';
 import { authRoutes } from './routes/auth.js';
 import { conceptRoutes } from './routes/concepts.js';
 import { contactRoutes } from './routes/contact.js';
@@ -38,6 +39,7 @@ export function createApp({ config, services, loginLimiter }) {
   app.use('/api/courses', courseRoutes(deps));
   app.use('/api/concepts', conceptRoutes(deps));
   app.use('/api/ai', aiRoutes(deps));
+  app.use('/api/assistant', assistantRoutes(deps));
   app.use('/api/contact', contactRoutes(deps));
   app.use('/api/quiz', quizRoutes(deps));
   app.use('/api/mastery', masteryRoutes(deps));

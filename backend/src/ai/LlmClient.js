@@ -37,6 +37,22 @@ export class LlmClient {
     return Promise.reject(new Error(`${this.constructor.name}.complete() n'est pas implémentée.`));
   }
 
+  /**
+   * Une étape de conversation AVEC OUTILS (pour l'agent). Format interne, le même pour tous
+   * les fournisseurs (chaque sous-classe le convertit) :
+   *   messages : { role: 'system'|'user'|'assistant', content, toolCalls? }
+   *              | { role: 'tool', toolCallId, name, content }
+   *   tools    : [{ name, description, parameters (schéma JSON) }]
+   * @returns {Promise<{ content: string, toolCalls: { id: string, name: string, arguments: object }[] }>}
+   * Par défaut (fournisseur sans outils) : une réponse texte, sans appel d'outil.
+   */
+  async chat(messages, options = {}) {
+    const plain = messages
+      .filter((m) => m.role !== 'tool' && !(m.toolCalls?.length && !m.content))
+      .map(({ role, content }) => ({ role, content }));
+    return { content: await this.complete(plain, options), toolCalls: [] };
+  }
+
   // Demande du JSON et le décode ; une réponse illisible devient une erreur 502.
   async completeJson(messages, options = {}) {
     const raw = await this.complete(messages, { ...options, json: true });
@@ -62,6 +78,41 @@ export class DisabledLlmClient extends LlmClient {
 export class GroqClient extends LlmClient {
   #apiKey;
 
+  // Format OpenAI : les arguments d'un outil sont une CHAÎNE JSON, et chaque résultat
+  // d'outil cite l'identifiant de l'appel.
+  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3 } = {}) {
+    const data = await this.#post({
+      model: this.model,
+      messages: messages.map((m) => {
+        if (m.role === 'tool') return { role: 'tool', tool_call_id: m.toolCallId, content: m.content };
+        if (m.toolCalls?.length) {
+          return {
+            role: 'assistant',
+            content: m.content || null,
+            tool_calls: m.toolCalls.map((c) => ({
+              id: c.id,
+              type: 'function',
+              function: { name: c.name, arguments: JSON.stringify(c.arguments ?? {}) },
+            })),
+          };
+        }
+        return { role: m.role, content: m.content };
+      }),
+      temperature,
+      max_tokens: maxTokens,
+      ...(tools.length ? { tools: tools.map((t) => ({ type: 'function', function: t })) } : {}),
+    });
+    const message = data?.choices?.[0]?.message ?? {};
+    return {
+      content: (message.content ?? '').trim(),
+      toolCalls: (message.tool_calls ?? []).map((c) => ({
+        id: c.id,
+        name: c.function?.name,
+        arguments: safeJson(c.function?.arguments),
+      })),
+    };
+  }
+
   constructor({ apiKey, model, baseUrl = 'https://api.groq.com/openai/v1', timeoutMs = 30_000, fetchImpl = fetch }) {
     super();
     this.#apiKey = apiKey;
@@ -72,18 +123,25 @@ export class GroqClient extends LlmClient {
   }
 
   async complete(messages, { json = false, maxTokens = 1024, temperature = 0.3 } = {}) {
+    const data = await this.#post({
+      model: this.model,
+      messages,
+      temperature,
+      max_tokens: maxTokens,
+      ...(json ? { response_format: { type: 'json_object' } } : {}),
+    });
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA a renvoyé une réponse vide.");
+    return content.trim();
+  }
+
+  async #post(body) {
     let res;
     try {
       res = await this.fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers: { authorization: `Bearer ${this.#apiKey}`, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          model: this.model,
-          messages,
-          temperature,
-          max_tokens: maxTokens,
-          ...(json ? { response_format: { type: 'json_object' } } : {}),
-        }),
+        body: JSON.stringify(body),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (err) {
@@ -99,10 +157,7 @@ export class GroqClient extends LlmClient {
       console.error(`Groq : réponse ${res.status}`, (await res.text()).slice(0, 300));
       throw new BadGatewayError("L'IA a renvoyé une erreur. Réessaie.");
     }
-    const data = await res.json();
-    const content = data?.choices?.[0]?.message?.content;
-    if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA a renvoyé une réponse vide.");
-    return content.trim();
+    return res.json();
   }
 }
 
@@ -162,19 +217,51 @@ export class OllamaClient extends LlmClient {
   }
 
   async complete(messages, { json = false, maxTokens = 1024, temperature = 0.3 } = {}) {
+    const message = await this.#chatRequest({
+      messages,
+      ...(json ? { format: 'json' } : {}),
+      options: { temperature, num_predict: maxTokens },
+    });
+    const content = message?.content;
+    if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA locale a renvoyé une réponse vide.");
+    return content.trim();
+  }
+
+  // Format natif d'Ollama : les arguments d'un outil sont un OBJET, et un résultat d'outil
+  // porte le nom de l'outil (tool_name).
+  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3 } = {}) {
+    const message = await this.#chatRequest({
+      messages: messages.map((m) => {
+        if (m.role === 'tool') return { role: 'tool', tool_name: m.name, content: m.content };
+        if (m.toolCalls?.length) {
+          return {
+            role: 'assistant',
+            content: m.content ?? '',
+            tool_calls: m.toolCalls.map((c) => ({ function: { name: c.name, arguments: c.arguments ?? {} } })),
+          };
+        }
+        return { role: m.role, content: m.content };
+      }),
+      ...(tools.length ? { tools: tools.map((t) => ({ type: 'function', function: t })) } : {}),
+      options: { temperature, num_predict: maxTokens },
+    });
+    return {
+      content: (message?.content ?? '').trim(),
+      toolCalls: (message?.tool_calls ?? []).map((c, i) => ({
+        id: `call_${i}`,
+        name: c.function?.name,
+        arguments: typeof c.function?.arguments === 'string' ? safeJson(c.function.arguments) : (c.function?.arguments ?? {}),
+      })),
+    };
+  }
+
+  async #chatRequest(extra) {
     let res;
     try {
       res = await this.fetch(`${this.baseUrl}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          model: this.model,
-          messages,
-          stream: false,
-          keep_alive: this.keepAlive,
-          ...(json ? { format: 'json' } : {}),
-          options: { temperature, num_predict: maxTokens },
-        }),
+        body: JSON.stringify({ model: this.model, stream: false, keep_alive: this.keepAlive, ...extra }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (err) {
@@ -190,9 +277,7 @@ export class OllamaClient extends LlmClient {
       console.error(`Ollama : réponse ${res.status}`, (await res.text()).slice(0, 300));
       throw new BadGatewayError("L'IA locale a renvoyé une erreur. Réessaie.");
     }
-    const content = (await res.json())?.message?.content;
-    if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA locale a renvoyé une réponse vide.");
-    return content.trim();
+    return (await res.json())?.message;
   }
 }
 
@@ -225,6 +310,22 @@ export class FakeLlmClient extends LlmClient {
   }
   async complete(messages, options = {}) {
     this.calls.push({ messages, options });
-    return this.respond(messages, options);
+    const out = await this.respond(messages, options);
+    return typeof out === 'string' ? out : (out?.content ?? '');
+  }
+  // `respond` peut renvoyer un texte, ou { content, toolCalls } pour simuler un appel d'outil.
+  async chat(messages, options = {}) {
+    this.calls.push({ messages, options });
+    const out = await this.respond(messages, options);
+    return typeof out === 'string' ? { content: out, toolCalls: [] } : { content: out?.content ?? '', toolCalls: out?.toolCalls ?? [] };
+  }
+}
+
+function safeJson(text) {
+  try {
+    const value = JSON.parse(text ?? '{}');
+    return value && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
   }
 }
