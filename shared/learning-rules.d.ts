@@ -19,7 +19,12 @@ export declare const MASTERED: number;
 export declare const IN_PROGRESS: number;
 export declare const MAX_PATH_STEPS: number;
 
-export declare function nextLevel(current: number | null | undefined, isCorrect: boolean): number;
+export declare const DIFFICULTY_WEIGHT: Readonly<Record<1 | 2 | 3, number>>;
+export declare function nextLevel(
+  current: number | null | undefined,
+  result: boolean | number,
+  difficulty?: 1 | 2 | 3,
+): number;
 export declare function statusOf(level: number | null | undefined): MasteryStatus;
 
 export declare function buildDashboard(

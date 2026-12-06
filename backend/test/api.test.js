@@ -12,6 +12,7 @@ import path from 'node:path';
 import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
+import { FakeLlmClient } from '../src/ai/LlmClient.js';
 
 const DEMO_PASSWORD = 'fhemt-demo';
 const config = {
@@ -24,10 +25,12 @@ let server;
 let base;
 let container;
 const tokens = {}; // e-mail -> jeton, rempli par login()
+let fakeReply = () => 'Réponse simulée du tuteur.';
 
 before(async () => {
   fs.rmSync(config.dbFile, { force: true }); // une base neuve, créée depuis les seeds
-  container = await createContainer(config);
+  // L'IA est simulée : aucun appel réseau, aucune clé. `fakeReply` décide de la réponse.
+  container = await createContainer(config, { llm: new FakeLlmClient((...args) => fakeReply(...args)) });
   server = createApp(container).listen(0); // port 0 = un port libre choisi par le système
   await once(server, 'listening');
   base = `http://127.0.0.1:${server.address().port}/api`;
@@ -89,7 +92,10 @@ describe('authentification', () => {
     });
     assert.equal(status, 201);
     assert.equal(body.user.role, 'student');
-    assert.equal((await call('GET', '/mastery/me', { as: body.token })).status, 200);
+    // Un nouveau compte n'est inscrit à rien : il doit s'inscrire avant d'accéder aux quiz.
+    assert.equal((await call('GET', '/mastery/me?courseId=c-comnum', { as: body.token })).status, 403);
+    assert.equal((await call('POST', '/courses/c-comnum/enroll', { as: body.token })).status, 200);
+    assert.equal((await call('GET', '/mastery/me?courseId=c-comnum', { as: body.token })).status, 200);
     assert.equal((await login('nour@fhemt.tn', 'mot-de-passe-long')).status, 200);
   });
 
@@ -135,14 +141,227 @@ describe('quiz et maîtrise', () => {
   });
 
   test('tableau de bord, parcours et carte de chaleur répondent', async () => {
-    const dash = await call('GET', '/mastery/me', { as: STUDENT });
+    const dash = await call('GET', '/mastery/me?courseId=c-comnum', { as: STUDENT });
     assert.equal(dash.status, 200);
     assert.ok(dash.body.concepts.length > 0);
-    const steps = await call('GET', '/path/me', { as: STUDENT });
+    const steps = await call('GET', '/path/me?courseId=c-comnum', { as: STUDENT });
     assert.ok(Array.isArray(steps.body.steps));
-    const heat = await call('GET', '/teacher/heatmap', { as: TEACHER });
+    const heat = await call('GET', '/teacher/heatmap?courseId=c-comnum', { as: TEACHER });
     assert.equal(heat.status, 200);
     assert.ok(heat.body.students.some((s) => s.id === 'u-amira'));
+  });
+});
+
+describe('cours et droits d’accès', () => {
+  test('catalogue : les cours publiés, avec l’inscription de l’étudiant', async () => {
+    const { status, body } = await call('GET', '/courses', { as: STUDENT });
+    assert.equal(status, 200);
+    const comnum = body.courses.find((c) => c.id === 'c-comnum');
+    assert.equal(comnum.enrolled, true);
+    assert.equal(comnum.canEdit, false);
+    assert.ok(body.courses.some((c) => c.id === 'c-reseaux' && !c.enrolled));
+  });
+
+  test('un étudiant non inscrit voit le cours et ses leçons, mais pas ses quiz (403)', async () => {
+    assert.equal((await call('GET', '/courses/c-reseaux', { as: STUDENT })).status, 200);
+    assert.equal((await call('GET', '/concepts/ipv4/lesson', { as: STUDENT })).status, 200);
+    assert.equal((await call('GET', '/quiz/ipv4', { as: STUDENT })).status, 403);
+  });
+
+  test('un enseignant ne modifie pas le cours d’une collègue (403)', async () => {
+    const put = await call('PUT', '/concepts/ipv4/lesson', {
+      as: TEACHER,
+      body: { intro: 'Tentative de modification.', sections: [{ heading: 'X', body: 'Contenu modifié.' }] },
+    });
+    assert.equal(put.status, 403);
+    assert.equal((await call('GET', '/teacher/heatmap?courseId=c-reseaux', { as: TEACHER })).status, 403);
+  });
+
+  test('un enseignant crée un cours (brouillon invisible des étudiants), un chapitre et sa leçon', async () => {
+    const created = await call('POST', '/courses', {
+      as: TEACHER,
+      body: { title: 'Théorie de l’information', code: 'th-info', description: 'Entropie, codage de source et codes correcteurs.' },
+    });
+    assert.equal(created.status, 201);
+    const id = created.body.course.id;
+    assert.equal(created.body.course.code, 'TH-INFO');
+    assert.equal((await call('GET', `/courses/${id}`, { as: STUDENT })).status, 404); // non publié : invisible
+
+    const chapter = await call('POST', `/courses/${id}/concepts`, {
+      as: TEACHER,
+      body: { title: 'Entropie', short: 'Entropie', summary: 'La quantité moyenne d’information d’une source.' },
+    });
+    assert.equal(chapter.status, 201);
+    const lesson = await call('PUT', `/concepts/${chapter.body.concept.id}/lesson`, {
+      as: TEACHER,
+      body: {
+        intro: 'L’entropie mesure l’incertitude d’une source.',
+        sections: [{ heading: 'Définition', body: 'H = −Σ p·log2(p), en bits par symbole.' }],
+        formulas: [{ label: 'Entropie', expression: 'H = −Σ p·log2(p)' }],
+      },
+    });
+    assert.equal(lesson.status, 200);
+    assert.equal((await call('POST', '/courses', { as: STUDENT, body: {} })).status, 403);
+    const dup = await call('POST', '/courses', {
+      as: TEACHER,
+      body: { title: 'Doublon de code', code: 'TH-INFO', description: 'Le même code qu’un autre cours.' },
+    });
+    assert.equal(dup.status, 409);
+  });
+
+  test('un prérequis qui crée une boucle est refusé (400)', async () => {
+    const { status, body } = await call('PUT', '/concepts/signals', {
+      as: TEACHER,
+      body: { title: 'Signaux et spectre', short: 'Signaux', summary: 'Représentations temporelle et fréquentielle.', prerequisites: ['capacity'] },
+    });
+    assert.equal(status, 400);
+    assert.match(body.fields.prerequisites, /boucle/);
+  });
+});
+
+describe('types de questions', () => {
+  test('le quiz ne révèle aucune réponse, quel que soit le type', async () => {
+    const { body } = await call('GET', '/quiz/nyquist', { as: STUDENT });
+    const text = JSON.stringify(body.questions);
+    for (const secret of ['correctIndex', 'correctIndexes', '"answer"', 'explanation']) assert.ok(!text.includes(secret), secret);
+    assert.ok(new Set(body.questions.map((q) => q.type)).size >= 3);
+  });
+
+  test('numérique : juste dans la tolérance de 2 %, faux au-delà', async () => {
+    const ok = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: 'q-nyquist-4', response: { value: 8100 } } });
+    assert.equal(ok.body.isCorrect, true);
+    const ko = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: 'q-nyquist-4', response: { value: 9000 } } });
+    assert.equal(ko.body.isCorrect, false);
+    assert.equal(ko.body.answer.answer, 8000);
+  });
+
+  test('plusieurs réponses : score partiel, et cocher tout ne rapporte rien', async () => {
+    const half = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: 'q-signals-5', response: { choiceIndexes: [0] } } });
+    assert.equal(half.body.score, 0.5);
+    const all = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: 'q-signals-5', response: { choiceIndexes: [0, 1, 2, 3] } } });
+    assert.equal(all.body.score, 0);
+  });
+
+  test('remettre dans l’ordre : les étapes arrivent mélangées, l’ordre juste rapporte 1', async () => {
+    const quiz = await call('GET', '/quiz/sampling', { as: STUDENT });
+    const q = quiz.body.questions.find((x) => x.id === 'q-sampling-5');
+    const truth = ['Filtrage anti-repliement', 'Échantillonnage', 'Quantification', 'Codage binaire'];
+    assert.notDeepEqual(q.items, truth); // mélangées
+    const order = truth.map((t) => q.items.indexOf(t)); // positions affichées, dans le bon ordre
+    const res = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: q.id, response: { order } } });
+    assert.equal(res.body.score, 1);
+  });
+
+  test('exercice en plusieurs étapes : moyenne des parties ; réponse mal formée refusée (400)', async () => {
+    const res = await call('POST', '/quiz/answer', {
+      as: STUDENT,
+      body: { questionId: 'q-capacity-6', response: { parts: [{ value: 4 }, { value: 15 }, { value: 3 }] } },
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.score, 0.67);
+    const bad = await call('POST', '/quiz/answer', { as: STUDENT, body: { questionId: 'q-capacity-6', response: { parts: [] } } });
+    assert.equal(bad.status, 400);
+  });
+
+  test('un enseignant crée un exercice numérique ; une tolérance absurde est refusée', async () => {
+    const base = {
+      conceptId: 'capacity',
+      type: 'numeric',
+      difficulty: 2,
+      text: 'B = 2 kHz et S/N = 3. Quelle est la capacité du canal ?',
+      answer: 4000,
+      unit: 'bit/s',
+      explanation: 'C = 2000 × log2(4) = 4000 bit/s.',
+    };
+    assert.equal((await call('POST', '/teacher/questions', { as: TEACHER, body: base })).status, 201);
+    const bad = await call('POST', '/teacher/questions', { as: TEACHER, body: { ...base, tolerance: 3 } });
+    assert.equal(bad.status, 400);
+    assert.ok(bad.body.fields.tolerance);
+    // Le chapitre d'une collègue : refusé.
+    assert.equal((await call('POST', '/teacher/questions', { as: TEACHER, body: { ...base, conceptId: 'ipv4' } })).status, 403);
+  });
+});
+
+describe('fonctions IA (fournisseur simulé)', () => {
+  test('statut : activée', async () => {
+    assert.deepEqual((await call('GET', '/ai/status', { as: STUDENT })).body, { enabled: true });
+  });
+
+  test('tuteur : la leçon du chapitre est envoyée au modèle avec la question', async () => {
+    const llm = container.llm;
+    const { status, body } = await call('POST', '/ai/tutor', {
+      as: STUDENT,
+      body: { conceptId: 'nyquist', message: 'Pourquoi faut-il un filtre avant ?' },
+    });
+    assert.equal(status, 200);
+    assert.equal(body.reply, 'Réponse simulée du tuteur.');
+    const sent = llm.calls.at(-1).messages;
+    assert.match(sent[0].content, /fe ≥ 2B/); // la formule de la leçon
+    assert.equal(sent.at(-1).content, 'Pourquoi faut-il un filtre avant ?');
+  });
+
+  test('tuteur : réservé aux inscrits (403)', async () => {
+    const res = await call('POST', '/ai/tutor', { as: STUDENT, body: { conceptId: 'ipv4', message: 'Bonjour ?' } });
+    assert.equal(res.status, 403);
+  });
+
+  test('générateur : seuls les brouillons valides sont gardés', async () => {
+    fakeReply = () =>
+      JSON.stringify({
+        questions: [
+          { text: 'B = 4 kHz, S/N = 15. Capacité du canal ?', answer: 16000, unit: 'bit/s', explanation: 'C = 4000 × log2(16) = 16 000 bit/s.' },
+          { text: 'Trop court', answer: 'pas un nombre' },
+        ],
+      });
+    const { status, body } = await call('POST', '/ai/generate', {
+      as: TEACHER,
+      body: { conceptId: 'capacity', type: 'numeric', difficulty: 2, count: 2 },
+    });
+    assert.equal(status, 200);
+    assert.equal(body.drafts.length, 1);
+    assert.equal(body.rejected, 1);
+    assert.equal(body.drafts[0].conceptId, 'capacity');
+    assert.equal((await call('POST', '/ai/generate', { as: STUDENT, body: { conceptId: 'capacity' } })).status, 403);
+  });
+
+  test('analyse de classe : aucun nom d’étudiant n’est envoyé au fournisseur', async () => {
+    fakeReply = () => JSON.stringify({ summary: 'La classe bloque sur Nyquist.', actions: [{ conceptId: 'nyquist', action: 'Reprendre le repliement.' }, { conceptId: 'inconnu', action: 'x' }] });
+    const { status, body } = await call('POST', '/ai/insights', { as: TEACHER, body: { courseId: 'c-comnum' } });
+    assert.equal(status, 200);
+    assert.equal(body.actions.length, 1); // le chapitre inventé est écarté
+    const sent = JSON.stringify(container.llm.calls.at(-1).messages);
+    for (const name of ['Amira', 'Youssef', 'Yasmine']) assert.ok(!sent.includes(name), name);
+  });
+
+  test('bilan personnalisé : priorités limitées aux chapitres du cours', async () => {
+    fakeReply = () => JSON.stringify({ summary: 'Bon début.', priorities: [{ conceptId: 'sampling', advice: 'Refais le quiz.' }] });
+    const { body } = await call('POST', '/ai/feedback', { as: STUDENT, body: { courseId: 'c-comnum' } });
+    assert.equal(body.priorities[0].title, 'Échantillonnage');
+  });
+});
+
+describe('IA non configurée', () => {
+  test('sans clé, les fonctions IA répondent 503 et le reste fonctionne', async () => {
+    const file = path.join(os.tmpdir(), `fhemt-noai-${process.pid}.json`);
+    const plain = await createContainer({ ...config, dbFile: file, groqApiKey: '' });
+    const srv = createApp(plain).listen(0);
+    await once(srv, 'listening');
+    const url = `http://127.0.0.1:${srv.address().port}/api`;
+    try {
+      const { token } = await (await fetch(`${url}/auth/login`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'amira@fhemt.tn', password: DEMO_PASSWORD }),
+      })).json();
+      const auth = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
+      assert.deepEqual(await (await fetch(`${url}/ai/status`, { headers: auth })).json(), { enabled: false });
+      const res = await fetch(`${url}/ai/tutor`, { method: 'POST', headers: auth, body: JSON.stringify({ conceptId: 'nyquist', message: 'Bonjour ?' }) });
+      assert.equal(res.status, 503);
+      assert.equal((await fetch(`${url}/quiz/nyquist`, { headers: auth })).status, 200);
+    } finally {
+      srv.close();
+      fs.rmSync(file, { force: true });
+    }
   });
 });
 
@@ -233,7 +452,8 @@ describe('/api/teacher/questions (création et modification de questions)', () =
     const { status, body } = await call('GET', '/teacher/questions?conceptId=sampling', { as: TEACHER });
     assert.equal(status, 200);
     assert.ok(body.questions.length >= 3);
-    assert.ok(body.questions.every((q) => Number.isInteger(q.correctIndex)));
+    const single = body.questions.filter((q) => q.type === 'single-choice');
+    assert.ok(single.length && single.every((q) => Number.isInteger(q.correctIndex))); // avec les réponses
   });
 
   test('concept inconnu (404)', async () => {

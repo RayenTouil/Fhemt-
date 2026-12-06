@@ -14,17 +14,32 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-export const COLLECTIONS = ['concepts', 'questions', 'users', 'credentials', 'mastery', 'messages', 'answers'];
+export const COLLECTIONS = [
+  'courses',
+  'enrollments',
+  'concepts',
+  'lessons',
+  'questions',
+  'users',
+  'credentials',
+  'mastery',
+  'messages',
+  'answers',
+];
 
 export class JsonFileDatabase {
   #file;
   #seedDir;
   #data = null;
   #queue = Promise.resolve();
+  #migrate;
 
-  constructor({ file, seedDir }) {
+  // `migrate(data)` : mise à niveau d'une base créée par une version plus ancienne ; renvoie
+  // true si elle a modifié quelque chose (voir container.js).
+  constructor({ file, seedDir, migrate = () => false }) {
     this.#file = file;
     this.#seedDir = seedDir;
+    this.#migrate = migrate;
   }
 
   // Appelée une fois au démarrage : réutilise le fichier s'il existe, sinon le crée.
@@ -48,7 +63,8 @@ export class JsonFileDatabase {
     const seed = await this.#loadSeed();
     const missing = COLLECTIONS.filter((name) => !Array.isArray(this.#data[name]));
     for (const name of missing) this.#data[name] = seed[name];
-    if (missing.length) await this.#persist();
+    const migrated = this.#migrate(this.#data);
+    if (missing.length || migrated) await this.#persist();
     return { created: false, migrated: missing };
   }
 

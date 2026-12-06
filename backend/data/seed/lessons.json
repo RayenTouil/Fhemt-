@@ -1,0 +1,425 @@
+[
+  {
+    "conceptId": "signals",
+    "intro": "Un signal porte une information qui varie dans le temps. On peut le décrire de deux façons équivalentes : par son évolution temporelle x(t), ou par son contenu en fréquences X(f), son spectre. Toute la suite du cours repose sur ce double regard.",
+    "sections": [
+      {
+        "heading": "Domaine temporel et domaine fréquentiel",
+        "body": "Un signal périodique de période T se décompose en une somme de sinusoïdes de fréquences f0 = 1/T, 2f0, 3f0… (série de Fourier) : son spectre est fait de raies. Un signal non périodique a un spectre continu, obtenu par la transformée de Fourier X(f).\n\nPour un signal réel, |X(−f)| = |X(f)| : le spectre bilatéral est symétrique, et l'on raisonne souvent sur les fréquences positives."
+      },
+      {
+        "heading": "Bande passante",
+        "body": "La bande passante B d'un signal est la largeur de la plage de fréquences où se trouve l'essentiel de son énergie. Un signal en bande de base occupe [0, B]. Plus un signal varie vite dans le temps, plus son spectre est large : un signal de durée limitée a même un spectre de largeur infinie, d'où l'usage de bandes « à x % de l'énergie »."
+      },
+      {
+        "heading": "Puissance",
+        "body": "La puissance moyenne d'une sinusoïde d'amplitude A est A²/2 (sur une résistance de 1 Ω). Pour une somme de sinusoïdes de fréquences différentes, les puissances s'additionnent (théorème de Parseval)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fréquence et période",
+        "expression": "f = 1 / T",
+        "note": "f en Hz, T en s"
+      },
+      {
+        "label": "Pulsation",
+        "expression": "ω = 2πf",
+        "note": "en rad/s"
+      },
+      {
+        "label": "Puissance d'une sinusoïde",
+        "expression": "P = A² / 2",
+        "note": "sur 1 Ω"
+      },
+      {
+        "label": "Transformée de Fourier",
+        "expression": "X(f) = ∫ x(t)·e^(−j2πft) dt",
+        "note": "passage temps → fréquence"
+      }
+    ],
+    "example": {
+      "statement": "Quel est le spectre de x(t) = 2cos(2π·500t) ?",
+      "steps": [
+        "cos(2πf0t) = (e^(j2πf0t) + e^(−j2πf0t)) / 2 : deux raies, en +f0 et −f0.",
+        "Avec l'amplitude 2, chaque raie vaut 2/2 = 1.",
+        "La puissance vaut A²/2 = 4/2 = 2 W."
+      ],
+      "result": "Deux raies d'amplitude 1 à ±500 Hz ; puissance 2 W."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "sampling",
+    "intro": "Échantillonner, c'est relever la valeur d'un signal à intervalles réguliers Te. On passe ainsi d'un signal à temps continu à une suite de nombres x[n] = x(nTe), première étape de toute numérisation.",
+    "sections": [
+      {
+        "heading": "Effet sur le spectre",
+        "body": "L'échantillonnage idéal multiplie le signal par un peigne de Dirac. Dans le domaine fréquentiel, cela revient à RÉPÉTER le spectre d'origine tous les fe = 1/Te. Le signal échantillonné contient donc le spectre d'origine et une infinité de copies centrées sur fe, 2fe, 3fe…"
+      },
+      {
+        "heading": "La chaîne de numérisation",
+        "body": "1. Un filtre anti-repliement limite la bande du signal. 2. L'échantillonneur prélève les valeurs tous les Te. 3. Le quantificateur arrondit chaque valeur à un nombre fini de niveaux. 4. Le codeur écrit chaque niveau en binaire.\n\nÀ la réception, un filtre passe-bas de reconstruction ne garde que la copie centrée sur 0."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fréquence d'échantillonnage",
+        "expression": "fe = 1 / Te",
+        "note": "échantillons par seconde"
+      },
+      {
+        "label": "Spectre échantillonné",
+        "expression": "Xe(f) = fe · Σ X(f − k·fe)",
+        "note": "copies tous les fe"
+      }
+    ],
+    "example": {
+      "statement": "Un CAN prélève un échantillon toutes les 20,8 µs. Que vaut fe, et où se trouve la première copie du spectre ?",
+      "steps": [
+        "fe = 1 / Te = 1 / 20,8·10⁻⁶ ≈ 48 000 Hz.",
+        "Le spectre est répété tous les fe : la première copie est centrée sur 48 kHz."
+      ],
+      "result": "fe ≈ 48 kHz ; première copie centrée sur 48 kHz."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "nyquist",
+    "intro": "Les copies du spectre créées par l'échantillonnage ne doivent pas se chevaucher, sinon on ne peut plus retrouver le signal d'origine. Le critère de Nyquist–Shannon dit à quelle vitesse il faut échantillonner.",
+    "sections": [
+      {
+        "heading": "Le critère",
+        "body": "Un signal de bande B (spectre dans [0, B]) peut être reconstruit exactement à partir de ses échantillons si fe ≥ 2B. La fréquence 2B est la fréquence de Nyquist ; fe/2 est la limite au-delà de laquelle une fréquence ne peut pas être représentée."
+      },
+      {
+        "heading": "Le repliement (aliasing)",
+        "body": "Si fe < 2B, les copies se chevauchent : une composante de fréquence f > fe/2 réapparaît à une fausse fréquence |f − k·fe| (la plus proche dans [0, fe/2]). Ce défaut est irréversible : il faut l'empêcher AVANT l'échantillonnage avec un filtre anti-repliement.\n\nEn pratique on échantillonne un peu au-dessus de 2B (ex. audio : B = 20 kHz, fe = 44,1 kHz) pour laisser une marge au filtre, qui n'est jamais parfaitement raide."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Critère de Nyquist",
+        "expression": "fe ≥ 2B",
+        "note": "B = fréquence maximale du signal"
+      },
+      {
+        "label": "Fréquence repliée",
+        "expression": "fa = |f − k·fe|, ramenée dans [0, fe/2]",
+        "note": "k entier le plus proche de f/fe"
+      }
+    ],
+    "example": {
+      "statement": "Une sinusoïde de 9 kHz est échantillonnée à 12 kHz sans filtre. Qu'entend-on après reconstruction ?",
+      "steps": [
+        "fe/2 = 6 kHz < 9 kHz : il y a repliement.",
+        "k le plus proche de 9/12 = 0,75 est k = 1 : fa = |9 − 12| = 3 kHz.",
+        "3 kHz est bien dans [0, 6 kHz]."
+      ],
+      "result": "Une sinusoïde à 3 kHz, absente du signal d'origine."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "quantization",
+    "intro": "Après l'échantillonnage, chaque échantillon peut prendre une infinité de valeurs. La quantification les arrondit à un nombre fini de niveaux pour pouvoir les écrire avec n bits : c'est le principe de la MIC (modulation par impulsions codées).",
+    "sections": [
+      {
+        "heading": "Niveaux et pas de quantification",
+        "body": "Avec n bits, on dispose de L = 2^n niveaux. Si le signal occupe une plage de largeur A (par exemple [−Vmax, +Vmax], A = 2Vmax), le pas de quantification uniforme vaut q = A / 2^n."
+      },
+      {
+        "heading": "Bruit de quantification",
+        "body": "L'arrondi introduit une erreur comprise entre −q/2 et +q/2, que l'on modélise comme un bruit de puissance q²/12. Pour une sinusoïde pleine échelle, le rapport signal sur bruit de quantification vaut environ 6,02n + 1,76 dB : chaque bit supplémentaire gagne 6 dB."
+      },
+      {
+        "heading": "Débit de la MIC",
+        "body": "Le débit binaire est D = n · fe. En téléphonie : fe = 8 kHz et n = 8 bits donnent 64 kbit/s, le débit d'une voie téléphonique numérique."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Nombre de niveaux",
+        "expression": "L = 2^n",
+        "note": "n bits par échantillon"
+      },
+      {
+        "label": "Pas de quantification",
+        "expression": "q = A / 2^n",
+        "note": "A = largeur de la plage"
+      },
+      {
+        "label": "RSB de quantification",
+        "expression": "RSBq ≈ 6,02·n + 1,76 dB",
+        "note": "sinusoïde pleine échelle"
+      },
+      {
+        "label": "Débit binaire MIC",
+        "expression": "D = n · fe",
+        "note": "bit/s"
+      }
+    ],
+    "example": {
+      "statement": "Un signal dans [−5 V, +5 V] est quantifié sur 8 bits et échantillonné à 10 kHz. Pas, RSB et débit ?",
+      "steps": [
+        "L = 2⁸ = 256 niveaux ; q = 10 V / 256 ≈ 39 mV.",
+        "RSBq ≈ 6,02 × 8 + 1,76 ≈ 49,9 dB.",
+        "D = 8 × 10 000 = 80 kbit/s."
+      ],
+      "result": "q ≈ 39 mV, RSBq ≈ 50 dB, D = 80 kbit/s."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "linecodes",
+    "intro": "Pour transmettre des bits sur un câble, il faut les représenter par des impulsions électriques : c'est le codage en ligne (en bande de base). Le choix du code fixe la bande nécessaire, la présence d'une composante continue et la facilité de synchronisation.",
+    "sections": [
+      {
+        "heading": "NRZ",
+        "body": "Le code NRZ (non-retour à zéro) associe un niveau à chaque bit (+V pour 1, −V pour 0) pendant toute la durée du bit. Simple et économe en bande, il a une composante continue et ne donne aucune transition pendant une longue suite de bits identiques : le récepteur peut perdre l'horloge."
+      },
+      {
+        "heading": "Manchester",
+        "body": "Le code Manchester place une transition au MILIEU de chaque bit (le sens de la transition code le bit). Il n'a pas de composante continue et le récepteur récupère l'horloge à chaque bit. En contrepartie, il demande deux fois plus de bande que le NRZ : la rapidité de modulation vaut le double du débit."
+      },
+      {
+        "heading": "Débit et rapidité de modulation",
+        "body": "Le débit binaire D compte les bits par seconde ; la rapidité de modulation R compte les symboles (états élémentaires du signal) par seconde, en bauds. Avec M niveaux possibles, chaque symbole porte log2(M) bits."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Débit binaire",
+        "expression": "D = R · log2(M)",
+        "note": "R en bauds, M niveaux"
+      },
+      {
+        "label": "Manchester",
+        "expression": "R = 2 · D",
+        "note": "deux demi-bits par bit"
+      }
+    ],
+    "example": {
+      "statement": "On transmet 2 Mbit/s en NRZ bipolaire, puis en Manchester. Rapidité de modulation dans chaque cas ?",
+      "steps": [
+        "NRZ binaire : un symbole par bit, M = 2 : R = D = 2 Mbauds.",
+        "Manchester : deux demi-bits par bit : R = 2D = 4 Mbauds."
+      ],
+      "result": "2 Mbauds en NRZ, 4 Mbauds en Manchester."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "modulation",
+    "intro": "Pour transmettre sur une bande de fréquences éloignée de zéro (radio, fibre, ADSL…), on module une porteuse : on fait varier son amplitude, sa phase, ou les deux, au rythme des bits.",
+    "sections": [
+      {
+        "heading": "ASK, PSK et QAM",
+        "body": "ASK : l'amplitude porte l'information. PSK : la phase porte l'information (BPSK : 2 phases, QPSK : 4, 8-PSK : 8). QAM : amplitude ET phase, les symboles forment une grille dans le plan I/Q (16-QAM, 64-QAM…). Avec M symboles, chaque symbole porte k = log2(M) bits."
+      },
+      {
+        "heading": "Constellation et compromis",
+        "body": "Plus M est grand, plus on transporte de bits par symbole… mais plus les points de la constellation sont proches : pour une même puissance, le bruit fait plus facilement confondre deux symboles. Les modulations d'ordre élevé demandent donc un meilleur rapport signal sur bruit."
+      },
+      {
+        "heading": "Bande occupée",
+        "body": "Avec un filtrage de Nyquist en cosinus surélevé de facteur de retombée α (0 ≤ α ≤ 1), un signal modulé à R bauds occupe une bande B = R(1 + α) autour de la porteuse."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Bits par symbole",
+        "expression": "k = log2(M)",
+        "note": "M = nombre de symboles"
+      },
+      {
+        "label": "Débit binaire",
+        "expression": "D = R · log2(M)",
+        "note": "R en bauds"
+      },
+      {
+        "label": "Bande occupée (passe-bande)",
+        "expression": "B = R · (1 + α)",
+        "note": "α = facteur de retombée"
+      }
+    ],
+    "example": {
+      "statement": "On veut 6 Mbit/s en 64-QAM avec α = 0,2. Rapidité de modulation et bande occupée ?",
+      "steps": [
+        "k = log2(64) = 6 bits par symbole.",
+        "R = D / k = 6·10⁶ / 6 = 1 Mbaud.",
+        "B = R(1 + α) = 1 MHz × 1,2 = 1,2 MHz."
+      ],
+      "result": "R = 1 Mbaud, B = 1,2 MHz."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "noise",
+    "intro": "Tout canal ajoute du bruit au signal. Le modèle de base est le canal à bruit blanc gaussien additif (BBGA) : on mesure la qualité de la liaison par le rapport signal sur bruit, et la qualité du résultat par le taux d'erreur binaire.",
+    "sections": [
+      {
+        "heading": "Rapport signal sur bruit",
+        "body": "Le RSB est le rapport des puissances S/N. On l'exprime souvent en décibels : RSB(dB) = 10·log10(S/N). Repères : un rapport de 10 vaut 10 dB, 100 vaut 20 dB, 1000 vaut 30 dB ; doubler la puissance gagne environ 3 dB."
+      },
+      {
+        "heading": "Eb/N0",
+        "body": "Pour comparer des modulations de débits différents, on utilise Eb/N0 : l'énergie par bit rapportée à la densité spectrale du bruit. Il est lié au RSB par S/N = (Eb/N0) · (D / B)."
+      },
+      {
+        "heading": "Taux d'erreur binaire",
+        "body": "Le TEB est la proportion de bits reçus faux. Il diminue quand Eb/N0 augmente. À TEB égal, une modulation d'ordre élevé (16-QAM) demande un Eb/N0 plus grand qu'une modulation robuste (BPSK) : c'est le prix des bits supplémentaires par symbole."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "RSB en décibels",
+        "expression": "RSB(dB) = 10 · log10(S / N)",
+        "note": ""
+      },
+      {
+        "label": "Lien RSB et Eb/N0",
+        "expression": "S/N = (Eb/N0) · (D / B)",
+        "note": "D débit, B bande"
+      },
+      {
+        "label": "Retour au linéaire",
+        "expression": "S/N = 10^(RSB(dB) / 10)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Un récepteur reçoit 4 µW de signal et 20 nW de bruit. RSB en dB ?",
+      "steps": [
+        "S/N = 4·10⁻⁶ / 20·10⁻⁹ = 200.",
+        "RSB = 10·log10(200) = 10 × 2,301 ≈ 23 dB."
+      ],
+      "result": "RSB ≈ 23 dB."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "capacity",
+    "intro": "Combien de bits par seconde peut-on faire passer, sans erreur, dans un canal de bande B perturbé par du bruit ? Shannon a donné la réponse en 1948 : c'est la capacité du canal, une limite qu'aucun système ne peut dépasser.",
+    "sections": [
+      {
+        "heading": "La formule de Shannon",
+        "body": "Pour un canal BBGA de bande B et de rapport signal sur bruit S/N (linéaire), la capacité vaut C = B·log2(1 + S/N) bit/s. Au-dessous de C, des codes correcteurs permettent un TEB aussi faible que l'on veut ; au-dessus, c'est impossible."
+      },
+      {
+        "heading": "Bande et puissance",
+        "body": "La capacité croît linéairement avec la bande mais seulement logarithmiquement avec le RSB : doubler la puissance ne fait gagner qu'environ 1 bit/s/Hz à fort RSB. L'efficacité spectrale η = C/B (bit/s/Hz) mesure ce que l'on tire de chaque hertz."
+      },
+      {
+        "heading": "Lien avec Nyquist",
+        "body": "Nyquist limite le nombre de symboles par seconde (au plus 2B en bande de base) ; Shannon limite le nombre de bits que ces symboles peuvent porter malgré le bruit. Ce chapitre réunit donc le bruit et le critère de Nyquist."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Capacité de Shannon",
+        "expression": "C = B · log2(1 + S/N)",
+        "note": "S/N linéaire, pas en dB"
+      },
+      {
+        "label": "Efficacité spectrale",
+        "expression": "η = C / B",
+        "note": "bit/s/Hz"
+      },
+      {
+        "label": "RSB minimal pour un débit D",
+        "expression": "S/N ≥ 2^(D/B) − 1",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Canal téléphonique : B = 3,1 kHz, RSB = 30 dB. Capacité ?",
+      "steps": [
+        "S/N = 10^(30/10) = 1000.",
+        "log2(1001) ≈ 9,97.",
+        "C = 3100 × 9,97 ≈ 30 900 bit/s."
+      ],
+      "result": "C ≈ 31 kbit/s (d'où la limite des anciens modems)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "osi",
+    "intro": "Un réseau fait collaborer des matériels et des logiciels très différents. Pour s'y retrouver, on découpe la communication en couches : chaque couche rend un service à la couche du dessus et s'appuie sur celle du dessous.",
+    "sections": [
+      {
+        "heading": "Les 7 couches OSI",
+        "body": "1 Physique (bits sur le support), 2 Liaison (trames entre voisins, adresses MAC), 3 Réseau (paquets de bout en bout, adresses IP, routage), 4 Transport (segments, fiabilité, ports), 5 Session, 6 Présentation, 7 Application."
+      },
+      {
+        "heading": "Le modèle TCP/IP",
+        "body": "Internet utilise un modèle en 4 couches : Accès réseau (OSI 1-2), Internet (IP, OSI 3), Transport (TCP, UDP, OSI 4), Application (HTTP, DNS… OSI 5-7)."
+      },
+      {
+        "heading": "Encapsulation",
+        "body": "En descendant les couches, chaque couche ajoute son en-tête aux données reçues de la couche du dessus : données → segment TCP → paquet IP → trame Ethernet → bits. Le récepteur retire les en-têtes en remontant."
+      }
+    ],
+    "formulas": [],
+    "example": {
+      "statement": "Un navigateur envoie une requête HTTP. Dans quel ordre les en-têtes sont-ils ajoutés ?",
+      "steps": [
+        "La requête HTTP (application) est confiée à TCP, qui ajoute l'en-tête TCP (ports) : segment.",
+        "IP ajoute l'en-tête IP (adresses IP) : paquet.",
+        "Ethernet ajoute l'en-tête et la fin de trame (adresses MAC) : trame, émise en bits."
+      ],
+      "result": "HTTP → TCP → IP → Ethernet → bits."
+    },
+    "updatedBy": "u-teacher2",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ipv4",
+    "intro": "Une adresse IPv4 est un nombre de 32 bits, écrit en quatre octets décimaux (ex. 192.168.1.10). Le masque indique quelle partie désigne le réseau et quelle partie désigne la machine.",
+    "sections": [
+      {
+        "heading": "Masque et notation CIDR",
+        "body": "Le masque a ses bits « réseau » à 1 puis ses bits « hôte » à 0. En notation CIDR, /24 signifie 24 bits de réseau (masque 255.255.255.0). L'adresse de réseau a tous ses bits hôte à 0 ; l'adresse de diffusion les a tous à 1."
+      },
+      {
+        "heading": "Nombre d'hôtes",
+        "body": "Avec h bits d'hôte, on a 2^h adresses, dont deux réservées (réseau et diffusion) : 2^h − 2 machines possibles. Un /26 laisse h = 6 bits : 64 adresses, 62 machines."
+      },
+      {
+        "heading": "Découper en sous-réseaux",
+        "body": "Emprunter s bits à la partie hôte crée 2^s sous-réseaux, chacun avec 2^(h−s) − 2 machines. On choisit s pour avoir assez de sous-réseaux tout en gardant assez de machines par sous-réseau."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Machines par réseau",
+        "expression": "2^h − 2",
+        "note": "h = bits d'hôte = 32 − préfixe"
+      },
+      {
+        "label": "Sous-réseaux créés",
+        "expression": "2^s",
+        "note": "s = bits empruntés"
+      }
+    ],
+    "example": {
+      "statement": "Adresse 172.16.5.130/25 : adresse de réseau, de diffusion et nombre de machines ?",
+      "steps": [
+        "/25 : masque 255.255.255.128, 7 bits d'hôte.",
+        "130 = 1000 0010 : le bit de poids fort du dernier octet est à 1 → réseau 172.16.5.128.",
+        "Diffusion : bits hôte à 1 → 172.16.5.255 ; machines : 2⁷ − 2 = 126."
+      ],
+      "result": "Réseau 172.16.5.128, diffusion 172.16.5.255, 126 machines."
+    },
+    "updatedBy": "u-teacher2",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  }
+]

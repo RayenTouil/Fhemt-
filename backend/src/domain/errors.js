@@ -64,3 +64,17 @@ export class TooManyRequestsError extends AppError {
     this.retryAfterSeconds = retryAfterSeconds;
   }
 }
+
+// Le service d'IA n'est pas configuré (pas de clé) ou est momentanément indisponible.
+export class ServiceUnavailableError extends AppError {
+  constructor(message) {
+    super(message, 503);
+  }
+}
+
+// Le fournisseur d'IA a répondu par une erreur, ou par une réponse inutilisable.
+export class BadGatewayError extends AppError {
+  constructor(message) {
+    super(message, 502);
+  }
+}

@@ -2,3 +2,5 @@ node_modules/
 # Runtime database (created from data/seed on first start)
 data/db.json
 data/db.json.*.tmp
+# Secrets locaux (clé Groq, secret des jetons) : ne jamais les publier
+.env

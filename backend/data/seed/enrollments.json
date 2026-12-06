@@ -1,0 +1,17 @@
+[
+  {
+    "userId": "u-amira",
+    "courseId": "c-comnum",
+    "enrolledAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "userId": "u-youssef",
+    "courseId": "c-comnum",
+    "enrolledAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "userId": "u-yasmine",
+    "courseId": "c-comnum",
+    "enrolledAt": "2026-11-01T08:00:00.000Z"
+  }
+]

@@ -26,5 +26,10 @@ export function loadConfig(env = process.env) {
     // Tentatives de connexion permises par (adresse IP, e-mail) et par fenêtre de 15 min.
     loginAttempts: Number(env.FHEMT_LOGIN_ATTEMPTS) || 10,
     loginWindowMs: 15 * 60 * 1000,
+    // IA (Groq). Sans clé, les fonctions IA sont désactivées et le reste fonctionne normalement.
+    groqApiKey: env.GROQ_API_KEY || '',
+    groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).
+    aiRequestsPerHour: Number(env.FHEMT_AI_REQUESTS_PER_HOUR) || 30,
   };
 }

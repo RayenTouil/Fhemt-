@@ -17,7 +17,14 @@ export const LIMITS = {
   message: { min: 10, max: 2000 },
   questionText: { min: 10, max: 300 },
   choice: { min: 1, max: 150 },
-  explanation: { min: 10, max: 600 },
+  explanation: { min: 10, max: 3000 },
+  courseTitle: { min: 3, max: 120 },
+  courseDescription: { min: 10, max: 1000 },
+  short: { min: 1, max: 30 },
+  summary: { min: 10, max: 400 },
+  lessonIntro: { min: 10, max: 1500 },
+  lessonBody: { min: 10, max: 4000 },
+  tutorMessage: { min: 2, max: 1000 },
 };
 
 export const CONTACT_SUBJECTS = ['Question sur le cours', 'Signaler un problème', 'Suggestion', 'Autre'];
@@ -104,33 +111,90 @@ export function validateProfile(body = {}) {
   return { value, errors };
 }
 
-// POST et PUT /api/teacher/questions
-export function validateQuestion(body = {}, conceptIds = []) {
+// POST et PUT /api/teacher/questions : chaque type de question se valide lui-même.
+export { validateQuestion } from './question-types.js';
+
+// ---- Cours, chapitres et leçons (espace enseignant) -----------------------------
+const COURSE_CODE = /^[A-Z0-9][A-Z0-9-]{1,15}$/;
+
+// POST et PUT /api/courses
+export function validateCourse(body = {}) {
   const value = {
-    conceptId: text(body.conceptId),
-    text: text(body.text),
-    choices: Array.isArray(body.choices) ? body.choices.map(text) : [],
-    correctIndex: body.correctIndex,
-    explanation: text(body.explanation),
+    title: text(body.title),
+    code: text(body.code).toUpperCase(),
+    description: text(body.description),
+    published: body.published === undefined ? false : body.published,
   };
   const errors = {};
-  if (!conceptIds.includes(value.conceptId)) errors.conceptId = 'Choisis un concept de la liste.';
-  checkText(errors, 'text', value.text, LIMITS.questionText);
+  checkText(errors, 'title', value.title, LIMITS.courseTitle);
+  if (!COURSE_CODE.test(value.code)) errors.code = 'Code de 2 à 16 caractères : lettres, chiffres, tirets (ex. COM-NUM).';
+  checkText(errors, 'description', value.description, LIMITS.courseDescription);
+  if (typeof value.published !== 'boolean') errors.published = 'Valeur attendue : vrai ou faux.';
+  return { value, errors };
+}
 
-  const choices = value.choices;
-  if (choices.length < 2 || choices.length > 4) errors.choices = 'Il faut entre 2 et 4 choix.';
-  else if (choices.some((c) => !c)) errors.choices = 'Un des choix est vide.';
-  else if (choices.some((c) => c.length > LIMITS.choice.max)) {
-    errors.choices = `Chaque choix fait ${LIMITS.choice.max} caractères maximum.`;
-  } else if (new Set(choices.map((c) => c.toLowerCase())).size !== choices.length) {
-    errors.choices = 'Deux choix sont identiques.';
+// POST /api/courses/:id/concepts et PUT /api/concepts/:id (un chapitre du cours)
+export function validateConcept(body = {}, otherConceptIds = []) {
+  const value = {
+    title: text(body.title),
+    short: text(body.short),
+    summary: text(body.summary),
+    prerequisites: Array.isArray(body.prerequisites) ? [...new Set(body.prerequisites.map(text))] : [],
+  };
+  const errors = {};
+  checkText(errors, 'title', value.title, LIMITS.courseTitle);
+  checkText(errors, 'short', value.short, LIMITS.short);
+  checkText(errors, 'summary', value.summary, LIMITS.summary);
+  if (value.prerequisites.some((id) => !otherConceptIds.includes(id))) {
+    errors.prerequisites = 'Un prérequis doit être un autre chapitre du même cours.';
   }
+  return { value, errors };
+}
 
-  const i = value.correctIndex;
-  if (!Number.isInteger(i) || i < 0 || i >= choices.length) {
-    errors.correctIndex = 'Indique la bonne réponse parmi les choix.';
+// PUT /api/concepts/:id/lesson
+//   { intro, sections: [{ heading, body }], formulas: [{ label, expression, note }],
+//     example: { statement, steps: [texte], result } }
+export function validateLesson(body = {}) {
+  const errors = {};
+  const sections = Array.isArray(body.sections)
+    ? body.sections.map((s) => ({ heading: text(s?.heading), body: text(s?.body) }))
+    : [];
+  const formulas = Array.isArray(body.formulas)
+    ? body.formulas.map((f) => ({ label: text(f?.label), expression: text(f?.expression), note: text(f?.note) }))
+    : [];
+  const ex = body.example ?? null;
+  const example = ex
+    ? { statement: text(ex.statement), steps: Array.isArray(ex.steps) ? ex.steps.map(text).filter(Boolean) : [], result: text(ex.result) }
+    : null;
+  const value = { intro: text(body.intro), sections, formulas, example };
+
+  checkText(errors, 'intro', value.intro, LIMITS.lessonIntro);
+  if (!sections.length || sections.length > 8) errors.sections = 'Entre 1 et 8 sections.';
+  else if (sections.some((s) => !s.heading || !s.body)) errors.sections = 'Chaque section a un titre et un texte.';
+  else if (sections.some((s) => s.heading.length > 120 || s.body.length > LIMITS.lessonBody.max)) {
+    errors.sections = `Titre : 120 caractères maximum ; texte : ${LIMITS.lessonBody.max} maximum.`;
   }
-  checkText(errors, 'explanation', value.explanation, LIMITS.explanation);
+  if (formulas.length > 10) errors.formulas = '10 formules maximum.';
+  else if (formulas.some((f) => !f.label || !f.expression)) errors.formulas = 'Chaque formule a un nom et une expression.';
+  if (example && (!example.statement || !example.steps.length || !example.result)) {
+    errors.example = "L'exemple a un énoncé, au moins une étape et un résultat.";
+  }
+  return { value, errors };
+}
+
+// POST /api/ai/... : une question posée au tuteur, ou une demande de génération.
+export function validateTutorMessage(body = {}) {
+  const value = {
+    message: text(body.message),
+    history: Array.isArray(body.history)
+      ? body.history
+          .filter((m) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
+          .slice(-10)
+          .map((m) => ({ role: m.role, content: m.content.slice(0, LIMITS.tutorMessage.max) }))
+      : [],
+  };
+  const errors = {};
+  checkText(errors, 'message', value.message, LIMITS.tutorMessage);
   return { value, errors };
 }
 
