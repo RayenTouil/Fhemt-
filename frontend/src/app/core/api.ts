@@ -1,8 +1,11 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth';
 import {
   AnswerResponse,
+  AuthSession,
   Concept,
   ContactInput,
   Heatmap,
@@ -11,6 +14,7 @@ import {
   ProfileUpdate,
   QuestionInput,
   QuizResponse,
+  RegistrationInput,
   TeacherQuestion,
   User,
 } from './models';
@@ -22,10 +26,23 @@ export const API_URL = environment.apiUrl;
 export const DEMO_MODE = !environment.apiUrl;
 
 // Intercepteur = du code exécuté sur chaque requête HTTP qui sort d'Angular.
-// Il ajoute l'identifiant de l'utilisateur connecté, que le backend lit dans requireUser().
+// Il ajoute le jeton de session signé (« Authorization: Bearer … »), que le backend vérifie
+// dans requireUser(). Si le serveur répond 401 à une requête qui portait un jeton, c'est que
+// la session a expiré : on déconnecte et on renvoie vers la page de connexion.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const user = inject(AuthService).user();
-  return next(user ? req.clone({ setHeaders: { 'x-user-id': user.id } }) : req);
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const token = auth.token();
+  const request = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  return next(request).pipe(
+    catchError((err: unknown) => {
+      if (token && err instanceof HttpErrorResponse && err.status === 401) {
+        auth.logout();
+        void router.navigate(['/login']);
+      }
+      return throwError(() => err);
+    }),
+  );
 };
 
 // Une méthode par route du backend. Les composants appellent ces méthodes au lieu de HttpClient.
@@ -33,8 +50,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  login(email: string, name: string) {
-    return this.http.post<{ user: User }>(`${API_URL}/auth/login`, { email, name });
+  login(email: string, password: string) {
+    return this.http.post<AuthSession>(`${API_URL}/auth/login`, { email, password });
+  }
+
+  register(account: RegistrationInput) {
+    return this.http.post<AuthSession>(`${API_URL}/auth/register`, account);
   }
 
   mastery() {

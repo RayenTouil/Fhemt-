@@ -31,7 +31,7 @@ export const appConfig: ApplicationConfig = {
       // les clics suivants sont instantanés (voir core/preloading.ts).
       withPreloading(DelayedPreloading),
     ),
-    // HttpClient + notre intercepteur qui ajoute l'en-tête x-user-id.
+    // HttpClient + notre intercepteur qui ajoute le jeton de session (Authorization: Bearer).
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     // Injection de dépendances : les pages demandent ApiService ; en mode démo (pas d'URL
     // de backend, par exemple sur GitHub Pages) Angular leur donne DemoApi à la place.

@@ -4,8 +4,14 @@
 // statiques. Cette classe offre exactement les mêmes méthodes qu'ApiService (api.ts) — le
 // compilateur le vérifie grâce à `implements ApiContract` —, lit les mêmes fichiers seed
 // (public/demo/*.json, copiés depuis backend/data/seed) et applique les mêmes règles que
-// backend/src/services/*.js. Les données modifiées (progression, profils, questions créées,
-// messages) sont gardées dans le localStorage : chaque visiteur a son propre bac à sable.
+// shared/learning-rules.js et shared/validation.js, le MÊME code que le backend (il n'y a plus
+// de copie à garder synchronisée). Les données modifiées (progression, profils, comptes,
+// questions créées, messages) sont gardées dans le localStorage : chaque visiteur a son
+// propre bac à sable.
+//
+// Sécurité : ce mode ne protège rien (tout se passe dans le navigateur du visiteur, qui peut
+// tout modifier). Il applique les mêmes règles pour que l'expérience soit identique, mais
+// seule la vraie API protège réellement les comptes.
 //
 // app.config.ts choisit cette classe à la place d'ApiService quand environment.apiUrl est vide.
 import { Injectable, inject } from '@angular/core';
@@ -14,9 +20,16 @@ import { Observable, defer, forkJoin, of, throwError } from 'rxjs';
 import { delay, map, shareReplay, switchMap } from 'rxjs/operators';
 import { ApiContract } from './api';
 import { AuthService } from './auth';
-import { IN_PROGRESS, MASTERED, statusOf } from './levels';
+import {
+  buildDashboard,
+  buildHeatmap,
+  buildPath,
+  nextLevel,
+  statusOf,
+} from '@fhemt/shared/learning-rules.js';
 import {
   AnswerResponse,
+  AuthSession,
   Concept,
   ContactInput,
   Heatmap,
@@ -25,16 +38,18 @@ import {
   ProfileUpdate,
   QuestionInput,
   QuizResponse,
+  RegistrationInput,
   TeacherQuestion,
   User,
 } from './models';
 import {
-  EMAIL_PATTERN,
   FieldErrors,
   hasErrors,
   validateContact,
+  validateLogin,
   validateProfile,
   validateQuestion,
+  validateRegistration,
 } from './validation';
 
 interface MasteryRow {
@@ -47,17 +62,24 @@ interface Message extends ContactInput {
   userId: string | null;
   createdAt: string;
 }
+interface Credential {
+  userId: string;
+  passwordHash: string; // SHA-256 : jamais le mot de passe en clair, même dans le localStorage
+}
 // Tout ce que le visiteur peut modifier, sauvegardé dans le localStorage.
 interface DemoState {
   users: User[];
   mastery: MasteryRow[];
   questions: TeacherQuestion[];
   messages: Message[];
+  credentials: Credential[];
 }
+type SeededCollection = Exclude<keyof DemoState, 'credentials'>;
 
+// Le mot de passe des comptes de démonstration (le même que dans backend/data/seed).
+export const DEMO_PASSWORD = 'fhemt-demo';
+const BAD_CREDENTIALS = 'E-mail ou mot de passe incorrect.';
 const STORAGE_KEY = 'fhemt.demo';
-const CORRECT_DELTA = 20;
-const WRONG_DELTA = -10;
 const LATENCY = 150; // ms, pour que les états de chargement restent visibles comme avec une vraie API
 
 const newId = (prefix: string) =>
@@ -77,7 +99,7 @@ export class DemoApi implements ApiContract {
   private state: DemoState | null = null;
   private readonly state$: Observable<DemoState> = defer(() => {
     const stored = readStored();
-    const pick = <K extends keyof DemoState>(key: K) =>
+    const pick = <K extends SeededCollection>(key: K) =>
       stored?.[key] ? of(stored[key]) : this.http.get<DemoState[K]>(`demo/${key}.json`);
     return forkJoin({
       users: pick('users'),
@@ -86,7 +108,7 @@ export class DemoApi implements ApiContract {
       messages: pick('messages'),
     });
   }).pipe(
-    map((state) => (this.state = state)),
+    map((seeded) => (this.state = { ...seeded, credentials: readStored()?.credentials ?? [] })),
     shareReplay(1),
   );
 
@@ -126,23 +148,48 @@ export class DemoApi implements ApiContract {
 
   // ---- les mêmes routes que le backend ------------------------------------
 
-  login(email: string, name: string): Observable<{ user: User }> {
-    email = email.trim();
-    name = name.trim();
-    if (!EMAIL_PATTERN.test(email)) return this.fail(400, 'Saisis une adresse e-mail valide.');
-    return this.state$.pipe(
+  login(email: string, password: string): Observable<AuthSession> {
+    const { value, errors } = validateLogin({ email, password });
+    if (hasErrors(errors)) return this.invalid(errors);
+    return forkJoin([this.state$, sha256(value.password)]).pipe(
       delay(LATENCY),
-      switchMap((state) => {
-        let user = state.users.find((u) => u.email.toLowerCase() === email.toLowerCase());
-        if (!user) {
-          if (name.length < 2) return this.fail(400, 'Saisis ton nom (2 caractères minimum).');
-          user = { id: newId('u'), email: email.toLowerCase(), name, role: 'student' };
-          state.users.push(user);
-          this.save();
-        }
-        return of({ user });
+      switchMap(([state, hash]) => {
+        const user = state.users.find((u) => u.email.toLowerCase() === value.email);
+        const credential = user && state.credentials.find((c) => c.userId === user.id);
+        // Un compte de démonstration sans mot de passe enregistré utilise DEMO_PASSWORD.
+        const ok = credential ? credential.passwordHash === hash : value.password === DEMO_PASSWORD;
+        if (!user || !ok) return this.fail(401, BAD_CREDENTIALS);
+        return of(this.session(user));
       }),
     );
+  }
+
+  register(account: RegistrationInput): Observable<AuthSession> {
+    const { value, errors } = validateRegistration(account);
+    if (hasErrors(errors)) return this.invalid(errors);
+    return forkJoin([this.state$, sha256(value.password)]).pipe(
+      delay(LATENCY),
+      switchMap(([state, passwordHash]) => {
+        if (state.users.some((u) => u.email.toLowerCase() === value.email)) {
+          return this.fail(409, 'Un compte existe déjà avec cette adresse. Connecte-toi.');
+        }
+        const user: User = {
+          id: newId('u'),
+          email: value.email,
+          name: value.name,
+          role: 'student',
+        };
+        state.users.push(user);
+        state.credentials.push({ userId: user.id, passwordHash });
+        this.save();
+        return of(this.session(user));
+      }),
+    );
+  }
+
+  // En mode démo, aucun serveur ne vérifie le jeton : il sert seulement à garder la même forme.
+  private session(user: User): AuthSession {
+    return { user: { ...user }, token: `demo.${user.id}` };
   }
 
   mastery(): Observable<MasteryResponse> {
@@ -150,25 +197,7 @@ export class DemoApi implements ApiContract {
     if (!me) return this.fail(401, "Connecte-toi d'abord.");
     return forkJoin([this.concepts$, this.state$]).pipe(
       delay(LATENCY),
-      map(([concepts, state]) => {
-        const levels = this.levelsOf(state, me.id);
-        const list = concepts.map((c) => ({
-          ...c,
-          level: levels[c.id] ?? null,
-          status: statusOf(levels[c.id]),
-        }));
-        return {
-          concepts: list,
-          overall: Math.round(list.reduce((s, c) => s + (c.level ?? 0), 0) / list.length),
-          counts: {
-            mastered: list.filter((c) => c.status === 'mastered').length,
-            inProgress: list.filter((c) => c.status === 'in-progress').length,
-            weak: list.filter((c) => c.status === 'weak').length,
-            notAssessed: list.filter((c) => c.status === 'not-assessed').length,
-          },
-          thresholds: { mastered: MASTERED, inProgress: IN_PROGRESS },
-        };
-      }),
+      map(([concepts, state]) => buildDashboard(concepts, this.levelsOf(state, me.id))),
     );
   }
 
@@ -218,10 +247,7 @@ export class DemoApi implements ApiContract {
         }
         const isCorrect = choiceIndex === question.correctIndex;
         const before = this.levelsOf(state, me.id)[question.conceptId];
-        const after = Math.max(
-          0,
-          Math.min(100, (before ?? 0) + (isCorrect ? CORRECT_DELTA : WRONG_DELTA)),
-        );
+        const after = nextLevel(before, isCorrect);
         const row = state.mastery.find(
           (m) => m.userId === me.id && m.conceptId === question.conceptId,
         );
@@ -310,28 +336,7 @@ export class DemoApi implements ApiContract {
         const students = state.users
           .filter((u) => u.role === 'student')
           .map((s) => ({ id: s.id, name: s.name, levels: this.levelsOf(state, s.id) }));
-        const averages: Record<string, number | null> = {};
-        for (const c of concepts) {
-          const assessed = students.map((s) => s.levels[c.id]).filter((l) => l !== undefined);
-          averages[c.id] = assessed.length
-            ? Math.round(assessed.reduce((a, b) => a + b, 0) / assessed.length)
-            : null;
-        }
-        const candidates = concepts.filter((c) => averages[c.id] !== null);
-        const blocking = candidates.length
-          ? candidates.reduce(
-              (w, c) => ((averages[c.id] as number) < (averages[w.id] as number) ? c : w),
-              candidates[0],
-            )
-          : null;
-        return {
-          concepts: concepts.map(({ id, title, short }) => ({ id, title, short })),
-          students,
-          averages,
-          blockingConcept: blocking
-            ? { id: blocking.id, title: blocking.title, average: averages[blocking.id] as number }
-            : null,
-        };
+        return buildHeatmap(concepts, students);
       }),
     );
   }
@@ -402,67 +407,12 @@ export class DemoApi implements ApiContract {
   }
 }
 
-// Même règle que backend/src/services/path.js (voir les explications là-bas).
-function buildPath(concepts: Concept[], levels: Record<string, number>): PathStep[] {
-  const steps: PathStep[] = [];
-  const byId = new Map(concepts.map((c) => [c.id, c]));
-  const already = new Set<string>();
-  const isMastered = (id: string) => levels[id] !== undefined && levels[id] >= MASTERED;
-  const blockedBy = (id: string) =>
-    concepts.filter(
-      (c) => c.prerequisites.includes(id) && levels[c.id] !== undefined && !isMastered(c.id),
-    );
-
-  const push = (concept: Concept, reason: string, kind: PathStep['kind']) => {
-    if (already.has(concept.id) || steps.length >= 3) return;
-    already.add(concept.id);
-    steps.push({
-      conceptId: concept.id,
-      title: concept.title,
-      level: levels[concept.id] ?? null,
-      reason,
-      kind,
-    });
-  };
-
-  const reasonFor = (concept: Concept): { reason: string; kind: PathStep['kind'] } => {
-    const level = levels[concept.id];
-    const blocked = blockedBy(concept.id);
-    if (blocked.length) {
-      const list = blocked.map((b) => `« ${b.title} » (${levels[b.id]} %)`).join(' et ');
-      const where =
-        level === undefined ? 'tu ne l’as pas encore évalué' : `ton niveau y est de ${level} %`;
-      return {
-        kind: 'prerequisite',
-        reason: `« ${concept.title} » est un prérequis pour ${list} et ${where}. Consolide-le d'abord.`,
-      };
-    }
-    if (level === undefined) {
-      return {
-        kind: 'diagnostic',
-        reason: `Pas encore d'évaluation sur « ${concept.title} » : fais le court quiz de diagnostic.`,
-      };
-    }
-    return {
-      kind: 'practice',
-      reason: `Ton niveau sur « ${concept.title} » est de ${level} %. Entraîne-toi jusqu'à ${MASTERED} %.`,
-    };
-  };
-
-  for (const concept of concepts) {
-    if (steps.length >= 3) break;
-    if (isMastered(concept.id)) continue;
-    for (const preId of concept.prerequisites) {
-      const pre = byId.get(preId);
-      if (pre && !isMastered(preId)) {
-        const r = reasonFor(pre);
-        push(pre, r.reason, r.kind);
-      }
-    }
-    const r = reasonFor(concept);
-    push(concept, r.reason, r.kind);
-  }
-  return steps;
+// L'empreinte SHA-256 d'un mot de passe (API Web Crypto du navigateur), en hexadécimal.
+function sha256(text: string): Observable<string> {
+  return defer(async () => {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  });
 }
 
 function readStored(): Partial<DemoState> | null {

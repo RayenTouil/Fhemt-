@@ -4,16 +4,9 @@
 // pour que les deux habillages (classique et fiche) puissent les changer.
 import { MasteryStatus, PathStep, Role } from './models';
 
-// Mêmes seuils que le backend (backend/src/services/mastery.js).
-export const MASTERED = 70;
-export const IN_PROGRESS = 30;
-
-export function statusOf(level: number | null | undefined): MasteryStatus {
-  if (level === null || level === undefined) return 'not-assessed';
-  if (level >= MASTERED) return 'mastered';
-  if (level >= IN_PROGRESS) return 'in-progress';
-  return 'weak';
-}
+// Les seuils et le statut d'un niveau viennent des règles partagées avec le backend
+// (shared/learning-rules.js) : une seule définition pour toute l'application.
+export { IN_PROGRESS, MASTERED, statusOf } from '@fhemt/shared/learning-rules.js';
 
 export function labelOf(status: MasteryStatus): string {
   return {

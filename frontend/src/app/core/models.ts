@@ -11,6 +11,19 @@ export interface User {
   preferences?: UserPreferences; // absent tant que l'utilisateur n'a rien enregistré
 }
 
+// POST /api/auth/login et /api/auth/register : l'utilisateur et son jeton de session signé.
+export interface AuthSession {
+  user: User;
+  token: string;
+}
+
+// POST /api/auth/register : un nouveau compte (toujours étudiant, décidé par le serveur).
+export interface RegistrationInput {
+  email: string;
+  name: string;
+  password: string;
+}
+
 // Les préférences modifiables dans la page Profil.
 export interface UserPreferences {
   uiMode: 'classique' | 'fiche'; // l'habillage du site
