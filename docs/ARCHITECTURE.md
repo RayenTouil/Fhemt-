@@ -340,3 +340,159 @@ sequenceDiagram
 | Le jeton est gardé dans le `localStorage`. | Pas de contenu tiers sur le site ; l'en-tête `Authorization` évite les attaques CSRF. | Cookie `HttpOnly` ou Firebase Auth. |
 | Pas de déconnexion côté serveur (un jeton reste valable jusqu'à son expiration, 12 h). | Durée courte. | Liste de révocation, ou jetons courts + jeton de rafraîchissement. |
 | Le mode démo (GitHub Pages) ne protège rien. | Chaque visiteur n'a que son propre bac à sable dans son navigateur. | Héberger l'API (Render, voir `render.yaml`). |
+
+## 7. Plateforme multi-cours, exercices et IA (décembre 2026, 2e étape)
+
+Retour de l'équipe : le contenu se limitait à 24 QCM faciles, sans leçon, pour un seul cours.
+Objectif : une vraie plateforme d'apprentissage, construite par les enseignants, avec une IA
+ancrée dans le cours.
+
+| Besoin | Réponse dans le modèle |
+|--------|------------------------|
+| Plusieurs cours, chacun avec son enseignant | `Course` (propriétaire `ownerId`), `Enrollment` (étudiant ↔ cours) |
+| Des leçons, pas seulement des quiz | `Lesson` (sections, formules, exemple résolu), une par chapitre |
+| De vrais exercices | 5 types de questions polymorphes, 3 niveaux de difficulté, indices, corrigé détaillé |
+| « Est-ce ton cours ? » | `CourseAccessPolicy` : voir / étudier / éditer, règles dans `shared/access-rules.js` |
+| Une plateforme intelligente | `AiService` derrière le contrat `LlmClient` (Groq) |
+
+### Modèle du domaine (complété)
+
+```mermaid
+classDiagram
+  direction LR
+  class User { id; email; name; role : Role }
+  class Course { id; code; title; description; published }
+  class Enrollment { userId; courseId; enrolledAt }
+  class Concept { id; courseId; title; prerequisites }
+  class Lesson { conceptId; intro; sections; formulas; example }
+  class Question { id; conceptId; type; difficulty; hints; explanation }
+  class Mastery { userId; conceptId; level }
+
+  User "1" -- "*" Course : enseigne (ownerId)
+  User "1" -- "*" Enrollment
+  Course "1" -- "*" Enrollment
+  Course "1" *-- "*" Concept : chapitres
+  Concept "*" --> "*" Concept : prérequis (même cours, sans boucle)
+  Concept "1" *-- "0..1" Lesson
+  Concept "1" *-- "*" Question
+  User "1" -- "*" Mastery
+  Concept "1" -- "*" Mastery
+```
+
+### Types de questions : patron de méthode + composite
+
+```mermaid
+classDiagram
+  direction TB
+  class QuestionType {
+    <<abstract>>
+    +id
+    +label
+    +validate(body, options) value_errors
+    +toPublic(question) object
+    #validateSpecific(body, errors)*
+    #publicSpecific(question)*
+    +checkResponse(question, response)* string
+    +grade(question, response)* score_answer
+  }
+  class SingleChoiceType
+  class MultipleAnswerType { score partiel }
+  class NumericType { tolérance relative }
+  class OrderingType { mélange déterministe }
+  class MultiPartType { parts : QuestionType[] }
+
+  QuestionType <|-- SingleChoiceType
+  QuestionType <|-- MultipleAnswerType
+  QuestionType <|-- NumericType
+  QuestionType <|-- OrderingType
+  QuestionType <|-- MultiPartType
+  MultiPartType o-- QuestionType : délègue à chaque partie
+```
+
+- **Patron de méthode** : `validate()` vérifie les champs communs (énoncé, difficulté, indices,
+  corrigé) puis appelle `validateSpecific()`, propre au type ; `toPublic()` de même avec
+  `publicSpecific()`.
+- **Composite** : un exercice en plusieurs étapes est une question faite de questions ; il
+  délègue la validation, l'affichage et la correction à chaque partie et moyenne les scores.
+- **Ouvert/fermé** : ajouter un type = une sous-classe enregistrée dans `QUESTION_TYPES`. Les
+  services (`LearningService`, `TeacherService`) et le mode démo n'ont aucun `if (type === …)`.
+- Le module est dans `shared/` : le backend et le mode démo corrigent avec le même code, et le
+  formulaire de l'enseignant affiche les mêmes erreurs que le serveur.
+- La maîtrise tient compte du score partiel et de la difficulté :
+  `delta = score × 20 × poids(difficulté) + (1 − score) × (−10)`, poids 1 / 1,5 / 2.
+
+### Droits d'accès
+
+| Action | Règle |
+|--------|-------|
+| voir un cours, lire ses leçons | publié, ou éditeur du cours |
+| faire les quiz, voir sa maîtrise, utiliser le tuteur | (publié **et** inscrit) ou éditeur |
+| modifier cours, chapitres, leçons, exercices ; carte de chaleur ; génération et analyse IA | propriétaire du cours ou admin |
+
+Un brouillon est **invisible** pour les autres (404, pas 403). Les règles pures sont dans
+`shared/access-rules.js` ; `CourseAccessPolicy` y ajoute la lecture des inscriptions et les
+erreurs HTTP.
+
+### IA : un contrat, plusieurs fournisseurs
+
+```mermaid
+classDiagram
+  direction LR
+  class LlmClient {
+    <<abstract>>
+    +enabled bool
+    +complete(messages, options) Promise~string~
+    +completeJson(messages, options) Promise~object~
+  }
+  class GroqClient { -apiKey; model; timeout }
+  class DisabledLlmClient { enabled = false }
+  class FakeLlmClient { calls }
+  class AiService {
+    +tutor(user, input)
+    +explain(user, input)
+    +feedback(user, courseId)
+    +insights(user, courseId)
+    +generate(user, input)
+  }
+  LlmClient <|-- GroqClient
+  LlmClient <|-- DisabledLlmClient
+  LlmClient <|-- FakeLlmClient
+  AiService --> LlmClient
+  AiService --> CourseAccessPolicy
+  AiService --> RateLimiter : quota par utilisateur
+  AiService ..> QuestionType : valide les brouillons générés
+```
+
+- **Ancrage dans le cours** : chaque demande contient la leçon (tuteur, générateur), le corrigé
+  (explication d'une erreur) ou les résultats (bilan, analyse de classe).
+- **Le modèle ne décide de rien seul** : les exercices générés passent par `validateQuestion`
+  (les invalides sont écartés), restent des brouillons, et l'enseignant les relit. Les priorités
+  et actions renvoyées sont filtrées sur les chapitres réels du cours.
+- **Vie privée** : l'analyse de classe envoie « Étudiant 1, 2… », jamais les noms.
+- **Sans clé** : `DisabledLlmClient` répond 503, `GET /api/ai/status` renvoie
+  `{ enabled: false }`, et le site cache les boutons IA ; tout le reste fonctionne.
+- **Coût** : `RateLimiter` limite chaque utilisateur (30 demandes par heure par défaut).
+- **Tests** : `FakeLlmClient` remplace Groq : aucun appel réseau, aucune clé.
+
+### Séquence : le tuteur d'un chapitre
+
+```mermaid
+sequenceDiagram
+  actor E as Étudiant
+  participant P as Page Leçon
+  participant R as routes/ai
+  participant A as AiService
+  participant C as CourseAccessPolicy
+  participant L as LessonRepository
+  participant G as GroqClient
+
+  E->>P: « Pourquoi fe ≥ 2B ? »
+  P->>R: POST /api/ai/tutor { conceptId, message, history }
+  R->>A: tutor(user, input)
+  A->>C: assertStudy(user, course)
+  A->>A: quota (RateLimiter)
+  A->>L: findByConcept(conceptId)
+  A->>G: complete([système + leçon, historique, question])
+  G-->>A: réponse
+  A-->>P: { reply }
+```
