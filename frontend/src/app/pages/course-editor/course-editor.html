@@ -1,0 +1,193 @@
+<app-page-header
+  eyebrow="Espace enseignant"
+  [heading]="isNew() ? 'Nouveau cours' : 'Modifier le cours'"
+  subtitle="Un cours est un ensemble de chapitres, chacun avec sa leçon et ses exercices. Il reste un brouillon, visible de toi seul, tant que tu ne le publies pas."
+>
+  @if (!isNew()) {
+    <a class="btn btn--ghost" [routerLink]="['/courses', courseId()]">Voir le cours</a>
+  }
+</app-page-header>
+
+@if (error()) {
+  <p class="alert alert--error" role="alert">{{ error() }}</p>
+}
+
+@if (detail.error()) {
+  <app-error-state [message]="errorMessage(detail.error())" (retry)="detail.reload()" />
+} @else if (!isNew() && !detail.hasValue()) {
+  <app-skeleton variant="list" label="Chargement du cours…" />
+} @else {
+  <div class="editor">
+    <section class="card" aria-labelledby="course-form-title">
+      <h2 id="course-form-title">Informations</h2>
+      <form (submit)="$event.preventDefault(); saveCourse()" novalidate>
+        <div class="field" [class.field--invalid]="courseErrors()['title']">
+          <label class="field__label" for="c-title">Titre</label>
+          <input
+            id="c-title"
+            type="text"
+            [value]="course().title"
+            (input)="patchCourse({ title: $any($event.target).value })"
+          />
+          @if (courseErrors()['title']) {
+            <p class="field__error">{{ courseErrors()['title'] }}</p>
+          }
+        </div>
+        <div class="field" [class.field--invalid]="courseErrors()['code']">
+          <label class="field__label" for="c-code">Code</label>
+          <input
+            id="c-code"
+            type="text"
+            [value]="course().code"
+            (input)="patchCourse({ code: $any($event.target).value })"
+            placeholder="COM-NUM"
+          />
+          <p class="field__hint">Unique : lettres, chiffres et tirets.</p>
+          @if (courseErrors()['code']) {
+            <p class="field__error">{{ courseErrors()['code'] }}</p>
+          }
+        </div>
+        <div class="field" [class.field--invalid]="courseErrors()['description']">
+          <label class="field__label" for="c-desc">Description</label>
+          <textarea
+            id="c-desc"
+            rows="3"
+            [value]="course().description"
+            (input)="patchCourse({ description: $any($event.target).value })"
+          ></textarea>
+          @if (courseErrors()['description']) {
+            <p class="field__error">{{ courseErrors()['description'] }}</p>
+          }
+        </div>
+        <label class="option">
+          <input
+            type="checkbox"
+            [checked]="course().published"
+            (change)="patchCourse({ published: $any($event.target).checked })"
+          />
+          Publié (visible dans le catalogue, les étudiants peuvent s'inscrire)
+        </label>
+        <div aria-live="polite">
+          @if (courseStatus()) {
+            <p class="alert alert--success">{{ courseStatus() }}</p>
+          }
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="savingCourse()">
+            {{ savingCourse() ? 'Enregistrement…' : isNew() ? 'Créer le cours' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    @if (!isNew()) {
+      <section class="card" aria-labelledby="chapters-title">
+        <div class="editor__head">
+          <h2 id="chapters-title">Chapitres</h2>
+          <a class="btn btn--small btn--ghost" routerLink="/teacher/questions">Exercices</a>
+        </div>
+        <ol class="qlist">
+          @for (c of concepts(); track c.id) {
+            <li class="qlist__item" [class.is-editing]="editingId() === c.id">
+              <h3 class="qlist__text">{{ c.title }}</h3>
+              <p class="small muted">{{ c.summary }}</p>
+              <p class="small muted">
+                {{ c.questionCount ?? 0 }} exercices ·
+                {{ c.hasLesson ? 'leçon écrite' : 'pas encore de leçon' }}
+              </p>
+              <div class="course-card__actions">
+                <button type="button" class="btn btn--small btn--ghost" (click)="editConcept(c)">
+                  Modifier
+                </button>
+                <a class="btn btn--small btn--ghost" [routerLink]="['/teacher/lessons', c.id]">{{
+                  c.hasLesson ? 'Leçon' : 'Écrire la leçon'
+                }}</a>
+              </div>
+            </li>
+          } @empty {
+            <li class="muted">Aucun chapitre : ajoute le premier avec le formulaire ci-dessous.</li>
+          }
+        </ol>
+
+        <h3>{{ editingId() ? 'Modifier le chapitre' : 'Nouveau chapitre' }}</h3>
+        <form (submit)="$event.preventDefault(); saveConcept()" novalidate>
+          <div class="form-row">
+            <div class="field" [class.field--invalid]="conceptErrors()['title']">
+              <label class="field__label" for="k-title">Titre</label>
+              <input
+                id="k-title"
+                type="text"
+                [value]="concept().title"
+                (input)="patchConcept({ title: $any($event.target).value })"
+              />
+              @if (conceptErrors()['title']) {
+                <p class="field__error">{{ conceptErrors()['title'] }}</p>
+              }
+            </div>
+            <div class="field" [class.field--invalid]="conceptErrors()['short']">
+              <label class="field__label" for="k-short">Titre court</label>
+              <input
+                id="k-short"
+                type="text"
+                [value]="concept().short"
+                (input)="patchConcept({ short: $any($event.target).value })"
+              />
+              @if (conceptErrors()['short']) {
+                <p class="field__error">{{ conceptErrors()['short'] }}</p>
+              }
+            </div>
+          </div>
+          <div class="field" [class.field--invalid]="conceptErrors()['summary']">
+            <label class="field__label" for="k-summary">Résumé</label>
+            <textarea
+              id="k-summary"
+              rows="2"
+              [value]="concept().summary"
+              (input)="patchConcept({ summary: $any($event.target).value })"
+            ></textarea>
+            @if (conceptErrors()['summary']) {
+              <p class="field__error">{{ conceptErrors()['summary'] }}</p>
+            }
+          </div>
+          @if (otherConcepts().length) {
+            <fieldset [class.field--invalid]="conceptErrors()['prerequisites']">
+              <legend>Prérequis (chapitres à maîtriser avant)</legend>
+              @for (o of otherConcepts(); track o.id) {
+                <label class="option">
+                  <input
+                    type="checkbox"
+                    [checked]="concept().prerequisites.includes(o.id)"
+                    (change)="togglePrerequisite(o.id)"
+                  />
+                  {{ o.title }}
+                </label>
+              }
+              @if (conceptErrors()['prerequisites']) {
+                <p class="field__error">{{ conceptErrors()['prerequisites'] }}</p>
+              }
+            </fieldset>
+          }
+          <div aria-live="polite">
+            @if (conceptStatus()) {
+              <p class="alert alert--success">{{ conceptStatus() }}</p>
+            }
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" [disabled]="savingConcept()">
+              {{
+                savingConcept()
+                  ? 'Enregistrement…'
+                  : editingId()
+                    ? 'Enregistrer le chapitre'
+                    : 'Ajouter le chapitre'
+              }}
+            </button>
+            @if (editingId()) {
+              <button class="btn btn--ghost" type="button" (click)="newConcept()">Annuler</button>
+            }
+          </div>
+        </form>
+      </section>
+    }
+  </div>
+}

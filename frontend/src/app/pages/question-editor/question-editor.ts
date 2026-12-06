@@ -8,215 +8,267 @@ import {
   viewChild,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import {
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  ValidatorFn,
-  Validators,
-} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ApiService, errorMessage, fieldErrors } from '../../core/api';
-import { fieldError } from '../../core/forms';
-import { QuestionInput, TeacherQuestion } from '../../core/models';
-import { LIMITS } from '../../core/validation';
+import { CourseContext } from '../../core/course-context';
+import {
+  Difficulty,
+  QuestionFields,
+  QuestionInput,
+  QuestionType,
+  TeacherQuestion,
+} from '../../core/models';
+import { hasErrors, validateQuestion } from '../../core/validation';
+import { CourseSwitcher } from '../../shared/course-switcher/course-switcher';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ErrorState } from '../../shared/error-state/error-state';
-import { FieldControl, FormField } from '../../shared/form-field/form-field';
 import { PageHeader } from '../../shared/page-header/page-header';
+import {
+  QuestionFieldsEditor,
+  TYPE_LABELS,
+  emptyFields,
+} from '../../shared/question-fields-editor/question-fields-editor';
 import { Skeleton } from '../../shared/skeleton/skeleton';
 
-// La bonne réponse cochée doit être un choix rempli (règle sur tout le formulaire).
-const correctChoiceFilled: ValidatorFn = (group) => {
-  const index = group.get('correctIndex')?.value as number | null;
-  const choices = group.get('choices')?.value as string[];
-  if (index === null || index === undefined) return null; // l'erreur « obligatoire » s'en charge
-  return choices?.[index]?.trim() ? null : { correctEmpty: true };
-};
+interface Draft {
+  fields: QuestionFields;
+  difficulty: Difficulty;
+  hints: string[];
+  explanation: string;
+}
+const newDraft = (): Draft => ({
+  fields: emptyFields('single-choice'),
+  difficulty: 1,
+  hints: [],
+  explanation: '',
+});
 
-// Espace enseignant : créer une question de quiz (POST) ou modifier une question existante (PUT)
-// pour un concept. Une question enregistrée apparaît tout de suite dans le quiz des étudiants.
+// Espace enseignant : les exercices d'un chapitre, de tous les types (choix unique, plusieurs
+// réponses, numérique, remise en ordre, plusieurs étapes), avec difficulté, indices et corrigé.
+// Le générateur IA propose des brouillons à partir de la leçon ; l'enseignant les relit et les
+// modifie avant de les enregistrer.
 @Component({
   selector: 'app-question-editor',
   imports: [
-    ReactiveFormsModule,
     RouterLink,
+    CourseSwitcher,
+    EmptyState,
     ErrorState,
-    FieldControl,
-    FormField,
     PageHeader,
+    QuestionFieldsEditor,
     Skeleton,
   ],
   templateUrl: './question-editor.html',
 })
 export class QuestionEditor {
   private readonly api = inject(ApiService);
-  private readonly fb = inject(NonNullableFormBuilder);
+  readonly context = inject(CourseContext);
   private readonly formHeading = viewChild<ElementRef<HTMLElement>>('formHeading');
 
-  readonly letters = 'ABCD';
-  readonly concepts = rxResource({ stream: () => this.api.concepts() });
+  readonly course = rxResource({
+    params: () => this.context.courseId() ?? undefined,
+    stream: ({ params }) => this.api.course(params),
+  });
+  readonly concepts = computed(() => (this.course.hasValue() ? this.course.value().concepts : []));
 
-  // Le concept choisi dans la liste. linkedSignal : vaut le premier concept au chargement,
-  // puis garde le choix de l'enseignant même quand la liste est rechargée.
   readonly conceptId = linkedSignal<string[], string>({
-    source: () => (this.concepts.hasValue() ? this.concepts.value().concepts : []).map((c) => c.id),
+    source: () => this.concepts().map((c) => c.id),
     computation: (ids, previous) =>
       previous && ids.includes(previous.value) ? previous.value : (ids[0] ?? ''),
   });
-  readonly conceptTitle = computed(() => {
-    const list = this.concepts.hasValue() ? this.concepts.value().concepts : [];
-    return list.find((c) => c.id === this.conceptId())?.title ?? '';
-  });
+  readonly conceptTitle = computed(
+    () => this.concepts().find((c) => c.id === this.conceptId())?.title ?? '',
+  );
 
-  // Les questions du concept choisi, rechargées quand le concept change (params).
   readonly questions = rxResource({
-    params: () => this.conceptId() || undefined, // undefined = rien à charger pour l'instant
+    params: () => this.conceptId() || undefined,
     stream: ({ params }) => this.api.teacherQuestions(params),
   });
 
-  // La question en cours de modification (null = on crée une nouvelle question).
   readonly editing = signal<TeacherQuestion | null>(null);
-
-  readonly form = this.fb.group(
-    {
-      text: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(LIMITS.questionText.min),
-          Validators.maxLength(LIMITS.questionText.max),
-        ],
-      ],
-      // Quatre cases ; A et B sont obligatoires, C et D facultatives.
-      choices: this.fb.array([
-        this.fb.control('', [Validators.required, Validators.maxLength(LIMITS.choice.max)]),
-        this.fb.control('', [Validators.required, Validators.maxLength(LIMITS.choice.max)]),
-        this.fb.control('', [Validators.maxLength(LIMITS.choice.max)]),
-        this.fb.control('', [Validators.maxLength(LIMITS.choice.max)]),
-      ]),
-      correctIndex: this.fb.control<number | null>(null, Validators.required),
-      explanation: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(LIMITS.explanation.min),
-          Validators.maxLength(LIMITS.explanation.max),
-        ],
-      ],
-    },
-    { validators: correctChoiceFilled },
-  );
-
-  readonly submitted = signal(false);
+  readonly draft = signal<Draft>(newDraft());
+  readonly errors = signal<Record<string, string>>({});
   readonly saving = signal(false);
-  readonly status = signal(''); // annoncé aux lecteurs d'écran après l'enregistrement
-  readonly savedConcept = signal(''); // pour le lien « Voir le quiz »
+  readonly status = signal('');
+  readonly savedConcept = signal('');
   readonly error = signal('');
-  readonly serverErrors = signal<Record<string, string>>({});
+
+  // ---- générateur IA ----
+  readonly ai = rxResource({ stream: () => this.api.aiStatus() });
+  readonly aiEnabled = computed(() => this.ai.hasValue() && this.ai.value().enabled);
+  readonly genType = signal<QuestionType>('numeric');
+  readonly genDifficulty = signal<Difficulty>(2);
+  readonly genCount = signal(2);
+  readonly generating = signal(false);
+  readonly drafts = signal<QuestionInput[]>([]);
+  readonly genStatus = signal('');
+
+  readonly typeLabels = TYPE_LABELS;
+  readonly types = Object.keys(TYPE_LABELS) as QuestionType[];
+  readonly difficulties: { value: Difficulty; label: string }[] = [
+    { value: 1, label: '1 · Application directe' },
+    { value: 2, label: '2 · Exercice de TD' },
+    { value: 3, label: '3 · Niveau examen' },
+  ];
   readonly errorMessage = errorMessage;
 
-  errorOf(field: 'text' | 'explanation'): string {
-    return this.serverErrors()[field] || fieldError(this.form.controls[field], this.submitted());
+  // Les <select> renvoient du texte : on le ramène à 1, 2 ou 3.
+  private toDifficulty(raw: string): Difficulty {
+    const n = Number(raw);
+    return n === 2 || n === 3 ? n : 1;
+  }
+  setDifficulty(raw: string) {
+    this.patch({ difficulty: this.toDifficulty(raw) });
+  }
+  setGenDifficulty(raw: string) {
+    this.genDifficulty.set(this.toDifficulty(raw));
   }
 
-  choicesError(): string {
-    const server = this.serverErrors()['choices'];
-    if (server) return server;
-    if (!this.submitted()) return '';
-    const [a, b] = this.form.controls.choices.controls;
-    if (a.invalid || b.invalid) {
-      return a.errors?.['maxlength'] || b.errors?.['maxlength']
-        ? `Chaque choix fait ${LIMITS.choice.max} caractères maximum.`
-        : 'Remplis au moins les choix A et B.';
-    }
-    if (this.form.controls.choices.invalid)
-      return `Chaque choix fait ${LIMITS.choice.max} caractères maximum.`;
-    return '';
+  patch(changes: Partial<Draft>) {
+    this.draft.update((d) => ({ ...d, ...changes }));
   }
-
-  correctError(): string {
-    const server = this.serverErrors()['correctIndex'];
-    if (server) return server;
-    if (!this.submitted()) return '';
-    if (this.form.controls.correctIndex.invalid) return 'Coche la bonne réponse.';
-    if (this.form.errors?.['correctEmpty'])
-      return 'La bonne réponse cochée doit être un choix rempli.';
-    return '';
+  setHint(i: number, value: string) {
+    const hints = [...this.draft().hints];
+    hints[i] = value;
+    this.patch({ hints });
+  }
+  addHint() {
+    this.patch({ hints: [...this.draft().hints, ''] });
+  }
+  removeHint(i: number) {
+    this.patch({ hints: this.draft().hints.filter((_, j) => j !== i) });
   }
 
   selectConcept(id: string) {
     this.conceptId.set(id);
     this.newQuestion();
     this.status.set('');
+    this.drafts.set([]);
   }
 
   newQuestion() {
     this.editing.set(null);
-    this.resetForm();
+    this.draft.set(newDraft());
+    this.errors.set({});
+    this.error.set('');
   }
 
-  edit(question: TeacherQuestion) {
-    this.editing.set(question);
-    this.resetForm();
-    const choices = [...question.choices, '', '', ''].slice(0, 4);
-    this.form.setValue({
-      text: question.text,
-      choices,
-      correctIndex: question.correctIndex,
-      explanation: question.explanation,
+  edit(q: TeacherQuestion) {
+    this.editing.set(q);
+    this.load(q);
+  }
+
+  // Charge une question (existante ou brouillon IA) dans le formulaire.
+  private load(q: QuestionInput) {
+    const { conceptId, difficulty, hints, explanation, ...fields } = q;
+    void conceptId;
+    this.draft.set({
+      fields: structuredClone(fields),
+      difficulty: difficulty ?? 1,
+      hints: [...(hints ?? [])],
+      explanation,
     });
-    this.formHeading()?.nativeElement.focus(); // le clavier et le lecteur d'écran suivent
+    this.errors.set({});
+    this.error.set('');
+    this.formHeading()?.nativeElement.focus();
+  }
+
+  useDraft(i: number) {
+    this.editing.set(null);
+    this.load(this.drafts()[i]);
+    this.drafts.update((list) => list.filter((_, j) => j !== i));
+  }
+
+  private input(): QuestionInput {
+    const d = this.draft();
+    return {
+      ...d.fields,
+      conceptId: this.editing()?.conceptId ?? this.conceptId(),
+      difficulty: d.difficulty,
+      hints: d.hints.map((h) => h.trim()).filter(Boolean),
+      explanation: d.explanation,
+    };
   }
 
   save() {
-    this.submitted.set(true);
     this.status.set('');
     this.error.set('');
-    this.serverErrors.set({});
-    if (this.form.invalid) return;
-
-    // On retire les cases vides (C, D) et on recalcule l'indice de la bonne réponse.
-    const v = this.form.getRawValue();
-    const filled = v.choices
-      .map((text, index) => ({ text: text.trim(), index }))
-      .filter((c) => c.text);
+    const input = this.input();
+    // Les MÊMES règles que le serveur (shared/question-types.js), pour prévenir tout de suite.
+    const { errors } = validateQuestion(
+      input as unknown as Record<string, unknown>,
+      this.concepts().map((c) => c.id),
+    );
+    this.errors.set(errors);
+    if (hasErrors(errors)) {
+      this.error.set('Le formulaire contient des erreurs : corrige les champs indiqués.');
+      return;
+    }
     const editing = this.editing();
-    const input: QuestionInput = {
-      conceptId: editing?.conceptId ?? this.conceptId(),
-      text: v.text,
-      choices: filled.map((c) => c.text),
-      correctIndex: filled.findIndex((c) => c.index === v.correctIndex),
-      explanation: v.explanation,
-    };
     const request = editing
       ? this.api.updateQuestion(editing.id, input)
       : this.api.createQuestion(input);
-
     this.saving.set(true);
     request.subscribe({
       next: ({ question }) => {
         this.saving.set(false);
         this.status.set(
           editing
-            ? 'Question modifiée. Les étudiants voient déjà la nouvelle version.'
-            : `Question créée : elle apparaît maintenant dans le quiz « ${this.conceptTitle()} ».`,
+            ? 'Exercice modifié. Les étudiants voient déjà la nouvelle version.'
+            : `Exercice créé : il apparaît maintenant dans le quiz « ${this.conceptTitle()} ».`,
         );
         this.savedConcept.set(question.conceptId);
         this.newQuestion();
         this.questions.reload();
-        this.concepts.reload(); // met à jour le nombre de questions par concept
+        this.course.reload();
       },
       error: (err) => {
         this.saving.set(false);
         this.error.set(errorMessage(err));
-        this.serverErrors.set(fieldErrors(err));
+        this.errors.set(fieldErrors(err));
       },
     });
   }
 
-  private resetForm() {
-    this.form.reset({ text: '', choices: ['', '', '', ''], correctIndex: null, explanation: '' });
-    this.submitted.set(false);
-    this.serverErrors.set({});
-    this.error.set('');
+  generate() {
+    this.generating.set(true);
+    this.genStatus.set('');
+    this.api
+      .generate({
+        conceptId: this.conceptId(),
+        type: this.genType(),
+        difficulty: this.genDifficulty(),
+        count: this.genCount(),
+      })
+      .subscribe({
+        next: ({ drafts, rejected }) => {
+          this.generating.set(false);
+          this.drafts.set(drafts);
+          this.genStatus.set(
+            drafts.length
+              ? `${drafts.length} brouillon(s) prêt(s) à relire${rejected ? ` (${rejected} écarté(s) car invalide(s))` : ''}. Vérifie chaque calcul avant d'enregistrer.`
+              : "L'IA n'a produit aucun exercice valide. Réessaie, ou complète la leçon.",
+          );
+        },
+        error: (err) => {
+          this.generating.set(false);
+          this.genStatus.set(errorMessage(err));
+        },
+      });
+  }
+
+  summary(q: QuestionInput): string {
+    switch (q.type) {
+      case 'single-choice':
+        return `Réponse : ${q.choices?.[q.correctIndex ?? 0] ?? ''}`;
+      case 'multiple-answer':
+        return `Réponses : ${(q.correctIndexes ?? []).map((i) => q.choices?.[i]).join(' ; ')}`;
+      case 'numeric':
+        return `Réponse : ${q.answer} ${q.unit ?? ''} (± ${Math.round((q.tolerance ?? 0) * 100)} %)`;
+      case 'ordering':
+        return `Ordre : ${(q.items ?? []).join(' → ')}`;
+      case 'multi-part':
+        return `${q.parts?.length ?? 0} parties`;
+    }
   }
 }

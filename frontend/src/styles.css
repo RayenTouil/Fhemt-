@@ -1656,3 +1656,200 @@ fieldset.field--invalid {
 :root[data-motion='reduce']::view-transition-new(*) {
   animation: none !important;
 }
+
+/* ---- Cours, leçons, exercices et IA (plateforme multi-cours) ---------------------- */
+.course-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+.course-switcher__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.course-switcher select {
+  max-width: 22rem;
+}
+.course-grid {
+  margin-bottom: var(--space-6);
+}
+.course-card,
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.course-card h3,
+.chapter__title {
+  margin: 0;
+}
+.course-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.chapters {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.chapter__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lesson-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1100px) {
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+  }
+  .lesson-layout .tutor {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+.lesson h2 {
+  margin-top: var(--space-6);
+}
+.formulas {
+  display: grid;
+  gap: var(--space-2);
+}
+.formula {
+  display: grid;
+  gap: var(--space-1);
+}
+.formula dt {
+  font-weight: 600;
+}
+.formula dd {
+  margin: 0;
+}
+.formula code,
+.lesson code {
+  font-size: 1rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--surface-alt, rgba(0, 0, 0, 0.05));
+}
+.example {
+  border-left: 4px solid var(--gold, #c9a227);
+  padding-left: var(--space-4);
+}
+.example__result {
+  font-weight: 600;
+}
+.pre-line {
+  white-space: pre-line;
+}
+.numeric {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.numeric input {
+  max-width: 14rem;
+  font-size: 1.1rem;
+}
+.numeric__unit {
+  font-weight: 600;
+}
+.ordering {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-6);
+}
+.ordering__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  border-radius: var(--radius, 8px);
+}
+.ordering__actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.part {
+  border: 1px dashed var(--border, rgba(0, 0, 0, 0.2));
+  border-radius: var(--radius, 8px);
+  padding: var(--space-3);
+  margin: var(--space-3) 0;
+}
+.part__text {
+  font-weight: 600;
+}
+.qfields {
+  display: grid;
+  gap: var(--space-3);
+}
+.hints {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.badge[data-difficulty='3'] {
+  background: var(--red, #b3261e);
+  color: #fff;
+}
+.ai-panel {
+  border-left: 4px solid var(--navy, #1d2b53);
+  margin-bottom: var(--space-6);
+}
+.priorities {
+  display: grid;
+  gap: var(--space-2);
+}
+.tutor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.tutor__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 26rem;
+  overflow-y: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius, 8px);
+  background: var(--surface-alt, rgba(0, 0, 0, 0.03));
+}
+.tutor__msg {
+  white-space: pre-line;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #fff);
+  max-width: 90%;
+}
+.tutor__msg--me {
+  align-self: flex-end;
+  background: var(--navy, #1d2b53);
+  color: #fff;
+}
+.tutor__form {
+  display: flex;
+  gap: var(--space-2);
+}
+.tutor__form input {
+  flex: 1;
+}
+.tutor-note {
+  margin: var(--space-3) 0;
+}
+.lesson-form h2 {
+  margin-top: var(--space-6);
+}

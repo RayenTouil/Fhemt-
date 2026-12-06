@@ -2,7 +2,10 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService, errorMessage } from '../../core/api';
+import { CourseContext } from '../../core/course-context';
 import { actionLabel, levelText } from '../../core/levels';
+import { CourseSwitcher } from '../../shared/course-switcher/course-switcher';
+import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ConceptMastery } from '../../core/models';
 import { UiModeService } from '../../core/ui-mode';
 import { ErrorState } from '../../shared/error-state/error-state';
@@ -17,7 +20,17 @@ import { ConceptGraph } from './concept-graph';
 // À droite, le détail du concept sélectionné et le bouton pour faire son quiz.
 @Component({
   selector: 'app-concept-map',
-  imports: [RouterLink, ConceptGraph, ErrorState, MasteryLegend, PageHeader, Skeleton, StatusBadge],
+  imports: [
+    RouterLink,
+    ConceptGraph,
+    CourseSwitcher,
+    EmptyState,
+    ErrorState,
+    MasteryLegend,
+    PageHeader,
+    Skeleton,
+    StatusBadge,
+  ],
   templateUrl: './concept-map.html',
 })
 export class ConceptMap {
@@ -25,7 +38,11 @@ export class ConceptMap {
   private readonly router = inject(Router);
   readonly ui = inject(UiModeService);
 
-  readonly mastery = rxResource({ stream: () => this.api.mastery() });
+  readonly context = inject(CourseContext);
+  readonly mastery = rxResource({
+    params: () => this.context.courseId() ?? undefined,
+    stream: ({ params }) => this.api.mastery(params),
+  });
   readonly concepts = computed<ConceptMastery[]>(() =>
     this.mastery.hasValue() ? this.mastery.value().concepts : [],
   );

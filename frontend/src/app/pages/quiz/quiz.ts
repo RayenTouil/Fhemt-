@@ -12,41 +12,61 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ApiService, errorMessage } from '../../core/api';
 import { MASTERED } from '../../core/levels';
-import { AnswerResponse } from '../../core/models';
-import { UiModeService } from '../../core/ui-mode';
+import { AnswerResponse, PublicPart, QuizAnswer } from '../../core/models';
 import { ErrorState } from '../../shared/error-state/error-state';
 import { PageHeader } from '../../shared/page-header/page-header';
+import { QuestionView } from '../../shared/question-view/question-view';
 import { Skeleton } from '../../shared/skeleton/skeleton';
 
-// Le quiz d'un concept : une question à la fois, correction immédiate par le serveur
-// (POST /api/quiz/answer), puis le bilan avec le nouveau niveau de maîtrise.
+const DIFFICULTY = { 1: 'Application', 2: 'Exercice', 3: 'Niveau examen' } as const;
+
+// Une réponse est-elle complète (prête à être envoyée) ? Dépend du type de la question.
+export function isComplete(q: PublicPart & { parts?: PublicPart[] }, r: QuizAnswer): boolean {
+  switch (q.type) {
+    case 'single-choice':
+      return r.choiceIndex !== undefined;
+    case 'multiple-answer':
+      return (r.choiceIndexes?.length ?? 0) > 0;
+    case 'numeric':
+      return r.value !== undefined;
+    case 'ordering':
+      return true;
+    case 'multi-part':
+      return (q.parts ?? []).every((p, i) => isComplete(p, r.parts?.[i] ?? {}));
+  }
+}
+
+// Le quiz d'un chapitre : une question à la fois, de tous les types, corrigée par le serveur
+// (POST /api/quiz/answer), avec des indices à la demande et, si l'IA est configurée,
+// l'explication de l'erreur par le tuteur.
 @Component({
   selector: 'app-quiz',
-  imports: [RouterLink, ErrorState, PageHeader, Skeleton],
+  imports: [RouterLink, ErrorState, PageHeader, QuestionView, Skeleton],
   templateUrl: './quiz.html',
 })
 export class Quiz {
   private readonly api = inject(ApiService);
-  readonly ui = inject(UiModeService);
 
   // Vient de l'URL /quiz/:conceptId (withComponentInputBinding dans app.config.ts)
   readonly conceptId = input.required<string>();
 
-  // `params` : le quiz est rechargé tout seul quand le concept de l'URL change.
   readonly quiz = rxResource({
     params: () => this.conceptId(),
     stream: ({ params }) => this.api.quiz(params),
   });
+  readonly ai = rxResource({ stream: () => this.api.aiStatus() });
+  readonly aiEnabled = computed(() => this.ai.hasValue() && this.ai.value().enabled);
 
-  readonly index = signal(0); // la question affichée
-  readonly selected = signal<number | null>(null); // le choix cliqué
-  readonly result = signal<AnswerResponse | null>(null); // la correction renvoyée par le serveur
-  readonly correctCount = signal(0);
+  readonly index = signal(0);
+  readonly response = signal<QuizAnswer>({});
+  readonly result = signal<AnswerResponse | null>(null);
+  readonly hintsShown = signal(0);
+  readonly totalScore = signal(0);
   readonly sending = signal(false);
   readonly answerError = signal('');
+  readonly explanation = signal('');
+  readonly explaining = signal(false);
 
-  // Le niveau au début du quiz, puis le niveau après chaque réponse.
-  // linkedSignal : repart du niveau chargé à chaque (re)chargement du quiz, mais reste modifiable.
   readonly startLevel = computed(() => (this.quiz.hasValue() ? (this.quiz.value().level ?? 0) : 0));
   readonly currentLevel = linkedSignal(() => this.startLevel());
 
@@ -57,13 +77,17 @@ export class Quiz {
     const q = this.quiz.hasValue() ? this.quiz.value() : undefined;
     return !!q && this.index() >= q.questions.length;
   });
+  readonly ready = computed(() => {
+    const q = this.question();
+    return !!q && isComplete(q, this.response());
+  });
 
   readonly mastered = MASTERED;
+  readonly difficulty = DIFFICULTY;
   readonly errorMessage = errorMessage;
-  readonly letters = 'ABCD';
+  readonly percent = (score: number) => Math.round(score * 100);
 
   constructor() {
-    // Nouveau concept dans l'URL : on repart de la première question.
     effect(() => {
       this.conceptId();
       untracked(() => this.resetProgress());
@@ -72,37 +96,56 @@ export class Quiz {
 
   private resetProgress() {
     this.index.set(0);
-    this.selected.set(null);
-    this.result.set(null);
-    this.correctCount.set(0);
-    this.answerError.set('');
+    this.totalScore.set(0);
+    this.resetQuestion();
   }
 
-  choose(choiceIndex: number) {
+  private resetQuestion() {
+    this.response.set({});
+    this.result.set(null);
+    this.hintsShown.set(0);
+    this.answerError.set('');
+    this.explanation.set('');
+  }
+
+  submit() {
     const q = this.question();
-    if (!q || this.result() || this.sending()) return; // déjà répondu
-    this.selected.set(choiceIndex);
+    if (!q || this.result() || this.sending() || !this.ready()) return;
     this.sending.set(true);
     this.answerError.set('');
-    this.api.answer(q.id, choiceIndex).subscribe({
+    this.api.answer(q.id, this.response()).subscribe({
       next: (res) => {
         this.result.set(res);
         this.currentLevel.set(res.mastery.after);
-        if (res.isCorrect) this.correctCount.update((n) => n + 1);
+        this.totalScore.update((s) => s + res.score);
         this.sending.set(false);
       },
       error: (err) => {
         this.answerError.set(errorMessage(err));
-        this.selected.set(null);
         this.sending.set(false);
+      },
+    });
+  }
+
+  explain() {
+    const q = this.question();
+    if (!q || this.explaining()) return;
+    this.explaining.set(true);
+    this.api.explain(q.id, this.response()).subscribe({
+      next: ({ reply }) => {
+        this.explanation.set(reply);
+        this.explaining.set(false);
+      },
+      error: (err) => {
+        this.explanation.set(errorMessage(err));
+        this.explaining.set(false);
       },
     });
   }
 
   next() {
     this.index.update((i) => i + 1);
-    this.selected.set(null);
-    this.result.set(null);
+    this.resetQuestion();
   }
 
   retry() {

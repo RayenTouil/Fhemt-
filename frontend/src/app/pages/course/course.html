@@ -1,0 +1,84 @@
+<div [attr.aria-busy]="detail.isLoading()">
+  @if (detail.error()) {
+    <app-page-header eyebrow="Cours" heading="Ce cours n'a pas pu s'ouvrir" />
+    <app-error-state [message]="errorMessage(detail.error())" (retry)="detail.reload()">
+      <a class="btn btn--small btn--ghost" routerLink="/courses">← Tous les cours</a>
+    </app-error-state>
+  } @else if (!detail.hasValue()) {
+    <app-skeleton variant="list" [count]="5" label="Chargement du cours…" />
+  } @else {
+    @let d = detail.value();
+    <app-page-header
+      [eyebrow]="d.course.code + ' · ' + d.course.ownerName"
+      [heading]="d.course.title"
+      [subtitle]="d.course.description"
+    >
+      <div class="hero__actions">
+        @if (d.canEdit) {
+          <a class="btn btn--ghost" [routerLink]="['/teacher/courses', d.course.id]"
+            >Modifier le cours</a
+          >
+        }
+        @if (!d.enrolled && !d.canEdit) {
+          <button type="button" class="btn btn--primary" [disabled]="joining()" (click)="join()">
+            {{ joining() ? 'Inscription…' : 'S’inscrire à ce cours' }}
+          </button>
+        }
+        @if (d.canStudy) {
+          <a class="btn btn--primary" routerLink="/path">Mon parcours</a>
+        }
+      </div>
+    </app-page-header>
+
+    @if (!d.course.published) {
+      <p class="alert alert--info">
+        Brouillon : ce cours n'est visible que par toi tant qu'il n'est pas publié.
+      </p>
+    }
+    @if (error()) {
+      <p class="alert alert--error" role="alert">{{ error() }}</p>
+    }
+    @if (!d.canStudy && !d.canEdit) {
+      <p class="alert alert--info">
+        Tu peux lire les leçons. Inscris-toi pour faire les exercices et suivre ta progression.
+      </p>
+    }
+
+    <ol class="chapters">
+      @for (c of d.concepts; track c.id; let i = $index) {
+        <li class="card chapter">
+          <div class="chapter__head">
+            <span class="path__num" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <h2 class="chapter__title">{{ c.title }}</h2>
+              <p class="muted small">
+                {{ c.questionCount ?? 0 }} exercice{{ (c.questionCount ?? 0) > 1 ? 's' : '' }}
+                @if (c.prerequisites.length) {
+                  · prérequis : {{ prerequisites(c.prerequisites) }}
+                }
+              </p>
+            </div>
+          </div>
+          <p>{{ c.summary }}</p>
+          <div class="course-card__actions">
+            @if (c.hasLesson) {
+              <a class="btn btn--small btn--ghost" [routerLink]="['/lessons', c.id]"
+                >Lire la leçon</a
+              >
+            }
+            @if (d.canStudy && (c.questionCount ?? 0) > 0) {
+              <a class="btn btn--small btn--primary" [routerLink]="['/quiz', c.id]">S'entraîner</a>
+            }
+            @if (d.canEdit) {
+              <a class="btn btn--small btn--ghost" [routerLink]="['/teacher/lessons', c.id]">{{
+                c.hasLesson ? 'Modifier la leçon' : 'Écrire la leçon'
+              }}</a>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="muted">Ce cours n'a pas encore de chapitre.</li>
+      }
+    </ol>
+  }
+</div>

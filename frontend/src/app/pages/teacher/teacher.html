@@ -1,85 +1,134 @@
 <app-page-header
-  eyebrow="Espace enseignant · Communications numériques"
+  eyebrow="Espace enseignant"
   heading="Où la classe bloque-t-elle ?"
   [subtitle]="
-    'Une ligne par étudiant, une colonne par concept. ' +
+    'Une ligne par étudiant inscrit, une colonne par chapitre. ' +
     (ui.fiche() ? 'Rose = faible.' : 'Rouge = faible.')
   "
-/>
+>
+  <app-course-switcher mode="teach" />
+</app-page-header>
 
-<div [attr.aria-busy]="heatmap.isLoading()">
-  @if (heatmap.error()) {
-    <app-error-state [message]="errorMessage(heatmap.error())" (retry)="heatmap.reload()" />
-  } @else if (!heatmap.hasValue()) {
-    <app-skeleton variant="table" [count]="5" label="Chargement de la classe…" />
-  } @else if (heatmap.value().students.length === 0) {
-    <app-empty-state
-      heading="Aucun étudiant pour l'instant"
-      message="La carte de chaleur se remplit dès que des étudiants se connectent et répondent aux quiz."
-    >
-      <a class="btn btn--primary" routerLink="/teacher/questions">Préparer les questions</a>
-    </app-empty-state>
-  } @else {
-    @let d = heatmap.value();
-    @if (d.blockingConcept; as b) {
-      <p class="alert alert--info">
-        <strong>Concept bloquant :</strong> {{ b.title }} (moyenne de la classe
-        {{ b.average }}&nbsp;%). À reprendre en cours.
-      </p>
-    }
+@if (!context.courseId()) {
+  <app-empty-state heading="Aucun cours" message="Crée ton premier cours pour suivre ta classe.">
+    <a class="btn btn--primary" routerLink="/teacher/courses/new">Créer un cours</a>
+  </app-empty-state>
+} @else {
+  @if (aiEnabled()) {
+    <section class="card ai-panel" aria-labelledby="insights-title">
+      <h2 id="insights-title">Analyse de la classe par l'IA</h2>
+      @if (insights(); as i) {
+        <p>{{ i.summary }}</p>
+        @if (i.actions.length) {
+          <ol class="priorities">
+            @for (a of i.actions; track a.conceptId) {
+              <li>
+                <strong>{{ a.title }}</strong> : {{ a.action }}
+              </li>
+            }
+          </ol>
+        }
+        <p class="small muted">
+          Générée par l'IA à partir de la carte de chaleur et des dernières réponses. Les noms des
+          étudiants ne sont pas envoyés à l'IA.
+        </p>
+      } @else {
+        <p class="muted">
+          Un résumé de ce qui bloque et des idées concrètes pour ta prochaine séance.
+        </p>
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="insightsLoading()"
+          (click)="askInsights()"
+        >
+          @if (insightsLoading()) {
+            <span class="spinner" aria-hidden="true"></span> Analyse…
+          } @else {
+            Analyser ma classe
+          }
+        </button>
+      }
+      @if (insightsError()) {
+        <p class="alert alert--error" role="alert">{{ insightsError() }}</p>
+      }
+    </section>
+  }
 
-    <section class="card heatmap-card" aria-labelledby="heatmap-caption">
-      <div class="table-wrap" tabindex="0" aria-labelledby="heatmap-caption">
-        <table class="heatmap">
-          <caption id="heatmap-caption" class="visually-hidden">
-            Niveau de maîtrise de chaque étudiant pour chaque concept, en pourcentage
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Étudiant</th>
-              @for (c of d.concepts; track c.id) {
-                <th scope="col">
-                  <abbr [title]="c.title">{{ c.short }}</abbr>
-                </th>
-              }
-            </tr>
-          </thead>
-          <tbody>
-            @for (s of d.students; track s.id) {
+  <div [attr.aria-busy]="heatmap.isLoading()">
+    @if (heatmap.error()) {
+      <app-error-state [message]="errorMessage(heatmap.error())" (retry)="heatmap.reload()" />
+    } @else if (!heatmap.hasValue()) {
+      <app-skeleton variant="table" [count]="5" label="Chargement de la classe…" />
+    } @else if (heatmap.value().students.length === 0) {
+      <app-empty-state
+        heading="Aucun étudiant pour l'instant"
+        message="La carte de chaleur se remplit dès que des étudiants s'inscrivent à ce cours et répondent aux quiz."
+      >
+        <a class="btn btn--primary" routerLink="/teacher/questions">Préparer les questions</a>
+      </app-empty-state>
+    } @else {
+      @let d = heatmap.value();
+      @if (d.blockingConcept; as b) {
+        <p class="alert alert--info">
+          <strong>Concept bloquant :</strong> {{ b.title }} (moyenne de la classe
+          {{ b.average }}&nbsp;%). À reprendre en cours.
+        </p>
+      }
+
+      <section class="card heatmap-card" aria-labelledby="heatmap-caption">
+        <div class="table-wrap" tabindex="0" aria-labelledby="heatmap-caption">
+          <table class="heatmap">
+            <caption id="heatmap-caption" class="visually-hidden">
+              Niveau de maîtrise de chaque étudiant pour chaque concept, en pourcentage
+            </caption>
+            <thead>
               <tr>
-                <th scope="row">{{ s.name }}</th>
+                <th scope="col">Étudiant</th>
                 @for (c of d.concepts; track c.id) {
-                  <td
-                    [attr.data-status]="statusOf(s.levels[c.id])"
-                    [attr.aria-label]="cellLabel(s.name, c.title, s.levels[c.id])"
-                  >
-                    {{ s.levels[c.id] ?? '—' }}
+                  <th scope="col">
+                    <abbr [title]="c.title">{{ c.short }}</abbr>
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of d.students; track s.id) {
+                <tr>
+                  <th scope="row">{{ s.name }}</th>
+                  @for (c of d.concepts; track c.id) {
+                    <td
+                      [attr.data-status]="statusOf(s.levels[c.id])"
+                      [attr.aria-label]="cellLabel(s.name, c.title, s.levels[c.id])"
+                    >
+                      {{ s.levels[c.id] ?? '—' }}
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Moyenne de la classe</th>
+                @for (c of d.concepts; track c.id) {
+                  <td [class.is-blocking]="c.id === d.blockingConcept?.id">
+                    {{ d.averages[c.id] === null ? '—' : d.averages[c.id] + ' %' }}
                   </td>
                 }
               </tr>
-            }
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Moyenne de la classe</th>
-              @for (c of d.concepts; track c.id) {
-                <td [class.is-blocking]="c.id === d.blockingConcept?.id">
-                  {{ d.averages[c.id] === null ? '—' : d.averages[c.id] + ' %' }}
-                </td>
-              }
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-      <app-mastery-legend notAssessedNote="pas compté dans la moyenne" />
-    </section>
+            </tfoot>
+          </table>
+        </div>
+        <app-mastery-legend notAssessedNote="pas compté dans la moyenne" />
+      </section>
 
-    <p class="muted small center">
-      {{ d.students.length }} étudiants · les niveaux changent dès que les étudiants répondent aux
-      quiz.
-      <button type="button" class="btn btn--small btn--ghost" (click)="heatmap.reload()">
-        Actualiser
-      </button>
-    </p>
-  }
-</div>
+      <p class="muted small center">
+        {{ d.students.length }} étudiants · les niveaux changent dès que les étudiants répondent aux
+        quiz.
+        <button type="button" class="btn btn--small btn--ghost" (click)="heatmap.reload()">
+          Actualiser
+        </button>
+      </p>
+    }
+  </div>
+}

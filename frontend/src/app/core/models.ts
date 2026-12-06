@@ -44,22 +44,102 @@ export interface ContactInput {
   message: string;
 }
 
-// Un concept du cours (GET /api/concepts).
+// ---- Cours ------------------------------------------------------------------------
+export interface Course {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  ownerId: string;
+  published: boolean;
+}
+
+// GET /api/courses : une ligne du catalogue.
+export interface CourseSummary extends Course {
+  ownerName: string;
+  chapterCount: number;
+  enrolled: boolean;
+  canEdit: boolean;
+}
+
+export interface CourseInput {
+  title: string;
+  code: string;
+  description: string;
+  published: boolean;
+}
+
+// Un chapitre du cours (« concept »), avec ses prérequis dans le même cours.
 export interface Concept {
   id: string;
+  courseId: string;
   title: string;
   short: string;
   summary: string;
   prerequisites: string[];
   questionCount?: number;
+  hasLesson?: boolean;
+}
+
+export interface ConceptInput {
+  title: string;
+  short: string;
+  summary: string;
+  prerequisites: string[];
+}
+
+// GET /api/courses/:id
+export interface CourseDetail {
+  course: Course & { ownerName: string };
+  concepts: Concept[];
+  enrolled: boolean;
+  canStudy: boolean;
+  canEdit: boolean;
+}
+
+export type CourseRef = Pick<Course, 'id' | 'title' | 'code'>;
+
+// ---- Leçons -----------------------------------------------------------------------
+export interface Lesson {
+  intro: string;
+  sections: { heading: string; body: string }[];
+  formulas: { label: string; expression: string; note: string }[];
+  example: { statement: string; steps: string[]; result: string } | null;
+}
+
+// GET /api/concepts/:id/lesson
+export interface LessonResponse {
+  concept: Concept;
+  course: CourseRef;
+  lesson: (Lesson & { updatedAt?: string }) | null;
+  canEdit: boolean;
+  canStudy: boolean;
+}
+
+// ---- Questions et exercices -------------------------------------------------------
+export type QuestionType =
+  'single-choice' | 'multiple-answer' | 'numeric' | 'ordering' | 'multi-part';
+export type Difficulty = 1 | 2 | 3;
+
+// Les champs propres à chaque type (une question n'a que ceux de son type).
+export interface QuestionFields {
+  type: QuestionType;
+  text: string;
+  choices?: string[];
+  correctIndex?: number; // choix unique
+  correctIndexes?: number[]; // plusieurs réponses
+  answer?: number; // numérique
+  tolerance?: number;
+  unit?: string;
+  items?: string[]; // remise en ordre (dans le BON ordre côté enseignant)
+  parts?: QuestionFields[]; // exercice en plusieurs étapes
 }
 
 // Une question telle que l'enseignant la crée ou la modifie (avec la réponse).
-export interface QuestionInput {
+export interface QuestionInput extends QuestionFields {
   conceptId: string;
-  text: string;
-  choices: string[];
-  correctIndex: number;
+  difficulty: Difficulty;
+  hints: string[];
   explanation: string;
 }
 
@@ -68,6 +148,40 @@ export interface TeacherQuestion extends QuestionInput {
   id: string;
   createdBy?: string;
   updatedAt?: string;
+}
+
+// Ce que voit l'étudiant avant de répondre : jamais la réponse.
+export interface PublicPart {
+  type: QuestionType;
+  text: string;
+  choices?: string[];
+  unit?: string;
+  items?: string[]; // mélangées
+}
+export interface QuizQuestion extends PublicPart {
+  id: string;
+  difficulty: Difficulty;
+  hints: string[];
+  parts?: PublicPart[];
+}
+
+// La réponse de l'étudiant, selon le type.
+export interface QuizAnswer {
+  choiceIndex?: number;
+  choiceIndexes?: number[];
+  value?: number;
+  order?: number[]; // positions affichées, dans l'ordre choisi
+  parts?: QuizAnswer[];
+}
+
+// La bonne réponse, renvoyée après la correction.
+export interface AnswerKey {
+  correctIndex?: number;
+  correctIndexes?: number[];
+  answer?: number;
+  unit?: string;
+  items?: string[];
+  parts?: (AnswerKey & { score: number })[];
 }
 
 export type MasteryStatus = 'mastered' | 'in-progress' | 'weak' | 'not-assessed';
@@ -83,6 +197,7 @@ export interface ConceptMastery {
 }
 
 export interface MasteryResponse {
+  course: CourseRef;
   concepts: ConceptMastery[];
   overall: number;
   counts: { mastered: number; inProgress: number; weak: number; notAssessed: number };
@@ -97,28 +212,50 @@ export interface PathStep {
   kind: 'prerequisite' | 'diagnostic' | 'practice';
 }
 
-export interface QuizQuestion {
-  id: string;
-  text: string;
-  choices: string[];
-}
-
 export interface QuizResponse {
-  concept: { id: string; title: string; short: string; summary: string; prerequisites: string[] };
+  concept: Concept;
+  course: CourseRef;
   questions: QuizQuestion[];
   level: number | null;
 }
 
 export interface AnswerResponse {
   isCorrect: boolean;
-  correctIndex: number;
+  score: number; // 0 à 1 (réponse en partie juste)
+  answer: AnswerKey;
+  correctIndex?: number;
   explanation: string;
   mastery: { before: number; after: number; status: MasteryStatus };
 }
 
 export interface Heatmap {
+  course: CourseRef;
   concepts: { id: string; title: string; short: string }[];
   students: { id: string; name: string; levels: Record<string, number> }[];
   averages: Record<string, number | null>; // null = personne n'a encore été évalué
   blockingConcept: { id: string; title: string; average: number } | null;
+}
+
+// ---- IA ---------------------------------------------------------------------------
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+export interface AiFeedback {
+  summary: string;
+  priorities: { conceptId: string; title: string; advice: string }[];
+}
+export interface AiInsights {
+  summary: string;
+  actions: { conceptId: string; title: string; action: string }[];
+}
+export interface GenerateRequest {
+  conceptId: string;
+  type: QuestionType;
+  difficulty: Difficulty;
+  count: number;
+}
+export interface GenerateResponse {
+  drafts: QuestionInput[];
+  rejected: number;
 }

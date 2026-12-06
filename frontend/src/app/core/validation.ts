@@ -10,10 +10,14 @@ export {
   LIMITS,
   UI_MODES,
   hasErrors,
+  validateConcept,
   validateContact,
+  validateCourse,
+  validateLesson,
   validateLogin,
   validateProfile,
   validateQuestion,
   validateRegistration,
+  validateTutorMessage,
 } from '@fhemt/shared/validation.js';
 export type { FieldErrors } from '@fhemt/shared/validation.js';

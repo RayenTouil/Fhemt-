@@ -1,0 +1,129 @@
+@let q = question();
+@switch (q.type) {
+  @case ('single-choice') {
+    <div class="choices" role="radiogroup" [attr.aria-label]="q.text">
+      @for (choice of q.choices; track $index) {
+        <button
+          type="button"
+          class="choice"
+          role="radio"
+          [attr.aria-checked]="response().choiceIndex === $index"
+          [class.is-selected]="response().choiceIndex === $index"
+          [class.is-correct]="corrected() && isRight($index)"
+          [class.is-wrong]="corrected() && response().choiceIndex === $index && !isRight($index)"
+          [disabled]="disabled()"
+          (click)="choose($index)"
+        >
+          <span class="choice__letter" aria-hidden="true">{{ letters[$index] }}</span>
+          <span class="choice__text">{{ choice }}</span>
+        </button>
+      }
+    </div>
+  }
+  @case ('multiple-answer') {
+    <p class="small muted">Plusieurs réponses possibles : coche toutes les bonnes.</p>
+    <div class="choices" role="group" [attr.aria-label]="q.text">
+      @for (choice of q.choices; track $index) {
+        <button
+          type="button"
+          class="choice"
+          role="checkbox"
+          [attr.aria-checked]="isPicked($index)"
+          [class.is-selected]="isPicked($index)"
+          [class.is-correct]="corrected() && isRight($index)"
+          [class.is-wrong]="corrected() && isPicked($index) && !isRight($index)"
+          [disabled]="disabled()"
+          (click)="toggle($index)"
+        >
+          <span class="choice__letter" aria-hidden="true">{{ isPicked($index) ? '☑' : '☐' }}</span>
+          <span class="choice__text">{{ choice }}</span>
+        </button>
+      }
+    </div>
+  }
+  @case ('numeric') {
+    <div class="numeric">
+      <label class="visually-hidden" [for]="idPrefix() + '-value'">Ta réponse</label>
+      <input
+        [id]="idPrefix() + '-value'"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        placeholder="Ta réponse"
+        [disabled]="disabled()"
+        [value]="response().value ?? ''"
+        (input)="setValue($any($event.target).value)"
+      />
+      @if (q.unit) {
+        <span class="numeric__unit">{{ q.unit }}</span>
+      }
+    </div>
+    @if (key(); as k) {
+      <p class="small">
+        Valeur attendue : <strong>{{ k.answer }} {{ k.unit }}</strong>
+      </p>
+    }
+  }
+  @case ('ordering') {
+    <p class="small muted">Remets les étapes dans l'ordre avec les flèches.</p>
+    <ol class="ordering">
+      @for (pos of order(); track pos; let rank = $index, last = $last, first = $first) {
+        <li class="ordering__item">
+          <span class="ordering__text">{{ q.items![pos] }}</span>
+          <span class="ordering__actions">
+            <button
+              type="button"
+              class="btn btn--small btn--ghost"
+              [disabled]="disabled() || first"
+              (click)="move(rank, -1)"
+              [attr.aria-label]="'Monter : ' + q.items![pos]"
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="btn btn--small btn--ghost"
+              [disabled]="disabled() || last"
+              (click)="move(rank, 1)"
+              [attr.aria-label]="'Descendre : ' + q.items![pos]"
+            >
+              ↓
+            </button>
+          </span>
+        </li>
+      }
+    </ol>
+    @if (key(); as k) {
+      <p class="small">Ordre attendu :</p>
+      <ol class="small">
+        @for (item of k.items; track $index) {
+          <li>{{ item }}</li>
+        }
+      </ol>
+    }
+  }
+  @case ('multi-part') {
+    @for (part of partsOf(q); track $index; let i = $index) {
+      <div class="part">
+        <p class="part__text">{{ part.text }}</p>
+        <app-question-view
+          [question]="part"
+          [response]="partResponse(i)"
+          (responseChange)="setPart(i, $event)"
+          [key]="key()?.parts?.[i] ?? null"
+          [disabled]="disabled()"
+          [idPrefix]="idPrefix() + '-' + i"
+        />
+        @if (key()?.parts?.[i]; as pk) {
+          <p
+            class="small"
+            [class.is-mastered-text]="pk.score === 1"
+            [class.is-weak-text]="pk.score < 1"
+          >
+            {{ pk.score === 1 ? 'Partie juste' : 'Partie à revoir' }}
+          </p>
+        }
+      </div>
+    }
+  }
+}
