@@ -1,30 +1,20 @@
-// POST /api/auth/login  { email, name }
-// Connexion de démonstration du MVP : l'e-mail identifie le compte ; les nouveaux comptes
-// sont des étudiants (le rôle est décidé par le serveur, comme prévu à l'objectif 1).
-// La connexion Google via Firebase remplacera cette route au prochain objectif.
+// POST /api/auth/register  { email, name, password }  -> 201 { user, token }
+// POST /api/auth/login     { email, password }        -> { user, token }
+// Les deux routes sont limitées en nombre de tentatives (contre l'essai de mots de passe).
 import { Router } from 'express';
-import { getUserByEmail, createUser } from '../store.js';
+import { rateLimit } from '../middleware/rate-limit.js';
 
-const router = Router();
+export function authRoutes({ auth, loginLimiter }) {
+  const router = Router();
+  const limited = rateLimit(loginLimiter, (req) => `${req.ip}|${String(req.body?.email ?? '').toLowerCase()}`);
 
-router.post('/login', async (req, res, next) => {
-  try {
-    const email = (req.body?.email || '').trim();
-    const name = (req.body?.name || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return res.status(400).json({ error: 'Saisis une adresse e-mail valide.' });
-    }
-    let user = getUserByEmail(email);
-    if (!user) {
-      if (name.length < 2) {
-        return res.status(400).json({ error: 'Saisis ton nom (2 caractères minimum).' });
-      }
-      user = await createUser({ email, name, role: 'student' });
-    }
-    res.json({ user });
-  } catch (err) {
-    next(err);
-  }
-});
+  router.post('/register', limited, async (req, res) => {
+    res.status(201).json(await auth.register(req.body ?? {}));
+  });
 
-export default router;
+  router.post('/login', limited, async (req, res) => {
+    res.json(await auth.login(req.body ?? {}));
+  });
+
+  return router;
+}

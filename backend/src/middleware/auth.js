@@ -1,24 +1,43 @@
-// Contrôle d'accès du MVP.
-// Le frontend envoie l'identifiant de l'utilisateur connecté dans l'en-tête `x-user-id`.
-// (Avec Firebase plus tard, cet en-tête deviendra un jeton signé que l'on vérifiera.)
-import { getUser } from '../store.js';
+// Contrôle d'accès.
+//
+// Vérification 0 (authentification) : le navigateur envoie « Authorization: Bearer <jeton> »,
+// un jeton SIGNÉ par le serveur à la connexion (voir security/TokenService.js). Un jeton
+// modifié, expiré ou absent = personne n'est connecté.
+// Vérification 1 (autorisation, RBAC) : le rôle de l'utilisateur permet-il cette action ?
+// Le rôle est relu dans la base à chaque requête : un changement de rôle s'applique tout de suite.
+import { ForbiddenError, UnauthorizedError } from '../domain/errors.js';
 
 const ROLE_LABELS = { student: 'étudiant', teacher: 'enseignant', admin: 'administrateur' };
 
-// Vérification 0 : quelqu'un est-il connecté ?
-export function requireUser(req, res, next) {
-  const user = getUser(req.header('x-user-id') || '');
-  if (!user) return res.status(401).json({ error: "Connecte-toi d'abord." });
-  req.user = user; // l'utilisateur est maintenant disponible dans la route
-  next();
+function bearerToken(req) {
+  const [scheme, token] = (req.header('authorization') || '').split(' ');
+  return scheme === 'Bearer' && token ? token : null;
 }
 
-// Vérification 1 (RBAC) : le rôle autorise-t-il cette action ?
+export function createAuthMiddleware(authService) {
+  // req.user = l'utilisateur connecté, ou null (routes ouvertes à tous, comme /contact).
+  async function optionalUser(req, res, next) {
+    const token = bearerToken(req);
+    req.user = token ? await authService.authenticate(token) : null;
+    next();
+  }
+
+  async function requireUser(req, res, next) {
+    const token = bearerToken(req);
+    const user = token ? await authService.authenticate(token) : null;
+    if (!user) throw new UnauthorizedError();
+    req.user = user;
+    next();
+  }
+
+  return { optionalUser, requireUser };
+}
+
 export function requireRole(...roles) {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    if (!roles.includes(req.user?.role)) {
       const allowed = roles.map((r) => ROLE_LABELS[r] || r).join(' ou ');
-      return res.status(403).json({ error: `Cette page est réservée aux comptes ${allowed}.` });
+      throw new ForbiddenError(`Cette page est réservée aux comptes ${allowed}.`);
     }
     next();
   };
