@@ -1,5 +1,6 @@
 // Les cours, leurs chapitres et leurs leçons : catalogue, inscription, et outils de
 // l'enseignant pour construire son cours. Les droits sont vérifiés par CourseAccessPolicy.
+import { createsCycle } from '../../../shared/access-rules.js';
 import { hasErrors, validateConcept, validateCourse, validateLesson } from '../../../shared/validation.js';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../domain/errors.js';
 
@@ -131,19 +132,4 @@ export class CourseService {
     if (hasErrors(errors)) throw new ValidationError(errors);
     return this.lessons.save(concept.id, { ...value, updatedBy: user.id });
   }
-}
-
-// Vrai si donner `prerequisites` au chapitre `id` crée une boucle dans le graphe des prérequis.
-function createsCycle(id, prerequisites, others) {
-  const byId = new Map(others.map((c) => [c.id, c]));
-  const seen = new Set();
-  const stack = [...prerequisites];
-  while (stack.length) {
-    const current = stack.pop();
-    if (current === id) return true;
-    if (seen.has(current)) continue;
-    seen.add(current);
-    stack.push(...(byId.get(current)?.prerequisites ?? []));
-  }
-  return false;
 }

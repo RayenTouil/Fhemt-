@@ -4,3 +4,4 @@ data/db.json
 data/db.json.*.tmp
 # Secrets locaux (clé Groq, secret des jetons) : ne jamais les publier
 .env
+data/db.backup-*.json
