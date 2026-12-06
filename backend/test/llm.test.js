@@ -22,6 +22,16 @@ test('Ollama : envoie le modèle, les messages et le mode JSON à /api/chat', as
   assert.equal(calls[0].body.stream, false);
   assert.equal(calls[0].body.format, 'json');
   assert.equal(calls[0].body.options.num_predict, 50);
+  assert.equal(calls[0].body.keep_alive, '30m'); // le modèle reste chargé entre deux demandes
+});
+
+test('Ollama : warmUp() charge le modèle sans rien générer, et ne lève jamais d’erreur', async () => {
+  let body;
+  const client = new OllamaClient({ model: 'm', keepAlive: '1h', fetchImpl: async (url, init) => ((body = JSON.parse(init.body)), json(200, {})) });
+  assert.equal(await client.warmUp(), true);
+  assert.deepEqual(body, { model: 'm', messages: [], keep_alive: '1h' });
+  const down = new OllamaClient({ model: 'm', fetchImpl: async () => { throw new Error('ECONNREFUSED'); } });
+  assert.equal(await down.warmUp(), false);
 });
 
 test('Ollama arrêté : 503 avec la commande à lancer', async () => {

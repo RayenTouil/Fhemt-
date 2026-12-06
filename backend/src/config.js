@@ -32,6 +32,7 @@ export function loadConfig(env = process.env) {
     ollamaUrl: env.OLLAMA_URL || 'http://localhost:11434',
     ollamaModel: env.OLLAMA_MODEL || 'llama3.1:8b',
     ollamaTimeoutMs: Number(env.OLLAMA_TIMEOUT_MS) || 120_000,
+    ollamaKeepAlive: env.OLLAMA_KEEP_ALIVE || '30m',
     groqApiKey: env.GROQ_API_KEY || '',
     groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).

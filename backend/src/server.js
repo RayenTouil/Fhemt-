@@ -14,6 +14,12 @@ if (config.aiProvider !== 'none') {
   const model = config.aiProvider === 'ollama' ? `${config.ollamaModel} sur ${config.ollamaUrl}` : config.groqModel;
   console.log(`IA : ${config.aiProvider} (${model}).`);
 }
+// Modèle local : on le charge en mémoire tout de suite, en arrière-plan (sans retarder le démarrage).
+if (typeof container.llm.warmUp === 'function') {
+  container.llm.warmUp().then((ok) => {
+    console.log(ok ? 'IA locale : modèle chargé en mémoire.' : 'IA locale : modèle non chargé (Ollama est-il lancé ?).');
+  });
+}
 
 createApp(container).listen(config.port, () => {
   console.log(`API Fhemt ? prête sur http://localhost:${config.port}/api/health`);

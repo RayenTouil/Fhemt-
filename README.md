@@ -81,9 +81,9 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 
 **Activer l'IA avec Ollama (local, sans clé) :**
 
-1. Installe Ollama depuis [ollama.com/download](https://ollama.com/download), puis télécharge un modèle : `ollama pull llama3.1:8b` (environ 5 Go ; compte 8 Go de RAM libres).
-2. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama` et `OLLAMA_MODEL=llama3.1:8b`).
-3. Redémarre le backend : la console affiche `IA : ollama (…)`. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
+1. Installe Ollama depuis [ollama.com/download](https://ollama.com/download), puis télécharge un modèle : `ollama pull qwen2.5:3b` (environ 2 Go ; il tient dans une carte graphique de 4 Go). Si le disque C est plein, range les modèles ailleurs avec la variable d'environnement `OLLAMA_MODELS` (par exemple `D:\ollama\models`) avant de lancer Ollama.
+2. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama` et `OLLAMA_MODEL=qwen2.5:3b`).
+3. Redémarre le backend : la console affiche `IA : ollama (…)`, puis charge le modèle en mémoire pour que la première réponse soit rapide. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
 
 Avec Ollama, les leçons, les réponses et les questions des étudiants ne quittent jamais la machine. Pour utiliser Groq à la place : `AI_PROVIDER=groq` et `GROQ_API_KEY=…`. Sans IA configurée, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA (pas de serveur).
 
