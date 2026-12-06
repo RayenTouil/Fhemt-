@@ -111,11 +111,21 @@ export class GroqClient extends LlmClient {
 export class OllamaClient extends LlmClient {
   #lastCheck = { at: -Infinity, ok: false };
 
-  constructor({ baseUrl = 'http://localhost:11434', model, timeoutMs = 120_000, fetchImpl = fetch, now = () => Date.now() }) {
+  constructor({
+    baseUrl = 'http://localhost:11434',
+    model,
+    timeoutMs = 120_000,
+    keepAlive = '30m',
+    fetchImpl = fetch,
+    now = () => Date.now(),
+  }) {
     super();
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.model = model;
     this.timeoutMs = timeoutMs; // un modèle local sur un portable peut être lent
+    // Combien de temps Ollama garde le modèle en mémoire après une demande (par défaut 5 min
+    // chez Ollama) : recharger le modèle peut prendre plus d'une minute au premier appel.
+    this.keepAlive = keepAlive;
     this.fetch = fetchImpl;
     this.now = now;
   }
@@ -135,6 +145,22 @@ export class OllamaClient extends LlmClient {
     return ok;
   }
 
+  // Charge le modèle en mémoire (GPU) sans rien générer : appelé au démarrage du serveur pour
+  // que le premier étudiant n'attende pas le chargement. Ne lève jamais d'erreur.
+  async warmUp() {
+    try {
+      const res = await this.fetch(`${this.baseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ model: this.model, messages: [], keep_alive: this.keepAlive }),
+        signal: AbortSignal.timeout(this.timeoutMs * 2),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
   async complete(messages, { json = false, maxTokens = 1024, temperature = 0.3 } = {}) {
     let res;
     try {
@@ -145,6 +171,7 @@ export class OllamaClient extends LlmClient {
           model: this.model,
           messages,
           stream: false,
+          keep_alive: this.keepAlive,
           ...(json ? { format: 'json' } : {}),
           options: { temperature, num_predict: maxTokens },
         }),
@@ -174,7 +201,12 @@ export class OllamaClient extends LlmClient {
 export function createLlmClient(config) {
   switch (config.aiProvider) {
     case 'ollama':
-      return new OllamaClient({ baseUrl: config.ollamaUrl, model: config.ollamaModel, timeoutMs: config.ollamaTimeoutMs });
+      return new OllamaClient({
+        baseUrl: config.ollamaUrl,
+        model: config.ollamaModel,
+        timeoutMs: config.ollamaTimeoutMs,
+        keepAlive: config.ollamaKeepAlive,
+      });
     case 'groq':
       return config.groqApiKey
         ? new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel })
