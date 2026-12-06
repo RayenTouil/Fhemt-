@@ -5,8 +5,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Observable, firstValueFrom } from 'rxjs';
 import { AuthService } from './auth';
-import { DemoApi } from './demo-api';
-import { fieldErrors } from './api';
+import { DEMO_PASSWORD, DemoApi } from './demo-api';
+import { errorMessage, fieldErrors } from './api';
 import { User } from './models';
 
 // Un mini-cours de démonstration (les vrais fichiers sont dans public/demo).
@@ -149,6 +149,39 @@ describe('DemoApi (mode démo)', () => {
     const res = await run(api.answer('q1', 0));
     expect(res.isCorrect).toBe(true);
     expect(res.mastery).toEqual({ before: 0, after: 20, status: 'weak' });
+  });
+
+  it('connexion : le mot de passe de démonstration ouvre un compte du seed', async () => {
+    const session = await run(api.login('Eleve@Fhemt.tn', DEMO_PASSWORD));
+    expect(session.user.id).toBe('u-eleve');
+    expect(session.token).toBeTruthy();
+  });
+
+  it('connexion : un mauvais mot de passe est refusé (401), sans dire si le compte existe', async () => {
+    const wrong = await run(api.login('eleve@fhemt.tn', 'pas-le-bon')).catch((e) => e);
+    const unknown = await run(api.login('personne@fhemt.tn', DEMO_PASSWORD)).catch((e) => e);
+    expect(wrong.status).toBe(401);
+    expect(errorMessage(wrong)).toBe(errorMessage(unknown));
+  });
+
+  it('inscription : un compte étudiant, puis la connexion avec son propre mot de passe', async () => {
+    const { user } = await run(
+      api.register({ email: 'nour@fhemt.tn', name: 'Nour', password: 'mot-de-passe-long' }),
+    );
+    expect(user.role).toBe('student');
+    expect(localStorage.getItem('fhemt.demo')).not.toContain('mot-de-passe-long'); // jamais en clair
+    expect((await run(api.login('nour@fhemt.tn', 'mot-de-passe-long'))).user.id).toBe(user.id);
+    const taken = await run(
+      api.register({ email: 'nour@fhemt.tn', name: 'Nour', password: 'mot-de-passe-long' }),
+    ).catch((e) => e);
+    expect(taken.status).toBe(409);
+  });
+
+  it('inscription : mot de passe trop court, avec le détail par champ (400)', async () => {
+    const err = await run(api.register({ email: 'x@fhemt.tn', name: 'Xa', password: '123' })).catch(
+      (e) => e,
+    );
+    expect(fieldErrors(err)['password']).toBe('Au moins 8 caractères.');
   });
 
   afterEach(() => http.verify());
