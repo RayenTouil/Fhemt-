@@ -71,3 +71,9 @@ test('carte de chaleur : moyenne sur les étudiants évalués et concept bloquan
 test('carte de chaleur : aucun concept bloquant sans évaluation', () => {
   assert.equal(buildHeatmap(concepts, []).blockingConcept, null);
 });
+
+test('maîtrise : la difficulté pèse sur le gain, un score partiel donne un gain partiel', () => {
+  assert.equal(nextLevel(0, true, 2), 30);
+  assert.equal(nextLevel(0, true, 3), 40);
+  assert.equal(nextLevel(50, 0.5, 1), 55); // 0,5 × 20 + 0,5 × (−10) = +5
+});

@@ -25,11 +25,49 @@ class AbstractRepository {
   }
 }
 
-export class ConceptRepository extends AbstractRepository {
-  /** @returns {Promise<object[]>} les concepts, dans l'ordre du cours */
+export class CourseRepository extends AbstractRepository {
+  /** @returns {Promise<object[]>} */
   findAll() { return this.notImplemented('findAll'); }
   /** @returns {Promise<object|null>} */
   findById(id) { return this.notImplemented('findById'); }
+  /** @returns {Promise<object|null>} recherche insensible à la casse */
+  findByCode(code) { return this.notImplemented('findByCode'); }
+  /** @returns {Promise<object>} */
+  create(data) { return this.notImplemented('create'); }
+  /** @returns {Promise<object|null>} */
+  update(id, changes) { return this.notImplemented('update'); }
+}
+
+export class EnrollmentRepository extends AbstractRepository {
+  /** @returns {Promise<boolean>} */
+  isEnrolled(userId, courseId) { return this.notImplemented('isEnrolled'); }
+  /** @returns {Promise<string[]>} les identifiants des cours suivis */
+  courseIdsForUser(userId) { return this.notImplemented('courseIdsForUser'); }
+  /** @returns {Promise<string[]>} les identifiants des étudiants inscrits */
+  userIdsForCourse(courseId) { return this.notImplemented('userIdsForCourse'); }
+  /** @returns {Promise<void>} sans effet si déjà inscrit */
+  enroll(userId, courseId) { return this.notImplemented('enroll'); }
+}
+
+// Un « concept » est un chapitre d'un cours ; ses prérequis sont des chapitres du même cours.
+export class ConceptRepository extends AbstractRepository {
+  /** @returns {Promise<object[]>} les chapitres d'un cours, dans l'ordre */
+  findByCourse(courseId) { return this.notImplemented('findByCourse'); }
+  /** @returns {Promise<object|null>} */
+  findById(id) { return this.notImplemented('findById'); }
+  /** @returns {Promise<object>} ajouté à la fin du cours */
+  create(data) { return this.notImplemented('create'); }
+  /** @returns {Promise<object|null>} */
+  update(id, changes) { return this.notImplemented('update'); }
+}
+
+export class LessonRepository extends AbstractRepository {
+  /** @returns {Promise<object|null>} la leçon d'un chapitre */
+  findByConcept(conceptId) { return this.notImplemented('findByConcept'); }
+  /** @returns {Promise<string[]>} les chapitres qui ont une leçon, parmi ceux demandés */
+  conceptIdsWithLesson(conceptIds) { return this.notImplemented('conceptIdsWithLesson'); }
+  /** @returns {Promise<object>} crée ou remplace la leçon */
+  save(conceptId, lesson) { return this.notImplemented('save'); }
 }
 
 export class QuestionRepository extends AbstractRepository {
@@ -38,7 +76,7 @@ export class QuestionRepository extends AbstractRepository {
   /** @returns {Promise<object[]>} */
   findByConcept(conceptId) { return this.notImplemented('findByConcept'); }
   /** @returns {Promise<Record<string, number>>} { conceptId: nombre de questions } */
-  countByConcept() { return this.notImplemented('countByConcept'); }
+  countByConcept(conceptIds) { return this.notImplemented('countByConcept'); }
   /** @returns {Promise<object>} la question créée */
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object|null>} la question modifiée, null si elle n'existe pas */
@@ -82,8 +120,13 @@ export class MasteryRepository extends AbstractRepository {
 }
 
 export class AnswerRepository extends AbstractRepository {
-  /** @returns {Promise<void>} l'historique des réponses (pour de futures statistiques) */
+  /** @returns {Promise<void>} l'historique des réponses */
   record(entry) { return this.notImplemented('record'); }
+  /**
+   * Les réponses les plus récentes sur ces chapitres (d'un étudiant, ou de tous si userId est null).
+   * @returns {Promise<object[]>} de la plus récente à la plus ancienne
+   */
+  findRecent({ userId = null, conceptIds, limit = 50 }) { return this.notImplemented('findRecent'); }
 }
 
 export class MessageRepository extends AbstractRepository {

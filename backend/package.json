@@ -1,13 +1,13 @@
 {
   "name": "fhemt-backend",
   "version": "0.1.0",
-  "description": "API REST minimale de Fhemt ? (objectif 3) : concepts, quiz, maîtrise, parcours personnalisé, carte de chaleur enseignant",
+  "description": "API REST de Fhemt ? : cours, chapitres et leçons, exercices de plusieurs types, maîtrise, parcours personnalisé, espace enseignant et fonctions IA (Groq)",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "reset": "node src/reset.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "reset": "node --env-file-if-exists=.env src/reset.js",
     "test": "node --test"
   },
   "license": "MIT",

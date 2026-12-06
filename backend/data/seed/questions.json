@@ -3,199 +3,943 @@
     "id": "q-signals-1",
     "conceptId": "signals",
     "text": "La bande passante d'un signal, c'est…",
-    "choices": ["la plage de fréquences qu'il occupe", "son amplitude maximale", "sa durée en secondes", "sa puissance moyenne"],
+    "choices": [
+      "la plage de fréquences qu'il occupe",
+      "son amplitude maximale",
+      "sa durée en secondes",
+      "sa puissance moyenne"
+    ],
     "correctIndex": 0,
-    "explanation": "La bande passante se mesure en hertz : c'est la largeur de la plage de fréquences où le signal a de l'énergie."
+    "explanation": "La bande passante se mesure en hertz : c'est la largeur de la plage de fréquences où le signal a de l'énergie.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-signals-2",
     "conceptId": "signals",
     "text": "Un signal périodique de période T = 2 ms a une fréquence fondamentale de…",
-    "choices": ["2 Hz", "50 Hz", "500 Hz", "2000 Hz"],
+    "choices": [
+      "2 Hz",
+      "50 Hz",
+      "500 Hz",
+      "2000 Hz"
+    ],
     "correctIndex": 2,
-    "explanation": "f0 = 1 / T = 1 / 0,002 s = 500 Hz."
+    "explanation": "f0 = 1 / T = 1 / 0,002 s = 500 Hz.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-signals-3",
     "conceptId": "signals",
     "text": "Quel outil montre le contenu fréquentiel d'un signal ?",
-    "choices": ["La convolution", "La transformée de Fourier", "L'autocorrélation", "La quantification"],
+    "choices": [
+      "La convolution",
+      "La transformée de Fourier",
+      "L'autocorrélation",
+      "La quantification"
+    ],
     "correctIndex": 1,
-    "explanation": "La transformée de Fourier fait passer un signal du domaine temporel au domaine fréquentiel (son spectre)."
+    "explanation": "La transformée de Fourier fait passer un signal du domaine temporel au domaine fréquentiel (son spectre).",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-sampling-1",
     "conceptId": "sampling",
     "text": "L'échantillonnage transforme un signal…",
-    "choices": ["d'amplitude analogique en amplitude numérique", "de temps continu en temps discret", "de bande de base en bande transposée", "de série en parallèle"],
+    "choices": [
+      "d'amplitude analogique en amplitude numérique",
+      "de temps continu en temps discret",
+      "de bande de base en bande transposée",
+      "de série en parallèle"
+    ],
     "correctIndex": 1,
-    "explanation": "L'échantillonnage ne garde la valeur du signal qu'aux instants n·Te. L'amplitude reste continue jusqu'à la quantification."
+    "explanation": "L'échantillonnage ne garde la valeur du signal qu'aux instants n·Te. L'amplitude reste continue jusqu'à la quantification.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-sampling-2",
     "conceptId": "sampling",
     "text": "Échantillonner un signal à la fréquence fe rend son spectre…",
-    "choices": ["nul au-delà de fe", "périodique, répété tous les fe", "deux fois plus large", "décalé à fe/2"],
+    "choices": [
+      "nul au-delà de fe",
+      "périodique, répété tous les fe",
+      "deux fois plus large",
+      "décalé à fe/2"
+    ],
     "correctIndex": 1,
-    "explanation": "Multiplier par un peigne de Dirac dans le temps = convoluer par un peigne en fréquence : des copies du spectre tous les fe."
+    "explanation": "Multiplier par un peigne de Dirac dans le temps = convoluer par un peigne en fréquence : des copies du spectre tous les fe.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-sampling-3",
     "conceptId": "sampling",
     "text": "Un signal de voix téléphonique échantillonné à 8 kHz produit…",
-    "choices": ["8 échantillons par seconde", "800 échantillons par seconde", "8 000 échantillons par seconde", "64 000 échantillons par seconde"],
+    "choices": [
+      "8 échantillons par seconde",
+      "800 échantillons par seconde",
+      "8 000 échantillons par seconde",
+      "64 000 échantillons par seconde"
+    ],
     "correctIndex": 2,
-    "explanation": "fe = 8 kHz signifie 8 000 échantillons chaque seconde (64 kbit/s est le débit après une quantification sur 8 bits)."
+    "explanation": "fe = 8 kHz signifie 8 000 échantillons chaque seconde (64 kbit/s est le débit après une quantification sur 8 bits).",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-nyquist-1",
     "conceptId": "nyquist",
     "text": "Un signal limité à une bande B Hz peut être reconstruit exactement s'il est échantillonné au moins à…",
-    "choices": ["B / 2", "B", "2 B", "4 B"],
+    "choices": [
+      "B / 2",
+      "B",
+      "2 B",
+      "4 B"
+    ],
     "correctIndex": 2,
-    "explanation": "Théorème de Nyquist–Shannon : fe ≥ 2B pour que les copies du spectre ne se chevauchent pas."
+    "explanation": "Théorème de Nyquist–Shannon : fe ≥ 2B pour que les copies du spectre ne se chevauchent pas.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-nyquist-2",
     "conceptId": "nyquist",
     "text": "Échantillonner en dessous de la fréquence de Nyquist provoque…",
-    "choices": ["du bruit de quantification", "du repliement de spectre (aliasing)", "de l'interférence entre symboles", "une atténuation"],
+    "choices": [
+      "du bruit de quantification",
+      "du repliement de spectre (aliasing)",
+      "de l'interférence entre symboles",
+      "une atténuation"
+    ],
     "correctIndex": 1,
-    "explanation": "Les copies du spectre se chevauchent : les hautes fréquences apparaissent comme des fréquences plus basses et ne peuvent plus être séparées."
+    "explanation": "Les copies du spectre se chevauchent : les hautes fréquences apparaissent comme des fréquences plus basses et ne peuvent plus être séparées.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-nyquist-3",
     "conceptId": "nyquist",
     "text": "Une sinusoïde de 10 kHz échantillonnée à 15 kHz apparaît après reconstruction comme une sinusoïde à…",
-    "choices": ["10 kHz", "7,5 kHz", "5 kHz", "2,5 kHz"],
+    "choices": [
+      "10 kHz",
+      "7,5 kHz",
+      "5 kHz",
+      "2,5 kHz"
+    ],
     "correctIndex": 2,
-    "explanation": "La fréquence repliée vaut |fe − f| = |15 − 10| = 5 kHz, car 10 kHz est au-dessus de fe/2 = 7,5 kHz."
+    "explanation": "La fréquence repliée vaut |fe − f| = |15 − 10| = 5 kHz, car 10 kHz est au-dessus de fe/2 = 7,5 kHz.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-quantization-1",
     "conceptId": "quantization",
     "text": "La quantification introduit…",
-    "choices": ["un retard réversible", "une erreur d'arrondi irréversible (bruit de quantification)", "du repliement de spectre", "un décalage en fréquence"],
+    "choices": [
+      "un retard réversible",
+      "une erreur d'arrondi irréversible (bruit de quantification)",
+      "du repliement de spectre",
+      "un décalage en fréquence"
+    ],
     "correctIndex": 1,
-    "explanation": "Chaque échantillon est arrondi au niveau le plus proche ; la valeur exacte est perdue définitivement."
+    "explanation": "Chaque échantillon est arrondi au niveau le plus proche ; la valeur exacte est perdue définitivement.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-quantization-2",
     "conceptId": "quantization",
     "text": "Un quantificateur uniforme sur 8 bits par échantillon possède…",
-    "choices": ["8 niveaux", "64 niveaux", "128 niveaux", "256 niveaux"],
+    "choices": [
+      "8 niveaux",
+      "64 niveaux",
+      "128 niveaux",
+      "256 niveaux"
+    ],
     "correctIndex": 3,
-    "explanation": "2^8 = 256 niveaux."
+    "explanation": "2^8 = 256 niveaux.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-quantization-3",
     "conceptId": "quantization",
     "text": "Ajouter un bit par échantillon à un quantificateur uniforme améliore le rapport signal sur bruit de quantification d'environ…",
-    "choices": ["1 dB", "3 dB", "6 dB", "10 dB"],
+    "choices": [
+      "1 dB",
+      "3 dB",
+      "6 dB",
+      "10 dB"
+    ],
     "correctIndex": 2,
-    "explanation": "RSBq ≈ 6,02·n + 1,76 dB pour une sinusoïde pleine échelle : chaque bit en plus divise le pas par deux, soit environ 6 dB gagnés."
+    "explanation": "RSBq ≈ 6,02·n + 1,76 dB pour une sinusoïde pleine échelle : chaque bit en plus divise le pas par deux, soit environ 6 dB gagnés.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-linecodes-1",
     "conceptId": "linecodes",
     "text": "Le rôle du codage en ligne est de…",
-    "choices": ["compresser les données", "représenter les bits par des impulsions adaptées au canal physique", "chiffrer les données", "transposer le signal autour d'une porteuse"],
+    "choices": [
+      "compresser les données",
+      "représenter les bits par des impulsions adaptées au canal physique",
+      "chiffrer les données",
+      "transposer le signal autour d'une porteuse"
+    ],
     "correctIndex": 1,
-    "explanation": "Un code en ligne choisit la forme et les niveaux des impulsions (NRZ, RZ, Manchester…) pour une transmission en bande de base."
+    "explanation": "Un code en ligne choisit la forme et les niveaux des impulsions (NRZ, RZ, Manchester…) pour une transmission en bande de base.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-linecodes-2",
     "conceptId": "linecodes",
     "text": "En NRZ-L (un bit par symbole) à 1 Mbit/s, la rapidité de modulation vaut…",
-    "choices": ["0,5 Mbaud", "1 Mbaud", "2 Mbaud", "8 Mbaud"],
+    "choices": [
+      "0,5 Mbaud",
+      "1 Mbaud",
+      "2 Mbaud",
+      "8 Mbaud"
+    ],
     "correctIndex": 1,
-    "explanation": "Rapidité de modulation = débit binaire / bits par symbole = 1 Mbit/s / 1 = 1 Mbaud."
+    "explanation": "Rapidité de modulation = débit binaire / bits par symbole = 1 Mbit/s / 1 = 1 Mbaud.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-linecodes-3",
     "conceptId": "linecodes",
     "text": "Le codage Manchester garantit…",
-    "choices": ["aucune composante continue et une transition au milieu de chaque bit", "la moitié de la bande passante du NRZ", "la correction d'erreurs", "une amplitude constante"],
+    "choices": [
+      "aucune composante continue et une transition au milieu de chaque bit",
+      "la moitié de la bande passante du NRZ",
+      "la correction d'erreurs",
+      "une amplitude constante"
+    ],
     "correctIndex": 0,
-    "explanation": "La transition en milieu de bit aide le récepteur à récupérer l'horloge, au prix d'une bande passante deux fois plus grande que le NRZ."
+    "explanation": "La transition en milieu de bit aide le récepteur à récupérer l'horloge, au prix d'une bande passante deux fois plus grande que le NRZ.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-modulation-1",
     "conceptId": "modulation",
     "text": "En PSK, l'information est portée par… de la porteuse.",
-    "choices": ["l'amplitude", "la phase", "la fréquence", "la bande passante"],
+    "choices": [
+      "l'amplitude",
+      "la phase",
+      "la fréquence",
+      "la bande passante"
+    ],
     "correctIndex": 1,
-    "explanation": "Modulation par déplacement de phase : chaque symbole correspond à une phase différente de la même porteuse."
+    "explanation": "Modulation par déplacement de phase : chaque symbole correspond à une phase différente de la même porteuse.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-modulation-2",
     "conceptId": "modulation",
     "text": "Combien de bits par symbole transporte une 16-QAM ?",
-    "choices": ["2", "4", "8", "16"],
+    "choices": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
     "correctIndex": 1,
-    "explanation": "16 points dans la constellation = 2^4, donc 4 bits par symbole."
+    "explanation": "16 points dans la constellation = 2^4, donc 4 bits par symbole.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-modulation-3",
     "conceptId": "modulation",
     "text": "Par rapport à la BPSK à la même rapidité de modulation, la QPSK…",
-    "choices": ["divise le débit par deux", "garde le même débit", "double le débit", "demande deux fois plus de bande passante"],
+    "choices": [
+      "divise le débit par deux",
+      "garde le même débit",
+      "double le débit",
+      "demande deux fois plus de bande passante"
+    ],
     "correctIndex": 2,
-    "explanation": "La QPSK a 4 phases = 2 bits par symbole au lieu de 1, donc deux fois plus de débit dans la même bande."
+    "explanation": "La QPSK a 4 phases = 2 bits par symbole au lieu de 1, donc deux fois plus de débit dans la même bande.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-noise-1",
     "conceptId": "noise",
     "text": "Le sigle AWGN signifie…",
-    "choices": ["Average Wideband Gain Noise", "Additive White Gaussian Noise (bruit blanc gaussien additif)", "Amplitude-Weighted Gaussian Noise", "Analog Wave Generator Noise"],
+    "choices": [
+      "Average Wideband Gain Noise",
+      "Additive White Gaussian Noise (bruit blanc gaussien additif)",
+      "Amplitude-Weighted Gaussian Noise",
+      "Analog Wave Generator Noise"
+    ],
     "correctIndex": 1,
-    "explanation": "Additif (il s'ajoute au signal), blanc (spectre plat), gaussien (amplitude suivant une loi normale)."
+    "explanation": "Additif (il s'ajoute au signal), blanc (spectre plat), gaussien (amplitude suivant une loi normale).",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-noise-2",
     "conceptId": "noise",
     "text": "Le taux d'erreur binaire (TEB) est…",
-    "choices": ["le nombre de bits envoyés par seconde", "la proportion de bits reçus qui sont faux", "la puissance du bruit en dB", "le rapport entre bande passante et débit"],
+    "choices": [
+      "le nombre de bits envoyés par seconde",
+      "la proportion de bits reçus qui sont faux",
+      "la puissance du bruit en dB",
+      "le rapport entre bande passante et débit"
+    ],
     "correctIndex": 1,
-    "explanation": "TEB = bits faux / nombre total de bits reçus ; par exemple 10^-5 signifie une erreur tous les 100 000 bits."
+    "explanation": "TEB = bits faux / nombre total de bits reçus ; par exemple 10^-5 signifie une erreur tous les 100 000 bits.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-noise-3",
     "conceptId": "noise",
     "text": "Augmenter Eb/N0 (énergie par bit sur densité de bruit)…",
-    "choices": ["augmente le TEB", "diminue le TEB", "ne change pas le TEB", "double la bande passante"],
+    "choices": [
+      "augmente le TEB",
+      "diminue le TEB",
+      "ne change pas le TEB",
+      "double la bande passante"
+    ],
     "correctIndex": 1,
-    "explanation": "Plus d'énergie par bit par rapport au bruit rend les symboles plus faciles à distinguer, donc moins d'erreurs."
+    "explanation": "Plus d'énergie par bit par rapport au bruit rend les symboles plus faciles à distinguer, donc moins d'erreurs.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
-
   {
     "id": "q-capacity-1",
     "conceptId": "capacity",
     "text": "La capacité de Shannon d'un canal à bande limitée avec bruit blanc gaussien est…",
-    "choices": ["C = B · log2(1 + S/N)", "C = 2B · log2(M)", "C = S/N", "C = B / log2(1 + S/N)"],
+    "choices": [
+      "C = B · log2(1 + S/N)",
+      "C = 2B · log2(M)",
+      "C = S/N",
+      "C = B / log2(1 + S/N)"
+    ],
     "correctIndex": 0,
-    "explanation": "La capacité en bit/s croît linéairement avec la bande B et logarithmiquement avec le rapport signal sur bruit."
+    "explanation": "La capacité en bit/s croît linéairement avec la bande B et logarithmiquement avec le rapport signal sur bruit.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-capacity-2",
     "conceptId": "capacity",
     "text": "À rapport signal sur bruit constant, doubler la bande passante B…",
-    "choices": ["double la capacité", "quadruple la capacité", "divise la capacité par deux", "ne change pas la capacité"],
+    "choices": [
+      "double la capacité",
+      "quadruple la capacité",
+      "divise la capacité par deux",
+      "ne change pas la capacité"
+    ],
     "correctIndex": 0,
-    "explanation": "C = B·log2(1+S/N) : à S/N fixé, C est proportionnelle à B."
+    "explanation": "C = B·log2(1+S/N) : à S/N fixé, C est proportionnelle à B.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
   },
   {
     "id": "q-capacity-3",
     "conceptId": "capacity",
     "text": "Transmettre à un débit supérieur à la capacité du canal signifie que…",
-    "choices": ["les erreurs peuvent quand même devenir aussi rares qu'on veut avec un bon codage", "une communication fiable (sans erreur) est impossible", "la bande passante double automatiquement", "le RSB augmente"],
+    "choices": [
+      "les erreurs peuvent quand même devenir aussi rares qu'on veut avec un bon codage",
+      "une communication fiable (sans erreur) est impossible",
+      "la bande passante double automatiquement",
+      "le RSB augmente"
+    ],
     "correctIndex": 1,
-    "explanation": "La capacité est la limite : en dessous, un codage peut rendre les erreurs aussi rares qu'on le souhaite ; au-dessus, c'est impossible."
+    "explanation": "La capacité est la limite : en dessous, un codage peut rendre les erreurs aussi rares qu'on le souhaite ; au-dessus, c'est impossible.",
+    "type": "single-choice",
+    "difficulty": 1,
+    "hints": []
+  },
+  {
+    "id": "q-signals-4",
+    "conceptId": "signals",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Un signal sinusoïdal a une période de 0,25 ms. Quelle est sa fréquence ?",
+    "answer": 4000,
+    "tolerance": 0.02,
+    "unit": "Hz",
+    "hints": [
+      "Convertis d'abord la période en secondes."
+    ],
+    "explanation": "f = 1/T = 1 / 0,25·10⁻³ s = 4000 Hz.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-signals-5",
+    "conceptId": "signals",
+    "type": "multiple-answer",
+    "difficulty": 2,
+    "text": "Parmi ces affirmations sur le spectre, lesquelles sont vraies ?",
+    "choices": [
+      "Un signal de durée limitée a un spectre de largeur infinie",
+      "Pour un signal réel, |X(−f)| = |X(f)|",
+      "Un signal périodique a un spectre continu",
+      "Retarder un signal modifie le module de son spectre"
+    ],
+    "correctIndexes": [
+      0,
+      1
+    ],
+    "hints": [
+      "Pense à ce que fait un retard dans le domaine fréquentiel : multiplication par e^(−j2πfτ)."
+    ],
+    "explanation": "Vrai : durée limitée ⇒ spectre illimité. Vrai : symétrie hermitienne des signaux réels. Faux : un signal périodique a un spectre de RAIES. Faux : un retard ne change que la PHASE (multiplication par e^(−j2πfτ), de module 1).",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-signals-6",
+    "conceptId": "signals",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "On considère x(t) = 3cos(2π·1000t) + cos(2π·3000t) (tensions en volts, sur 1 Ω).",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Quelle est la fréquence la plus haute du spectre ?",
+        "answer": 3000,
+        "tolerance": 0.02,
+        "unit": "Hz"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Quelle est la puissance moyenne de x(t) ?",
+        "answer": 5,
+        "tolerance": 0.02,
+        "unit": "W"
+      },
+      {
+        "type": "single-choice",
+        "text": "c) Combien de raies compte le spectre bilatéral ?",
+        "choices": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "hints": [
+      "Puissance d'une sinusoïde d'amplitude A : A²/2.",
+      "Un cosinus = deux exponentielles complexes."
+    ],
+    "explanation": "a) Les deux composantes sont à 1 et 3 kHz : fmax = 3000 Hz. b) Les puissances s'ajoutent : 3²/2 + 1²/2 = 4,5 + 0,5 = 5 W. c) Chaque cosinus donne deux raies (±f) : 4 raies, à ±1 kHz et ±3 kHz.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-sampling-4",
+    "conceptId": "sampling",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Un CAN prend un échantillon toutes les 125 µs. Quelle est la fréquence d'échantillonnage ?",
+    "answer": 8000,
+    "tolerance": 0.02,
+    "unit": "Hz",
+    "hints": [],
+    "explanation": "fe = 1/Te = 1 / 125·10⁻⁶ s = 8000 Hz (la fréquence de la téléphonie numérique).",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-sampling-5",
+    "conceptId": "sampling",
+    "type": "ordering",
+    "difficulty": 2,
+    "text": "Remets dans l'ordre les étapes de la numérisation d'un signal analogique.",
+    "items": [
+      "Filtrage anti-repliement",
+      "Échantillonnage",
+      "Quantification",
+      "Codage binaire"
+    ],
+    "hints": [
+      "Le filtre doit agir avant que le repliement ne soit possible."
+    ],
+    "explanation": "On limite d'abord la bande (sinon repliement), puis on prélève les échantillons, on les arrondit à un nombre fini de niveaux, et enfin on écrit chaque niveau en binaire.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-sampling-6",
+    "conceptId": "sampling",
+    "type": "single-choice",
+    "difficulty": 2,
+    "text": "Après un échantillonnage idéal à la fréquence fe, le spectre du signal échantillonné est…",
+    "choices": [
+      "le spectre d'origine répété tous les fe",
+      "le spectre d'origine décalé une seule fois de fe",
+      "un spectre plat",
+      "le spectre d'origine tronqué à fe/2"
+    ],
+    "correctIndex": 0,
+    "hints": [],
+    "explanation": "Multiplier par un peigne de Dirac dans le temps revient à convoluer par un peigne dans le domaine fréquentiel : le spectre est périodisé, avec une copie centrée sur chaque multiple de fe.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-nyquist-4",
+    "conceptId": "nyquist",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Un signal a une bande B = 4 kHz. Quelle est la fréquence d'échantillonnage minimale ?",
+    "answer": 8000,
+    "tolerance": 0.02,
+    "unit": "Hz",
+    "hints": [],
+    "explanation": "Critère de Nyquist : fe ≥ 2B = 8000 Hz.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-nyquist-5",
+    "conceptId": "nyquist",
+    "type": "numeric",
+    "difficulty": 3,
+    "text": "Une sinusoïde de 7 kHz est échantillonnée à 10 kHz, sans filtre anti-repliement. À quelle fréquence apparaît-elle après reconstruction (entre 0 et fe/2) ?",
+    "answer": 3000,
+    "tolerance": 0.02,
+    "unit": "Hz",
+    "hints": [
+      "Cherche le multiple de fe le plus proche de 7 kHz."
+    ],
+    "explanation": "fe/2 = 5 kHz < 7 kHz : repliement. fa = |7 − 10| = 3 kHz, qui est bien dans [0, 5 kHz].",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-nyquist-6",
+    "conceptId": "nyquist",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "Un signal audio de bande 20 kHz est échantillonné à 44,1 kHz, quantifié sur 16 bits, en stéréo (2 voies).",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Quelle marge reste-t-il entre fe/2 et la bande du signal ?",
+        "answer": 2050,
+        "tolerance": 0.02,
+        "unit": "Hz"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Quel est le débit binaire total ?",
+        "answer": 1411200,
+        "tolerance": 0.01,
+        "unit": "bit/s"
+      },
+      {
+        "type": "single-choice",
+        "text": "c) Échantillonné à 32 kHz sans filtre, une composante à 18 kHz apparaîtrait à…",
+        "choices": [
+          "2 kHz",
+          "14 kHz",
+          "18 kHz",
+          "50 kHz"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "hints": [
+      "Le débit, c'est échantillons/s × bits/échantillon × nombre de voies."
+    ],
+    "explanation": "a) fe/2 = 22,05 kHz ; marge = 22,05 − 20 = 2,05 kHz = 2050 Hz, laissée au filtre anti-repliement. b) D = 44 100 × 16 × 2 = 1 411 200 bit/s. c) 18 kHz > 16 kHz = fe/2 : fa = |18 − 32| = 14 kHz.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-quantization-4",
+    "conceptId": "quantization",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Combien de niveaux de quantification offre un codage sur 10 bits ?",
+    "answer": 1024,
+    "tolerance": 0,
+    "unit": "niveaux",
+    "hints": [],
+    "explanation": "L = 2^n = 2¹⁰ = 1024 niveaux.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-quantization-5",
+    "conceptId": "quantization",
+    "type": "numeric",
+    "difficulty": 2,
+    "text": "Quel est le RSB de quantification (sinusoïde pleine échelle) d'un CAN 12 bits ?",
+    "answer": 74,
+    "tolerance": 0.01,
+    "unit": "dB",
+    "hints": [
+      "Chaque bit vaut environ 6 dB."
+    ],
+    "explanation": "RSBq ≈ 6,02n + 1,76 = 6,02 × 12 + 1,76 = 74,0 dB.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-quantization-6",
+    "conceptId": "quantization",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "Voie téléphonique MIC : bande 3,4 kHz, échantillonnage à 8 kHz, quantification uniforme sur 8 bits d'un signal compris entre −1 V et +1 V.",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Débit binaire de la voie ?",
+        "answer": 64000,
+        "tolerance": 0.02,
+        "unit": "bit/s"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Nombre de niveaux de quantification ?",
+        "answer": 256,
+        "tolerance": 0,
+        "unit": "niveaux"
+      },
+      {
+        "type": "numeric",
+        "text": "c) Pas de quantification q ?",
+        "answer": 0.0078125,
+        "tolerance": 0.02,
+        "unit": "V"
+      }
+    ],
+    "hints": [
+      "La largeur de la plage est 2 V."
+    ],
+    "explanation": "a) D = n·fe = 8 × 8000 = 64 000 bit/s. b) L = 2⁸ = 256. c) q = A / 2^n = 2 V / 256 = 7,8 mV.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-linecodes-4",
+    "conceptId": "linecodes",
+    "type": "single-choice",
+    "difficulty": 1,
+    "text": "Avec le code Manchester, chaque bit contient…",
+    "choices": [
+      "une transition au milieu du bit",
+      "aucune transition",
+      "une transition seulement pour les 1",
+      "deux transitions obligatoires"
+    ],
+    "correctIndex": 0,
+    "hints": [],
+    "explanation": "La transition au milieu de chaque bit (dont le sens code la valeur) permet au récepteur de récupérer l'horloge.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-linecodes-5",
+    "conceptId": "linecodes",
+    "type": "numeric",
+    "difficulty": 2,
+    "text": "Un lien transmet 10 Mbit/s en code Manchester. Quelle est la rapidité de modulation ?",
+    "answer": 20000000,
+    "tolerance": 0.02,
+    "unit": "bauds",
+    "hints": [
+      "Combien d'états élémentaires y a-t-il par bit en Manchester ?"
+    ],
+    "explanation": "Manchester découpe chaque bit en deux demi-bits : R = 2D = 20 Mbauds. C'est pourquoi il demande deux fois plus de bande que le NRZ.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-linecodes-6",
+    "conceptId": "linecodes",
+    "type": "multiple-answer",
+    "difficulty": 2,
+    "text": "Quels sont les avantages du code Manchester par rapport au NRZ ?",
+    "choices": [
+      "Synchronisation d'horloge facilitée",
+      "Pas de composante continue",
+      "Bande passante nécessaire plus faible",
+      "Robuste aux longues suites de bits identiques"
+    ],
+    "correctIndexes": [
+      0,
+      1,
+      3
+    ],
+    "hints": [],
+    "explanation": "Une transition par bit : horloge récupérable et pas de longues périodes sans transition. Les deux demi-bits de signes opposés annulent la composante continue. Mais la bande est DOUBLÉE : ce n'est pas un avantage.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-modulation-4",
+    "conceptId": "modulation",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Combien de bits porte chaque symbole d'une 16-QAM ?",
+    "answer": 4,
+    "tolerance": 0,
+    "unit": "bits",
+    "hints": [],
+    "explanation": "k = log2(16) = 4 bits par symbole.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-modulation-5",
+    "conceptId": "modulation",
+    "type": "numeric",
+    "difficulty": 2,
+    "text": "Une liaison transmet 12 Mbit/s en 64-QAM. Quelle est sa rapidité de modulation ?",
+    "answer": 2000000,
+    "tolerance": 0.02,
+    "unit": "bauds",
+    "hints": [],
+    "explanation": "k = log2(64) = 6 bits/symbole ; R = D/k = 12·10⁶ / 6 = 2 Mbauds.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-modulation-6",
+    "conceptId": "modulation",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "Une liaison 8-PSK fonctionne à 2400 bauds, avec un filtrage de Nyquist en cosinus surélevé de facteur α = 0,25.",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Bits par symbole ?",
+        "answer": 3,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Débit binaire ?",
+        "answer": 7200,
+        "tolerance": 0.02,
+        "unit": "bit/s"
+      },
+      {
+        "type": "numeric",
+        "text": "c) Bande occupée autour de la porteuse ?",
+        "answer": 3000,
+        "tolerance": 0.02,
+        "unit": "Hz"
+      }
+    ],
+    "hints": [
+      "Bande d'un signal modulé avec un cosinus surélevé : R(1 + α)."
+    ],
+    "explanation": "a) k = log2(8) = 3. b) D = R·k = 2400 × 3 = 7200 bit/s. c) B = R(1 + α) = 2400 × 1,25 = 3000 Hz.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-noise-4",
+    "conceptId": "noise",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Un rapport de puissances S/N = 1000 vaut combien de décibels ?",
+    "answer": 30,
+    "tolerance": 0.01,
+    "unit": "dB",
+    "hints": [],
+    "explanation": "10·log10(1000) = 10 × 3 = 30 dB.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-noise-5",
+    "conceptId": "noise",
+    "type": "numeric",
+    "difficulty": 2,
+    "text": "Puissance reçue 2 mW, puissance de bruit 0,5 µW. Quel est le RSB ?",
+    "answer": 36.02,
+    "tolerance": 0.01,
+    "unit": "dB",
+    "hints": [
+      "Mets les deux puissances dans la même unité."
+    ],
+    "explanation": "S/N = 2·10⁻³ / 0,5·10⁻⁶ = 4000 ; RSB = 10·log10(4000) ≈ 36,0 dB.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-noise-6",
+    "conceptId": "noise",
+    "type": "single-choice",
+    "difficulty": 2,
+    "text": "Pour garder le même TEB en passant de la BPSK à la 16-QAM, il faut…",
+    "choices": [
+      "un Eb/N0 plus élevé",
+      "un Eb/N0 plus faible",
+      "le même Eb/N0",
+      "moins de puissance d'émission"
+    ],
+    "correctIndex": 0,
+    "hints": [],
+    "explanation": "Les points de la 16-QAM sont plus proches les uns des autres : à bruit égal on les confond plus souvent. Il faut donc plus d'énergie par bit pour le même TEB.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-capacity-4",
+    "conceptId": "capacity",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Canal de bande B = 3 kHz et S/N = 1023 (linéaire). Capacité de Shannon ?",
+    "answer": 30000,
+    "tolerance": 0.02,
+    "unit": "bit/s",
+    "hints": [],
+    "explanation": "C = B·log2(1 + S/N) = 3000 × log2(1024) = 3000 × 10 = 30 000 bit/s.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-capacity-5",
+    "conceptId": "capacity",
+    "type": "numeric",
+    "difficulty": 2,
+    "text": "Canal de bande 1 MHz avec un RSB de 20 dB. Quelle est sa capacité ?",
+    "answer": 6658000,
+    "tolerance": 0.02,
+    "unit": "bit/s",
+    "hints": [
+      "Le RSB doit être LINÉAIRE dans la formule de Shannon."
+    ],
+    "explanation": "S/N = 10^(20/10) = 100 ; C = 10⁶ × log2(101) ≈ 10⁶ × 6,658 ≈ 6,66 Mbit/s.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-capacity-6",
+    "conceptId": "capacity",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "On veut transmettre 1 Mbit/s sans erreur dans une bande de 250 kHz.",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Quelle efficacité spectrale faut-il atteindre ?",
+        "answer": 4,
+        "tolerance": 0.02,
+        "unit": "bit/s/Hz"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Quel S/N (linéaire) minimal faut-il ?",
+        "answer": 15,
+        "tolerance": 0.02,
+        "unit": ""
+      },
+      {
+        "type": "numeric",
+        "text": "c) Et en décibels ?",
+        "answer": 11.76,
+        "tolerance": 0.01,
+        "unit": "dB"
+      }
+    ],
+    "hints": [
+      "Inverse la formule : S/N = 2^(C/B) − 1."
+    ],
+    "explanation": "a) η = D/B = 10⁶ / 250·10³ = 4 bit/s/Hz. b) C ≥ D ⇔ log2(1 + S/N) ≥ 4 ⇔ S/N ≥ 2⁴ − 1 = 15. c) 10·log10(15) ≈ 11,76 dB.",
+    "createdBy": "u-teacher"
+  },
+  {
+    "id": "q-osi-1",
+    "conceptId": "osi",
+    "type": "single-choice",
+    "difficulty": 1,
+    "text": "À quelle couche du modèle OSI se trouve le routage des paquets IP ?",
+    "choices": [
+      "Couche 2 – Liaison",
+      "Couche 3 – Réseau",
+      "Couche 4 – Transport",
+      "Couche 7 – Application"
+    ],
+    "correctIndex": 1,
+    "hints": [],
+    "explanation": "IP et le routage de bout en bout sont à la couche 3 (Réseau).",
+    "createdBy": "u-teacher2"
+  },
+  {
+    "id": "q-osi-2",
+    "conceptId": "osi",
+    "type": "ordering",
+    "difficulty": 2,
+    "text": "Remets dans l'ordre l'encapsulation d'une requête HTTP envoyée sur Ethernet.",
+    "items": [
+      "Données HTTP",
+      "Segment TCP",
+      "Paquet IP",
+      "Trame Ethernet",
+      "Bits sur le support"
+    ],
+    "hints": [],
+    "explanation": "Chaque couche ajoute son en-tête en descendant : application → transport → réseau → liaison → physique.",
+    "createdBy": "u-teacher2"
+  },
+  {
+    "id": "q-ipv4-1",
+    "conceptId": "ipv4",
+    "type": "numeric",
+    "difficulty": 1,
+    "text": "Combien de machines peut-on adresser dans un réseau /26 ?",
+    "answer": 62,
+    "tolerance": 0,
+    "unit": "machines",
+    "hints": [],
+    "explanation": "/26 laisse 32 − 26 = 6 bits d'hôte : 2⁶ − 2 = 62 machines (on retire l'adresse de réseau et celle de diffusion).",
+    "createdBy": "u-teacher2"
+  },
+  {
+    "id": "q-ipv4-2",
+    "conceptId": "ipv4",
+    "type": "multi-part",
+    "difficulty": 3,
+    "text": "On découpe le réseau 192.168.10.0/24 en sous-réseaux d'au moins 50 machines chacun.",
+    "parts": [
+      {
+        "type": "numeric",
+        "text": "a) Combien de bits peut-on emprunter au maximum ?",
+        "answer": 2,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      {
+        "type": "numeric",
+        "text": "b) Combien de sous-réseaux obtient-on ?",
+        "answer": 4,
+        "tolerance": 0,
+        "unit": "sous-réseaux"
+      },
+      {
+        "type": "numeric",
+        "text": "c) Combien de machines par sous-réseau ?",
+        "answer": 62,
+        "tolerance": 0,
+        "unit": "machines"
+      }
+    ],
+    "hints": [
+      "Commence par le nombre de bits d'hôte nécessaires pour 50 machines."
+    ],
+    "explanation": "Il faut 2^h − 2 ≥ 50, donc h ≥ 6 bits d'hôte. Sur 8 bits d'hôte, on peut en emprunter 8 − 6 = 2 : 2² = 4 sous-réseaux /26 de 62 machines.",
+    "createdBy": "u-teacher2"
   }
 ]

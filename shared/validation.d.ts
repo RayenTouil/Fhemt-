@@ -40,6 +40,13 @@ export declare const LIMITS: {
   readonly questionText: Limit;
   readonly choice: Limit;
   readonly explanation: Limit;
+  readonly courseTitle: Limit;
+  readonly courseDescription: Limit;
+  readonly short: Limit;
+  readonly summary: Limit;
+  readonly lessonIntro: Limit;
+  readonly lessonBody: Limit;
+  readonly tutorMessage: Limit;
 };
 export declare const CONTACT_SUBJECTS: readonly string[];
 export declare const UI_MODES: readonly UiMode[];
@@ -61,7 +68,40 @@ export declare function validateProfile(input: {
   preferences?: { uiMode?: string; reduceMotion?: unknown } | null;
 }): { value: ProfileValue; errors: FieldErrors };
 export declare function validateQuestion(
-  input: Partial<QuestionValue>,
+  input: Record<string, unknown>,
   conceptIds: string[],
-): { value: QuestionValue; errors: FieldErrors };
+): { value: Record<string, unknown>; errors: FieldErrors };
+
+export interface CourseValue {
+  title: string;
+  code: string;
+  description: string;
+  published: boolean;
+}
+export interface ConceptValue {
+  title: string;
+  short: string;
+  summary: string;
+  prerequisites: string[];
+}
+export interface LessonValue {
+  intro: string;
+  sections: { heading: string; body: string }[];
+  formulas: { label: string; expression: string; note: string }[];
+  example: { statement: string; steps: string[]; result: string } | null;
+}
+export interface TutorMessageValue {
+  message: string;
+  history: { role: 'user' | 'assistant'; content: string }[];
+}
+export declare function validateCourse(input: Partial<CourseValue>): { value: CourseValue; errors: FieldErrors };
+export declare function validateConcept(
+  input: Partial<ConceptValue>,
+  otherConceptIds: string[],
+): { value: ConceptValue; errors: FieldErrors };
+export declare function validateLesson(input: Partial<LessonValue>): { value: LessonValue; errors: FieldErrors };
+export declare function validateTutorMessage(input: Partial<TutorMessageValue>): {
+  value: TutorMessageValue;
+  errors: FieldErrors;
+};
 export declare function hasErrors(errors: FieldErrors): boolean;

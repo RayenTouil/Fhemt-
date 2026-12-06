@@ -1,0 +1,20 @@
+[
+  {
+    "id": "c-comnum",
+    "code": "COM-NUM",
+    "title": "Communications numériques",
+    "description": "Du signal analogique au bit transmis : échantillonnage, quantification, codage en ligne, modulations numériques, bruit et capacité du canal.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "id": "c-reseaux",
+    "code": "RES-PROT",
+    "title": "Réseaux et protocoles",
+    "description": "Les bases des réseaux informatiques : le modèle en couches OSI et TCP/IP, puis l'adressage IPv4 et le découpage en sous-réseaux.",
+    "ownerId": "u-teacher2",
+    "published": true,
+    "createdAt": "2026-11-01T08:00:00.000Z"
+  }
+]

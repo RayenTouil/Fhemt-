@@ -4,7 +4,10 @@
 import {
   AnswerRepository,
   ConceptRepository,
+  CourseRepository,
   CredentialRepository,
+  EnrollmentRepository,
+  LessonRepository,
   MasteryRepository,
   MessageRepository,
   QuestionRepository,
@@ -16,16 +19,109 @@ export const newId = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.ra
 const now = () => new Date().toISOString();
 const copy = (value) => (value == null ? null : structuredClone(value));
 
-export class JsonConceptRepository extends ConceptRepository {
+export class JsonCourseRepository extends CourseRepository {
   constructor(db) {
     super();
     this.db = db;
   }
   async findAll() {
-    return copy(this.db.collection('concepts'));
+    return copy(this.db.collection('courses'));
+  }
+  async findById(id) {
+    return copy(this.db.collection('courses').find((c) => c.id === id));
+  }
+  async findByCode(code) {
+    const wanted = String(code).toUpperCase();
+    return copy(this.db.collection('courses').find((c) => c.code.toUpperCase() === wanted));
+  }
+  create(data) {
+    return this.db.transaction((d) => {
+      const course = { id: newId('c'), ...data, createdAt: now() };
+      d.courses.push(course);
+      return copy(course);
+    });
+  }
+  update(id, changes) {
+    return this.db.transaction((d) => {
+      const course = d.courses.find((c) => c.id === id);
+      if (!course) return null;
+      Object.assign(course, changes, { updatedAt: now() });
+      return copy(course);
+    });
+  }
+}
+
+export class JsonEnrollmentRepository extends EnrollmentRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async isEnrolled(userId, courseId) {
+    return this.db.collection('enrollments').some((e) => e.userId === userId && e.courseId === courseId);
+  }
+  async courseIdsForUser(userId) {
+    return this.db.collection('enrollments').filter((e) => e.userId === userId).map((e) => e.courseId);
+  }
+  async userIdsForCourse(courseId) {
+    return this.db.collection('enrollments').filter((e) => e.courseId === courseId).map((e) => e.userId);
+  }
+  enroll(userId, courseId) {
+    return this.db.transaction((d) => {
+      if (!d.enrollments.some((e) => e.userId === userId && e.courseId === courseId)) {
+        d.enrollments.push({ userId, courseId, enrolledAt: now() });
+      }
+    });
+  }
+}
+
+export class JsonConceptRepository extends ConceptRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async findByCourse(courseId) {
+    return copy(this.db.collection('concepts').filter((c) => c.courseId === courseId));
   }
   async findById(id) {
     return copy(this.db.collection('concepts').find((c) => c.id === id));
+  }
+  create(data) {
+    return this.db.transaction((d) => {
+      const concept = { id: newId('k'), ...data, createdAt: now() };
+      d.concepts.push(concept); // l'ordre du tableau = l'ordre des chapitres
+      return copy(concept);
+    });
+  }
+  update(id, changes) {
+    return this.db.transaction((d) => {
+      const concept = d.concepts.find((c) => c.id === id);
+      if (!concept) return null;
+      Object.assign(concept, changes, { updatedAt: now() });
+      return copy(concept);
+    });
+  }
+}
+
+export class JsonLessonRepository extends LessonRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async findByConcept(conceptId) {
+    return copy(this.db.collection('lessons').find((l) => l.conceptId === conceptId));
+  }
+  async conceptIdsWithLesson(conceptIds) {
+    const wanted = new Set(conceptIds);
+    return this.db.collection('lessons').filter((l) => wanted.has(l.conceptId)).map((l) => l.conceptId);
+  }
+  save(conceptId, lesson) {
+    return this.db.transaction((d) => {
+      const saved = { ...lesson, conceptId, updatedAt: now() };
+      const i = d.lessons.findIndex((l) => l.conceptId === conceptId);
+      if (i >= 0) d.lessons[i] = saved;
+      else d.lessons.push(saved);
+      return copy(saved);
+    });
   }
 }
 
@@ -40,9 +136,12 @@ export class JsonQuestionRepository extends QuestionRepository {
   async findByConcept(conceptId) {
     return copy(this.db.collection('questions').filter((q) => q.conceptId === conceptId));
   }
-  async countByConcept() {
+  async countByConcept(conceptIds) {
+    const wanted = new Set(conceptIds);
     const counts = {};
-    for (const q of this.db.collection('questions')) counts[q.conceptId] = (counts[q.conceptId] ?? 0) + 1;
+    for (const q of this.db.collection('questions')) {
+      if (wanted.has(q.conceptId)) counts[q.conceptId] = (counts[q.conceptId] ?? 0) + 1;
+    }
     return counts;
   }
   create(data) {
@@ -152,6 +251,13 @@ export class JsonAnswerRepository extends AnswerRepository {
       d.answers.push({ ...entry, at: now() });
     });
   }
+  async findRecent({ userId = null, conceptIds, limit = 50 }) {
+    const wanted = new Set(conceptIds);
+    const rows = this.db
+      .collection('answers')
+      .filter((a) => wanted.has(a.conceptId) && (userId === null || a.userId === userId));
+    return copy(rows.slice(-limit).reverse());
+  }
 }
 
 export class JsonMessageRepository extends MessageRepository {
@@ -174,7 +280,10 @@ export class JsonMessageRepository extends MessageRepository {
 // Fabrique : toutes les implémentations JSON branchées sur la même base.
 export function createJsonRepositories(db) {
   return {
+    courses: new JsonCourseRepository(db),
+    enrollments: new JsonEnrollmentRepository(db),
     concepts: new JsonConceptRepository(db),
+    lessons: new JsonLessonRepository(db),
     questions: new JsonQuestionRepository(db),
     users: new JsonUserRepository(db),
     credentials: new JsonCredentialRepository(db),

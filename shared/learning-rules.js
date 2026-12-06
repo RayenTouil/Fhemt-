@@ -11,8 +11,9 @@
 // des données et renvoient un résultat. On peut donc les tester sans serveur.
 
 // ---- Maîtrise -----------------------------------------------------------------
-//   bonne réponse    -> +20 points
+//   bonne réponse    -> +20 points × le poids de la difficulté (1 : ×1, 2 : ×1,5, 3 : ×2)
 //   mauvaise réponse -> -10 points
+//   réponse en partie juste (score entre 0 et 1) -> le mélange des deux, au prorata
 //   le niveau reste toujours entre 0 et 100
 // Un concept est « maîtrisé » à partir de 70 et « en cours » à partir de 30.
 export const CORRECT_DELTA = 20;
@@ -21,8 +22,13 @@ export const MASTERED = 70;
 export const IN_PROGRESS = 30;
 export const MAX_PATH_STEPS = 3;
 
-export function nextLevel(current, isCorrect) {
-  const delta = isCorrect ? CORRECT_DELTA : WRONG_DELTA;
+export const DIFFICULTY_WEIGHT = { 1: 1, 2: 1.5, 3: 2 };
+
+// `result` : true/false (juste ou faux) ou un score de 0 à 1 (réponse en partie juste).
+export function nextLevel(current, result, difficulty = 1) {
+  const score = typeof result === 'boolean' ? Number(result) : Math.max(0, Math.min(1, result));
+  const gain = CORRECT_DELTA * (DIFFICULTY_WEIGHT[difficulty] ?? 1);
+  const delta = Math.round(score * gain + (1 - score) * WRONG_DELTA);
   return Math.max(0, Math.min(100, (current ?? 0) + delta));
 }
 
