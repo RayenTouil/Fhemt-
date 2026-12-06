@@ -4,9 +4,19 @@ import { FieldErrors } from './validation.js';
 export type QuestionTypeId = 'single-choice' | 'multiple-answer' | 'numeric' | 'ordering' | 'multi-part';
 export type Difficulty = 1 | 2 | 3;
 
+type AnyQuestion = object;
+type AnyResponse = object | undefined;
+
+// Chaque type de question (polymorphisme : même interface, comportement propre au type).
 export interface QuestionTypeInfo {
   readonly id: QuestionTypeId;
   readonly label: string;
+  /** Ce que voit l'étudiant avant de répondre (jamais la réponse). */
+  toPublic(question: AnyQuestion): object;
+  /** Un message d'erreur si la réponse est mal formée, sinon null. */
+  checkResponse(question: AnyQuestion, response: AnyResponse): string | null;
+  /** Le score de 0 à 1 et la bonne réponse. */
+  grade(question: AnyQuestion, response: AnyResponse): { score: number; answer: object };
 }
 
 export declare const LIMITS: {

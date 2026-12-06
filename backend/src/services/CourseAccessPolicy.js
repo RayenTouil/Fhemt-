@@ -7,6 +7,7 @@
 //
 // Un cours non publié est INVISIBLE pour les autres : on répond 404, pas 403, pour ne pas
 // révéler qu'il existe.
+import { canSeeCourse, canStudyCourse, isCourseEditor } from '../../../shared/access-rules.js';
 import { ForbiddenError, NotFoundError } from '../domain/errors.js';
 
 export class CourseAccessPolicy {
@@ -14,17 +15,20 @@ export class CourseAccessPolicy {
     this.enrollments = enrollments;
   }
 
+  // Les règles elles-mêmes sont dans shared/access-rules.js (partagées avec le mode démo) ;
+  // cette classe y ajoute la lecture des inscriptions et les erreurs HTTP.
   isEditor(user, course) {
-    return Boolean(user) && (user.role === 'admin' || (user.role === 'teacher' && course.ownerId === user.id));
+    return isCourseEditor(user, course);
   }
 
   canSee(user, course) {
-    return course.published || this.isEditor(user, course);
+    return canSeeCourse(user, course);
   }
 
   async canStudy(user, course) {
-    if (this.isEditor(user, course)) return true;
-    return course.published && Boolean(user) && (await this.enrollments.isEnrolled(user.id, course.id));
+    if (isCourseEditor(user, course)) return true;
+    const enrolled = Boolean(user) && (await this.enrollments.isEnrolled(user.id, course.id));
+    return canStudyCourse(user, course, enrolled);
   }
 
   assertSee(user, course) {

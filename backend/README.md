@@ -9,14 +9,15 @@ l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](
 npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
-npm test           # 53 tests : règles, validation, sécurité, stockage, routes de l'API, seeds
+npm test           # 72 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
 npm run reset      # reconstruit data/db.json à partir de data/seed
 ```
 
 `GET http://localhost:3000/api/health` indique si l'API tourne.
 
 Comptes de démonstration (`data/seed/users.json`) : `amira@fhemt.tn`, `youssef@fhemt.tn`,
-`yasmine@fhemt.tn`, `teacher@fhemt.tn`, tous avec le mot de passe **`fhemt-demo`**.
+`yasmine@fhemt.tn`, `teacher@fhemt.tn` (cours COM-NUM), `leila@fhemt.tn` (cours RES-PROT), tous avec le
+mot de passe **`fhemt-demo`**.
 
 ### Variables d'environnement
 
@@ -29,24 +30,43 @@ Comptes de démonstration (`data/seed/users.json`) : `amira@fhemt.tn`, `youssef@
 | `CORS_ORIGINS` | `*` | origines autorisées, séparées par des virgules (ex. `https://fhemt.me`) |
 | `FHEMT_LOGIN_ATTEMPTS` | `10` | tentatives de connexion par (IP, e-mail) et par 15 min |
 | `FHEMT_DB_FILE` | `data/db.json` | fichier de la base (les tests utilisent un fichier temporaire) |
+| `GROQ_API_KEY` | — | clé Groq ; sans elle, les fonctions IA sont désactivées (503) |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
+| `FHEMT_AI_REQUESTS_PER_HOUR` | `30` | demandes IA par utilisateur et par heure |
+
+Les variables peuvent être mises dans `backend/.env` (voir `.env.example`), lu par `npm start` et `npm run dev`. Ce fichier est ignoré par git.
 
 ## Routes
 
 | Méthode | Route | Pour qui | Quoi |
 |---|---|---|---|
-| POST | `/api/auth/register` | tout le monde | `{ email, name, password }` → 201 `{ user, token }` (toujours un compte étudiant) |
+| POST | `/api/auth/register` | tout le monde | `{ email, name, password }` → 201 `{ user, token }` (toujours étudiant) |
 | POST | `/api/auth/login` | tout le monde | `{ email, password }` → `{ user, token }` |
-| GET | `/api/concepts` | tout le monde | les 8 concepts avec leurs prérequis |
-| GET | `/api/mastery/me` | connecté | niveau et statut par concept, niveau global, compteurs |
-| GET | `/api/path/me` | connecté | les prochaines étapes avec leur raison |
-| GET | `/api/quiz/:conceptId` | connecté | les questions (sans les réponses) |
-| POST | `/api/quiz/answer` | connecté | `{ questionId, choiceIndex }` → correct ?, explication, maîtrise avant/après |
-| PATCH | `/api/users/me` | connecté | `{ name?, preferences?: { uiMode, reduceMotion } }` → le profil mis à jour (jamais l'e-mail ni le rôle) |
-| POST | `/api/contact` | tout le monde | `{ name, email, subject, message }` → 201, message enregistré dans `messages` |
-| GET | `/api/teacher/heatmap` | enseignant, admin | étudiants × concepts, moyennes de la classe, concept bloquant |
-| GET | `/api/teacher/questions?conceptId=` | enseignant, admin | les questions d'un concept, **avec** les réponses |
-| POST | `/api/teacher/questions` | enseignant, admin | `{ conceptId, text, choices, correctIndex, explanation }` → 201, la question créée |
-| PUT | `/api/teacher/questions/:id` | enseignant, admin | mêmes champs → la question modifiée |
+| GET | `/api/courses` | connecté | le catalogue : cours publiés (+ mes brouillons), inscription, droits |
+| POST | `/api/courses` | enseignant | `{ title, code, description, published }` → 201 |
+| GET / PUT | `/api/courses/:id` | voir / propriétaire | le cours et ses chapitres / le modifier |
+| POST | `/api/courses/:id/enroll` | connecté | s'inscrire (cours publié) |
+| POST | `/api/courses/:id/concepts` | propriétaire | ajouter un chapitre `{ title, short, summary, prerequisites }` |
+| PUT | `/api/concepts/:id` | propriétaire | modifier un chapitre (prérequis sans boucle) |
+| GET / PUT | `/api/concepts/:id/lesson` | voir / propriétaire | la leçon `{ intro, sections, formulas, example }` |
+| GET | `/api/mastery/me?courseId=` | inscrit | niveau et statut par chapitre, niveau global, compteurs |
+| GET | `/api/path/me?courseId=` | inscrit | les prochaines étapes avec leur raison |
+| GET | `/api/quiz/:conceptId` | inscrit | les exercices du chapitre, **sans** les réponses |
+| POST | `/api/quiz/answer` | inscrit | `{ questionId, response }` → score (0 à 1), bonne réponse, corrigé, maîtrise |
+| PATCH | `/api/users/me` | connecté | `{ name?, preferences? }` → le profil (jamais l'e-mail ni le rôle) |
+| POST | `/api/contact` | tout le monde | `{ name, email, subject, message }` → 201 |
+| GET | `/api/teacher/heatmap?courseId=` | propriétaire | inscrits × chapitres, moyennes, chapitre bloquant |
+| GET | `/api/teacher/questions?conceptId=` | propriétaire | les exercices **avec** les réponses |
+| POST / PUT | `/api/teacher/questions[/:id]` | propriétaire | créer / modifier un exercice (5 types, voir `shared/question-types.js`) |
+| GET | `/api/ai/status` | connecté | `{ enabled }` |
+| POST | `/api/ai/tutor` | inscrit | `{ conceptId, message, history? }` → `{ reply }` |
+| POST | `/api/ai/explain` | inscrit | `{ questionId, response }` → `{ reply, score }` |
+| POST | `/api/ai/feedback` | inscrit | `{ courseId }` → `{ summary, priorities }` |
+| POST | `/api/ai/insights` | propriétaire | `{ courseId }` → `{ summary, actions }` |
+| POST | `/api/ai/generate` | propriétaire | `{ conceptId, type, difficulty, count }` → `{ drafts, rejected }` |
+
+Format de `response` selon le type : `{ choiceIndex }`, `{ choiceIndexes }`, `{ value }`,
+`{ order }` (positions affichées dans l'ordre choisi), `{ parts: [ … ] }`.
 
 « Connecté » signifie que la requête porte l'en-tête `Authorization: Bearer <jeton>`, avec le jeton
 signé reçu à la connexion (ajouté par l'intercepteur Angular). Un jeton modifié ou expiré est refusé ;
