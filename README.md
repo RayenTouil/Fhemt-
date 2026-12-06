@@ -71,6 +71,18 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 
 **Contenu du cours :** 8 concepts de Communications numériques (signaux, échantillonnage, Nyquist, quantification, codes en ligne, modulation, bruit/TEB, capacité) avec leurs prérequis et 24 QCM expliqués, dans [`backend/data/seed/`](backend/data/seed/).
 
+## Étape suivante · Une plateforme multi-cours et intelligente
+
+- **Plusieurs cours**, chacun créé et publié par son enseignant (`/teacher/courses/new`) ; les étudiants s'inscrivent depuis le catalogue (`/courses`).
+- **Des leçons** pour chaque chapitre (sections, formules clés, exemple résolu), écrites par l'enseignant (`/teacher/lessons/:id`) et lues par les étudiants (`/lessons/:id`).
+- **De vrais exercices**, de cinq types : choix unique, plusieurs réponses (score partiel), réponse numérique (avec tolérance et unité), remise en ordre, exercice en plusieurs étapes. Trois niveaux de difficulté, des indices à la demande et un corrigé détaillé ; la maîtrise tient compte de la difficulté.
+- **L'IA (Groq)**, ancrée dans le cours : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
+- Données de démonstration : deux cours (`COM-NUM`, `RES-PROT`), deux enseignants, 10 leçons et 52 exercices.
+
+**Activer l'IA en local :** copie `backend/.env.example` en `backend/.env`, mets ta clé Groq dans `GROQ_API_KEY`, puis redémarre le backend. Sans clé, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA : une clé ne peut pas être publiée dans un site statique.
+
+Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape).
+
 ## Objectif 4 · Le site finalisé
 
 Le prototype de l'objectif 3 devient une version quasi finale : toutes les pages du plan du site, des composants réutilisables, la création et la mise à jour de données, une interface responsive et accessible, des performances mesurées et un code vérifié automatiquement.
@@ -277,7 +289,8 @@ Ouvre **http://localhost:4200** et connecte-toi avec un compte de démonstration
 |---|---|---|
 | `amira@fhemt.tn` | étudiante | à l'aise en échantillonnage, faible en modulation |
 | `youssef@fhemt.tn` | étudiant | prérequis fragiles : le parcours le renvoie vers les signaux puis l'échantillonnage |
-| `teacher@fhemt.tn` | enseignant | la carte de chaleur de la classe |
+| `teacher@fhemt.tn` | enseignant | le cours COM-NUM : carte de chaleur, leçons, exercices, IA |
+| `leila@fhemt.tn` | enseignante | le cours RES-PROT (un autre cours, que `teacher@` ne peut pas modifier) |
 
 Mot de passe de tous les comptes de démonstration : **`fhemt-demo`**. Le bouton « Créer un compte » crée un nouveau compte étudiant. `npm run reset` dans `backend/` remet les données de démonstration.
 
