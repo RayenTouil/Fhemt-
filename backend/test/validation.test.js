@@ -1,7 +1,13 @@
 // Tests des règles de validation (fonctions pures : pas besoin de serveur).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContact, validateProfile, validateQuestion } from '../src/services/validation.js';
+import {
+  validateContact,
+  validateLogin,
+  validateProfile,
+  validateQuestion,
+  validateRegistration,
+} from '../../shared/validation.js';
 
 test('contact : un message complet est accepté et nettoyé', () => {
   const { value, errors } = validateContact({
@@ -40,4 +46,21 @@ test('question : 2 à 4 choix, tous différents, et une bonne réponse parmi eux
   );
   assert.ok(validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 2 }, ['a']).errors.correctIndex);
   assert.ok(validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 0 }, ['b']).errors.conceptId);
+});
+
+test('connexion : e-mail valide et mot de passe obligatoire (jamais nettoyé)', () => {
+  const ok = validateLogin({ email: ' Amira@Fhemt.tn ', password: ' secret ' });
+  assert.deepEqual(ok.errors, {});
+  assert.equal(ok.value.email, 'amira@fhemt.tn');
+  assert.equal(ok.value.password, ' secret '); // les espaces font partie du mot de passe
+  const bad = validateLogin({ email: 'nope', password: '' });
+  assert.ok(bad.errors.email);
+  assert.equal(bad.errors.password, 'Ce champ est obligatoire.');
+});
+
+test('inscription : nom et mot de passe de 8 caractères minimum', () => {
+  const { errors } = validateRegistration({ email: 'new@fhemt.tn', name: 'A', password: 'court' });
+  assert.equal(errors.name, 'Au moins 2 caractères.');
+  assert.equal(errors.password, 'Au moins 8 caractères.');
+  assert.deepEqual(validateRegistration({ email: 'new@fhemt.tn', name: 'Nour', password: 'assez-long' }).errors, {});
 });

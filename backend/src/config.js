@@ -1,0 +1,30 @@
+// La configuration de l'API, lue UNE fois dans les variables d'environnement.
+// Aucun autre fichier ne lit process.env : tout passe par cet objet, ce qui rend chaque
+// réglage visible ici et facile à remplacer dans les tests.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const DEV_SECRET = 'fhemt-dev-secret-ne-pas-utiliser-en-production';
+
+export function loadConfig(env = process.env) {
+  const production = env.NODE_ENV === 'production';
+  const tokenSecret = env.FHEMT_TOKEN_SECRET || (production ? '' : DEV_SECRET);
+  if (!tokenSecret || tokenSecret.length < 32) {
+    // Sans secret, n'importe qui pourrait fabriquer un jeton valide : on refuse de démarrer.
+    throw new Error('FHEMT_TOKEN_SECRET (32 caractères minimum) est obligatoire en production.');
+  }
+  return {
+    port: Number(env.PORT) || 3000,
+    production,
+    dbFile: env.FHEMT_DB_FILE || path.join(DATA_DIR, 'db.json'),
+    seedDir: path.join(DATA_DIR, 'seed'),
+    tokenSecret,
+    tokenTtlSeconds: Number(env.FHEMT_TOKEN_TTL) || 12 * 60 * 60, // 12 h
+    // Origines autorisées à appeler l'API depuis un navigateur (séparées par des virgules).
+    corsOrigins: env.CORS_ORIGINS ? env.CORS_ORIGINS.split(',').map((o) => o.trim()) : '*',
+    // Tentatives de connexion permises par (adresse IP, e-mail) et par fenêtre de 15 min.
+    loginAttempts: Number(env.FHEMT_LOGIN_ATTEMPTS) || 10,
+    loginWindowMs: 15 * 60 * 1000,
+  };
+}

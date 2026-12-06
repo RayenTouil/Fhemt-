@@ -2,8 +2,7 @@
 // Lancer : npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nextLevel, statusOf } from '../src/services/mastery.js';
-import { buildPath } from '../src/services/path.js';
+import { buildHeatmap, buildPath, nextLevel, statusOf } from '../../shared/learning-rules.js';
 
 // Un mini-cours : A -> B -> C (A est un prérequis de B, B de C)
 const concepts = [
@@ -58,4 +57,17 @@ test('parcours : tout est maîtrisé, il est vide', () => {
 test('parcours : au plus 3 étapes', () => {
   const many = Array.from({ length: 6 }, (_, i) => ({ id: 'k' + i, title: 'K' + i, prerequisites: [] }));
   assert.equal(buildPath(many, {}).length, 3);
+});
+
+test('carte de chaleur : moyenne sur les étudiants évalués et concept bloquant', () => {
+  const heat = buildHeatmap(concepts, [
+    { id: 's1', name: 'S1', levels: { a: 80, b: 20 } },
+    { id: 's2', name: 'S2', levels: { a: 60 } },
+  ]);
+  assert.deepEqual(heat.averages, { a: 70, b: 20, c: null }); // c : personne n'est évalué
+  assert.equal(heat.blockingConcept.id, 'b');
+});
+
+test('carte de chaleur : aucun concept bloquant sans évaluation', () => {
+  assert.equal(buildHeatmap(concepts, []).blockingConcept, null);
 });

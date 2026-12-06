@@ -1,5 +1,8 @@
-// `npm run reset` : reconstruit data/db.json à partir des fichiers seed.
-import { resetStore } from './store.js';
+// `npm run reset` : remet data/db.json dans l'état des fichiers seed.
+import { loadConfig } from './config.js';
+import { JsonFileDatabase } from './repositories/json/JsonFileDatabase.js';
 
-await resetStore();
-console.log('data/db.json réinitialisé à partir des fichiers seed.');
+const config = loadConfig();
+const db = new JsonFileDatabase({ file: config.dbFile, seedDir: config.seedDir });
+await db.reset();
+console.log(`${config.dbFile} remis à zéro à partir des fichiers seed.`);

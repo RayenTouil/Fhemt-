@@ -1,0 +1,7 @@
+{
+  "name": "@fhemt/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Règles métier et validation de Fhemt ?, écrites une seule fois et utilisées par le backend (Node) et par le mode démo du frontend (Angular).",
+  "type": "module"
+}

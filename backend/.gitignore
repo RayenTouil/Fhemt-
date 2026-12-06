@@ -1,3 +1,4 @@
 node_modules/
 # Runtime database (created from data/seed on first start)
 data/db.json
+data/db.json.*.tmp
