@@ -56,7 +56,7 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 | Page | Route | Contenu dynamique | Pour qui |
 |---|---|---|---|
 | **Accueil** | `/` | Présentation, exemple, « comment ça marche » | tout le monde |
-| **Connexion** | `/login` | Connexion par e-mail ; les nouveaux comptes sont étudiants, le rôle est stocké côté serveur | tout le monde |
+| **Connexion** | `/login` | Connexion par e-mail et mot de passe, ou création d'un compte ; les nouveaux comptes sont étudiants, le rôle est stocké côté serveur | tout le monde |
 | **Ma maîtrise** | `/dashboard` | Niveau global, compteurs, prochaine étape, une barre de progression par concept | étudiant |
 | **Quiz** | `/quiz/:conceptId` | 3 questions par concept, correction immédiate et explication, maîtrise mise à jour après chaque réponse | étudiant |
 | **Mon parcours** | `/path` | Les prochaines étapes avec leur raison (*« Échantillonnage » est un prérequis pour « Nyquist » (10 %) et ton niveau y est de 20 %*) | étudiant |
@@ -67,7 +67,7 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 - Maîtrise : bonne réponse **+20**, mauvaise réponse **−10**, niveau entre 0 et 100 ([`backend/src/services/mastery.js`](backend/src/services/mastery.js)).
 - Un concept est **maîtrisé à partir de 70 %**, *en cours* à partir de 30 %, *faible* en dessous.
 - Parcours : on suit l'ordre du cours ; un **prérequis faible passe toujours avant** le concept qui en dépend, et la raison le dit ([`backend/src/services/path.js`](backend/src/services/path.js)).
-- Droits d'accès : le backend lit l'utilisateur dans l'en-tête `x-user-id` et vérifie le **rôle** (étudiant / enseignant / admin) sur les routes enseignant ; les guards Angular reproduisent ces vérifications pour la navigation.
+- Droits d'accès : le backend identifie l'utilisateur par un **jeton signé** reçu à la connexion (`Authorization: Bearer …`) et vérifie le **rôle** (étudiant / enseignant / admin) sur les routes enseignant ; les guards Angular reproduisent ces vérifications pour la navigation.
 
 **Contenu du cours :** 8 concepts de Communications numériques (signaux, échantillonnage, Nyquist, quantification, codes en ligne, modulation, bruit/TEB, capacité) avec leurs prérequis et 24 QCM expliqués, dans [`backend/data/seed/`](backend/data/seed/).
 
@@ -182,7 +182,7 @@ Les points perdus avant venaient des contrastes et de l'absence de `robots.txt`.
 <summary><strong>Mesurer une page protégée soi-même dans Chrome DevTools</strong></summary>
 
 1. `npm run build` puis `npm run serve:dist` dans `frontend/`, et ouvre http://localhost:4300 dans Chrome.
-2. Connecte-toi avec un compte de démonstration (par exemple `amira@fhemt.tn`, ou `teacher@fhemt.tn` pour les pages enseignant).
+2. Connecte-toi avec un compte de démonstration (par exemple `amira@fhemt.tn`, ou `teacher@fhemt.tn` pour les pages enseignant), mot de passe `fhemt-demo`.
 3. Ouvre la page à mesurer (par exemple `/dashboard`), puis **F12** → onglet **Lighthouse**.
 4. Choisis **Mobile** ou **Desktop** et les quatre catégories, puis clique sur **Analyze page load**.
 5. **Important :** dans les réglages du panneau Lighthouse (roue dentée), décoche **« Clear storage »** (« Effacer l'espace de stockage »). Sinon Lighthouse vide le `localStorage` avant la mesure : tu serais déconnecté et la page mesurée serait `/login`.
@@ -205,8 +205,8 @@ Les points perdus avant venaient des contrastes et de l'absence de `robots.txt`.
 
 ### Tests et navigateurs
 
-- **31 tests Vitest :** `DemoApi` (création et modification de questions, refus 403, profil, contact, maîtrise), règles de validation, préférences d'affichage, composants partagés, `FormField`, menu burger, carte des concepts au clavier, coquille de l'application.
-- **30 tests `node:test` :** règles, validation, routes de création et de mise à jour par de vraies requêtes HTTP, ancienne base complétée sans perte, et un test qui vérifie que `backend/data/seed/` et `frontend/public/demo/` sont identiques (pour que le mode démo ne diverge jamais).
+- **35 tests Vitest :** `DemoApi` (connexion et inscription, création et modification de questions, refus 403, profil, contact, maîtrise), règles de validation, préférences d'affichage, composants partagés, `FormField`, menu burger, carte des concepts au clavier, coquille de l'application.
+- **53 tests `node:test` :** règles, validation, sécurité (jetons falsifiés ou expirés, mots de passe, limite de tentatives), stockage (écritures simultanées, fichier corrompu), routes par de vraies requêtes HTTP, ancienne base complétée sans perte, et un test qui vérifie que `backend/data/seed/` et `frontend/public/demo/` sont identiques (pour que le mode démo ne diverge jamais).
 - **Parcours complet automatisé** ([`frontend/e2e/parcours.mjs`](frontend/e2e/parcours.mjs), `npm run e2e`) : accueil → connexion démo → tableau de bord → quiz → profil → déconnexion → connexion enseignant → carte de chaleur → création d'une question. Sur téléphone, la navigation passe par le menu burger.
 
 | Navigateur | Téléphone (360 px) | Ordinateur (1280 px) |
@@ -279,16 +279,16 @@ Ouvre **http://localhost:4200** et connecte-toi avec un compte de démonstration
 | `youssef@fhemt.tn` | étudiant | prérequis fragiles : le parcours le renvoie vers les signaux puis l'échantillonnage |
 | `teacher@fhemt.tn` | enseignant | la carte de chaleur de la classe |
 
-N'importe quel autre e-mail crée un nouveau compte étudiant. `npm run reset` dans `backend/` remet les données de démonstration.
+Mot de passe de tous les comptes de démonstration : **`fhemt-demo`**. Le bouton « Créer un compte » crée un nouveau compte étudiant. `npm run reset` dans `backend/` remet les données de démonstration.
 
-**Routes de l'API :** `GET /api/health`, `GET /api/concepts`, `GET /api/mastery/me`, `GET /api/path/me`, `GET /api/quiz/:conceptId`, `POST /api/quiz/answer`, `PATCH /api/users/me`, `POST /api/contact`, `GET /api/teacher/heatmap`, `GET` / `POST` / `PUT /api/teacher/questions` (avec l'en-tête `x-user-id`). Détails dans [`backend/README.md`](backend/README.md).
+**Routes de l'API :** `GET /api/health`, `GET /api/concepts`, `GET /api/mastery/me`, `GET /api/path/me`, `GET /api/quiz/:conceptId`, `POST /api/quiz/answer`, `PATCH /api/users/me`, `POST /api/contact`, `GET /api/teacher/heatmap`, `GET` / `POST` / `PUT /api/teacher/questions` (avec l'en-tête `Authorization: Bearer <jeton>`), plus `POST /api/auth/register` et `POST /api/auth/login`. Détails dans [`backend/README.md`](backend/README.md).
 
 ## Tests et qualité
 
 | Commande | Où | Ce qu'elle vérifie |
 |---|---|---|
-| `npm test` | `backend/` | 30 tests : règles, validation, routes de l'API, synchronisation seed / mode démo |
-| `npx ng test --watch=false` | `frontend/` | 31 tests Vitest : composants partagés, services, mode démo |
+| `npm test` | `backend/` | 53 tests : règles, validation, sécurité, stockage, routes de l'API, synchronisation seed / mode démo |
+| `npx ng test --watch=false` | `frontend/` | 35 tests Vitest : composants partagés, services, mode démo |
 | `npm run lint` | `frontend/` | ESLint (TypeScript, Angular, accessibilité des templates) |
 | `npm run format:check` | `frontend/` | Prettier : la mise en forme est homogène (`npm run format` la corrige) |
 | `npm run build` | `frontend/` | compilation de production (TypeScript strict, budgets de taille) |
@@ -321,14 +321,17 @@ Fhemt/
 │   ├── e2e/parcours.mjs         le parcours complet dans de vrais navigateurs
 │   └── scripts/                 deploy.mjs (publication sur fhemt.me), serve-dist.mjs
 ├── backend/                     API REST Node.js + Express 5
+│   ├── src/container.js         racine de composition : choisit et assemble les implémentations
 │   ├── src/app.js               application : middlewares, routes, erreurs JSON
-│   ├── src/server.js            démarrage (port 3000)
-│   ├── src/routes/              auth, concepts, contact, quiz, mastery, path, teacher, users
-│   ├── src/services/            règles de maîtrise, de parcours et de validation (fonctions pures)
-│   ├── src/middleware/auth.js   requireUser / requireRole (RBAC)
-│   ├── src/store.js             stockage dans un fichier JSON (même forme que de futures requêtes MongoDB)
+│   ├── src/routes/              auth, concepts, contact, quiz, mastery, path, teacher, users (minces)
+│   ├── src/services/            cas d'utilisation : AuthService, LearningService, TeacherService…
+│   ├── src/repositories/        contrats abstraits + implémentation JSON (prête pour MongoDB)
+│   ├── src/security/            mots de passe (scrypt), jetons signés, limite de tentatives
+│   ├── src/middleware/          authentification par jeton, rôles (RBAC), erreurs
 │   ├── data/seed/               concepts, questions, comptes, maîtrise et messages de démonstration
-│   └── test/                    tests des règles, de la validation et des routes
+│   └── test/                    règles, validation, sécurité, stockage et routes
+├── shared/                      règles métier et validation, partagées par le backend et le mode démo
+├── docs/ARCHITECTURE.md         diagrammes UML (classes, domaine, séquences) et choix justifiés
 ├── .github/workflows/ci.yml     intégration continue
 ├── render.yaml                  hébergement optionnel de l'API sur Render
 └── assets/                      images du README (captures en WebP)
@@ -336,10 +339,10 @@ Fhemt/
 
 ## Choix techniques
 
-- **Angular** (le framework vu en cours) : composants standalone, **signals** pour l'état des pages, **router** pour les 12 pages, chargées à la demande, avec des **guards**, `HttpClient` avec un **intercepteur** qui ajoute l'en-tête utilisateur, la nouvelle syntaxe `@if` / `@for`, et l'**injection de dépendances** pour basculer entre la vraie API et le mode démo sans toucher aux pages. Pas de bibliothèque d'interface : un petit design system écrit à la main ([`frontend/src/styles.css`](frontend/src/styles.css)) et une mise en page responsive (téléphone, tablette, ordinateur).
-- **Express 5** pour un backend REST minimal : un fichier par fonctionnalité, des middlewares pour le contrôle d'accès, des fonctions pures pour les règles, donc testables sans HTTP.
-- **Un fichier JSON comme base de données** pour le MVP : aucune installation pour le correcteur, et le module de stockage garde la forme des requêtes MongoDB, donc le passage à MongoDB ne touche qu'un fichier.
-- **Connexion par e-mail** pour le MVP, avec le rôle décidé côté serveur. La connexion Google via Firebase remplacera la route de connexion sans toucher aux pages.
+- **Angular** (le framework vu en cours) : composants standalone, **signals** pour l'état des pages, **router** pour les 12 pages, chargées à la demande, avec des **guards**, `HttpClient` avec un **intercepteur** qui ajoute le jeton de session, la nouvelle syntaxe `@if` / `@for`, et l'**injection de dépendances** pour basculer entre la vraie API et le mode démo sans toucher aux pages. Pas de bibliothèque d'interface : un petit design system écrit à la main ([`frontend/src/styles.css`](frontend/src/styles.css)) et une mise en page responsive (téléphone, tablette, ordinateur).
+- **Express 5** en couches : routes minces → services (cas d'utilisation) → contrats de repositories, assemblés dans une racine de composition (`container.js`). Les règles métier sont des fonctions pures dans `shared/`, utilisées à la fois par le backend et par le mode démo. Diagrammes UML et justification : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **Un fichier JSON comme base de données** pour le MVP : aucune installation pour le correcteur. Les services ne dépendent que de contrats **asynchrones** (`repositories/contracts.js`) : passer à MongoDB, c'est écrire de nouvelles implémentations et changer `container.js`, sans toucher aux services ni aux routes.
+- **Connexion par e-mail et mot de passe** (empreintes scrypt, jetons signés HS256 valables 12 h, limite de tentatives), avec le rôle décidé côté serveur. La connexion Google via Firebase pourra remplacer `AuthService` sans toucher aux pages.
 
 ## Architecture du MVP
 
@@ -349,7 +352,7 @@ Ce schéma montre ce qui est **réellement construit** dans ce dépôt.
   <img src="assets/architecture.svg" width="100%" alt="Architecture du MVP de Fhemt ? : l'application Angular 22 choisit selon environment.apiUrl entre ApiService, qui appelle en HTTP l'API Express 5 lancée en local (routes, contrôle d'accès, règles de maîtrise et de parcours, stockage dans un fichier JSON créé à partir des données seed), et DemoApi, qui applique les mêmes règles dans le navigateur avec le localStorage. Le code est sur GitHub, vérifié par GitHub Actions ; npm run deploy publie le site compilé dans RayenTouil.github.io, servi par GitHub Pages sur fhemt.me.">
 </p>
 
-**① En local, la version complète.** L'application Angular envoie ses requêtes à l'API Express avec l'en-tête `x-user-id`. Le middleware vérifie qui est connecté et son rôle, la route appelle la règle concernée, puis lit ou écrit le fichier `data/db.json`. Exemple quand un étudiant répond à un quiz : `POST /api/quiz/answer` → `requireUser` → règle de maîtrise (+20 / −10) → `db.json` → la correction et le nouveau niveau reviennent tout de suite à la page.
+**① En local, la version complète.** L'application Angular envoie ses requêtes à l'API Express avec son jeton de session signé. Le middleware vérifie le jeton et le rôle, la route appelle un service, qui applique la règle concernée et lit ou écrit les données par un repository (aujourd'hui le fichier `data/db.json`). Exemple quand un étudiant répond à un quiz : `POST /api/quiz/answer` → `requireUser` → `LearningService` → règle de maîtrise (+20 / −10) → `MasteryRepository` → `db.json` → la correction et le nouveau niveau reviennent tout de suite à la page.
 
 **② En ligne, sur fhemt.me.** GitHub Pages ne sert que des fichiers statiques. La version publiée utilise donc `DemoApi` au lieu d'`ApiService` : les mêmes données et les mêmes règles tournent dans le navigateur, et la progression reste dans le `localStorage`. Le choix se fait dans `environment.apiUrl`, sans toucher aux pages.
 
@@ -364,7 +367,7 @@ L'objectif 1 décrivait une architecture événementielle plus large. La prioris
 | Angular | ✅ 12 pages (objectif 4), mode démo | page de discussion avec le tuteur IA |
 | Node.js + Express | ✅ API REST, contrôle des rôles | vérification du jeton Firebase |
 | **MongoDB** | ➖ remplacé par un fichier JSON (`store.js`) | MongoDB Atlas (offre gratuite) : seul `store.js` change |
-| Connexion Google **Firebase** | ➖ connexion par e-mail, rôle côté serveur | objectif suivant |
+| Connexion Google **Firebase** | ➖ e-mail + mot de passe, jetons signés, rôle côté serveur | objectif suivant |
 | **FastAPI + Qdrant + Groq** (tuteur, RAG) | ➖ | dernier objectif : le principal élément différenciant |
 | **Cloudinary** (fichiers du cours) | ➖ | avec le tuteur |
 | Cache **Redis** / événements **RabbitMQ** | ➖ aucune tâche lente pour l'instant | seulement si le tuteur ralentit les requêtes |
