@@ -3,7 +3,7 @@ import { ApiService, errorMessage } from '../../core/api';
 import { ChatMessage } from '../../core/models';
 
 // Le tuteur IA d'un chapitre : l'étudiant pose une question, le serveur la transmet au modèle
-// (Groq) AVEC la leçon du chapitre, et le tuteur répond à partir du cours. Les 10 derniers
+// (Ollama ou Groq) AVEC la leçon du chapitre, et le tuteur répond à partir du cours. Les 10 derniers
 // échanges sont renvoyés à chaque question pour que la conversation ait une mémoire.
 @Component({
   selector: 'app-tutor-chat',

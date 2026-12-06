@@ -26,7 +26,12 @@ export function loadConfig(env = process.env) {
     // Tentatives de connexion permises par (adresse IP, e-mail) et par fenêtre de 15 min.
     loginAttempts: Number(env.FHEMT_LOGIN_ATTEMPTS) || 10,
     loginWindowMs: 15 * 60 * 1000,
-    // IA (Groq). Sans clé, les fonctions IA sont désactivées et le reste fonctionne normalement.
+    // IA : AI_PROVIDER = ollama (modèle local), groq (API en ligne) ou none.
+    // Par défaut : groq s'il y a une clé, sinon aucune IA (le reste fonctionne normalement).
+    aiProvider: (env.AI_PROVIDER || (env.GROQ_API_KEY ? 'groq' : 'none')).toLowerCase(),
+    ollamaUrl: env.OLLAMA_URL || 'http://localhost:11434',
+    ollamaModel: env.OLLAMA_MODEL || 'llama3.1:8b',
+    ollamaTimeoutMs: Number(env.OLLAMA_TIMEOUT_MS) || 120_000,
     groqApiKey: env.GROQ_API_KEY || '',
     groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).

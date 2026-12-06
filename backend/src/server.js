@@ -10,6 +10,11 @@ if (!config.production && !process.env.FHEMT_TOKEN_SECRET) {
   console.warn('FHEMT_TOKEN_SECRET absent : secret de développement utilisé (interdit en production).');
 }
 
+if (config.aiProvider !== 'none') {
+  const model = config.aiProvider === 'ollama' ? `${config.ollamaModel} sur ${config.ollamaUrl}` : config.groqModel;
+  console.log(`IA : ${config.aiProvider} (${model}).`);
+}
+
 createApp(container).listen(config.port, () => {
   console.log(`API Fhemt ? prête sur http://localhost:${config.port}/api/health`);
 });

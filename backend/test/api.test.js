@@ -343,7 +343,7 @@ describe('fonctions IA (fournisseur simulé)', () => {
 describe('IA non configurée', () => {
   test('sans clé, les fonctions IA répondent 503 et le reste fonctionne', async () => {
     const file = path.join(os.tmpdir(), `fhemt-noai-${process.pid}.json`);
-    const plain = await createContainer({ ...config, dbFile: file, groqApiKey: '' });
+    const plain = await createContainer({ ...config, dbFile: file, aiProvider: 'none' });
     const srv = createApp(plain).listen(0);
     await once(srv, 'listening');
     const url = `http://127.0.0.1:${srv.address().port}/api`;

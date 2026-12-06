@@ -3,12 +3,12 @@
 //
 //   config ─▶ base de données ─▶ repositories ─▶ services ─▶ routes (app.js)
 //
-// Changer de fournisseur d'IA : remplacer GroqClient par une autre sous-classe de LlmClient.
+// Changer de fournisseur d'IA : AI_PROVIDER dans backend/.env (voir createLlmClient).
 // Passer à MongoDB : remplacer les deux lignes « JSON » ci-dessous par
 //   const db = await MongoClient.connect(config.mongoUrl); const repositories = createMongoRepositories(db);
 // Aucun service, aucune route ne change.
 import { AiService } from './ai/AiService.js';
-import { DisabledLlmClient, GroqClient } from './ai/LlmClient.js';
+import { createLlmClient } from './ai/LlmClient.js';
 import { JsonFileDatabase } from './repositories/json/JsonFileDatabase.js';
 import { createJsonRepositories } from './repositories/json/repositories.js';
 import { PasswordHasher } from './security/PasswordHasher.js';
@@ -31,9 +31,7 @@ export async function createContainer(config, { llm } = {}) {
   const access = new CourseAccessPolicy(repositories);
   const course = new CourseService({ ...repositories, access });
   const shared = { ...repositories, access, courseService: course };
-  llm ??= config.groqApiKey
-    ? new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel })
-    : new DisabledLlmClient();
+  llm ??= createLlmClient(config);
   const services = {
     auth: new AuthService({ ...repositories, hasher: new PasswordHasher(), tokens }),
     course,

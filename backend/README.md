@@ -9,7 +9,7 @@ l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](
 npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
-npm test           # 72 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
+npm test           # 77 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
 npm run reset      # reconstruit data/db.json à partir de data/seed
 ```
 
@@ -30,7 +30,11 @@ mot de passe **`fhemt-demo`**.
 | `CORS_ORIGINS` | `*` | origines autorisées, séparées par des virgules (ex. `https://fhemt.me`) |
 | `FHEMT_LOGIN_ATTEMPTS` | `10` | tentatives de connexion par (IP, e-mail) et par 15 min |
 | `FHEMT_DB_FILE` | `data/db.json` | fichier de la base (les tests utilisent un fichier temporaire) |
-| `GROQ_API_KEY` | — | clé Groq ; sans elle, les fonctions IA sont désactivées (503) |
+| `AI_PROVIDER` | `groq` s'il y a une clé, sinon `none` | `ollama` (modèle local), `groq` (API en ligne) ou `none` |
+| `OLLAMA_MODEL` | `llama3.1:8b` | modèle Ollama, à télécharger avec `ollama pull <modèle>` |
+| `OLLAMA_URL` | `http://localhost:11434` | adresse du serveur Ollama |
+| `OLLAMA_TIMEOUT_MS` | `120000` | délai maximal d'une réponse du modèle local |
+| `GROQ_API_KEY` | — | clé Groq (si `AI_PROVIDER=groq`) |
 | `GROQ_MODEL` | `llama-3.3-70b-versatile` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
 | `FHEMT_AI_REQUESTS_PER_HOUR` | `30` | demandes IA par utilisateur et par heure |
 

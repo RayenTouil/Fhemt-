@@ -13,8 +13,8 @@ export function aiRoutes({ ai, requireUser }) {
   const router = Router();
   router.use(requireUser);
 
-  router.get('/status', (req, res) => {
-    res.json(ai.status());
+  router.get('/status', async (req, res) => {
+    res.json(await ai.status());
   });
   router.post('/tutor', async (req, res) => {
     res.json(await ai.tutor(req.user, req.body ?? {}));
