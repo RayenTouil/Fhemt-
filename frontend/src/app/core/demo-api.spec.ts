@@ -315,7 +315,7 @@ describe('DemoApi (mode démo)', () => {
 
   it('IA : désactivée en mode démo (la clé ne peut pas être publiée)', async () => {
     expect(await firstValueFrom(api.aiStatus())).toEqual({ enabled: false });
-    const err = await firstValueFrom(api.tutor()).catch((e) => e);
+    const err = await firstValueFrom(api.assistantMessage()).catch((e) => e);
     expect(err.status).toBe(503);
   });
 

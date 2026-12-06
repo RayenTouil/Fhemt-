@@ -9,7 +9,7 @@ l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](
 npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
-npm test           # 78 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
+npm test           # 93 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
 npm run reset      # reconstruit data/db.json à partir de data/seed
 ```
 

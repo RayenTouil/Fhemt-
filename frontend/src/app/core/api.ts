@@ -7,8 +7,10 @@ import {
   AiFeedback,
   AiInsights,
   AnswerResponse,
+  AssistantContext,
+  AssistantMessage,
+  AssistantReply,
   AuthSession,
-  ChatMessage,
   Concept,
   ConceptInput,
   ContactInput,
@@ -28,6 +30,7 @@ import {
   QuizAnswer,
   QuizResponse,
   RegistrationInput,
+  StudentQuestions,
   TeacherQuestion,
   User,
 } from './models';
@@ -179,14 +182,6 @@ export class ApiService {
     return this.http.get<{ enabled: boolean }>(`${API_URL}/ai/status`);
   }
 
-  tutor(conceptId: string, message: string, history: ChatMessage[]) {
-    return this.http.post<{ reply: string }>(`${API_URL}/ai/tutor`, {
-      conceptId,
-      message,
-      history,
-    });
-  }
-
   explain(questionId: string, response: QuizAnswer) {
     return this.http.post<{ reply: string; score: number }>(`${API_URL}/ai/explain`, {
       questionId,
@@ -205,6 +200,35 @@ export class ApiService {
   generate(request: GenerateRequest) {
     return this.http.post<GenerateResponse>(`${API_URL}/ai/generate`, request);
   }
+
+  // ---- l'assistant (agent avec outils, une conversation par chapitre) ------
+  assistantConversation(context: AssistantContext) {
+    return this.http.get<{ messages: AssistantMessage[] }>(`${API_URL}/assistant/conversation`, {
+      params: contextParams(context),
+    });
+  }
+
+  assistantMessage(context: AssistantContext, message: string) {
+    return this.http.post<AssistantReply>(`${API_URL}/assistant/message`, { ...context, message });
+  }
+
+  assistantClear(context: AssistantContext) {
+    return this.http.delete<{ deleted: boolean }>(`${API_URL}/assistant/conversation`, {
+      params: contextParams(context),
+    });
+  }
+
+  studentQuestions(courseId: string) {
+    return this.http.get<StudentQuestions>(`${API_URL}/assistant/student-questions`, {
+      params: { courseId },
+    });
+  }
+}
+
+// Le fil de conversation est désigné par le chapitre, sinon par le cours.
+function contextParams(context: AssistantContext): Record<string, string> {
+  if (context.conceptId) return { conceptId: context.conceptId };
+  return context.courseId ? { courseId: context.courseId } : {};
 }
 
 // Le « contrat » de l'API : la liste des méthodes publiques d'ApiService avec leurs types.

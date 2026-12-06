@@ -38,7 +38,7 @@ export class AssistantAgent {
       if (!toolCalls.length) {
         // Petits modèles : ils ANNONCENT parfois un outil (« je vais utiliser get_learning_path »)
         // sans l'appeler. Une seule relance leur demande de faire l'appel.
-        if (!nudged && announcesTool(content, allowed)) {
+        if (!nudged && !toolsUsed.length && announcesTool(content, allowed)) {
           nudged = true;
           messages.push({ role: 'assistant', content }, { role: 'user', content: NUDGE });
           continue;
@@ -85,12 +85,39 @@ export class AssistantAgent {
     }
   }
 
-  #finish(content, ctx, toolsUsed) {
+  async #finish(content, ctx, toolsUsed) {
     let reply = content?.trim() ?? '';
+    // Les noms techniques des outils n'ont rien à faire dans la réponse : la phrase est retirée.
+    const withoutToolNames = stripToolMentions(reply, this.tools);
+    if (withoutToolNames && withoutToolNames !== reply && toolsUsed.length + ctx.actions.length > 0) reply = withoutToolNames;
+    else if (withoutToolNames && withoutToolNames !== reply && !announcesTool(withoutToolNames, this.tools)) reply = withoutToolNames;
     // Une promesse d'outil jamais tenue n'est pas une réponse (et ne doit pas être mémorisée).
     const failed = !reply || (announcesTool(reply, this.tools) && !toolsUsed.length);
     if (failed) reply = ctx.actions.length ? 'Voici ce que je te propose :' : "Je n'ai pas réussi à répondre. Reformule ta question.";
+    else if (!ctx.actions.length) await this.#inferActions(reply, ctx);
     return { reply, actions: ctx.actions, toolsUsed, failed };
+  }
+
+  // Filet de sécurité : si le modèle n'a proposé aucun bouton, on relie le premier chapitre CITÉ
+  // dans sa réponse (quiz si l'utilisateur peut s'entraîner, sinon leçon), en passant par
+  // suggest_action, donc avec les mêmes vérifications de droits.
+  async #inferActions(reply, ctx) {
+    const suggest = this.tools.find((t) => t.name === 'suggest_action');
+    if (!suggest || !ctx.course) return;
+    const chapters = await ctx.services.repositories.concepts.findByCourse(ctx.course.id);
+    const cited = chapters
+      .map((c) => ({ c, at: reply.indexOf(c.title) }))
+      .filter((x) => x.at >= 0)
+      .sort((a, b) => a.at - b.at)[0]?.c;
+    if (!cited) return;
+    for (const kind of ['start_quiz', 'open_lesson']) {
+      try {
+        const res = await suggest.run({ kind, conceptId: cited.id }, ctx);
+        if (res.ok) return;
+      } catch {
+        /* pas le droit : on essaie l'action suivante */
+      }
+    }
   }
 }
 
@@ -111,6 +138,15 @@ const PREFETCH = {
     editor: ['list_chapters'],
   },
 };
+
+// Retire les phrases qui citent un outil par son nom technique (ex. « … avec suggest_action. »).
+export function stripToolMentions(text, tools) {
+  return String(text ?? '')
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !tools.some((t) => sentence.includes(t.name)))
+    .join(' ')
+    .trim();
+}
 
 // Le texte annonce-t-il un outil (« je vais utiliser l'outil… », ou le nom d'un outil) ?
 export function announcesTool(content, tools) {

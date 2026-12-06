@@ -76,6 +76,7 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 - **Plusieurs cours**, chacun créé et publié par son enseignant (`/teacher/courses/new`) ; les étudiants s'inscrivent depuis le catalogue (`/courses`).
 - **Des leçons** pour chaque chapitre (sections, formules clés, exemple résolu), écrites par l'enseignant (`/teacher/lessons/:id`) et lues par les étudiants (`/lessons/:id`).
 - **De vrais exercices**, de cinq types : choix unique, plusieurs réponses (score partiel), réponse numérique (avec tolérance et unité), remise en ordre, exercice en plusieurs étapes. Trois niveaux de difficulté, des indices à la demande et un corrigé détaillé ; la maîtrise tient compte de la difficulté.
+- **Un assistant sur toutes les pages** (bouton « Assistant ») : il sait où tu te trouves (leçon, quiz, tableau de bord, espace enseignant), lit tes données réelles avec des outils (progression, parcours, leçon, classe anonyme), propose des boutons vers les bonnes pages, et garde une conversation par chapitre (effaçable). Il ne modifie jamais rien. Spécification : [`docs/AGENT.md`](docs/AGENT.md).
 - **L'IA**, ancrée dans le cours (modèle local avec **Ollama**, ou Groq en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
 - Données de démonstration : deux cours (`COM-NUM`, `RES-PROT`), deux enseignants, 10 leçons et 52 exercices.
 

@@ -4,13 +4,15 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, pairwise } from 'rxjs/operators';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
+import { AssistantPanel } from './shared/assistant-panel/assistant-panel';
 import { DEMO_MODE } from './core/api';
 
 // La coquille de l'application : la barre de navigation en haut, la page courante au milieu
-// (<router-outlet> : le routeur y affiche la page de l'URL) et le pied de page en bas.
+// (<router-outlet> : le routeur y affiche la page de l'URL), le pied de page en bas, et le
+// panneau de l'assistant IA, disponible sur toutes les pages.
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Footer],
+  imports: [RouterOutlet, Navbar, Footer, AssistantPanel],
   template: `
     <!-- Lien d'évitement : la première touche Tab le fait apparaître ; Entrée saute la navigation -->
     <a class="skip-link" href="#contenu" (click)="skipToContent($event)">Aller au contenu</a>
@@ -26,6 +28,8 @@ import { DEMO_MODE } from './core/api';
       <router-outlet />
     </main>
     <app-footer />
+    <!-- L'assistant IA : un seul panneau pour tout le site (caché si l'IA n'est pas disponible) -->
+    <app-assistant-panel />
   `,
 })
 export class App {

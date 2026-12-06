@@ -53,6 +53,30 @@
         <p class="alert alert--error" role="alert">{{ insightsError() }}</p>
       }
     </section>
+
+    @if (studentQuestions.value(); as sq) {
+      <section class="card ai-panel" aria-labelledby="sq-title">
+        <h2 id="sq-title">Ce que vos étudiants demandent à l'assistant</h2>
+        @if (sq.total === 0) {
+          <p class="muted">Aucune question pour l'instant.</p>
+        } @else {
+          <p class="small muted">
+            {{ sq.total }} question{{ sq.total > 1 ? 's' : '' }} ·
+            @for (entry of perChapter(sq.perChapter); track entry.chapter; let last = $last) {
+              {{ entry.chapter }} ({{ entry.count }}){{ last ? '' : ' · ' }}
+            }
+          </p>
+          <ul class="priorities">
+            @for (q of sq.questions.slice(0, 8); track $index) {
+              <li>
+                <span class="muted small">{{ q.chapter }} :</span> « {{ q.question }} »
+              </li>
+            }
+          </ul>
+          <p class="small muted">Anonyme : aucun nom ni identifiant d'étudiant n'est affiché.</p>
+        }
+      </section>
+    }
   }
 
   <div [attr.aria-busy]="heatmap.isLoading()">

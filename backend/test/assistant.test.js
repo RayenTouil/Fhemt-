@@ -200,3 +200,27 @@ describe('contexte d’abord', () => {
     assert.doesNotMatch(fake.calls.at(-1).messages[0].content, /\[get_my_progress\]/);
   });
 });
+
+describe('boutons déduits', () => {
+  test('sans suggest_action, le premier chapitre cité devient un bouton (quiz si inscrit)', async () => {
+    script = ['Travaille d’abord « Échantillonnage », puis « Critère de Nyquist et repliement ».'];
+    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et maintenant ?', place: 'dashboard', courseId: 'c-comnum' } });
+    assert.equal(body.actions.length, 1);
+    assert.deepEqual(body.actions[0].route, ['/quiz', 'sampling']);
+  });
+
+  test('aucun bouton si la réponse ne cite aucun chapitre', async () => {
+    script = ['Courage, continue comme ça.'];
+    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Merci', courseId: 'c-comnum' } });
+    assert.deepEqual(body.actions, []);
+  });
+});
+
+test('les noms techniques des outils sont retirés de la réponse', async () => {
+  script = [
+    { content: '', toolCalls: [{ id: '1', name: 'get_learning_path', arguments: {} }] },
+    'Commence par Échantillonnage. Tu peux voir le détail avec get_learning_path.',
+  ];
+  const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et après ?', courseId: 'c-comnum' } });
+  assert.equal(body.reply, 'Commence par Échantillonnage.');
+});

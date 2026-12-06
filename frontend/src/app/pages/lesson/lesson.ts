@@ -1,18 +1,19 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ApiService, errorMessage } from '../../core/api';
+import { AssistantService } from '../../core/assistant';
 import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ErrorState } from '../../shared/error-state/error-state';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Skeleton } from '../../shared/skeleton/skeleton';
-import { TutorChat } from '../../shared/tutor-chat/tutor-chat';
 
-// La leçon d'un chapitre (sections, formules clés, exemple résolu), puis le quiz, et le tuteur IA
-// du chapitre quand l'IA est configurée sur le serveur.
+// La leçon d'un chapitre (sections, formules clés, exemple résolu), puis le quiz. Les questions
+// sur la leçon se posent à l'assistant (panneau commun à tout le site), qui garde une
+// conversation par chapitre.
 @Component({
   selector: 'app-lesson',
-  imports: [RouterLink, EmptyState, ErrorState, PageHeader, Skeleton, TutorChat],
+  imports: [RouterLink, EmptyState, ErrorState, PageHeader, Skeleton],
   templateUrl: './lesson.html',
 })
 export class LessonPage {
@@ -23,8 +24,7 @@ export class LessonPage {
     params: () => this.conceptId(),
     stream: ({ params }) => this.api.lesson(params),
   });
-  readonly ai = rxResource({ stream: () => this.api.aiStatus() });
-  readonly aiEnabled = computed(() => this.ai.hasValue() && this.ai.value().enabled);
+  readonly assistant = inject(AssistantService);
   readonly errorMessage = errorMessage;
 
   // Un texte en paragraphes (séparés par une ligne vide).
