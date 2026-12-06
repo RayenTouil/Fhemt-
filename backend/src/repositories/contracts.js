@@ -129,6 +129,22 @@ export class AnswerRepository extends AbstractRepository {
   findRecent({ userId = null, conceptIds, limit = 50 }) { return this.notImplemented('findRecent'); }
 }
 
+// La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,
+// ou le cours en général). { userId, threadKey, courseId, conceptId, messages: [{ role, content, at }] }
+export class ConversationRepository extends AbstractRepository {
+  /** @returns {Promise<object|null>} */
+  find(userId, threadKey) { return this.notImplemented('find'); }
+  /**
+   * Ajoute des messages au fil (le crée au besoin) et ne garde que les `keep` derniers.
+   * @returns {Promise<object>} la conversation à jour
+   */
+  append(userId, threadKey, { courseId, conceptId }, messages, keep) { return this.notImplemented('append'); }
+  /** @returns {Promise<boolean>} vrai si un fil a été supprimé */
+  remove(userId, threadKey) { return this.notImplemented('remove'); }
+  /** @returns {Promise<object[]>} toutes les conversations d'un cours */
+  findByCourse(courseId) { return this.notImplemented('findByCourse'); }
+}
+
 export class MessageRepository extends AbstractRepository {
   /** @returns {Promise<object>} */
   create(data) { return this.notImplemented('create'); }

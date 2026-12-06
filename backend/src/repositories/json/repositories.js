@@ -4,6 +4,7 @@
 import {
   AnswerRepository,
   ConceptRepository,
+  ConversationRepository,
   CourseRepository,
   CredentialRepository,
   EnrollmentRepository,
@@ -260,6 +261,39 @@ export class JsonAnswerRepository extends AnswerRepository {
   }
 }
 
+export class JsonConversationRepository extends ConversationRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async find(userId, threadKey) {
+    return copy(this.db.collection('conversations').find((c) => c.userId === userId && c.threadKey === threadKey));
+  }
+  append(userId, threadKey, { courseId = null, conceptId = null }, messages, keep = 50) {
+    return this.db.transaction((d) => {
+      let conv = d.conversations.find((c) => c.userId === userId && c.threadKey === threadKey);
+      if (!conv) {
+        conv = { userId, threadKey, courseId, conceptId, messages: [], createdAt: now() };
+        d.conversations.push(conv);
+      }
+      conv.messages.push(...messages.map((m) => ({ ...m, at: now() })));
+      conv.messages = conv.messages.slice(-keep);
+      conv.updatedAt = now();
+      return copy(conv);
+    });
+  }
+  remove(userId, threadKey) {
+    return this.db.transaction((d) => {
+      const before = d.conversations.length;
+      d.conversations = d.conversations.filter((c) => !(c.userId === userId && c.threadKey === threadKey));
+      return d.conversations.length < before;
+    });
+  }
+  async findByCourse(courseId) {
+    return copy(this.db.collection('conversations').filter((c) => c.courseId === courseId));
+  }
+}
+
 export class JsonMessageRepository extends MessageRepository {
   constructor(db) {
     super();
@@ -290,5 +324,6 @@ export function createJsonRepositories(db) {
     mastery: new JsonMasteryRepository(db),
     answers: new JsonAnswerRepository(db),
     messages: new JsonMessageRepository(db),
+    conversations: new JsonConversationRepository(db),
   };
 }

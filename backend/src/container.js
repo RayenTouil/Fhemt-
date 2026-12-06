@@ -8,6 +8,9 @@
 //   const db = await MongoClient.connect(config.mongoUrl); const repositories = createMongoRepositories(db);
 // Aucun service, aucune route ne change.
 import { AiService } from './ai/AiService.js';
+import { AssistantAgent } from './ai/AssistantAgent.js';
+import { AssistantService } from './ai/AssistantService.js';
+import { createTools } from './ai/tools/tools.js';
 import { createLlmClient } from './ai/LlmClient.js';
 import { JsonFileDatabase } from './repositories/json/JsonFileDatabase.js';
 import { createJsonRepositories } from './repositories/json/repositories.js';
@@ -37,10 +40,21 @@ export async function createContainer(config, { llm } = {}) {
     course,
     learning: new LearningService(shared),
     teacher: new TeacherService(shared),
-    ai: new AiService({ ...shared, llm, limiter: new RateLimiter({ max: config.aiRequestsPerHour, windowMs: 60 * 60 * 1000 }) }),
     profile: new ProfileService(repositories),
     contact: new ContactService(repositories),
   };
+  // Un seul quota IA par utilisateur, partagé par toutes les fonctions IA.
+  const aiLimiter = new RateLimiter({ max: config.aiRequestsPerHour, windowMs: 60 * 60 * 1000 });
+  Object.assign(services, {
+    ai: new AiService({ ...shared, llm, limiter: aiLimiter }),
+    assistant: new AssistantService({
+      ...shared,
+      agent: new AssistantAgent({ llm, tools: createTools() }),
+      limiter: aiLimiter,
+      services: { ...services, repositories, access },
+    }),
+  });
+
   const loginLimiter = new RateLimiter({ max: config.loginAttempts, windowMs: config.loginWindowMs });
 
   return { config, db, opened, repositories, services, loginLimiter, llm };
