@@ -76,10 +76,16 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 - **Plusieurs cours**, chacun créé et publié par son enseignant (`/teacher/courses/new`) ; les étudiants s'inscrivent depuis le catalogue (`/courses`).
 - **Des leçons** pour chaque chapitre (sections, formules clés, exemple résolu), écrites par l'enseignant (`/teacher/lessons/:id`) et lues par les étudiants (`/lessons/:id`).
 - **De vrais exercices**, de cinq types : choix unique, plusieurs réponses (score partiel), réponse numérique (avec tolérance et unité), remise en ordre, exercice en plusieurs étapes. Trois niveaux de difficulté, des indices à la demande et un corrigé détaillé ; la maîtrise tient compte de la difficulté.
-- **L'IA (Groq)**, ancrée dans le cours : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
+- **L'IA**, ancrée dans le cours (modèle local avec **Ollama**, ou Groq en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
 - Données de démonstration : deux cours (`COM-NUM`, `RES-PROT`), deux enseignants, 10 leçons et 52 exercices.
 
-**Activer l'IA en local :** copie `backend/.env.example` en `backend/.env`, mets ta clé Groq dans `GROQ_API_KEY`, puis redémarre le backend. Sans clé, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA : une clé ne peut pas être publiée dans un site statique.
+**Activer l'IA avec Ollama (local, sans clé) :**
+
+1. Installe Ollama depuis [ollama.com/download](https://ollama.com/download), puis télécharge un modèle : `ollama pull llama3.1:8b` (environ 5 Go ; compte 8 Go de RAM libres).
+2. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama` et `OLLAMA_MODEL=llama3.1:8b`).
+3. Redémarre le backend : la console affiche `IA : ollama (…)`. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
+
+Avec Ollama, les leçons, les réponses et les questions des étudiants ne quittent jamais la machine. Pour utiliser Groq à la place : `AI_PROVIDER=groq` et `GROQ_API_KEY=…`. Sans IA configurée, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA (pas de serveur).
 
 Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape).
 

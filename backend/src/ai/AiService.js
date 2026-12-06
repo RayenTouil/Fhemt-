@@ -48,8 +48,8 @@ export class AiService {
     this.courseService = courseService;
   }
 
-  status() {
-    return { enabled: this.llm.enabled };
+  async status() {
+    return { enabled: await this.llm.ready() };
   }
 
   // Une limite par utilisateur protège le quota (et la facture) de la clé.
