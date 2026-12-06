@@ -41,6 +41,11 @@ export class Teacher {
   // Analyse de la classe par l'IA (si elle est configurée sur le serveur).
   readonly ai = rxResource({ stream: () => this.api.aiStatus() });
   readonly aiEnabled = computed(() => this.ai.hasValue() && this.ai.value().enabled);
+  // Les questions posées à l'assistant par les étudiants de ce cours (anonymes).
+  readonly studentQuestions = rxResource({
+    params: () => (this.aiEnabled() ? (this.context.courseId() ?? undefined) : undefined),
+    stream: ({ params }) => this.api.studentQuestions(params),
+  });
   readonly insights = signal<AiInsights | null>(null);
   readonly insightsLoading = signal(false);
   readonly insightsError = signal('');
@@ -51,6 +56,13 @@ export class Teacher {
       this.insights.set(null);
       this.insightsError.set('');
     });
+  }
+
+  // { chapitre: nombre } -> liste triée, le chapitre le plus demandé d'abord.
+  perChapter(counts: Record<string, number>) {
+    return Object.entries(counts)
+      .map(([chapter, count]) => ({ chapter, count }))
+      .sort((a, b) => b.count - a.count);
   }
 
   askInsights() {

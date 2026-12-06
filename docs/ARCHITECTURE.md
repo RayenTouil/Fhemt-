@@ -435,6 +435,9 @@ erreurs HTTP.
 
 ### IA : un contrat, plusieurs fournisseurs
 
+> L'interaction avec l'agent (panneau commun, outils, règles, mémoire, fiabilité avec un petit
+> modèle) est spécifiée dans [`AGENT.md`](AGENT.md).
+
 ```mermaid
 classDiagram
   direction LR

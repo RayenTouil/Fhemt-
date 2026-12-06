@@ -241,6 +241,42 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
 }
+
+// ---- L'assistant de la plateforme (agent avec outils et mémoire) ---------------------
+export type AssistantPlace =
+  'lesson' | 'quiz' | 'dashboard' | 'path' | 'course' | 'teacher' | 'editor' | 'other';
+
+// Où se trouve l'utilisateur : détermine le fil de conversation et les données de l'agent.
+export interface AssistantContext {
+  place: AssistantPlace;
+  courseId?: string;
+  conceptId?: string;
+}
+
+// Un bouton proposé par l'agent (il ne modifie rien : il ouvre une page).
+export interface AssistantAction {
+  kind: string;
+  label: string;
+  route: string[];
+}
+
+export interface AssistantMessage extends ChatMessage {
+  actions?: AssistantAction[];
+  at?: string;
+}
+
+export interface AssistantReply {
+  reply: string;
+  actions: AssistantAction[];
+  toolsUsed: string[];
+}
+
+// GET /api/assistant/student-questions : les questions des étudiants, sans nom.
+export interface StudentQuestions {
+  total: number;
+  perChapter: Record<string, number>;
+  questions: { conceptId: string | null; chapter: string; question: string; at: string }[];
+}
 export interface AiFeedback {
   summary: string;
   priorities: { conceptId: string; title: string; advice: string }[];

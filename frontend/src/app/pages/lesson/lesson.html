@@ -83,8 +83,17 @@
           }
         </article>
 
-        @if (aiEnabled() && d.canStudy) {
-          <app-tutor-chat [conceptId]="d.concept.id" [title]="d.concept.title" />
+        @if (assistant.enabled()) {
+          <aside class="card ai-panel">
+            <h2>Une question sur cette leçon ?</h2>
+            <p class="small muted">
+              L'assistant répond à partir de cette leçon et garde votre conversation pour ce
+              chapitre.
+            </p>
+            <button type="button" class="btn btn--primary" (click)="assistant.open.set(true)">
+              Demander à l'assistant
+            </button>
+          </aside>
         }
       </div>
     }

@@ -38,6 +38,8 @@ import {
   AiInsights,
   AnswerKey,
   AnswerResponse,
+  AssistantMessage,
+  AssistantReply,
   AuthSession,
   Concept,
   ConceptInput,
@@ -58,6 +60,7 @@ import {
   QuizQuestion,
   QuizResponse,
   RegistrationInput,
+  StudentQuestions,
   TeacherQuestion,
   User,
 } from './models';
@@ -646,9 +649,6 @@ export class DemoApi implements ApiContract {
   aiStatus(): Observable<{ enabled: boolean }> {
     return of({ enabled: false });
   }
-  tutor(): Observable<{ reply: string }> {
-    return this.fail(503, AI_DISABLED);
-  }
   explain(): Observable<{ reply: string; score: number }> {
     return this.fail(503, AI_DISABLED);
   }
@@ -660,6 +660,18 @@ export class DemoApi implements ApiContract {
   }
   generate(): Observable<GenerateResponse> {
     return this.fail(503, AI_DISABLED);
+  }
+  assistantConversation(): Observable<{ messages: AssistantMessage[] }> {
+    return of({ messages: [] });
+  }
+  assistantMessage(): Observable<AssistantReply> {
+    return this.fail(503, AI_DISABLED);
+  }
+  assistantClear(): Observable<{ deleted: boolean }> {
+    return of({ deleted: false });
+  }
+  studentQuestions(): Observable<StudentQuestions> {
+    return of({ total: 0, perChapter: {}, questions: [] });
   }
 }
 
