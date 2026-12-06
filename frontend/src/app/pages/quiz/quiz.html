@@ -2,21 +2,29 @@
   @if (quiz.error()) {
     <app-page-header eyebrow="Quiz" heading="Ce quiz n'a pas pu s'ouvrir" />
     <app-error-state [message]="errorMessage(quiz.error())" (retry)="quiz.reload()">
-      <a class="btn btn--small btn--ghost" routerLink="/dashboard">← Retour à ma maîtrise</a>
+      <a class="btn btn--small btn--ghost" routerLink="/courses">← Les cours</a>
     </app-error-state>
   } @else if (!quiz.hasValue()) {
     <app-skeleton variant="quiz" label="Chargement du quiz…" />
   } @else if (quiz.value(); as q) {
-    <app-page-header [eyebrow]="'Quiz · ' + q.concept.title" [heading]="q.concept.summary">
+    <app-page-header
+      [eyebrow]="q.course.code + ' · ' + q.concept.title"
+      [heading]="q.concept.summary"
+    >
       <p class="level-pill">
         <span class="muted">niveau</span>
         <strong>{{ currentLevel() }}&nbsp;%</strong>
       </p>
     </app-page-header>
 
-    @if (!finished()) {
+    @if (q.questions.length === 0) {
+      <p class="alert alert--info">Ce chapitre n'a pas encore d'exercice.</p>
+    } @else if (!finished()) {
       <section class="card quiz" aria-labelledby="question-text">
-        <p class="muted">Question {{ index() + 1 }} sur {{ q.questions.length }}</p>
+        <p class="muted">
+          Question {{ index() + 1 }} sur {{ q.questions.length }}
+          <a class="small" [routerLink]="['/lessons', q.concept.id]">· revoir la leçon</a>
+        </p>
         <div
           class="progress"
           role="progressbar"
@@ -29,45 +37,57 @@
         </div>
 
         @if (question(); as question) {
+          <p class="badge" [attr.data-difficulty]="question.difficulty">
+            {{ difficulty[question.difficulty] }}
+          </p>
           <h2 id="question-text" class="quiz__text">{{ question.text }}</h2>
-          <div class="choices" role="group" aria-labelledby="question-text">
-            @for (choice of question.choices; track $index) {
-              <button
-                type="button"
-                class="choice"
-                [class.is-selected]="selected() === $index"
-                [class.is-correct]="result() && result()!.correctIndex === $index"
-                [class.is-wrong]="result() && selected() === $index && !result()!.isCorrect"
-                [disabled]="!!result() || sending()"
-                (click)="choose($index)"
-              >
-                <span class="choice__letter" aria-hidden="true">{{ letters[$index] }}</span>
-                <span class="choice__text">{{ choice }}</span>
-                @if (sending() && selected() === $index) {
-                  <span class="spinner" aria-hidden="true"></span>
+
+          <app-question-view
+            [question]="question"
+            [(response)]="response"
+            [key]="result()?.answer ?? null"
+            [disabled]="!!result() || sending()"
+            [idPrefix]="'quiz-' + index()"
+          />
+
+          @if (!result()) {
+            @if (question.hints.length) {
+              <div class="hints">
+                @for (hint of question.hints.slice(0, hintsShown()); track $index) {
+                  <p class="alert alert--info small">💡 {{ hint }}</p>
                 }
-                @if (ui.fiche() && result()) {
-                  <!-- Version fiche : la correction tracée au stylo rouge dans la marge -->
-                  @if (result()!.correctIndex === $index) {
-                    <svg class="pen-mark" viewBox="0 0 32 32" aria-hidden="true">
-                      <path d="M5 17 L13 25 L28 6" pathLength="1" />
-                    </svg>
-                  } @else if (selected() === $index) {
-                    <svg class="pen-mark" viewBox="0 0 32 32" aria-hidden="true">
-                      <path d="M7 7 L25 25 M25 7 L7 25" pathLength="1" />
-                    </svg>
-                  }
+                @if (hintsShown() < question.hints.length) {
+                  <button
+                    type="button"
+                    class="btn btn--small btn--ghost"
+                    (click)="hintsShown.set(hintsShown() + 1)"
+                  >
+                    {{ hintsShown() === 0 ? 'Un indice ?' : 'Un autre indice' }}
+                  </button>
+                }
+              </div>
+            }
+            <div class="form-actions">
+              <button
+                class="btn btn--primary"
+                type="button"
+                [disabled]="!ready() || sending()"
+                (click)="submit()"
+              >
+                @if (sending()) {
+                  <span class="spinner" aria-hidden="true"></span> Correction…
+                } @else {
+                  Valider ma réponse
                 }
               </button>
-            }
-          </div>
+            </div>
+          }
         }
 
         @if (answerError()) {
           <p class="alert alert--error" role="alert">{{ answerError() }}</p>
         }
 
-        <!-- Zone toujours présente : un lecteur d'écran annonce la correction dès qu'elle s'y écrit -->
         <div aria-live="polite">
           @if (result(); as r) {
             <div
@@ -75,13 +95,41 @@
               [class.feedback--ok]="r.isCorrect"
               [class.feedback--ko]="!r.isCorrect"
             >
-              <strong>{{ r.isCorrect ? 'Bonne réponse !' : 'Pas tout à fait.' }}</strong>
-              <p>{{ r.explanation }}</p>
+              <strong>
+                @if (r.isCorrect) {
+                  Bonne réponse !
+                } @else if (r.score > 0) {
+                  En partie juste ({{ percent(r.score) }} %).
+                } @else {
+                  Pas tout à fait.
+                }
+              </strong>
+              <p class="pre-line">{{ r.explanation }}</p>
               <p class="small">
                 Maîtrise : {{ r.mastery.before }}&nbsp;% →
                 <strong>{{ r.mastery.after }}&nbsp;%</strong>
-                ({{ r.isCorrect ? '+20' : '−10' }})
               </p>
+              @if (!r.isCorrect && aiEnabled()) {
+                @if (explanation()) {
+                  <div class="alert alert--info tutor-note">
+                    <strong>Le tuteur :</strong>
+                    <p class="pre-line">{{ explanation() }}</p>
+                  </div>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn btn--small btn--ghost"
+                    [disabled]="explaining()"
+                    (click)="explain()"
+                  >
+                    @if (explaining()) {
+                      <span class="spinner" aria-hidden="true"></span> Le tuteur analyse ta réponse…
+                    } @else {
+                      Pourquoi ? Demander au tuteur IA
+                    }
+                  </button>
+                }
+              }
               <button class="btn btn--primary" type="button" (click)="next()">
                 {{ index() + 1 < q.questions.length ? 'Question suivante' : 'Voir mon résultat' }}
               </button>
@@ -93,21 +141,21 @@
       <section class="card quiz quiz--done" aria-labelledby="done-title">
         <h2 id="done-title">Quiz terminé</h2>
         <p class="lead">
-          {{ correctCount() }} / {{ q.questions.length }} bonnes réponses · niveau
+          Score : {{ percent(totalScore() / q.questions.length) }} % · niveau
           {{ startLevel() }}&nbsp;% → <strong>{{ currentLevel() }}&nbsp;%</strong>
         </p>
         <p class="muted">
           @if (currentLevel() >= mastered) {
-            Tu maîtrises ce concept. Ton parcours passe au suivant.
+            Tu maîtrises ce chapitre. Ton parcours passe au suivant.
           } @else {
-            Pas encore maîtrisé ({{ mastered }}&nbsp;% requis). Refais le quiz ou suis le parcours
-            pour consolider d'abord les prérequis.
+            Pas encore maîtrisé ({{ mastered }}&nbsp;% requis). Revois la leçon, refais le quiz, ou
+            suis le parcours pour consolider d'abord les prérequis.
           }
         </p>
         <div class="hero__actions">
           <button class="btn btn--ghost" type="button" (click)="retry()">Recommencer</button>
+          <a class="btn btn--ghost" [routerLink]="['/lessons', q.concept.id]">Revoir la leçon</a>
           <a class="btn btn--primary" routerLink="/path">Voir mon parcours</a>
-          <a class="btn btn--ghost" routerLink="/dashboard">Ma maîtrise</a>
         </div>
       </section>
     }

@@ -1,0 +1,92 @@
+<div [attr.aria-busy]="data.isLoading()">
+  @if (data.error()) {
+    <app-page-header eyebrow="Leçon" heading="Cette leçon n'a pas pu s'ouvrir" />
+    <app-error-state [message]="errorMessage(data.error())" (retry)="data.reload()">
+      <a class="btn btn--small btn--ghost" routerLink="/courses">← Tous les cours</a>
+    </app-error-state>
+  } @else if (!data.hasValue()) {
+    <app-skeleton variant="list" [count]="5" label="Chargement de la leçon…" />
+  } @else {
+    @let d = data.value();
+    <app-page-header
+      [eyebrow]="d.course.code + ' · Leçon'"
+      [heading]="d.concept.title"
+      [subtitle]="d.concept.summary"
+    >
+      <div class="hero__actions">
+        <a class="btn btn--ghost" [routerLink]="['/courses', d.course.id]"
+          >← {{ d.course.title }}</a
+        >
+        @if (d.canEdit) {
+          <a class="btn btn--ghost" [routerLink]="['/teacher/lessons', d.concept.id]">Modifier</a>
+        }
+        @if (d.canStudy) {
+          <a class="btn btn--primary" [routerLink]="['/quiz', d.concept.id]">S'entraîner</a>
+        }
+      </div>
+    </app-page-header>
+
+    @if (!d.lesson) {
+      <app-empty-state
+        heading="Pas encore de leçon"
+        message="L'enseignant n'a pas encore écrit la leçon de ce chapitre."
+      >
+        @if (d.canEdit) {
+          <a class="btn btn--primary" [routerLink]="['/teacher/lessons', d.concept.id]"
+            >Écrire la leçon</a
+          >
+        }
+      </app-empty-state>
+    } @else {
+      <div class="lesson-layout">
+        <article class="card lesson">
+          <p class="lead">{{ d.lesson.intro }}</p>
+          @for (s of d.lesson.sections; track $index) {
+            <section>
+              <h2>{{ s.heading }}</h2>
+              @for (p of paragraphs(s.body); track $index) {
+                <p>{{ p }}</p>
+              }
+            </section>
+          }
+          @if (d.lesson.formulas.length) {
+            <section>
+              <h2>Formules clés</h2>
+              <dl class="formulas">
+                @for (f of d.lesson.formulas; track $index) {
+                  <div class="formula">
+                    <dt>{{ f.label }}</dt>
+                    <dd>
+                      <code>{{ f.expression }}</code>
+                      @if (f.note) {
+                        <span class="muted small"> · {{ f.note }}</span>
+                      }
+                    </dd>
+                  </div>
+                }
+              </dl>
+            </section>
+          }
+          @if (d.lesson.example; as ex) {
+            <section class="example">
+              <h2>Exemple résolu</h2>
+              <p>
+                <strong>{{ ex.statement }}</strong>
+              </p>
+              <ol>
+                @for (step of ex.steps; track $index) {
+                  <li>{{ step }}</li>
+                }
+              </ol>
+              <p class="example__result">Résultat : {{ ex.result }}</p>
+            </section>
+          }
+        </article>
+
+        @if (aiEnabled() && d.canStudy) {
+          <app-tutor-chat [conceptId]="d.concept.id" [title]="d.concept.title" />
+        }
+      </div>
+    }
+  }
+</div>

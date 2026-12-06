@@ -1,44 +1,54 @@
 <app-page-header
   eyebrow="Parcours personnalisé"
   heading="Quoi faire ensuite, et pourquoi"
-  subtitle="Construit à partir de tes niveaux de maîtrise et des prérequis entre concepts. Il change après chaque quiz."
-/>
-
-<div [attr.aria-busy]="path.isLoading()">
-  @if (path.error()) {
-    <app-error-state [message]="errorMessage(path.error())" (retry)="path.reload()" />
-  } @else if (!path.hasValue()) {
-    <app-skeleton variant="path" [count]="3" label="Construction de ton parcours…" />
-  } @else if (path.value().steps.length === 0) {
-    <app-empty-state
-      heading="Tout est maîtrisé 🎉"
-      message="Plus aucun concept faible. Reviens avant l'examen pour rester au point."
-    >
-      <a class="btn btn--primary" routerLink="/dashboard">Ma maîtrise</a>
-    </app-empty-state>
-  } @else {
-    <ol class="path">
-      @for (step of path.value().steps; track step.conceptId; let i = $index) {
-        <li class="card path__step">
-          <span class="path__num" aria-hidden="true">{{ i + 1 }}</span>
-          <div class="path__body">
-            <app-status-badge [kind]="step.kind" />
-            <h2>{{ step.title }}</h2>
-            <p class="path__reason">{{ step.reason }}</p>
-          </div>
-          <a
-            class="btn btn--primary"
-            [routerLink]="['/quiz', step.conceptId]"
-            [attr.aria-label]="actionLabel(step.level) + ' : ' + step.title"
-          >
-            {{ actionLabel(step.level) }}
-          </a>
-        </li>
-      }
-    </ol>
-    <p class="muted center small">
-      Règle du MVP : un concept est maîtrisé à partir de {{ mastered }}&nbsp;% ; un prérequis faible
-      est toujours proposé avant le concept qui en dépend.
-    </p>
-  }
-</div>
+  subtitle="Construit à partir de tes niveaux de maîtrise et des prérequis entre chapitres. Il change après chaque quiz."
+>
+  <app-course-switcher />
+</app-page-header>
+@if (!context.courseId()) {
+  <app-empty-state
+    heading="Choisis un cours"
+    message="Inscris-toi à un cours pour suivre ta progression."
+  >
+    <a class="btn btn--primary" routerLink="/courses">Voir les cours</a>
+  </app-empty-state>
+} @else {
+  <div [attr.aria-busy]="path.isLoading()">
+    @if (path.error()) {
+      <app-error-state [message]="errorMessage(path.error())" (retry)="path.reload()" />
+    } @else if (!path.hasValue()) {
+      <app-skeleton variant="path" [count]="3" label="Construction de ton parcours…" />
+    } @else if (path.value().steps.length === 0) {
+      <app-empty-state
+        heading="Tout est maîtrisé 🎉"
+        message="Plus aucun concept faible. Reviens avant l'examen pour rester au point."
+      >
+        <a class="btn btn--primary" routerLink="/dashboard">Ma maîtrise</a>
+      </app-empty-state>
+    } @else {
+      <ol class="path">
+        @for (step of path.value().steps; track step.conceptId; let i = $index) {
+          <li class="card path__step">
+            <span class="path__num" aria-hidden="true">{{ i + 1 }}</span>
+            <div class="path__body">
+              <app-status-badge [kind]="step.kind" />
+              <h2>{{ step.title }}</h2>
+              <p class="path__reason">{{ step.reason }}</p>
+            </div>
+            <a
+              class="btn btn--primary"
+              [routerLink]="['/quiz', step.conceptId]"
+              [attr.aria-label]="actionLabel(step.level) + ' : ' + step.title"
+            >
+              {{ actionLabel(step.level) }}
+            </a>
+          </li>
+        }
+      </ol>
+      <p class="muted center small">
+        Règle du MVP : un concept est maîtrisé à partir de {{ mastered }}&nbsp;% ; un prérequis
+        faible est toujours proposé avant le concept qui en dépend.
+      </p>
+    }
+  </div>
+}

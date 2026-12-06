@@ -11,18 +11,75 @@ import { User } from './models';
 
 // Un mini-cours de démonstration (les vrais fichiers sont dans public/demo).
 const seeds: Record<string, object> = {
+  'demo/courses.json': [
+    {
+      id: 'c1',
+      code: 'C1',
+      title: 'Cours 1',
+      description: 'Le cours de test.',
+      ownerId: 'u-prof',
+      published: true,
+    },
+    {
+      id: 'c2',
+      code: 'C2',
+      title: 'Cours 2',
+      description: 'Le cours d’une collègue.',
+      ownerId: 'u-autre',
+      published: true,
+    },
+  ],
+  'demo/enrollments.json': [{ userId: 'u-eleve', courseId: 'c1' }],
+  'demo/lessons.json': [],
   'demo/concepts.json': [
-    { id: 'a', title: 'Concept A', short: 'A', summary: 'Le premier.', prerequisites: [] },
-    { id: 'b', title: 'Concept B', short: 'B', summary: 'Le second.', prerequisites: ['a'] },
+    {
+      id: 'a',
+      courseId: 'c1',
+      title: 'Concept A',
+      short: 'A',
+      summary: 'Le premier.',
+      prerequisites: [],
+    },
+    {
+      id: 'b',
+      courseId: 'c1',
+      title: 'Concept B',
+      short: 'B',
+      summary: 'Le second.',
+      prerequisites: ['a'],
+    },
+    {
+      id: 'z',
+      courseId: 'c2',
+      title: 'Concept Z',
+      short: 'Z',
+      summary: 'Un autre cours.',
+      prerequisites: [],
+    },
   ],
   'demo/questions.json': [
     {
       id: 'q1',
       conceptId: 'a',
+      type: 'single-choice',
+      difficulty: 1,
+      hints: [],
       text: 'Question A ?',
       choices: ['Oui', 'Non'],
       correctIndex: 0,
       explanation: 'Parce que.',
+    },
+    {
+      id: 'q2',
+      conceptId: 'a',
+      type: 'numeric',
+      difficulty: 3,
+      hints: ['Un indice.'],
+      text: 'Combien vaut 2 × 4 000 ?',
+      answer: 8000,
+      tolerance: 0.02,
+      unit: 'Hz',
+      explanation: '2 × 4 000 = 8 000.',
     },
   ],
   'demo/users.json': [
@@ -64,10 +121,13 @@ describe('DemoApi (mode démo)', () => {
     const { question } = await run(
       api.createQuestion({
         conceptId: 'a',
+        type: 'single-choice',
+        difficulty: 1,
+        hints: [],
         text: 'Une nouvelle question ?',
         choices: ['Vrai', 'Faux', 'Je ne sais pas'],
         correctIndex: 1,
-        explanation: 'Voici pourquoi.',
+        explanation: 'Voici pourquoi en détail.',
       }),
     );
     expect(question.id).toMatch(/^q-a-/);
@@ -84,10 +144,13 @@ describe('DemoApi (mode démo)', () => {
     const { question } = await run(
       api.updateQuestion('q1', {
         conceptId: 'a',
+        type: 'single-choice',
+        difficulty: 1,
+        hints: [],
         text: 'Question A, version corrigée ?',
         choices: ['Oui', 'Non'],
         correctIndex: 1,
-        explanation: 'Nouvelle explication.',
+        explanation: 'Nouvelle explication complète.',
       }),
     );
     expect(question.text).toBe('Question A, version corrigée ?');
@@ -100,6 +163,9 @@ describe('DemoApi (mode démo)', () => {
     const err = await run(
       api.createQuestion({
         conceptId: 'a',
+        type: 'single-choice',
+        difficulty: 1,
+        hints: [],
         text: 'Court',
         choices: ['Oui', ''],
         correctIndex: 4,
@@ -146,7 +212,7 @@ describe('DemoApi (mode démo)', () => {
 
   it('une bonne réponse fait monter la maîtrise de 20 points', async () => {
     auth.setUser(student);
-    const res = await run(api.answer('q1', 0));
+    const res = await run(api.answer('q1', { choiceIndex: 0 }));
     expect(res.isCorrect).toBe(true);
     expect(res.mastery).toEqual({ before: 0, after: 20, status: 'weak' });
   });
@@ -182,6 +248,75 @@ describe('DemoApi (mode démo)', () => {
       (e) => e,
     );
     expect(fieldErrors(err)['password']).toBe('Au moins 8 caractères.');
+  });
+
+  it('numérique difficile : juste dans la tolérance, et le gain dépend de la difficulté', async () => {
+    auth.setUser(student);
+    const quiz = await run(api.quiz('a'));
+    expect(JSON.stringify(quiz.questions)).not.toContain('8000'); // la réponse n'est jamais envoyée
+    const res = await run(api.answer('q2', { value: 8050 }));
+    expect(res.isCorrect).toBe(true);
+    expect(res.mastery.after).toBe(40); // difficulté 3 : +20 × 2
+  });
+
+  it('cours : un étudiant non inscrit voit le cours mais pas ses quiz (403), puis s’inscrit', async () => {
+    auth.setUser(student);
+    const { courses } = await run(api.courses());
+    expect(courses.find((c) => c.id === 'c2')?.enrolled).toBe(false);
+    const denied = await run(api.quiz('z')).catch((e) => e);
+    expect(denied.status).toBe(403);
+    const detail = await run(api.enroll('c2'));
+    expect(detail.canStudy).toBe(true);
+  });
+
+  it('cours : un enseignant ne modifie pas le cours d’une collègue (403)', async () => {
+    auth.setUser(teacher);
+    const err = await run(
+      api.saveLesson('z', {
+        intro: 'Une introduction suffisante.',
+        sections: [{ heading: 'X', body: 'Un texte suffisant.' }],
+        formulas: [],
+        example: null,
+      }),
+    ).catch((e) => e);
+    expect(err.status).toBe(403);
+  });
+
+  it('cours : un enseignant crée un cours, un chapitre et sa leçon', async () => {
+    auth.setUser(teacher);
+    const { course } = await run(
+      api.createCourse({
+        title: 'Nouveau cours',
+        code: 'neuf',
+        description: 'Une description assez longue.',
+        published: false,
+      }),
+    );
+    expect(course.code).toBe('NEUF');
+    const { concept } = await run(
+      api.createConcept(course.id, {
+        title: 'Chapitre 1',
+        short: 'Ch1',
+        summary: 'Le premier chapitre.',
+        prerequisites: [],
+      }),
+    );
+    await run(
+      api.saveLesson(concept.id, {
+        intro: 'Une introduction suffisante.',
+        sections: [{ heading: 'Partie', body: 'Un texte suffisant.' }],
+        formulas: [],
+        example: null,
+      }),
+    );
+    const { lesson } = await run(api.lesson(concept.id));
+    expect(lesson?.sections[0].heading).toBe('Partie');
+  });
+
+  it('IA : désactivée en mode démo (la clé ne peut pas être publiée)', async () => {
+    expect(await firstValueFrom(api.aiStatus())).toEqual({ enabled: false });
+    const err = await firstValueFrom(api.tutor()).catch((e) => e);
+    expect(err.status).toBe(503);
   });
 
   afterEach(() => http.verify());

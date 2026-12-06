@@ -1,0 +1,202 @@
+<div [attr.aria-busy]="data.isLoading()">
+  @if (data.error()) {
+    <app-page-header eyebrow="Espace enseignant" heading="Cette leçon n'a pas pu s'ouvrir" />
+    <app-error-state [message]="errorMessage(data.error())" (retry)="data.reload()" />
+  } @else if (!data.hasValue()) {
+    <app-skeleton variant="list" label="Chargement…" />
+  } @else {
+    @let d = data.value();
+    <app-page-header
+      [eyebrow]="d.course.code + ' · Leçon'"
+      [heading]="d.concept.title"
+      subtitle="Sépare les paragraphes par une ligne vide. Cette leçon sert aussi de source au tuteur IA et au générateur d'exercices."
+    >
+      <div class="hero__actions">
+        <a class="btn btn--ghost" [routerLink]="['/teacher/courses', d.course.id]">← Le cours</a>
+        <a class="btn btn--ghost" [routerLink]="['/lessons', d.concept.id]">Aperçu</a>
+      </div>
+    </app-page-header>
+
+    @if (!d.canEdit) {
+      <p class="alert alert--error">
+        Seul l'enseignant responsable de ce cours peut modifier cette leçon.
+      </p>
+    } @else {
+      @let l = lesson();
+      <form class="card lesson-form" (submit)="$event.preventDefault(); save()" novalidate>
+        <div class="field" [class.field--invalid]="errors()['intro']">
+          <label class="field__label" for="l-intro">Introduction</label>
+          <textarea
+            id="l-intro"
+            rows="3"
+            [value]="l.intro"
+            (input)="setIntro($any($event.target).value)"
+          ></textarea>
+          @if (errors()['intro']) {
+            <p class="field__error">{{ errors()['intro'] }}</p>
+          }
+        </div>
+
+        <h2>Sections</h2>
+        @if (errors()['sections']) {
+          <p class="field__error">{{ errors()['sections'] }}</p>
+        }
+        @for (s of l.sections; track $index; let i = $index) {
+          <fieldset class="part">
+            <legend>Section {{ i + 1 }}</legend>
+            <div class="field">
+              <label class="field__label" [for]="'s-h-' + i">Titre</label>
+              <input
+                [id]="'s-h-' + i"
+                type="text"
+                [value]="s.heading"
+                (input)="setSection(i, 'heading', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'s-b-' + i">Texte</label>
+              <textarea
+                [id]="'s-b-' + i"
+                rows="6"
+                [value]="s.body"
+                (input)="setSection(i, 'body', $any($event.target).value)"
+              ></textarea>
+            </div>
+            @if (l.sections.length > 1) {
+              <button type="button" class="btn btn--small btn--ghost" (click)="removeSection(i)">
+                Retirer la section
+              </button>
+            }
+          </fieldset>
+        }
+        @if (l.sections.length < 8) {
+          <button type="button" class="btn btn--small btn--ghost" (click)="addSection()">
+            + Section
+          </button>
+        }
+
+        <h2>Formules clés</h2>
+        @if (errors()['formulas']) {
+          <p class="field__error">{{ errors()['formulas'] }}</p>
+        }
+        @for (f of l.formulas; track $index; let i = $index) {
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" [for]="'f-l-' + i">Nom</label>
+              <input
+                [id]="'f-l-' + i"
+                type="text"
+                [value]="f.label"
+                (input)="setFormula(i, 'label', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'f-e-' + i">Expression</label>
+              <input
+                [id]="'f-e-' + i"
+                type="text"
+                [value]="f.expression"
+                (input)="setFormula(i, 'expression', $any($event.target).value)"
+                placeholder="C = B · log2(1 + S/N)"
+              />
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'f-n-' + i">Remarque</label>
+              <input
+                [id]="'f-n-' + i"
+                type="text"
+                [value]="f.note"
+                (input)="setFormula(i, 'note', $any($event.target).value)"
+              />
+            </div>
+            <button
+              type="button"
+              class="btn btn--small btn--ghost"
+              (click)="removeFormula(i)"
+              [attr.aria-label]="'Retirer la formule ' + (i + 1)"
+            >
+              ✕
+            </button>
+          </div>
+        }
+        @if (l.formulas.length < 10) {
+          <button type="button" class="btn btn--small btn--ghost" (click)="addFormula()">
+            + Formule
+          </button>
+        }
+
+        <h2>Exemple résolu</h2>
+        <label class="option">
+          <input
+            type="checkbox"
+            [checked]="!!l.example"
+            (change)="toggleExample($any($event.target).checked)"
+          />
+          Ajouter un exemple résolu
+        </label>
+        @if (l.example; as ex) {
+          @if (errors()['example']) {
+            <p class="field__error">{{ errors()['example'] }}</p>
+          }
+          <div class="field">
+            <label class="field__label" for="ex-s">Énoncé</label>
+            <textarea
+              id="ex-s"
+              rows="2"
+              [value]="ex.statement"
+              (input)="setExample('statement', $any($event.target).value)"
+            ></textarea>
+          </div>
+          <ol class="choice-rows">
+            @for (step of ex.steps; track $index; let i = $index) {
+              <li class="choice-row">
+                <input
+                  type="text"
+                  [value]="step"
+                  (input)="setStep(i, $any($event.target).value)"
+                  [attr.aria-label]="'Étape ' + (i + 1)"
+                />
+                @if (ex.steps.length > 1) {
+                  <button
+                    type="button"
+                    class="btn btn--small btn--ghost"
+                    (click)="removeStep(i)"
+                    [attr.aria-label]="'Retirer l’étape ' + (i + 1)"
+                  >
+                    ✕
+                  </button>
+                }
+              </li>
+            }
+          </ol>
+          <button type="button" class="btn btn--small btn--ghost" (click)="addStep()">
+            + Étape
+          </button>
+          <div class="field">
+            <label class="field__label" for="ex-r">Résultat</label>
+            <input
+              id="ex-r"
+              type="text"
+              [value]="ex.result"
+              (input)="setExample('result', $any($event.target).value)"
+            />
+          </div>
+        }
+
+        <div aria-live="polite">
+          @if (status()) {
+            <p class="alert alert--success">{{ status() }}</p>
+          }
+        </div>
+        @if (error()) {
+          <p class="alert alert--error" role="alert">{{ error() }}</p>
+        }
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Enregistrement…' : 'Enregistrer la leçon' }}
+          </button>
+        </div>
+      </form>
+    }
+  }
+</div>

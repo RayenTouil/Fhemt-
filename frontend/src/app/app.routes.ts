@@ -36,6 +36,26 @@ export const routes: Routes = [
     title: 'Connexion · Fhemt ?',
   },
 
+  // Cours et leçons (connexion obligatoire)
+  {
+    path: 'courses',
+    loadComponent: () => import('./pages/courses/courses').then((m) => m.Courses),
+    canActivate: [authGuard],
+    title: 'Les cours · Fhemt ?',
+  },
+  {
+    path: 'courses/:courseId',
+    loadComponent: () => import('./pages/course/course').then((m) => m.CoursePage),
+    canActivate: [authGuard],
+    title: 'Cours · Fhemt ?',
+  },
+  {
+    path: 'lessons/:conceptId',
+    loadComponent: () => import('./pages/lesson/lesson').then((m) => m.LessonPage),
+    canActivate: [authGuard],
+    title: 'Leçon · Fhemt ?',
+  },
+
   // Espace étudiant (connexion obligatoire)
   {
     path: 'dashboard',
@@ -80,7 +100,25 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/question-editor/question-editor').then((m) => m.QuestionEditor),
     canActivate: [authGuard, teacherGuard],
-    title: 'Questions du quiz · Fhemt ?',
+    title: 'Exercices · Fhemt ?',
+  },
+  {
+    path: 'teacher/courses/new',
+    loadComponent: () => import('./pages/course-editor/course-editor').then((m) => m.CourseEditor),
+    canActivate: [authGuard, teacherGuard],
+    title: 'Nouveau cours · Fhemt ?',
+  },
+  {
+    path: 'teacher/courses/:courseId',
+    loadComponent: () => import('./pages/course-editor/course-editor').then((m) => m.CourseEditor),
+    canActivate: [authGuard, teacherGuard],
+    title: 'Modifier le cours · Fhemt ?',
+  },
+  {
+    path: 'teacher/lessons/:conceptId',
+    loadComponent: () => import('./pages/lesson-editor/lesson-editor').then((m) => m.LessonEditor),
+    canActivate: [authGuard, teacherGuard],
+    title: 'Modifier la leçon · Fhemt ?',
   },
 
   // Toute autre adresse : la page 404 (au lieu de renvoyer à l'accueil sans rien dire).

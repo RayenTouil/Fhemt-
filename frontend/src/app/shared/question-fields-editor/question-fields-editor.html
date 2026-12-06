@@ -1,0 +1,223 @@
+@let d = draft();
+<div class="qfields">
+  <div class="field" [class.field--invalid]="err('type')">
+    <label class="field__label" [for]="idPrefix() + '-type'">Type</label>
+    <select
+      [id]="idPrefix() + '-type'"
+      [value]="d.type"
+      (change)="setType($any($event.target).value)"
+    >
+      @for (t of types(); track t) {
+        <option [value]="t">{{ typeLabels[t] }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="field" [class.field--invalid]="err('text')">
+    <label class="field__label" [for]="idPrefix() + '-text'">
+      {{
+        d.type === 'multi-part' ? 'Énoncé commun' : part() ? 'Question de cette partie' : 'Énoncé'
+      }}
+    </label>
+    <textarea
+      [id]="idPrefix() + '-text'"
+      rows="3"
+      [value]="d.text"
+      (input)="setText($any($event.target).value)"
+    ></textarea>
+    @if (err('text')) {
+      <p class="field__error">{{ err('text') }}</p>
+    }
+  </div>
+
+  @switch (d.type) {
+    @case ('single-choice') {
+      <fieldset [class.field--invalid]="err('choices') || err('correctIndex')">
+        <legend>Choix (coche la bonne réponse)</legend>
+        <div class="choice-rows">
+          @for (c of d.choices; track $index; let i = $index) {
+            <div class="choice-row">
+              <input
+                type="radio"
+                [name]="idPrefix() + '-correct'"
+                [checked]="d.correctIndex === i"
+                (change)="setCorrect(i)"
+                [attr.aria-label]="'Le choix ' + letters[i] + ' est la bonne réponse'"
+              />
+              <span class="choice__letter" aria-hidden="true">{{ letters[i] }}</span>
+              <input
+                type="text"
+                [value]="c"
+                (input)="setChoice(i, $any($event.target).value)"
+                [attr.aria-label]="'Choix ' + letters[i]"
+              />
+              @if ((d.choices?.length ?? 0) > 2) {
+                <button
+                  type="button"
+                  class="btn btn--small btn--ghost"
+                  (click)="removeChoice(i)"
+                  [attr.aria-label]="'Retirer le choix ' + letters[i]"
+                >
+                  ✕
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if ((d.choices?.length ?? 0) < 6) {
+          <button type="button" class="btn btn--small btn--ghost" (click)="addChoice()">
+            + Choix
+          </button>
+        }
+        @if (err('choices') || err('correctIndex')) {
+          <p class="field__error">{{ err('choices') || err('correctIndex') }}</p>
+        }
+      </fieldset>
+    }
+    @case ('multiple-answer') {
+      <fieldset [class.field--invalid]="err('choices') || err('correctIndexes')">
+        <legend>Choix (coche TOUTES les bonnes réponses)</legend>
+        <div class="choice-rows">
+          @for (c of d.choices; track $index; let i = $index) {
+            <div class="choice-row">
+              <input
+                type="checkbox"
+                [checked]="d.correctIndexes?.includes(i)"
+                (change)="toggleCorrect(i)"
+                [attr.aria-label]="'Le choix ' + letters[i] + ' est juste'"
+              />
+              <span class="choice__letter" aria-hidden="true">{{ letters[i] }}</span>
+              <input
+                type="text"
+                [value]="c"
+                (input)="setChoice(i, $any($event.target).value)"
+                [attr.aria-label]="'Choix ' + letters[i]"
+              />
+              @if ((d.choices?.length ?? 0) > 3) {
+                <button
+                  type="button"
+                  class="btn btn--small btn--ghost"
+                  (click)="removeChoice(i)"
+                  [attr.aria-label]="'Retirer le choix ' + letters[i]"
+                >
+                  ✕
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if ((d.choices?.length ?? 0) < 6) {
+          <button type="button" class="btn btn--small btn--ghost" (click)="addChoice()">
+            + Choix
+          </button>
+        }
+        @if (err('choices') || err('correctIndexes')) {
+          <p class="field__error">{{ err('choices') || err('correctIndexes') }}</p>
+        }
+      </fieldset>
+    }
+    @case ('numeric') {
+      <div class="form-row">
+        <div class="field" [class.field--invalid]="err('answer')">
+          <label class="field__label" [for]="idPrefix() + '-answer'">Valeur attendue</label>
+          <input
+            [id]="idPrefix() + '-answer'"
+            type="text"
+            inputmode="decimal"
+            [value]="d.answer ?? ''"
+            (change)="setNumber('answer', $any($event.target).value)"
+          />
+          @if (err('answer')) {
+            <p class="field__error">{{ err('answer') }}</p>
+          }
+        </div>
+        <div class="field" [class.field--invalid]="err('tolerance')">
+          <label class="field__label" [for]="idPrefix() + '-tol'">Tolérance (%)</label>
+          <input
+            [id]="idPrefix() + '-tol'"
+            type="text"
+            inputmode="decimal"
+            [value]="tolerancePercent()"
+            (change)="setNumber('tolerance', $any($event.target).value)"
+          />
+          @if (err('tolerance')) {
+            <p class="field__error">{{ err('tolerance') }}</p>
+          }
+        </div>
+        <div class="field" [class.field--invalid]="err('unit')">
+          <label class="field__label" [for]="idPrefix() + '-unit'">Unité</label>
+          <input
+            [id]="idPrefix() + '-unit'"
+            type="text"
+            [value]="d.unit ?? ''"
+            (input)="setUnit($any($event.target).value)"
+            placeholder="Hz, bit/s, dB…"
+          />
+        </div>
+      </div>
+    }
+    @case ('ordering') {
+      <fieldset [class.field--invalid]="err('items')">
+        <legend>Étapes, DANS LE BON ORDRE (elles seront mélangées pour l'étudiant)</legend>
+        <ol class="choice-rows">
+          @for (item of d.items; track $index; let i = $index) {
+            <li class="choice-row">
+              <input
+                type="text"
+                [value]="item"
+                (input)="setItem(i, $any($event.target).value)"
+                [attr.aria-label]="'Étape ' + (i + 1)"
+              />
+              @if ((d.items?.length ?? 0) > 3) {
+                <button
+                  type="button"
+                  class="btn btn--small btn--ghost"
+                  (click)="removeItem(i)"
+                  [attr.aria-label]="'Retirer l’étape ' + (i + 1)"
+                >
+                  ✕
+                </button>
+              }
+            </li>
+          }
+        </ol>
+        @if ((d.items?.length ?? 0) < 7) {
+          <button type="button" class="btn btn--small btn--ghost" (click)="addItem()">
+            + Étape
+          </button>
+        }
+        @if (err('items')) {
+          <p class="field__error">{{ err('items') }}</p>
+        }
+      </fieldset>
+    }
+    @case ('multi-part') {
+      @if (err('parts')) {
+        <p class="field__error">{{ err('parts') }}</p>
+      }
+      @for (p of d.parts; track $index; let i = $index) {
+        <fieldset class="part">
+          <legend>Partie {{ i + 1 }}</legend>
+          <app-question-fields-editor
+            [draft]="p"
+            (draftChange)="setPart(i, $event)"
+            [errors]="errors()"
+            [prefix]="prefix() + 'parts.' + i + '.'"
+            [part]="true"
+            [idPrefix]="idPrefix() + '-p' + i"
+          />
+          @if ((d.parts?.length ?? 0) > 2) {
+            <button type="button" class="btn btn--small btn--ghost" (click)="removePart(i)">
+              Retirer la partie {{ i + 1 }}
+            </button>
+          }
+        </fieldset>
+      }
+      @if ((d.parts?.length ?? 0) < 5) {
+        <button type="button" class="btn btn--small btn--ghost" (click)="addPart()">
+          + Partie
+        </button>
+      }
+    }
+  }
+</div>

@@ -1,65 +1,140 @@
 <app-page-header
   eyebrow="Espace enseignant"
-  heading="Les questions du quiz"
-  subtitle="Crée une question ou corrige une question existante : les étudiants la voient tout de suite dans le quiz du concept."
-/>
+  heading="Les exercices"
+  subtitle="Crée des exercices de tous types, avec leur difficulté, des indices et un corrigé détaillé. Les étudiants les voient tout de suite dans le quiz du chapitre."
+>
+  <app-course-switcher mode="teach" />
+</app-page-header>
 
-@if (concepts.error()) {
-  <app-error-state [message]="errorMessage(concepts.error())" (retry)="concepts.reload()" />
-} @else if (!concepts.hasValue()) {
-  <div aria-busy="true"><app-skeleton variant="list" label="Chargement des concepts…" /></div>
+@if (!context.courseId()) {
+  <app-empty-state heading="Aucun cours à gérer" message="Crée d'abord un cours et ses chapitres.">
+    <a class="btn btn--primary" routerLink="/teacher/courses/new">Créer un cours</a>
+  </app-empty-state>
+} @else if (course.error()) {
+  <app-error-state [message]="errorMessage(course.error())" (retry)="course.reload()" />
+} @else if (!course.hasValue()) {
+  <div aria-busy="true"><app-skeleton variant="list" label="Chargement des chapitres…" /></div>
+} @else if (concepts().length === 0) {
+  <app-empty-state
+    heading="Ce cours n'a pas encore de chapitre"
+    message="Ajoute des chapitres avant de créer des exercices."
+  >
+    <a class="btn btn--primary" [routerLink]="['/teacher/courses', context.courseId()]"
+      >Ajouter un chapitre</a
+    >
+  </app-empty-state>
 } @else {
   <div class="toolbar">
-    <app-form-field label="Concept">
+    <div class="field">
+      <label class="field__label" for="concept-select">Chapitre</label>
       <select
-        appFieldControl
+        id="concept-select"
         [value]="conceptId()"
         (change)="selectConcept($any($event.target).value)"
       >
-        @for (c of concepts.value().concepts; track c.id) {
-          <option [value]="c.id">{{ c.title }} ({{ c.questionCount ?? 0 }} questions)</option>
+        @for (c of concepts(); track c.id) {
+          <option [value]="c.id">{{ c.title }} ({{ c.questionCount ?? 0 }} exercices)</option>
         }
       </select>
-    </app-form-field>
+    </div>
   </div>
+
+  @if (aiEnabled()) {
+    <section class="card ai-panel" aria-labelledby="gen-title">
+      <h2 id="gen-title">Générer des exercices avec l'IA</h2>
+      <p class="small muted">
+        À partir de la leçon de « {{ conceptTitle() }} ». Les brouillons ne sont pas enregistrés :
+        relis-les, corrige-les, puis enregistre.
+      </p>
+      <div class="form-row">
+        <div class="field">
+          <label class="field__label" for="gen-type">Type</label>
+          <select
+            id="gen-type"
+            [value]="genType()"
+            (change)="genType.set($any($event.target).value)"
+          >
+            @for (t of types; track t) {
+              <option [value]="t">{{ typeLabels[t] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="gen-diff">Difficulté</label>
+          <select
+            id="gen-diff"
+            [value]="genDifficulty()"
+            (change)="setGenDifficulty($any($event.target).value)"
+          >
+            @for (d of difficulties; track d.value) {
+              <option [value]="d.value">{{ d.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="gen-count">Nombre</label>
+          <select
+            id="gen-count"
+            [value]="genCount()"
+            (change)="genCount.set(+$any($event.target).value)"
+          >
+            <option [value]="1">1</option>
+            <option [value]="2">2</option>
+            <option [value]="3">3</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn--primary" [disabled]="generating()" (click)="generate()">
+        @if (generating()) {
+          <span class="spinner" aria-hidden="true"></span> Génération…
+        } @else {
+          Générer
+        }
+      </button>
+      <div aria-live="polite">
+        @if (genStatus()) {
+          <p class="alert alert--info small">{{ genStatus() }}</p>
+        }
+      </div>
+      @for (d of drafts(); track $index; let i = $index) {
+        <article class="qlist__item">
+          <p class="small muted">{{ typeLabels[d.type] }} · difficulté {{ d.difficulty }}</p>
+          <h3 class="qlist__text">{{ d.text }}</h3>
+          <p class="small">{{ summary(d) }}</p>
+          <button type="button" class="btn btn--small btn--ghost" (click)="useDraft(i)">
+            Relire et modifier
+          </button>
+        </article>
+      }
+    </section>
+  }
 
   <div class="editor">
     <section class="card" aria-labelledby="list-title" [attr.aria-busy]="questions.isLoading()">
       <div class="editor__head">
-        <h2 id="list-title">Questions · {{ conceptTitle() }}</h2>
+        <h2 id="list-title">Exercices · {{ conceptTitle() }}</h2>
         <button type="button" class="btn btn--small" (click)="newQuestion()">
-          + Nouvelle question
+          + Nouvel exercice
         </button>
       </div>
-
       @if (questions.error()) {
         <app-error-state [message]="errorMessage(questions.error())" (retry)="questions.reload()" />
       } @else if (!questions.hasValue()) {
-        <app-skeleton variant="list" [count]="6" label="Chargement des questions…" />
+        <app-skeleton variant="list" [count]="6" label="Chargement des exercices…" />
       } @else if (questions.value().questions.length === 0) {
-        <p class="muted">Aucune question pour ce concept : crée la première avec le formulaire.</p>
+        <p class="muted">Aucun exercice pour ce chapitre : crée le premier avec le formulaire.</p>
       } @else {
         <ol class="qlist">
           @for (q of questions.value().questions; track q.id; let i = $index) {
             <li class="qlist__item" [class.is-editing]="editing()?.id === q.id">
+              <p class="small muted">{{ typeLabels[q.type] }} · difficulté {{ q.difficulty }}</p>
               <h3 class="qlist__text">{{ q.text }}</h3>
-              <ul class="qlist__choices">
-                @for (choice of q.choices; track $index) {
-                  <li [class.is-answer]="$index === q.correctIndex">
-                    <span aria-hidden="true">{{ letters[$index] }}.</span> {{ choice }}
-                    @if ($index === q.correctIndex) {
-                      <span class="qlist__check" aria-hidden="true">✓</span>
-                      <span class="visually-hidden">(bonne réponse)</span>
-                    }
-                  </li>
-                }
-              </ul>
-              <p class="small muted">{{ q.explanation }}</p>
+              <p class="small">{{ summary(q) }}</p>
               <button
                 type="button"
                 class="btn btn--small btn--ghost"
                 (click)="edit(q)"
-                [attr.aria-label]="'Modifier la question ' + (i + 1)"
+                [attr.aria-label]="'Modifier l’exercice ' + (i + 1)"
               >
                 Modifier
               </button>
@@ -71,79 +146,92 @@
 
     <section class="card editor__form" aria-labelledby="form-title">
       <h2 id="form-title" #formHeading tabindex="-1">
-        {{ editing() ? 'Modifier la question' : 'Nouvelle question' }}
+        {{ editing() ? 'Modifier l’exercice' : 'Nouvel exercice' }}
       </h2>
-      <p class="muted small">Concept : {{ conceptTitle() }}</p>
+      <p class="muted small">Chapitre : {{ conceptTitle() }}</p>
 
-      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-        <app-form-field label="Énoncé" [error]="errorOf('text')">
-          <textarea appFieldControl formControlName="text" rows="3" required></textarea>
-        </app-form-field>
-
-        <fieldset
-          [class.field--invalid]="choicesError() || correctError()"
-          aria-describedby="choices-hint"
-        >
-          <legend>Choix de réponse et bonne réponse</legend>
-          <p id="choices-hint" class="field__hint">
-            Coche le rond de la bonne réponse. Les choix C et D sont facultatifs.
-          </p>
-          <div formArrayName="choices" class="choice-rows">
-            @for (ctrl of form.controls.choices.controls; track $index) {
-              <div class="choice-row">
-                <input
-                  type="radio"
-                  name="correctIndex"
-                  [value]="$index"
-                  [formControl]="form.controls.correctIndex"
-                  [attr.aria-label]="'Le choix ' + letters[$index] + ' est la bonne réponse'"
-                />
-                <span class="choice__letter" aria-hidden="true">{{ letters[$index] }}</span>
-                <input
-                  type="text"
-                  [formControlName]="$index"
-                  [attr.aria-label]="
-                    'Choix ' + letters[$index] + ($index < 2 ? ' (obligatoire)' : ' (facultatif)')
-                  "
-                  [placeholder]="$index < 2 ? 'Obligatoire' : 'Facultatif'"
-                />
-              </div>
+      <form (submit)="$event.preventDefault(); save()" novalidate>
+        <div class="field" [class.field--invalid]="errors()['difficulty']">
+          <label class="field__label" for="q-diff">Difficulté</label>
+          <select
+            id="q-diff"
+            [value]="draft().difficulty"
+            (change)="setDifficulty($any($event.target).value)"
+          >
+            @for (d of difficulties; track d.value) {
+              <option [value]="d.value">{{ d.label }}</option>
             }
-          </div>
-          @if (choicesError()) {
-            <p class="field__error">{{ choicesError() }}</p>
+          </select>
+        </div>
+
+        <app-question-fields-editor
+          [draft]="draft().fields"
+          (draftChange)="patch({ fields: $event })"
+          [errors]="errors()"
+        />
+
+        <fieldset [class.field--invalid]="errors()['hints']">
+          <legend>Indices (facultatifs, 3 maximum, montrés un par un)</legend>
+          @for (h of draft().hints; track $index; let i = $index) {
+            <div class="choice-row">
+              <input
+                type="text"
+                [value]="h"
+                (input)="setHint(i, $any($event.target).value)"
+                [attr.aria-label]="'Indice ' + (i + 1)"
+              />
+              <button
+                type="button"
+                class="btn btn--small btn--ghost"
+                (click)="removeHint(i)"
+                [attr.aria-label]="'Retirer l’indice ' + (i + 1)"
+              >
+                ✕
+              </button>
+            </div>
           }
-          @if (correctError()) {
-            <p class="field__error">{{ correctError() }}</p>
+          @if (draft().hints.length < 3) {
+            <button type="button" class="btn btn--small btn--ghost" (click)="addHint()">
+              + Indice
+            </button>
+          }
+          @if (errors()['hints']) {
+            <p class="field__error">{{ errors()['hints'] }}</p>
           }
         </fieldset>
 
-        <app-form-field
-          label="Explication"
-          hint="Montrée à l'étudiant après sa réponse : explique pourquoi c'est la bonne."
-          [error]="errorOf('explanation')"
-        >
-          <textarea appFieldControl formControlName="explanation" rows="3" required></textarea>
-        </app-form-field>
+        <div class="field" [class.field--invalid]="errors()['explanation']">
+          <label class="field__label" for="q-expl">Corrigé détaillé</label>
+          <textarea
+            id="q-expl"
+            rows="5"
+            [value]="draft().explanation"
+            (input)="patch({ explanation: $any($event.target).value })"
+          ></textarea>
+          <p class="field__hint">
+            Montré à l'étudiant après sa réponse : la démarche, étape par étape.
+          </p>
+          @if (errors()['explanation']) {
+            <p class="field__error">{{ errors()['explanation'] }}</p>
+          }
+        </div>
 
         <div aria-live="polite">
           @if (status()) {
             <p class="alert alert--success">
-              {{ status() }}
-              <a [routerLink]="['/quiz', savedConcept()]">Voir le quiz</a>
+              {{ status() }} <a [routerLink]="['/quiz', savedConcept()]">Voir le quiz</a>
             </p>
           }
         </div>
         @if (error()) {
           <p class="alert alert--error" role="alert">{{ error() }}</p>
         }
-
         <div class="form-actions">
           <button class="btn btn--primary" type="submit" [disabled]="saving()">
             @if (saving()) {
               <span class="spinner" aria-hidden="true"></span> Enregistrement…
             } @else {
-              {{ editing() ? 'Enregistrer les modifications' : 'Créer la question' }}
+              {{ editing() ? 'Enregistrer les modifications' : 'Créer l’exercice' }}
             }
           </button>
           @if (editing()) {

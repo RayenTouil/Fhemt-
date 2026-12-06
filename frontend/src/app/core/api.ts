@@ -4,15 +4,28 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth';
 import {
+  AiFeedback,
+  AiInsights,
   AnswerResponse,
   AuthSession,
+  ChatMessage,
   Concept,
+  ConceptInput,
   ContactInput,
+  Course,
+  CourseDetail,
+  CourseInput,
+  CourseSummary,
+  GenerateRequest,
+  GenerateResponse,
   Heatmap,
+  Lesson,
+  LessonResponse,
   MasteryResponse,
   PathStep,
   ProfileUpdate,
   QuestionInput,
+  QuizAnswer,
   QuizResponse,
   RegistrationInput,
   TeacherQuestion,
@@ -58,24 +71,75 @@ export class ApiService {
     return this.http.post<AuthSession>(`${API_URL}/auth/register`, account);
   }
 
-  mastery() {
-    return this.http.get<MasteryResponse>(`${API_URL}/mastery/me`);
+  // ---- cours, chapitres, leçons --------------------------------------------
+  courses() {
+    return this.http.get<{ courses: CourseSummary[] }>(`${API_URL}/courses`);
   }
 
-  path() {
-    return this.http.get<{ steps: PathStep[] }>(`${API_URL}/path/me`);
+  course(courseId: string) {
+    return this.http.get<CourseDetail>(`${API_URL}/courses/${encodeURIComponent(courseId)}`);
+  }
+
+  enroll(courseId: string) {
+    return this.http.post<CourseDetail>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}/enroll`,
+      {},
+    );
+  }
+
+  createCourse(course: CourseInput) {
+    return this.http.post<{ course: Course }>(`${API_URL}/courses`, course);
+  }
+
+  updateCourse(courseId: string, course: CourseInput) {
+    return this.http.put<{ course: Course }>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}`,
+      course,
+    );
+  }
+
+  createConcept(courseId: string, concept: ConceptInput) {
+    return this.http.post<{ concept: Concept }>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}/concepts`,
+      concept,
+    );
+  }
+
+  updateConcept(conceptId: string, concept: ConceptInput) {
+    return this.http.put<{ concept: Concept }>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}`,
+      concept,
+    );
+  }
+
+  lesson(conceptId: string) {
+    return this.http.get<LessonResponse>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+    );
+  }
+
+  saveLesson(conceptId: string, lesson: Lesson) {
+    return this.http.put<{ lesson: Lesson }>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+      lesson,
+    );
+  }
+
+  // ---- progression de l'étudiant dans un cours -----------------------------
+  mastery(courseId: string) {
+    return this.http.get<MasteryResponse>(`${API_URL}/mastery/me`, { params: { courseId } });
+  }
+
+  path(courseId: string) {
+    return this.http.get<{ steps: PathStep[] }>(`${API_URL}/path/me`, { params: { courseId } });
   }
 
   quiz(conceptId: string) {
-    return this.http.get<QuizResponse>(`${API_URL}/quiz/${conceptId}`);
+    return this.http.get<QuizResponse>(`${API_URL}/quiz/${encodeURIComponent(conceptId)}`);
   }
 
-  answer(questionId: string, choiceIndex: number) {
-    return this.http.post<AnswerResponse>(`${API_URL}/quiz/answer`, { questionId, choiceIndex });
-  }
-
-  concepts() {
-    return this.http.get<{ concepts: Concept[] }>(`${API_URL}/concepts`);
+  answer(questionId: string, response: QuizAnswer) {
+    return this.http.post<AnswerResponse>(`${API_URL}/quiz/answer`, { questionId, response });
   }
 
   // ---- mise à jour : le profil de l'utilisateur connecté -------------------
@@ -89,8 +153,8 @@ export class ApiService {
   }
 
   // ---- espace enseignant ----------------------------------------------------
-  heatmap() {
-    return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`);
+  heatmap(courseId: string) {
+    return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`, { params: { courseId } });
   }
 
   teacherQuestions(conceptId: string) {
@@ -108,6 +172,38 @@ export class ApiService {
       `${API_URL}/teacher/questions/${encodeURIComponent(id)}`,
       question,
     );
+  }
+
+  // ---- IA (Groq, côté serveur) ---------------------------------------------
+  aiStatus() {
+    return this.http.get<{ enabled: boolean }>(`${API_URL}/ai/status`);
+  }
+
+  tutor(conceptId: string, message: string, history: ChatMessage[]) {
+    return this.http.post<{ reply: string }>(`${API_URL}/ai/tutor`, {
+      conceptId,
+      message,
+      history,
+    });
+  }
+
+  explain(questionId: string, response: QuizAnswer) {
+    return this.http.post<{ reply: string; score: number }>(`${API_URL}/ai/explain`, {
+      questionId,
+      response,
+    });
+  }
+
+  feedback(courseId: string) {
+    return this.http.post<AiFeedback>(`${API_URL}/ai/feedback`, { courseId });
+  }
+
+  insights(courseId: string) {
+    return this.http.post<AiInsights>(`${API_URL}/ai/insights`, { courseId });
+  }
+
+  generate(request: GenerateRequest) {
+    return this.http.post<GenerateResponse>(`${API_URL}/ai/generate`, request);
   }
 }
 

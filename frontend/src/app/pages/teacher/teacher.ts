@@ -1,8 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ApiService, errorMessage } from '../../core/api';
+import { CourseContext } from '../../core/course-context';
 import { labelOf, statusOf } from '../../core/levels';
+import { AiInsights } from '../../core/models';
+import { CourseSwitcher } from '../../shared/course-switcher/course-switcher';
 import { UiModeService } from '../../core/ui-mode';
 import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ErrorState } from '../../shared/error-state/error-state';
@@ -14,14 +17,58 @@ import { Skeleton } from '../../shared/skeleton/skeleton';
 // par concept) et le concept où la classe bloque. Réservé aux rôles teacher et admin.
 @Component({
   selector: 'app-teacher',
-  imports: [RouterLink, EmptyState, ErrorState, MasteryLegend, PageHeader, Skeleton],
+  imports: [
+    RouterLink,
+    CourseSwitcher,
+    EmptyState,
+    ErrorState,
+    MasteryLegend,
+    PageHeader,
+    Skeleton,
+  ],
   templateUrl: './teacher.html',
 })
 export class Teacher {
   private readonly api = inject(ApiService);
   readonly ui = inject(UiModeService);
 
-  readonly heatmap = rxResource({ stream: () => this.api.heatmap() });
+  readonly context = inject(CourseContext);
+  readonly heatmap = rxResource({
+    params: () => this.context.courseId() ?? undefined,
+    stream: ({ params }) => this.api.heatmap(params),
+  });
+
+  // Analyse de la classe par l'IA (si elle est configurée sur le serveur).
+  readonly ai = rxResource({ stream: () => this.api.aiStatus() });
+  readonly aiEnabled = computed(() => this.ai.hasValue() && this.ai.value().enabled);
+  readonly insights = signal<AiInsights | null>(null);
+  readonly insightsLoading = signal(false);
+  readonly insightsError = signal('');
+
+  constructor() {
+    effect(() => {
+      this.context.courseId();
+      this.insights.set(null);
+      this.insightsError.set('');
+    });
+  }
+
+  askInsights() {
+    const courseId = this.context.courseId();
+    if (!courseId || this.insightsLoading()) return;
+    this.insightsLoading.set(true);
+    this.insightsError.set('');
+    this.api.insights(courseId).subscribe({
+      next: (i) => {
+        this.insights.set(i);
+        this.insightsLoading.set(false);
+      },
+      error: (err) => {
+        this.insightsError.set(errorMessage(err));
+        this.insightsLoading.set(false);
+      },
+    });
+  }
 
   // La couleur d'une cellule vient de son statut (attribut data-status, voir styles.css).
   readonly statusOf = statusOf;
