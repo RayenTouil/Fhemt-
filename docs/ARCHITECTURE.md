@@ -507,3 +507,50 @@ sequenceDiagram
   G-->>A: réponse
   A-->>P: { reply }
 ```
+
+## 8. Cours réels et examens blancs (décembre 2026, 3e étape)
+
+Retour de l'équipe : il faut les **vrais cours** du semestre (INDP2, période 2), des exercices au
+niveau de l'examen, et un **examen blanc** chronométré. Huit cours complets ont été ajoutés
+(48 chapitres, 48 leçons, 301 exercices, 8 examens de 13 à 22 items).
+
+| Besoin | Réponse dans le modèle |
+|--------|------------------------|
+| Un sujet d'examen en parties, sur 20 points | `Exam` → `ExamSection` → `ExamItem` (une question des 5 types, ses points, son chapitre) |
+| Noter comme un correcteur | `gradeItem` : un exercice en plusieurs étapes rapporte des points étape par étape ; une étape vide vaut 0 |
+| Garder les copies | `ExamAttempt` : réponses, note, minutes, retard ; données d'exécution, jamais dans le seed |
+| Que l'examen compte dans la maîtrise | `masteryAfterExam` : une mise à jour par chapitre, au niveau de difficulté 3, avec la part des points obtenus |
+| Ne jamais envoyer les réponses au navigateur | `publicExam` retire réponses, indices, corrigés et calculs ; vérifié par un test sur les clés JSON |
+| Écrire beaucoup de contenu sans erreur de calcul | un **pack** par cours : chaque réponse chiffrée porte son `calcul`, que `checkPack` refait avec la calculatrice de l'assistant |
+| Livrer le contenu sans écraser les bases existantes | `mergeNewSeed` : au démarrage (API) ou au chargement (mode démo), seuls les enregistrements absents sont ajoutés |
+
+```mermaid
+classDiagram
+  direction LR
+  class Course { id; code; title }
+  class Exam { id; courseId; title; durationMinutes; documents; instructions }
+  class ExamSection { title; context }
+  class ExamItem { id; points; conceptId; question }
+  class ExamAttempt { id; userId; examId; courseId; startedAt; submittedAt; minutes; late; score; total; mention; responses }
+  class Concept { id; courseId; title }
+
+  Course "1" *-- "*" Exam
+  Exam "1" *-- "1..*" ExamSection
+  ExamSection "1" *-- "1..*" ExamItem
+  ExamItem "*" --> "1" Concept : chapitre évalué
+  Exam "1" -- "*" ExamAttempt
+```
+
+Les règles sont dans `shared/exam-rules.js`, partagé par l'API (`ExamService`, routes `/api/exams`)
+et par le mode démo (`frontend/src/app/core/demo-exams.ts`, chargé seulement quand on ouvre un
+examen pour ne pas alourdir la première page).
+
+```mermaid
+flowchart LR
+  P["data/packs/*.json<br/>(un fichier par cours)"] --> B["npm run seed:build<br/>checkPack : calculs refaits,<br/>minimums par chapitre, examen sur 20"]
+  B -- "une erreur : rien n'est écrit" --> X["liste des problèmes"]
+  B --> S["data/seed/*.json"]
+  B --> D["frontend/public/demo/*.json"]
+  S -- "mergeNewSeed au démarrage" --> DB["data/db.json"]
+  D -- "mergeNewSeed au chargement" --> LS["localStorage (mode démo)"]
+```

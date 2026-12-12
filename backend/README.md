@@ -9,8 +9,10 @@ l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](
 npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
-npm test           # 93 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, routes
+npm test           # 148 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, examens, contenu, routes
+npm run seed:build # vérifie les cours de data/packs/ et régénère data/seed/ et ../frontend/public/demo/
 npm run reset      # reconstruit data/db.json à partir de data/seed
+npm run eval:ai    # évalue l'IA avec le VRAI modèle : 12 scénarios × 3 (voir docs/AGENT.md, § 13)
 ```
 
 `GET http://localhost:3000/api/health` indique si l'API tourne.
@@ -35,6 +37,9 @@ mot de passe **`fhemt-demo`**.
 | `OLLAMA_URL` | `http://localhost:11434` | adresse du serveur Ollama |
 | `OLLAMA_TIMEOUT_MS` | `120000` | délai maximal d'une réponse du modèle local |
 | `OLLAMA_KEEP_ALIVE` | `30m` | durée pendant laquelle le modèle reste en mémoire (il est aussi chargé au démarrage) |
+| `OLLAMA_EMBED_MODEL` | — (notre `.env.example` : `qwen3-embedding:0.6b`) | recherche dans le cours **par le sens** ; vide = par les mots seulement |
+| `OLLAMA_NUM_CTX` | `8192` | taille du contexte (jetons) : Ollama coupe le début d'un prompt trop long |
+| `OLLAMA_THINK` | — | `false` pour les modèles qui « réfléchissent » (qwen3, deepseek-r1) : réponse directe |
 | `GROQ_API_KEY` | — | clé Groq (si `AI_PROVIDER=groq`) |
 | `GROQ_MODEL` | `llama-3.3-70b-versatile` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
 | `FHEMT_AI_REQUESTS_PER_HOUR` | `30` | demandes IA par utilisateur et par heure |
@@ -63,12 +68,20 @@ Les variables peuvent être mises dans `backend/.env` (voir `.env.example`), lu 
 | GET | `/api/teacher/heatmap?courseId=` | propriétaire | inscrits × chapitres, moyennes, chapitre bloquant |
 | GET | `/api/teacher/questions?conceptId=` | propriétaire | les exercices **avec** les réponses |
 | POST / PUT | `/api/teacher/questions[/:id]` | propriétaire | créer / modifier un exercice (5 types, voir `shared/question-types.js`) |
-| GET | `/api/ai/status` | connecté | `{ enabled }` |
+| GET | `/api/ai/status` | connecté | `{ enabled, search }` (`search` : `semantic` ou `lexical`) |
 | POST | `/api/ai/tutor` | inscrit | `{ conceptId, message, history? }` → `{ reply }` |
 | POST | `/api/ai/explain` | inscrit | `{ questionId, response }` → `{ reply, score }` |
 | POST | `/api/ai/feedback` | inscrit | `{ courseId }` → `{ summary, priorities }` |
 | POST | `/api/ai/insights` | propriétaire | `{ courseId }` → `{ summary, actions }` |
-| POST | `/api/ai/generate` | propriétaire | `{ conceptId, type, difficulty, count }` → `{ drafts, rejected }` |
+| POST | `/api/ai/generate` | propriétaire | `{ conceptId, type, difficulty, count }` → `{ drafts, rejected }` (réponses numériques recalculées : `verified`, `checks`) |
+| POST | `/api/assistant/message` | connecté | `{ message, place, courseId?, conceptId?, questionId? }` → `{ id, reply, actions, sources, toolsUsed }` |
+| POST | `/api/assistant/stream` | connecté | même corps, réponse en direct (`application/x-ndjson`) : `status`, `delta`, puis `done` |
+| POST | `/api/assistant/feedback` | connecté | `{ messageId, rating, courseId?, conceptId? }` : 👍 / 👎 sur une réponse |
+| GET / DELETE | `/api/assistant/conversation?courseId=&conceptId=` | connecté | lire / effacer son fil de conversation |
+| GET | `/api/assistant/student-questions?courseId=` | propriétaire | questions des étudiants et 👎 par chapitre, anonymes |
+| GET | `/api/exams?courseId=` | inscrit ou propriétaire | les examens blancs du cours : durée, points, items, tentatives et meilleure note |
+| GET | `/api/exams/:id` | inscrit ou propriétaire | le sujet **sans** réponses, indices ni corrigés, et les tentatives |
+| POST | `/api/exams/:id/submit` | inscrit ou propriétaire | `{ responses: { itemId: response }, startedAt }` → note sur 20, mention, points par partie et par chapitre, corrigé ; met à jour la maîtrise d'un étudiant inscrit |
 
 Format de `response` selon le type : `{ choiceIndex }`, `{ choiceIndexes }`, `{ value }`,
 `{ order }` (positions affichées dans l'ordre choisi), `{ parts: [ … ] }`.
@@ -103,7 +116,9 @@ l'affiche sous le bon champ :
 | `src/repositories/json/` | leur implémentation dans un fichier JSON : écritures en file, écriture atomique |
 | `src/security/` | empreintes de mots de passe (scrypt), jetons signés (JWT HS256), limite de tentatives |
 | `../shared/` | les règles métier et la validation, **partagées avec le mode démo du frontend** |
-| `data/seed/*.json` | données de démonstration (copiées dans `frontend/public/demo/`, **sauf** `credentials.json`) |
+| `data/packs/*.json` | un fichier par cours complet (chapitres, leçons, exercices, examens) ; chaque réponse chiffrée porte son `calcul`, refait par `npm run seed:build` |
+| `scripts/build-seed.mjs`, `src/content/packs.js` | vérification des packs (`checkPack`) et composition du seed ; rien n'est écrit si un pack a une erreur |
+| `data/seed/*.json` | données de démonstration (copiées dans `frontend/public/demo/`, **sauf** `credentials.json`) ; une base existante reçoit au démarrage les enregistrements nouveaux du seed, sans toucher aux autres (`shared/seed-merge.js`) |
 | `data/db.json` | données d'exécution, créées à partir du seed, ignorées par git |
 | `test/rules.test.js` | maîtrise, parcours, carte de chaleur |
 | `test/validation.test.js` | les règles des formulaires |
@@ -111,6 +126,8 @@ l'affiche sous le bon champ :
 | `test/database.test.js` | migration, 50 écritures simultanées, fichier corrompu, copies, contrats abstraits |
 | `test/api.test.js` | les routes par de vraies requêtes HTTP (dont l'usurpation d'identité, refusée) |
 | `test/seed-sync.test.js` | `data/seed/` et `frontend/public/demo/` sont identiques ; les empreintes ne sont jamais publiées |
+| `test/content.test.js` | chaque pack est valide (calculs refaits), identifiants uniques, seeds à jour, sujets publics sans réponse |
+| `test/exams.test.js` | routes des examens, notation étape par étape, mentions, chronométrage, base existante complétée |
 
 ## Hébergement (optionnel)
 

@@ -76,15 +76,26 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 - **Plusieurs cours**, chacun créé et publié par son enseignant (`/teacher/courses/new`) ; les étudiants s'inscrivent depuis le catalogue (`/courses`).
 - **Des leçons** pour chaque chapitre (sections, formules clés, exemple résolu), écrites par l'enseignant (`/teacher/lessons/:id`) et lues par les étudiants (`/lessons/:id`).
 - **De vrais exercices**, de cinq types : choix unique, plusieurs réponses (score partiel), réponse numérique (avec tolérance et unité), remise en ordre, exercice en plusieurs étapes. Trois niveaux de difficulté, des indices à la demande et un corrigé détaillé ; la maîtrise tient compte de la difficulté.
-- **Un assistant sur toutes les pages** (bouton « Assistant ») : il sait où tu te trouves (leçon, quiz, tableau de bord, espace enseignant), lit tes données réelles avec des outils (progression, parcours, leçon, classe anonyme), propose des boutons vers les bonnes pages, et garde une conversation par chapitre (effaçable). Il ne modifie jamais rien. Spécification : [`docs/AGENT.md`](docs/AGENT.md).
+- **Un assistant sur toutes les pages** (bouton « Assistant ») : il sait où tu te trouves (leçon, quiz, tableau de bord, espace enseignant), lit tes données réelles avec des outils (progression, parcours, leçon, classe anonyme), propose des boutons vers les bonnes pages, et garde une conversation par chapitre (effaçable). Il ne modifie jamais rien. Spécification : [`docs/AGENT.md`](docs/AGENT.md). Inspiré des assistants en production :
+  - **il cite ses sources**, comme NotebookLM : il cherche dans toutes les leçons du cours (par les mots et par le sens), et chaque source ouvre la leçon à la bonne section ;
+  - **il ne donne pas la réponse du quiz**, comme Khanmigo : il voit l'exercice affiché et guide pas à pas ; sa réponse est vérifiée dans le code avant d'être montrée ;
+  - **il répond en direct**, comme ChatGPT : « Je cherche dans le cours… », puis le texte au fil de l'eau ;
+  - **il calcule avec une vraie calculatrice**, et les réponses des exercices générés sont recalculées par la plateforme ;
+  - **👍 / 👎** sur chaque réponse : les 👎 remontent, anonymes, à l'enseignant (« la leçon de ce chapitre gagnerait à être complétée »).
+- **Une IA évaluée** : `npm run eval:ai` (dans `backend`) joue 12 scénarios réalistes avec le vrai modèle, 3 fois chacun. Avec qwen2.5:3b : **77/78 (99 %)** ; sur les vérifications qui existaient avant ces ajouts, **33/45 → 44/45**. Détail, et les idées essayées puis retirées parce qu'elles faisaient pire : [`docs/AGENT.md`](docs/AGENT.md#13-évaluation-avec-le-vrai-modèle-npm-run-evalai).
 - **L'IA**, ancrée dans le cours (modèle local avec **Ollama**, ou Groq en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
-- Données de démonstration : deux cours (`COM-NUM`, `RES-PROT`), deux enseignants, 10 leçons et 52 exercices.
+- **Les vrais cours d'INDP2** (Sup'Com, période 2) : Transmission numérique, Réseaux cellulaires, Inférence statistique, Communications optiques, Propagation multitrajets et diversité, Finance d'entreprise, Ingénierie des données, Culture entrepreneuriale. Pour chacun : 6 chapitres, une leçon par chapitre et 30 à 43 exercices au niveau de l'examen (301 en tout), écrits à partir des plans de cours et des sujets des années passées, sans en recopier le texte. Chaque réponse chiffrée porte son calcul (`"calcul": "npv(0.12; -40000; 15600; …)"`), que la plateforme refait avant de publier quoi que ce soit.
+- **Des examens blancs chronométrés** (un par cours) : sujet en parties sur 20 points, chronomètre avec alertes à 10 et 1 minute, brouillon sauvegardé et repris après un rechargement, envoi automatique à la fin du temps, note avec mention, points par partie, corrigé de chaque item, et la note de chaque chapitre qui fait avancer la maîtrise. Un exercice en plusieurs étapes est noté étape par étape. L'assistant est masqué pendant l'épreuve. Cela marche avec l'API comme en mode démo.
+- Données de démonstration : 10 cours (`COM-NUM`, `RES-PROT` et les 8 cours d'INDP2), deux enseignants, 58 leçons, 353 exercices et 8 examens blancs.
+
+**Ajouter un cours complet :** on écrit un fichier dans `backend/data/packs/` (cours, chapitres, leçons, exercices, examens), puis `npm run seed:build` (dans `backend`) le vérifie et régénère `backend/data/seed/` et `frontend/public/demo/`. La vérification refuse tout le lot s'il y a la moindre erreur : un calcul qui ne donne pas la réponse annoncée, un chapitre de moins de 5 exercices ou sans exercice difficile, un examen qui ne fait pas 20 points, une boucle de prérequis, un identifiant en double. Une base existante reçoit les nouveaux cours au démarrage, sans perdre ce que les utilisateurs y ont modifié.
 
 **Activer l'IA avec Ollama (local, sans clé) :**
 
 1. Installe Ollama depuis [ollama.com/download](https://ollama.com/download), puis télécharge un modèle : `ollama pull qwen2.5:3b` (environ 2 Go ; il tient dans une carte graphique de 4 Go). Si le disque C est plein, range les modèles ailleurs avec la variable d'environnement `OLLAMA_MODELS` (par exemple `D:\ollama\models`) avant de lancer Ollama.
-2. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama` et `OLLAMA_MODEL=qwen2.5:3b`).
-3. Redémarre le backend : la console affiche `IA : ollama (…)`, puis charge le modèle en mémoire pour que la première réponse soit rapide. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
+2. Pour que l'assistant cherche dans le cours **par le sens** (et pas seulement par les mots) : `ollama pull qwen3-embedding:0.6b` (640 Mo, multilingue).
+3. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama`, `OLLAMA_MODEL=qwen2.5:3b` et `OLLAMA_EMBED_MODEL=qwen3-embedding:0.6b`).
+4. Redémarre le backend : la console affiche `IA : ollama (…)`, charge le modèle en mémoire pour que la première réponse soit rapide, puis `Recherche dans les cours : 10 cours indexés (par le sens et par les mots)`. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
 
 Avec Ollama, les leçons, les réponses et les questions des étudiants ne quittent jamais la machine. Pour utiliser Groq à la place : `AI_PROVIDER=groq` et `GROQ_API_KEY=…`. Sans IA configurée, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA (pas de serveur).
 
@@ -307,8 +318,9 @@ Mot de passe de tous les comptes de démonstration : **`fhemt-demo`**. Le bouton
 
 | Commande | Où | Ce qu'elle vérifie |
 |---|---|---|
-| `npm test` | `backend/` | 53 tests : règles, validation, sécurité, stockage, routes de l'API, synchronisation seed / mode démo |
-| `npx ng test --watch=false` | `frontend/` | 35 tests Vitest : composants partagés, services, mode démo |
+| `npm test` | `backend/` | 148 tests : règles, validation, sécurité, stockage, routes de l'API, assistant (modèle simulé), examens, contenu des cours, synchronisation seed / mode démo |
+| `npm run seed:build` | `backend/` | vérifie les cours de `data/packs/` (calculs refaits, minimums par chapitre, examens sur 20) et régénère les seeds |
+| `npx ng test --watch=false` | `frontend/` | 50 tests Vitest : composants partagés, services, mode démo (dont les examens) |
 | `npm run lint` | `frontend/` | ESLint (TypeScript, Angular, accessibilité des templates) |
 | `npm run format:check` | `frontend/` | Prettier : la mise en forme est homogène (`npm run format` la corrige) |
 | `npm run build` | `frontend/` | compilation de production (TypeScript strict, budgets de taille) |
