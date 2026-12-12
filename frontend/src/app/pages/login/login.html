@@ -1,14 +1,20 @@
 <section class="auth">
   <div class="card auth__card">
-    <h1>Connexion</h1>
+    <h1>{{ mode() === 'login' ? 'Connexion' : 'Créer un compte' }}</h1>
     <p class="muted">
-      Entre ton adresse e-mail. Les nouveaux comptes sont créés comme <strong>étudiants</strong> ;
-      les comptes enseignants sont attribués par l'administrateur. La connexion Google arrivera avec
-      Firebase.
+      @if (mode() === 'login') {
+        Entre ton adresse e-mail et ton mot de passe.
+      } @else {
+        Les nouveaux comptes sont créés comme <strong>étudiants</strong> ; les comptes enseignants
+        sont attribués par l'administrateur.
+      }
     </p>
 
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <app-form-field label="E-mail" [error]="fieldError(form.controls.email, submitted())">
+      <app-form-field
+        label="E-mail"
+        [error]="serverErrors()['email'] || fieldError(form.controls.email, submitted())"
+      >
         <input
           appFieldControl
           type="email"
@@ -18,12 +24,26 @@
           required
         />
       </app-form-field>
+      @if (mode() === 'register') {
+        <app-form-field
+          label="Nom"
+          [error]="serverErrors()['name'] || fieldError(form.controls.name, submitted())"
+        >
+          <input appFieldControl type="text" formControlName="name" autocomplete="name" required />
+        </app-form-field>
+      }
       <app-form-field
-        label="Nom"
-        hint="Seulement la première fois, pour créer ton compte."
-        [error]="fieldError(form.controls.name, submitted())"
+        label="Mot de passe"
+        [hint]="mode() === 'register' ? 'Au moins ' + limits.password.min + ' caractères.' : ''"
+        [error]="serverErrors()['password'] || fieldError(form.controls.password, submitted())"
       >
-        <input appFieldControl type="text" formControlName="name" autocomplete="name" />
+        <input
+          appFieldControl
+          type="password"
+          formControlName="password"
+          [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+          required
+        />
       </app-form-field>
 
       <div aria-live="polite">
@@ -34,15 +54,34 @@
 
       <button class="btn btn--primary btn--block" type="submit" [disabled]="loading()">
         @if (loading()) {
-          <span class="spinner" aria-hidden="true"></span> Connexion…
+          <span class="spinner" aria-hidden="true"></span>
+          {{ mode() === 'login' ? 'Connexion…' : 'Création…' }}
         } @else {
-          Continuer
+          {{ mode() === 'login' ? 'Se connecter' : 'Créer mon compte' }}
         }
       </button>
     </form>
 
+    <p class="muted">
+      @if (mode() === 'login') {
+        Pas encore de compte ?
+        <button type="button" class="btn btn--ghost" (click)="setMode('register')">
+          Créer un compte
+        </button>
+      } @else {
+        Déjà inscrit ?
+        <button type="button" class="btn btn--ghost" (click)="setMode('login')">
+          Se connecter
+        </button>
+      }
+    </p>
+
     <div class="demo">
-      <p class="muted">Comptes de démonstration (clique pour remplir) :</p>
+      <p class="muted">
+        Comptes de démonstration (clique pour remplir · mot de passe
+        <code>{{ demoPassword }}</code
+        >) :
+      </p>
       <ul class="demo__list">
         @for (account of demo; track account.email) {
           <li>

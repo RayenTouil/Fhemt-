@@ -1,0 +1,271 @@
+<div [attr.aria-busy]="data.isLoading()">
+  @if (data.error()) {
+    <app-page-header eyebrow="Examen blanc" heading="Cet examen n'a pas pu s'ouvrir" />
+    <app-error-state [message]="errorMessage(data.error())" (retry)="data.reload()">
+      <a class="btn btn--small btn--ghost" routerLink="/courses">← Mes cours</a>
+    </app-error-state>
+  } @else if (!data.hasValue()) {
+    <app-skeleton variant="list" [count]="4" label="Chargement de l'examen…" />
+  } @else {
+    @let d = data.value();
+    @let x = d.exam;
+
+    @switch (phase()) {
+      <!-- 1. La consigne, comme l'en-tête d'un sujet d'examen -->
+      @case ('intro') {
+        <app-page-header
+          [eyebrow]="d.course.code + ' · Examen blanc'"
+          [heading]="x.title"
+          [subtitle]="x.session"
+        >
+          <div class="hero__actions">
+            <a class="btn btn--ghost" [routerLink]="['/courses', d.course.id]"
+              >← {{ d.course.title }}</a
+            >
+          </div>
+        </app-page-header>
+
+        <section class="card exam-cover" aria-labelledby="cover-title">
+          <h2 id="cover-title" class="visually-hidden">Conditions de l'examen</h2>
+          <dl class="exam-cover__facts">
+            <div>
+              <dt>Durée</dt>
+              <dd>{{ duration(x.durationMinutes) }}</dd>
+            </div>
+            <div>
+              <dt>Barème</dt>
+              <dd>{{ fr(x.total) }} points</dd>
+            </div>
+            <div>
+              <dt>Questions</dt>
+              <dd>{{ items().length }}</dd>
+            </div>
+            <div>
+              <dt>Documents</dt>
+              <dd>{{ x.documents }}</dd>
+            </div>
+          </dl>
+          <ol class="exam-cover__sections">
+            @for (s of x.sections; track $index) {
+              <li>
+                <span>{{ s.title }}</span>
+                <strong>{{ fr(s.points) }} pts</strong>
+              </li>
+            }
+          </ol>
+          @if (x.instructions) {
+            <p class="exam-cover__instructions">{{ x.instructions }}</p>
+          }
+          <p class="small muted">
+            Le chronomètre démarre au clic. Pas d'assistant ni d'indice pendant l'examen. Ta copie
+            est gardée sur cet appareil si tu recharges la page, et elle est ramassée
+            automatiquement à la fin du temps.
+          </p>
+          <button type="button" class="btn btn--primary" (click)="start()">
+            Commencer l'examen
+          </button>
+        </section>
+
+        @if (d.attempts.length) {
+          <section class="card" aria-labelledby="attempts-title">
+            <h2 id="attempts-title">Mes copies</h2>
+            <table class="exam-attempts">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Note</th>
+                  <th scope="col">Mention</th>
+                  <th scope="col">Temps</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of d.attempts; track a.id) {
+                  <tr>
+                    <td>{{ when(a.submittedAt) }}</td>
+                    <td>{{ fr(a.score) }} / {{ fr(a.total) }}</td>
+                    <td>{{ a.mention }}</td>
+                    <td>
+                      {{ a.minutes ?? '—' }} min
+                      @if (a.late) {
+                        <span class="badge badge--warn">hors délai</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+      }
+
+      <!-- 2. La composition, chronométrée -->
+      @case ('running') {
+        <div class="exam-bar" role="region" aria-label="Temps et progression">
+          <span class="exam-bar__clock" [class.exam-bar__clock--low]="remaining() <= 600">
+            <span class="visually-hidden">Temps restant : </span>{{ clock() }}
+          </span>
+          <span class="exam-bar__progress">{{ answered() }} / {{ items().length }} réponses</span>
+          <button type="button" class="btn btn--small btn--primary" (click)="confirming.set(true)">
+            Rendre ma copie
+          </button>
+        </div>
+        <p class="visually-hidden" aria-live="polite">{{ alert() }}</p>
+
+        <header class="exam-head">
+          <p class="eyebrow">{{ d.course.code }} · {{ x.session }}</p>
+          <h1>{{ x.title }}</h1>
+          <p class="small muted">{{ x.documents }} · {{ fr(x.total) }} points</p>
+        </header>
+
+        @for (s of x.sections; track $index; let si = $index) {
+          <section class="card exam-section" [attr.aria-labelledby]="'sec-' + si">
+            <h2 [id]="'sec-' + si">{{ s.title }}</h2>
+            @if (s.context) {
+              <p class="exam-section__context">{{ s.context }}</p>
+            }
+            @for (item of s.items; track item.id) {
+              <article class="exam-item">
+                <p class="exam-item__meta">
+                  <strong>Question {{ numbers().get(item.id) }}</strong>
+                  <span class="badge"
+                    >{{ fr(item.points) }} pt{{ item.points > 1 ? 's' : '' }}</span
+                  >
+                </p>
+                <app-question-view
+                  [question]="questionOf(item)"
+                  [response]="responses()[item.id] ?? {}"
+                  (responseChange)="setResponse(item, $event)"
+                  [idPrefix]="item.id"
+                />
+              </article>
+            }
+          </section>
+        }
+
+        @if (error()) {
+          <p class="alert alert--error" role="alert">{{ error() }}</p>
+        }
+        <div class="exam-submit card">
+          @if (confirming()) {
+            <p role="alert">
+              @if (answered() < items().length) {
+                Il reste {{ items().length - answered() }} question{{
+                  items().length - answered() > 1 ? 's' : ''
+                }}
+                sans réponse.
+              }
+              Une copie rendue ne peut plus être modifiée.
+            </p>
+            <div class="hero__actions">
+              <button
+                type="button"
+                class="btn btn--primary"
+                [disabled]="submitting()"
+                (click)="submit()"
+              >
+                {{ submitting() ? 'Correction…' : 'Confirmer : rendre ma copie' }}
+              </button>
+              <button type="button" class="btn btn--ghost" (click)="confirming.set(false)">
+                Continuer l'examen
+              </button>
+            </div>
+          } @else {
+            <button type="button" class="btn btn--primary" (click)="confirming.set(true)">
+              Rendre ma copie
+            </button>
+          }
+        </div>
+      }
+
+      <!-- 3. La copie corrigée -->
+      @case ('done') {
+        @if (result(); as r) {
+          <app-page-header [eyebrow]="d.course.code + ' · Copie corrigée'" [heading]="x.title" />
+
+          <section class="card exam-score" aria-labelledby="score-title">
+            <h2 id="score-title" class="visually-hidden">Ta note</h2>
+            <p class="exam-score__value">
+              {{ fr(r.score) }}<span> / {{ fr(r.total) }}</span>
+            </p>
+            <p class="exam-score__mention">{{ r.mention }}</p>
+            <p class="small muted">
+              Copie rendue en {{ r.minutes ?? '—' }} min sur {{ x.durationMinutes }}.
+              @if (r.late) {
+                <span class="badge badge--warn">hors délai</span>
+              }
+            </p>
+            <table class="exam-attempts">
+              <tbody>
+                @for (s of r.sections; track $index) {
+                  <tr>
+                    <th scope="row">{{ s.title }}</th>
+                    <td>{{ fr(s.earned) }} / {{ fr(s.points) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card" aria-labelledby="chapters-title">
+            <h2 id="chapters-title">Par chapitre</h2>
+            <p class="small muted">
+              Du plus fragile au plus solide. Ta maîtrise de chaque chapitre a été mise à jour.
+            </p>
+            @for (c of chapters(); track c.id) {
+              <app-mastery-bar
+                [level]="c.percent"
+                [label]="c.title + ' · ' + fr(c.earned) + ' / ' + fr(c.points) + ' pts'"
+              />
+            }
+          </section>
+
+          <h2 class="exam-correction-title">Corrigé détaillé</h2>
+          @for (s of x.sections; track $index; let si = $index) {
+            <section class="card exam-section" [attr.aria-labelledby]="'corr-' + si">
+              <h3 [id]="'corr-' + si">{{ s.title }}</h3>
+              @if (s.context) {
+                <p class="exam-section__context">{{ s.context }}</p>
+              }
+              @for (item of s.items; track item.id) {
+                @let g = graded().get(item.id);
+                <article
+                  class="exam-item"
+                  [class.exam-item--ok]="g && g.score === 1"
+                  [class.exam-item--ko]="g && g.score < 1"
+                >
+                  <p class="exam-item__meta">
+                    <strong>Question {{ numbers().get(item.id) }}</strong>
+                    <span class="badge">{{ fr(g?.earned ?? 0) }} / {{ fr(item.points) }}</span>
+                    @if (g && !g.answered) {
+                      <span class="small muted">sans réponse</span>
+                    }
+                  </p>
+                  <app-question-view
+                    [question]="questionOf(item)"
+                    [response]="g?.response ?? {}"
+                    [key]="g?.answer ?? null"
+                    [disabled]="true"
+                    [idPrefix]="'corr-' + item.id"
+                  />
+                  @if (g?.explanation) {
+                    <p class="exam-item__explanation">
+                      <strong>Corrigé.</strong> {{ g?.explanation }}
+                    </p>
+                  }
+                </article>
+              }
+            </section>
+          }
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" (click)="restart()">
+              Repasser l'examen
+            </button>
+            <a class="btn btn--ghost" [routerLink]="['/courses', d.course.id]">Retour au cours</a>
+            <a class="btn btn--ghost" routerLink="/path">Mon parcours</a>
+          </div>
+        }
+      }
+    }
+  }
+</div>

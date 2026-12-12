@@ -1,16 +1,41 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { Observable, catchError, throwError } from 'rxjs';
 import { AuthService } from './auth';
 import {
+  AiFeedback,
+  AiInsights,
   AnswerResponse,
+  AssistantContext,
+  AssistantEvent,
+  AssistantMessage,
+  AssistantRating,
+  AssistantReply,
+  AuthSession,
   Concept,
+  ConceptInput,
   ContactInput,
+  Course,
+  CourseDetail,
+  CourseInput,
+  CourseSummary,
+  ExamResponse,
+  ExamResult,
+  ExamSummary,
+  GenerateRequest,
+  GenerateResponse,
   Heatmap,
+  Lesson,
+  LessonResponse,
   MasteryResponse,
   PathStep,
   ProfileUpdate,
   QuestionInput,
+  QuizAnswer,
   QuizResponse,
+  RegistrationInput,
+  StudentQuestions,
   TeacherQuestion,
   User,
 } from './models';
@@ -22,39 +47,109 @@ export const API_URL = environment.apiUrl;
 export const DEMO_MODE = !environment.apiUrl;
 
 // Intercepteur = du code exécuté sur chaque requête HTTP qui sort d'Angular.
-// Il ajoute l'identifiant de l'utilisateur connecté, que le backend lit dans requireUser().
+// Il ajoute le jeton de session signé (« Authorization: Bearer … »), que le backend vérifie
+// dans requireUser(). Si le serveur répond 401 à une requête qui portait un jeton, c'est que
+// la session a expiré : on déconnecte et on renvoie vers la page de connexion.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const user = inject(AuthService).user();
-  return next(user ? req.clone({ setHeaders: { 'x-user-id': user.id } }) : req);
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const token = auth.token();
+  const request = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  return next(request).pipe(
+    catchError((err: unknown) => {
+      if (token && err instanceof HttpErrorResponse && err.status === 401) {
+        auth.logout();
+        void router.navigate(['/login']);
+      }
+      return throwError(() => err);
+    }),
+  );
 };
 
 // Une méthode par route du backend. Les composants appellent ces méthodes au lieu de HttpClient.
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  login(email: string, name: string) {
-    return this.http.post<{ user: User }>(`${API_URL}/auth/login`, { email, name });
+  login(email: string, password: string) {
+    return this.http.post<AuthSession>(`${API_URL}/auth/login`, { email, password });
   }
 
-  mastery() {
-    return this.http.get<MasteryResponse>(`${API_URL}/mastery/me`);
+  register(account: RegistrationInput) {
+    return this.http.post<AuthSession>(`${API_URL}/auth/register`, account);
   }
 
-  path() {
-    return this.http.get<{ steps: PathStep[] }>(`${API_URL}/path/me`);
+  // ---- cours, chapitres, leçons --------------------------------------------
+  courses() {
+    return this.http.get<{ courses: CourseSummary[] }>(`${API_URL}/courses`);
+  }
+
+  course(courseId: string) {
+    return this.http.get<CourseDetail>(`${API_URL}/courses/${encodeURIComponent(courseId)}`);
+  }
+
+  enroll(courseId: string) {
+    return this.http.post<CourseDetail>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}/enroll`,
+      {},
+    );
+  }
+
+  createCourse(course: CourseInput) {
+    return this.http.post<{ course: Course }>(`${API_URL}/courses`, course);
+  }
+
+  updateCourse(courseId: string, course: CourseInput) {
+    return this.http.put<{ course: Course }>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}`,
+      course,
+    );
+  }
+
+  createConcept(courseId: string, concept: ConceptInput) {
+    return this.http.post<{ concept: Concept }>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}/concepts`,
+      concept,
+    );
+  }
+
+  updateConcept(conceptId: string, concept: ConceptInput) {
+    return this.http.put<{ concept: Concept }>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}`,
+      concept,
+    );
+  }
+
+  lesson(conceptId: string) {
+    return this.http.get<LessonResponse>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+    );
+  }
+
+  saveLesson(conceptId: string, lesson: Lesson) {
+    return this.http.put<{ lesson: Lesson }>(
+      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+      lesson,
+    );
+  }
+
+  // ---- progression de l'étudiant dans un cours -----------------------------
+  mastery(courseId: string) {
+    return this.http.get<MasteryResponse>(`${API_URL}/mastery/me`, { params: { courseId } });
+  }
+
+  path(courseId: string) {
+    return this.http.get<{ steps: PathStep[] }>(`${API_URL}/path/me`, { params: { courseId } });
   }
 
   quiz(conceptId: string) {
-    return this.http.get<QuizResponse>(`${API_URL}/quiz/${conceptId}`);
+    return this.http.get<QuizResponse>(`${API_URL}/quiz/${encodeURIComponent(conceptId)}`);
   }
 
-  answer(questionId: string, choiceIndex: number) {
-    return this.http.post<AnswerResponse>(`${API_URL}/quiz/answer`, { questionId, choiceIndex });
-  }
-
-  concepts() {
-    return this.http.get<{ concepts: Concept[] }>(`${API_URL}/concepts`);
+  answer(questionId: string, response: QuizAnswer) {
+    return this.http.post<AnswerResponse>(`${API_URL}/quiz/answer`, { questionId, response });
   }
 
   // ---- mise à jour : le profil de l'utilisateur connecté -------------------
@@ -68,8 +163,8 @@ export class ApiService {
   }
 
   // ---- espace enseignant ----------------------------------------------------
-  heatmap() {
-    return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`);
+  heatmap(courseId: string) {
+    return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`, { params: { courseId } });
   }
 
   teacherQuestions(conceptId: string) {
@@ -88,6 +183,131 @@ export class ApiService {
       question,
     );
   }
+
+  // ---- IA (Ollama ou Groq, côté serveur) ---------------------------------------------
+  aiStatus() {
+    return this.http.get<{ enabled: boolean }>(`${API_URL}/ai/status`);
+  }
+
+  explain(questionId: string, response: QuizAnswer) {
+    return this.http.post<{ reply: string; score: number }>(`${API_URL}/ai/explain`, {
+      questionId,
+      response,
+    });
+  }
+
+  feedback(courseId: string) {
+    return this.http.post<AiFeedback>(`${API_URL}/ai/feedback`, { courseId });
+  }
+
+  insights(courseId: string) {
+    return this.http.post<AiInsights>(`${API_URL}/ai/insights`, { courseId });
+  }
+
+  generate(request: GenerateRequest) {
+    return this.http.post<GenerateResponse>(`${API_URL}/ai/generate`, request);
+  }
+
+  // ---- examens blancs ------------------------------------------------------
+  exams(courseId: string) {
+    return this.http.get<{ exams: ExamSummary[] }>(`${API_URL}/exams`, { params: { courseId } });
+  }
+
+  exam(examId: string) {
+    return this.http.get<ExamResponse>(`${API_URL}/exams/${encodeURIComponent(examId)}`);
+  }
+
+  submitExam(examId: string, responses: Record<string, QuizAnswer>, startedAt: string) {
+    return this.http.post<ExamResult>(`${API_URL}/exams/${encodeURIComponent(examId)}/submit`, {
+      responses,
+      startedAt,
+    });
+  }
+
+  // ---- l'assistant (agent avec outils, une conversation par chapitre) ------
+  assistantConversation(context: AssistantContext) {
+    return this.http.get<{ messages: AssistantMessage[] }>(`${API_URL}/assistant/conversation`, {
+      params: contextParams(context),
+    });
+  }
+
+  assistantMessage(context: AssistantContext, message: string) {
+    return this.http.post<AssistantReply>(`${API_URL}/assistant/message`, { ...context, message });
+  }
+
+  // La réponse EN DIRECT (POST /api/assistant/stream) : statut, texte morceau par morceau, puis
+  // la réponse complète. HttpClient ne lit pas un flux au fil de l'eau : fetch le fait.
+  // Une erreur HTTP (400, 403, 429…) arrive comme une erreur d'HttpClient (même errorMessage).
+  assistantStream(context: AssistantContext, message: string): Observable<AssistantEvent> {
+    return new Observable<AssistantEvent>((observer) => {
+      const abort = new AbortController();
+      const token = this.auth.token();
+      (async () => {
+        const res = await fetch(`${API_URL}/assistant/stream`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            ...(token ? { authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ ...context, message }),
+          signal: abort.signal,
+        });
+        if (!res.ok || !res.body) {
+          // fetch ne passe pas par l'intercepteur : même règle que lui pour une session expirée.
+          if (res.status === 401 && token) {
+            this.auth.logout();
+            void this.router.navigate(['/login']);
+          }
+          const error = await res.json().catch(() => ({}));
+          throw { status: res.status, error };
+        }
+        const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = '';
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += value;
+          let at: number;
+          while ((at = buffer.indexOf('\n')) >= 0) {
+            const line = buffer.slice(0, at).trim();
+            buffer = buffer.slice(at + 1);
+            if (line) observer.next(JSON.parse(line) as AssistantEvent);
+          }
+        }
+        observer.complete();
+      })().catch((err: unknown) => {
+        if (abort.signal.aborted) return;
+        observer.error(err instanceof TypeError ? { status: 0 } : err);
+      });
+      return () => abort.abort();
+    });
+  }
+
+  assistantFeedback(context: AssistantContext, messageId: string, rating: AssistantRating) {
+    return this.http.post<{ rating: AssistantRating }>(`${API_URL}/assistant/feedback`, {
+      ...contextParams(context),
+      messageId,
+      rating,
+    });
+  }
+
+  assistantClear(context: AssistantContext) {
+    return this.http.delete<{ deleted: boolean }>(`${API_URL}/assistant/conversation`, {
+      params: contextParams(context),
+    });
+  }
+
+  studentQuestions(courseId: string) {
+    return this.http.get<StudentQuestions>(`${API_URL}/assistant/student-questions`, {
+      params: { courseId },
+    });
+  }
+}
+
+// Le fil de conversation est désigné par le chapitre, sinon par le cours.
+function contextParams(context: AssistantContext): Record<string, string> {
+  if (context.conceptId) return { conceptId: context.conceptId };
+  return context.courseId ? { courseId: context.courseId } : {};
 }
 
 // Le « contrat » de l'API : la liste des méthodes publiques d'ApiService avec leurs types.

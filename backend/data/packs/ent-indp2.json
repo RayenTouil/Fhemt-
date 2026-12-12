@@ -1,0 +1,1627 @@
+{
+  "course": {
+    "id": "c-ent-indp2",
+    "code": "ENT-INDP2",
+    "title": "Culture entrepreneuriale",
+    "description": "INDP2, période 2. De l'ingénieur à l'entrepreneur : démarche lean et hypothèses testables, Business Model Canvas et économie unitaire, étude de marché et positionnement, plan financier prévisionnel d'une startup (besoin de démarrage, bilan d'ouverture, état de résultat), seuil de rentabilité et VAN du projet, financement, dilution et pitch devant un jury.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "ent-esprit",
+      "title": "L'esprit entrepreneurial et la démarche lean",
+      "short": "Démarche lean",
+      "summary": "De l'ingénieur à l'entrepreneur, idée et opportunité, hypothèses testables avec critère de succès, MVP et pilote, boucle construire-mesurer-apprendre, pivot.",
+      "prerequisites": []
+    },
+    {
+      "id": "ent-bmc",
+      "title": "Le modèle d'affaires : Business Model Canvas",
+      "short": "Business Model Canvas",
+      "summary": "Les neuf blocs du canevas, segments prioritaires, proposition de valeur prouvée, modèles de revenus, économie unitaire (LTV, CAC).",
+      "prerequisites": [
+        "ent-esprit"
+      ]
+    },
+    {
+      "id": "ent-marche",
+      "title": "Étude de marché et positionnement",
+      "short": "Étude de marché",
+      "summary": "Marché total, accessible et objectif (TAM, SAM, SOM), estimations descendante et ascendante, concurrence directe, indirecte et substituts, enquêtes terrain et leurs biais.",
+      "prerequisites": [
+        "ent-bmc"
+      ]
+    },
+    {
+      "id": "ent-previsionnel",
+      "title": "Le plan financier prévisionnel",
+      "short": "Plan financier",
+      "summary": "Besoin de démarrage, trésorerie de sécurité, plan de financement, bilan d'ouverture, état de résultat prévisionnel et capacité d'autofinancement.",
+      "prerequisites": [
+        "ent-marche"
+      ]
+    },
+    {
+      "id": "ent-rentabilite",
+      "title": "Seuil de rentabilité, point mort et valeur du projet",
+      "short": "Rentabilité du projet",
+      "summary": "Taux de marge sur coût variable, seuil de rentabilité, point mort, marge de sécurité, analyse de sensibilité, VAN du projet de création avec variation du BFR et coût du capital.",
+      "prerequisites": [
+        "ent-previsionnel"
+      ]
+    },
+    {
+      "id": "ent-financement",
+      "title": "Financer, présenter et défendre son projet",
+      "short": "Financement & pitch",
+      "summary": "Sources de financement selon le stade, valorisation pré-money et post-money, dilution, autonomie financière (runway), structure du pitch et réponses au jury.",
+      "prerequisites": [
+        "ent-rentabilite"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "ent-esprit",
+      "intro": "Un ingénieur sait résoudre des problèmes ; un entrepreneur transforme une solution en valeur pour des clients qui acceptent de payer. Entreprendre n'est pas un titre, c'est une manière de travailler : partir d'un problème réel, formuler ce que l'on croit, le tester vite et à faible coût, et décider sur des preuves plutôt que sur des convictions.",
+      "sections": [
+        {
+          "heading": "De l'idée à l'opportunité",
+          "body": "Une idée n'a de valeur que si elle répond à un problème réel, vécu par des clients identifiables, prêts à payer pour une solution techniquement faisable, au bon moment. C'est la différence entre une idée (« des capteurs pour l'irrigation ») et une opportunité (« les maraîchers sous serre du Sahel perdent de l'eau et du rendement faute de savoir quand irriguer, et paient déjà des conseillers »). L'ingénieur part souvent de la technologie qu'il maîtrise ; l'entrepreneur part du problème du client et choisit la technologie ensuite."
+        },
+        {
+          "heading": "Hypothèses testables, MVP et pilote",
+          "body": "Tout projet repose sur des hypothèses : technique (la solution fonctionne), de marché (des clients l'achètent), économique (on gagne de l'argent). Une hypothèse utile est testable : une affirmation précise, un test, un critère de succès chiffré et une échéance, fixés AVANT le test. Exemple : « au moins 15 des 50 maraîchers rencontrés d'ici fin janvier acceptent un pilote payant de trois mois ».\n\nLe produit minimum viable (MVP) est la version la plus simple qui permet de tester une hypothèse : un prototype, une page de précommande, un pilote chez quelques clients. On suit la boucle construire, mesurer, apprendre, puis on persévère ou on pivote : changer un élément du modèle (segment, canal, prix, offre) au vu des résultats, sans abandonner ce que l'on a appris."
+        },
+        {
+          "heading": "Entreprendre pendant ses études",
+          "body": "Les études offrent un cadre rare : accès aux laboratoires, aux enseignants et aux mentors, projets d'équipe, concours et hackathons, incubateurs d'écoles, et surtout un coût d'échec faible. Commencer tôt ne veut pas dire créer une société demain : c'est apprendre à identifier des problèmes, à constituer une équipe complémentaire et à expliquer clairement une idée technique. Une solution que personne ne comprend n'existe pas pour ses clients ni pour ses financeurs."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Opportunité",
+          "expression": "problème réel + clients prêts à payer + solution faisable + bon moment",
+          "note": ""
+        },
+        {
+          "label": "Hypothèse testable",
+          "expression": "affirmation + test + critère de succès chiffré + échéance",
+          "note": "fixés avant le test"
+        },
+        {
+          "label": "Boucle lean",
+          "expression": "Construire → Mesurer → Apprendre → persévérer ou pivoter",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Une équipe veut lancer des capteurs d'humidité du sol connectés pour piloter l'irrigation des serres. Formulez ses trois hypothèses clés et le test de chacune.",
+        "steps": [
+          "H1, technique : l'humidité mesurée s'écarte de moins de 3 points de la mesure de référence en laboratoire, sur 4 semaines et 10 capteurs.",
+          "H2, marché : au moins 15 des 50 maraîchers rencontrés d'ici fin janvier acceptent un pilote payant de 3 mois.",
+          "H3, économique : sur le pilote, la consommation d'eau baisse d'au moins 20 % par rapport à une serre témoin.",
+          "Si H2 échoue malgré H1, on interroge les refus : le prix, l'usage ou le segment ? On peut pivoter vers les golfs et les jardins d'hôtels."
+        ],
+        "result": "Chaque hypothèse a un test, un critère chiffré et une échéance : la décision de continuer ou de pivoter repose sur des preuves."
+      }
+    },
+    {
+      "conceptId": "ent-bmc",
+      "intro": "Le Business Model Canvas décrit sur une page comment une entreprise crée, délivre et capture de la valeur. Il oblige à expliciter pour qui l'on travaille, ce qu'on leur apporte, comment on les atteint, qui paie, et ce que cela coûte. On le remplit au crayon : c'est un ensemble d'hypothèses à tester, pas un document figé.",
+      "sections": [
+        {
+          "heading": "Les neuf blocs",
+          "body": "À droite, le côté client : segments de clientèle, proposition de valeur, canaux, relations clients, flux de revenus. À gauche, le côté production : activités clés, ressources clés, partenaires clés, structure de coûts. On commence par les segments et la proposition de valeur, puis on vérifie la cohérence de l'ensemble : les revenus doivent couvrir les coûts, et chaque coût doit servir la proposition de valeur."
+        },
+        {
+          "heading": "Erreurs classiques",
+          "body": "Trop de segments sans priorité : on choisit un premier segment d'entrée (le plus accessible et le plus demandeur) et l'on garde les autres pour plus tard. Confondre clients et partenaires : celui qui paie pour la proposition de valeur est un client ; celui qui fournit une ressource ou une activité (connectivité, fabrication, homologation) est un partenaire. Promettre ce qui n'est pas prouvé (« 50 % d'eau économisée garantis ») : tant que le test n'est pas fait, c'est une hypothèse. Sous-estimer les coûts : chaque bloc doit être chiffré de façon cohérente avec le plan financier."
+        },
+        {
+          "heading": "Modèles de revenus et économie unitaire",
+          "body": "Vente unique, abonnement (revenus récurrents), commission, licence, freemium (base gratuite, version avancée payante). Pour un abonnement, on raisonne par client : revenu mensuel moyen (ARPU), taux de marge brute, taux de résiliation mensuel (churn). Durée de vie moyenne = 1/churn ; valeur vie client LTV = ARPU × marge × durée de vie. On la compare au coût d'acquisition d'un client (CAC) : un ratio LTV/CAC d'au moins 3 et un CAC récupéré en moins de 12 à 18 mois sont les repères habituels."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Durée de vie moyenne d'un abonné",
+          "expression": "1/churn mensuel",
+          "note": "en mois"
+        },
+        {
+          "label": "Valeur vie client",
+          "expression": "LTV = ARPU × taux de marge × durée de vie",
+          "note": ""
+        },
+        {
+          "label": "Ratio d'efficacité commerciale",
+          "expression": "LTV/CAC ≥ 3",
+          "note": "repère"
+        },
+        {
+          "label": "Récupération du CAC",
+          "expression": "CAC/(ARPU × taux de marge)",
+          "note": "en mois"
+        }
+      ],
+      "example": {
+        "statement": "Abonnement de pilotage de l'irrigation à 30 DT par mois, marge brute 80 %, churn mensuel 2 %, coût d'acquisition d'un client 300 DT. Le modèle est-il sain ?",
+        "steps": [
+          "Durée de vie moyenne : 1/0,02 = 50 mois.",
+          "LTV = 30 × 0,8 × 50 = 1 200 DT.",
+          "LTV/CAC = 1 200/300 = 4, au-dessus du repère de 3.",
+          "Récupération du CAC : 300/(30 × 0,8) = 12,5 mois."
+        ],
+        "result": "Modèle sain si le churn de 2 % se confirme pendant le pilote : c'est l'hypothèse à surveiller en priorité."
+      }
+    },
+    {
+      "conceptId": "ent-marche",
+      "intro": "L'étude de marché répond à trois questions : combien de clients potentiels, lesquels viser d'abord, et contre qui. Un investisseur se méfie d'un « marché énorme » sans point d'entrée précis ; il veut voir un marché total crédible, un segment accessible et un objectif réaliste, justifiés par des chiffres sourcés et un travail de terrain.",
+      "sections": [
+        {
+          "heading": "Marché total, accessible, objectif",
+          "body": "Marché total (TAM) : l'ensemble des clients qui ont le besoin, multiplié par leur dépense annuelle. Marché accessible (SAM) : la partie réellement atteignable avec son offre, sa zone et ses canaux (par exemple les serres en goutte-à-goutte du Sahel, joignables via les coopératives). Marché objectif (SOM) : la part du marché accessible que l'on vise à un horizon donné, compatible avec ses moyens commerciaux. Estimation descendante : on part des statistiques globales et l'on applique des filtres. Estimation ascendante : on part de ses capacités réelles (commerciaux, visites, taux de conversion). Les deux doivent se recouper."
+        },
+        {
+          "heading": "Concurrence et positionnement",
+          "body": "Concurrents directs : même solution pour le même client. Concurrents indirects : autre solution au même besoin (conseiller agricole, programmateur à minuterie). Substituts et statu quo : ne rien changer est souvent le premier concurrent. L'absence de concurrents n'est pas une bonne nouvelle : elle signale souvent l'absence de marché. Une carte de positionnement compare les offres sur deux critères qui comptent pour les clients (prix, précision, simplicité, service) et montre l'espace que l'on occupe ; l'avantage concurrentiel doit être difficile à copier."
+        },
+        {
+          "heading": "Enquêtes de terrain et biais",
+          "body": "Interroger les vrais clients cibles, pas son entourage : 200 étudiants enthousiastes ne disent rien de la demande des agriculteurs. Une intention déclarée (« j'achèterais sûrement ») surestime l'achat réel : on cherche un engagement (précommande, pilote payant, lettre d'intention). Avec n réponses et une proportion p, la marge d'erreur à 95 % vaut environ 1,96·√(p(1 − p)/n) : avec 300 réponses et p = 30 %, ± 5,2 points. Les entretiens qualitatifs (problèmes, habitudes, budget actuel) précèdent le questionnaire chiffré."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Marché total",
+          "expression": "TAM = nombre de clients potentiels × dépense annuelle",
+          "note": ""
+        },
+        {
+          "label": "Marché accessible",
+          "expression": "SAM = part du TAM atteignable (offre, zone, canaux)",
+          "note": ""
+        },
+        {
+          "label": "Marché objectif",
+          "expression": "SOM = part visée × SAM",
+          "note": "à un horizon donné"
+        },
+        {
+          "label": "Estimation ascendante",
+          "expression": "commerciaux × visites × semaines × taux de conversion",
+          "note": ""
+        },
+        {
+          "label": "Marge d'erreur d'un sondage (95 %)",
+          "expression": "1,96·√(p(1 − p)/n)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Une région compte 25 000 exploitations irriguées, qui dépenseraient 240 DT par an pour un service de pilotage. 30 % sont accessibles (serres en goutte-à-goutte membres d'une coopérative). Objectif à 3 ans : 4 % du marché accessible.",
+        "steps": [
+          "TAM = 25 000 × 240 = 6 000 000 DT par an.",
+          "SAM = 30 % × 6 000 000 = 1 800 000 DT par an.",
+          "SOM = 4 % × 1 800 000 = 72 000 DT par an, soit 300 exploitations.",
+          "Vérification ascendante : 2 commerciaux × 15 visites par semaine × 40 semaines × 10 % de conversion = 120 clients par an, soit environ 300 en 3 ans en tenant compte de la montée en charge."
+        ],
+        "result": "Un objectif de 300 clients est cohérent avec les moyens commerciaux : c'est ce chiffre, plus que le TAM, qui convainc un jury."
+      }
+    },
+    {
+      "conceptId": "ent-previsionnel",
+      "intro": "Le plan financier traduit le projet en chiffres : de quoi a-t-on besoin pour démarrer, comment le finance-t-on, et l'activité dégage-t-elle un bénéfice ? Chaque chiffre repose sur une hypothèse explicite (prix, volumes, délais de paiement, salaires) que le jury pourra contester : on les écrit noir sur blanc.",
+      "sections": [
+        {
+          "heading": "Le besoin de démarrage",
+          "body": "Il additionne les investissements (prototypes, équipements, développement logiciel, homologation, frais d'établissement), le besoin en fonds de roulement initial (stock de départ, net du crédit des fournisseurs) et une trésorerie de démarrage. Celle-ci n'est pas un luxe : si les clients paient à 60 jours, il faut couvrir au moins deux mois de charges avant les premiers encaissements. Une startup meurt plus souvent d'un manque de trésorerie que d'un manque de rentabilité."
+        },
+        {
+          "heading": "Plan de financement et bilan d'ouverture",
+          "body": "Ressources : capital apporté par les associés, subventions et prix de concours, prêts d'honneur, emprunt bancaire, crédit fournisseur. Le bilan d'ouverture présente à l'actif les immobilisations, le stock et les liquidités ; au passif, les capitaux propres (capital, subvention d'investissement), les passifs non courants (emprunt) et les passifs courants (fournisseurs). On y lit l'équilibre de départ : FR = capitaux permanents − actifs non courants, BFR = stock − fournisseurs, trésorerie = FR − BFR."
+        },
+        {
+          "heading": "L'état de résultat prévisionnel",
+          "body": "Sur trois ans en général. Chiffre d'affaires = Σ volume × prix, par flux de revenus (ventes de matériel, abonnements). Charges variables, proportionnelles aux volumes (coût d'un capteur, connectivité par abonné) ; charges fixes (salaires ou indemnités des fondateurs, loyer, marketing) ; dotations aux amortissements ; intérêts ; impôt. Le résultat net mesure la rentabilité comptable ; la capacité d'autofinancement (résultat net + dotations) mesure les ressources réellement dégagées. Le chiffre d'affaires d'une année n'est pas égal à ses encaissements : les délais de paiement créent un BFR qui grandit avec l'activité."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Besoin de démarrage",
+          "expression": "Investissements + BFR initial + Trésorerie de démarrage",
+          "note": ""
+        },
+        {
+          "label": "Trésorerie de démarrage",
+          "expression": "≥ charges mensuelles × mois sans encaissement",
+          "note": ""
+        },
+        {
+          "label": "Équilibre d'ouverture",
+          "expression": "Trésorerie = FR − BFR",
+          "note": ""
+        },
+        {
+          "label": "Chiffre d'affaires",
+          "expression": "CA = Σ volume × prix",
+          "note": "par flux de revenus"
+        },
+        {
+          "label": "Capacité d'autofinancement",
+          "expression": "CAF = Résultat net + Dotations",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Investissements 30 000 DT, stock initial 3 000 DT dont 1 000 payables au fournisseur dans 2 mois, charges mensuelles 5 000 DT, clients payés à 60 jours. Capital 20 000 DT. Besoin de démarrage et emprunt nécessaire ?",
+        "steps": [
+          "Trésorerie de démarrage : 2 mois × 5 000 = 10 000 DT.",
+          "Besoin : 30 000 + 3 000 + 10 000 = 43 000 DT.",
+          "Ressources hors emprunt : capital 20 000 + crédit fournisseur 1 000 = 21 000 DT.",
+          "Emprunt nécessaire : 43 000 − 21 000 = 22 000 DT."
+        ],
+        "result": "Besoin de 43 000 DT, financé par 20 000 de capital, 22 000 d'emprunt et 1 000 de crédit fournisseur."
+      }
+    },
+    {
+      "conceptId": "ent-rentabilite",
+      "intro": "Être bénéficiaire sur le papier ne suffit pas : à partir de quel chiffre d'affaires l'entreprise couvre-t-elle ses charges, à quelle date de l'année, avec quelle marge de manœuvre si les ventes déçoivent, et le projet crée-t-il de la valeur pour ceux qui le financent ? Ce chapitre fournit les outils pour le dire et pour tester la solidité des hypothèses.",
+      "sections": [
+        {
+          "heading": "Seuil de rentabilité, point mort, marge de sécurité",
+          "body": "Taux de marge sur coût variable : (CA − charges variables)/CA. Seuil de rentabilité (SR) : chiffre d'affaires pour lequel le résultat est nul, SR = charges fixes/taux de MCV, les charges fixes incluant amortissements et intérêts. Point mort : date à laquelle le SR est atteint, SR/CA × 12 mois si les ventes sont régulières (prudence pour une activité saisonnière). Marge de sécurité : (CA − SR)/CA, la baisse de ventes supportable avant de subir une perte. En dessous de 10 %, le projet est fragile."
+        },
+        {
+          "heading": "Analyse de sensibilité",
+          "body": "On fait varier une hypothèse à la fois (prix, volume, nombre de gros clients) pour voir son effet sur le résultat : si une baisse de prix de 10 % divise le bénéfice par cinq, le prix est une hypothèse critique à valider en priorité auprès des clients. On présente aussi des scénarios (pessimiste, central, optimiste) plutôt qu'un chiffre unique."
+        },
+        {
+          "heading": "VAN du projet de création",
+          "body": "Les flux annuels valent CAF − augmentation du BFR ; en an 0, l'investissement et le BFR initial. On les actualise au coût moyen pondéré du capital, CMPC = k_e·E/V + k_d(1 − τ)·D/V, où le coût des capitaux propres d'une startup est élevé (souvent 20 % et plus) car le risque est fort : les associés ne réclament pas d'intérêts, mais ils exigent une rentabilité. L'horizon est souvent court (3 à 5 ans). Récupérer ou non le BFR en fin d'horizon change parfois le signe de la VAN : l'hypothèse prudente est de ne pas le récupérer, et l'on indique les deux résultats."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Taux de marge sur coût variable",
+          "expression": "(CA − CV)/CA",
+          "note": ""
+        },
+        {
+          "label": "Seuil de rentabilité",
+          "expression": "SR = Charges fixes/Taux de MCV",
+          "note": ""
+        },
+        {
+          "label": "Point mort",
+          "expression": "SR/CA × 12 mois",
+          "note": "ventes régulières"
+        },
+        {
+          "label": "Marge de sécurité",
+          "expression": "(CA − SR)/CA",
+          "note": ""
+        },
+        {
+          "label": "Flux du projet",
+          "expression": "Flux = CAF − ΔBFR",
+          "note": ""
+        },
+        {
+          "label": "CMPC",
+          "expression": "k_e·E/V + k_d(1 − τ)·D/V",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Chiffre d'affaires prévu 120 000 DT, charges variables 40 000 DT, charges fixes (amortissements et intérêts compris) 64 000 DT. Seuil, point mort, marge de sécurité ?",
+        "steps": [
+          "Taux de MCV : 80 000/120 000 = 2/3.",
+          "SR = 64 000/(2/3) = 96 000 DT.",
+          "Point mort : 96 000/120 000 × 12 = 9,6 mois, vers la mi-octobre.",
+          "Marge de sécurité : (120 000 − 96 000)/120 000 = 20 %."
+        ],
+        "result": "Les ventes peuvent baisser de 20 % avant que l'entreprise ne perde de l'argent : acceptable pour un lancement, à condition de tenir les volumes."
+      }
+    },
+    {
+      "conceptId": "ent-financement",
+      "intro": "Un projet se finance par étapes, et chaque étape a ses financeurs : les fondateurs et leurs proches, les programmes d'accompagnement, les business angels, puis le capital-risque ou les banques. Les investisseurs en capital deviennent associés : il faut savoir ce que l'on cède. Et rien ne se lève sans un pitch clair et une défense solide devant un jury.",
+      "sections": [
+        {
+          "heading": "Sources de financement selon le stade",
+          "body": "Amorçage : apports des fondateurs et de leurs proches, prêts d'honneur (prêt personnel sans intérêt ni garantie, accordé au fondateur, qui renforce les fonds propres et rassure les banques), subventions et prix de concours (non remboursables si les conditions sont respectées), incubateurs. Puis business angels, qui investissent leur propre argent et apportent conseil et réseau ; capital-risque pour les projets à forte croissance, une fois le marché prouvé ; emprunt bancaire pour financer des actifs ou un BFR quand l'activité est lancée. En Tunisie, le Startup Act de 2018 instaure un label « startup » ouvrant droit à des avantages, notamment un congé et une bourse pour les fondateurs et des avantages fiscaux."
+        },
+        {
+          "heading": "Valorisation, dilution et runway",
+          "body": "Valorisation post-money = pré-money + montant levé ; la part de l'investisseur vaut montant levé/post-money. À chaque tour, les associés existants sont dilués : leur part est multipliée par (1 − part cédée). Exemple : 100 % → 80 % après un tour où l'on cède 20 %, puis 60 % après un tour où l'on cède 25 %. On lève pour atteindre la prochaine étape (preuve de marché, rentabilité) : le runway, trésorerie/consommation mensuelle nette, dit combien de mois il reste pour y arriver."
+        },
+        {
+          "heading": "Le pitch et la défense devant le jury",
+          "body": "Structure : une accroche (une question au public, un chiffre fort), le problème, la solution, le marché et le modèle économique, la preuve (pilote, premiers clients), les chiffres clés et la demande, une phrase de conclusion mémorable. Une idée par diapositive, des mots-clés et un visuel plutôt que des paragraphes ; on anticipe les objections (« vous vous dites sans doute… »), on joue sur le contraste et les pauses. Devant le jury, on répond par des chiffres, on reconnaît les limites et les hypothèses non prouvées, et l'on montre le test prévu et l'effet chiffré d'un scénario défavorable."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Post-money",
+          "expression": "Post-money = Pré-money + Montant levé",
+          "note": ""
+        },
+        {
+          "label": "Part de l'investisseur",
+          "expression": "Montant levé/Post-money",
+          "note": ""
+        },
+        {
+          "label": "Dilution d'un associé",
+          "expression": "Part après = Part avant × (1 − part cédée)",
+          "note": ""
+        },
+        {
+          "label": "Runway",
+          "expression": "Trésorerie/Consommation mensuelle nette",
+          "note": "en mois"
+        }
+      ],
+      "example": {
+        "statement": "Les fondateurs détiennent 100 %. Tour d'amorçage : 100 000 DT sur une valorisation pré-money de 400 000 DT. Série A : 500 000 DT sur 1 500 000 DT pré-money. Parts finales ?",
+        "steps": [
+          "Amorçage : post-money 500 000 DT ; le business angel détient 100 000/500 000 = 20 %, les fondateurs 80 %.",
+          "Série A : post-money 2 000 000 DT ; le nouvel investisseur prend 25 %.",
+          "Fondateurs : 80 % × 0,75 = 60 % ; business angel : 20 % × 0,75 = 15 %."
+        ],
+        "result": "Fondateurs 60 %, business angel 15 %, fonds de série A 25 % : la valeur de leur part, elle, a fortement augmenté."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ent-esp-1",
+      "conceptId": "ent-esprit",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Pour un ingénieur-entrepreneur, le bon point de départ d'un projet est :",
+      "choices": [
+        "la technologie que l'on maîtrise le mieux",
+        "un business plan détaillé sur cinq ans",
+        "un problème réel vécu par des clients identifiés",
+        "le nom et le logo de la future société"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Qui paiera, et pourquoi ?"
+      ],
+      "explanation": "On part du problème du client, puis on choisit la technologie. Une technologie sans problème à résoudre ne trouve pas de clients ; le business plan vient après les premiers tests."
+    },
+    {
+      "id": "ent-esp-2",
+      "conceptId": "ent-esprit",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Démarche lean startup : cochez les affirmations exactes.",
+      "choices": [
+        "Pivoter consiste à changer un élément du modèle au vu des résultats",
+        "On enchaîne construire, mesurer et apprendre, puis on persévère ou on pivote",
+        "Le MVP est la version la plus simple qui permet de tester une hypothèse",
+        "Il faut finaliser le produit avant de rencontrer des clients"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Tester tôt et à faible coût."
+      ],
+      "explanation": "Rencontrer les clients le plus tôt possible évite de construire un produit dont personne ne veut. Les trois autres affirmations décrivent la démarche lean."
+    },
+    {
+      "id": "ent-esp-3",
+      "conceptId": "ent-esprit",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Laquelle de ces hypothèses de marché est réellement testable ?",
+      "choices": [
+        "Les agriculteurs aiment l'innovation",
+        "Notre capteur est le meilleur du marché",
+        "Le marché de l'irrigation est énorme",
+        "Au moins 15 des 50 maraîchers rencontrés d'ici fin janvier acceptent un pilote payant de trois mois"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Un critère chiffré, une échéance, un engagement réel."
+      ],
+      "explanation": "Seule l'hypothèse des 15 maraîchers sur 50 fixe un échantillon, un critère de succès, une échéance et un engagement payant : on saura sans ambiguïté si elle est validée."
+    },
+    {
+      "id": "ent-esp-4",
+      "conceptId": "ent-esprit",
+      "type": "ordering",
+      "difficulty": 2,
+      "text": "Remettez dans l'ordre les étapes de validation d'un projet.",
+      "items": [
+        "Identifier un problème vécu par des clients",
+        "Rencontrer des clients potentiels",
+        "Formuler la proposition de valeur et les hypothèses",
+        "Tester avec un MVP ou un pilote",
+        "Mesurer les résultats",
+        "Persévérer ou pivoter"
+      ],
+      "hints": [
+        "Les entretiens précèdent la solution."
+      ],
+      "explanation": "Problème, clients, proposition de valeur et hypothèses, test, mesure, décision. On recommence la boucle après chaque pivot."
+    },
+    {
+      "id": "ent-esp-5",
+      "conceptId": "ent-esprit",
+      "type": "single-choice",
+      "difficulty": 3,
+      "text": "Pour valider la demande de capteurs d'irrigation, une équipe interroge 200 étudiants de son école : 80 % déclarent qu'ils « achèteraient sûrement » le produit. Que vaut ce résultat ?",
+      "choices": [
+        "Il valide la demande, car 80 % est un taux très élevé",
+        "Peu : l'échantillon n'est pas la cible et une intention déclarée n'est pas un achat ; il faut interroger des maraîchers et obtenir un engagement réel",
+        "Il suffit d'interroger 2 000 étudiants pour le rendre fiable",
+        "Il prouve que le prix est bien choisi"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Qui achètera vraiment des capteurs pour serres ?"
+      ],
+      "explanation": "Deux biais : les répondants ne sont pas les clients (biais de sélection, qu'aucune taille d'échantillon ne corrige) et l'intention déclarée surestime l'achat. Il faut des entretiens avec des maraîchers et un engagement mesurable : précommande, pilote payant, lettre d'intention."
+    },
+    {
+      "id": "ent-esp-6",
+      "conceptId": "ent-esprit",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : dans la démarche lean, pivoter signifie abandonner le projet.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Que garde-t-on lors d'un pivot ?"
+      ],
+      "explanation": "Faux : un pivot change un élément du modèle (segment, canal, prix, offre) en conservant la vision et ce que l'on a appris."
+    },
+    {
+      "id": "ent-bmc-1",
+      "conceptId": "ent-bmc",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Combien de blocs compte le Business Model Canvas ?",
+      "choices": [
+        "9",
+        "5",
+        "7",
+        "12"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Cinq côté client, quatre côté production."
+      ],
+      "explanation": "Segments, proposition de valeur, canaux, relations, revenus ; activités, ressources, partenaires, coûts : 9 blocs."
+    },
+    {
+      "id": "ent-bmc-2",
+      "conceptId": "ent-bmc",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Lesquels sont des blocs du Business Model Canvas ?",
+      "choices": [
+        "Organigramme de l'entreprise",
+        "Proposition de valeur",
+        "Partenaires clés",
+        "Segments de clientèle"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Le canevas décrit la création de valeur, pas l'organisation interne."
+      ],
+      "explanation": "L'organigramme ne fait pas partie du canevas ; les trois autres en sont des blocs."
+    },
+    {
+      "id": "ent-bmc-3",
+      "conceptId": "ent-bmc",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Dans le canevas d'une startup de capteurs d'irrigation, l'opérateur qui fournit la connectivité LoRaWAN est :",
+      "choices": [
+        "un segment de clientèle",
+        "un partenaire clé",
+        "un flux de revenus",
+        "une proposition de valeur"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Paie-t-il pour la proposition de valeur, ou fournit-il une ressource ?"
+      ],
+      "explanation": "Il fournit une ressource indispensable sans être client : partenaire clé. Les maraîchers qui paient l'abonnement sont, eux, un segment de clientèle."
+    },
+    {
+      "id": "ent-bmc-4",
+      "conceptId": "ent-bmc",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "La première version du canevas promet « 50 % d'eau économisée, garantis », sans essai réalisé. Que faire ?",
+      "choices": [
+        "La garder : elle rend le projet plus attractif",
+        "L'augmenter à 70 % pour se démarquer",
+        "Retirer la promesse ou la formuler comme une hypothèse à tester tant qu'elle n'est pas prouvée",
+        "La déplacer dans le bloc des partenaires"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Un jury demandera la preuve."
+      ],
+      "explanation": "Une promesse non prouvée décrédibilise le projet devant un jury ou un client. On la transforme en hypothèse (H3, économique) avec un test et un critère de succès."
+    },
+    {
+      "id": "ent-bmc-5",
+      "conceptId": "ent-bmc",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Abonnement à 30 DT par mois, taux de marge brute 80 %, taux de résiliation mensuel 2 %, coût d'acquisition d'un client (CAC) 300 DT.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Durée de vie moyenne d'un abonné (mois).",
+          "answer": 50,
+          "tolerance": 0.002,
+          "unit": "mois",
+          "calcul": "1/0.02"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Valeur vie client LTV (DT).",
+          "answer": 1200,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "30*0.8*(1/0.02)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Ratio LTV/CAC.",
+          "answer": 4,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "30*0.8*(1/0.02)/300"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Délai de récupération du CAC (mois).",
+          "answer": 12.5,
+          "tolerance": 0.002,
+          "unit": "mois",
+          "calcul": "300/(30*0.8)"
+        }
+      ],
+      "hints": [
+        "Durée de vie = 1/churn ; LTV = ARPU × marge × durée de vie."
+      ],
+      "explanation": "a) 1/0,02 = 50 mois. b) 30 × 0,8 × 50 = 1 200 DT. c) 1 200/300 = 4 ≥ 3. d) 300/24 = 12,5 mois. Si le churn montait à 4 %, la LTV tomberait à 600 DT et le ratio à 2 : le churn est l'hypothèse à mesurer pendant le pilote."
+    },
+    {
+      "id": "ent-bmc-6",
+      "conceptId": "ent-bmc",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Une startup prévoit de vendre 250 capteurs à 200 DT et d'avoir en moyenne 80 abonnés à 25 DT par mois sur l'année. Part des revenus récurrents dans le chiffre d'affaires (%) ?",
+      "answer": 32.43,
+      "tolerance": 0.005,
+      "unit": "%",
+      "calcul": "80*25*12/(250*200+80*25*12)*100",
+      "hints": [
+        "Abonnements : 80 × 25 × 12."
+      ],
+      "explanation": "Abonnements 24 000 DT, capteurs 50 000 DT : 24 000/74 000 ≈ 32,4 %. Les revenus récurrents sont plus prévisibles : les investisseurs les valorisent davantage."
+    },
+    {
+      "id": "ent-bmc-7",
+      "conceptId": "ent-bmc",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : dans un modèle freemium, la version de base est gratuite et une partie des utilisateurs paie une version avancée.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Free + premium."
+      ],
+      "explanation": "Vrai : la version gratuite attire les utilisateurs, la version premium génère les revenus. Le modèle exige des coûts marginaux faibles par utilisateur gratuit."
+    },
+    {
+      "id": "ent-mar-1",
+      "conceptId": "ent-marche",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le marché objectif (SOM) est :",
+      "choices": [
+        "la part du marché accessible que l'on vise réellement à un horizon donné",
+        "l'ensemble des clients qui ont le besoin dans le monde",
+        "le chiffre d'affaires de tous les concurrents",
+        "le marché accessible avec ses canaux actuels"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "TAM ⊃ SAM ⊃ SOM."
+      ],
+      "explanation": "Le SOM est l'objectif réaliste, compatible avec les moyens commerciaux. Le marché accessible est le SAM, l'ensemble des clients ayant le besoin le TAM."
+    },
+    {
+      "id": "ent-mar-2",
+      "conceptId": "ent-marche",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Une région compte 25 000 exploitations irriguées, qui dépenseraient chacune 240 DT par an pour un service de pilotage de l'irrigation ; 30 % sont accessibles avec l'offre et les canaux de la startup, qui vise 4 % de ce marché accessible à 3 ans.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Marché total (DT par an).",
+          "answer": 6000000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "25000*240"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Marché accessible (DT par an).",
+          "answer": 1800000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "0.3*25000*240"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Marché objectif (DT par an).",
+          "answer": 72000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "0.04*0.3*25000*240"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Nombre de clients correspondant.",
+          "answer": 300,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "0.04*0.3*25000"
+        }
+      ],
+      "hints": [
+        "Appliquez les filtres successivement."
+      ],
+      "explanation": "a) 25 000 × 240 = 6 M DT. b) 30 % : 1,8 M DT. c) 4 % : 72 000 DT. d) 4 % × 30 % × 25 000 = 300 exploitations, chiffre à recouper avec une estimation ascendante."
+    },
+    {
+      "id": "ent-mar-3",
+      "conceptId": "ent-marche",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Concurrence et positionnement : cochez les affirmations exactes.",
+      "choices": [
+        "Un programmateur d'arrosage à minuterie est un concurrent indirect d'un pilotage par capteurs",
+        "L'absence de concurrents prouve qu'il existe un grand marché",
+        "Une carte de positionnement compare les offres sur deux critères importants pour les clients",
+        "Le statu quo (ne rien changer) est souvent le premier concurrent"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Pourquoi personne ne serait-il sur ce marché ?"
+      ],
+      "explanation": "L'absence de concurrents signale souvent un marché inexistant ou un besoin mal compris. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "ent-mar-4",
+      "conceptId": "ent-marche",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Une enquête auprès de 300 maraîchers tirés au hasard montre que 90 d'entre eux se déclarent prêts à payer 30 DT par mois pour un service de pilotage de l'irrigation.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Proportion observée (%).",
+          "answer": 30,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "90/300*100"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Marge d'erreur à 95 % (en points de pourcentage).",
+          "answer": 5.19,
+          "tolerance": 0.01,
+          "unit": "points",
+          "calcul": "1.96*sqrt(0.3*0.7/300)*100"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pour l'estimation des ventes, on retient :",
+          "choices": [
+            "exactement 30 %",
+            "un taux nettement inférieur à 30 %, car une intention déclarée surestime l'achat réel",
+            "35 %, borne haute de l'intervalle"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "1,96·√(p(1 − p)/n)."
+      ],
+      "explanation": "a) 90/300 = 30 %. b) 1,96 × √(0,3 × 0,7/300) ≈ 0,052 : environ ± 5,2 points, soit un intervalle de 24,8 % à 35,2 %. c) Même sans biais d'échantillon, les intentions déclarées se convertissent rarement toutes en achats : on applique une décote et l'on cherche un engagement (pilote payant)."
+    },
+    {
+      "id": "ent-mar-5",
+      "conceptId": "ent-marche",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Une estimation ascendante (bottom-up) du marché part :",
+      "choices": [
+        "des statistiques nationales auxquelles on applique des pourcentages",
+        "du chiffre d'affaires du leader du marché",
+        "de la valorisation souhaitée par les fondateurs",
+        "des capacités réelles de vente : commerciaux, visites, taux de conversion"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Du terrain vers le total."
+      ],
+      "explanation": "L'estimation ascendante construit les ventes à partir des moyens commerciaux ; elle sert à vérifier que l'objectif issu de l'estimation descendante est atteignable."
+    },
+    {
+      "id": "ent-mar-6",
+      "conceptId": "ent-marche",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Deux commerciaux font chacun 15 visites par semaine pendant 40 semaines, avec un taux de conversion de 10 %. Combien de nouveaux clients par an ?",
+      "answer": 120,
+      "tolerance": 0.002,
+      "unit": "clients",
+      "calcul": "2*15*40*0.1",
+      "hints": [
+        "Visites totales × taux de conversion."
+      ],
+      "explanation": "2 × 15 × 40 = 1 200 visites ; 10 % de conversion : 120 clients par an."
+    },
+    {
+      "id": "ent-prev-1",
+      "conceptId": "ent-previsionnel",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Pourquoi prévoir une trésorerie de démarrage dans le besoin de départ ?",
+      "choices": [
+        "Pour couvrir les charges pendant les mois sans encaissement",
+        "Pour augmenter le résultat de la première année",
+        "Pour réduire les amortissements",
+        "Parce que la loi impose un montant minimal en caisse"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Clients payés à 60 jours."
+      ],
+      "explanation": "Les charges (salaires, loyer, achats) tombent avant les premiers encaissements : sans trésorerie de démarrage, l'entreprise peut être en cessation de paiement tout en étant rentable."
+    },
+    {
+      "id": "ent-prev-2",
+      "conceptId": "ent-previsionnel",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Investissements 26 000 DT, stock initial 4 000 DT, charges mensuelles 5 500 DT, clients payés à 60 jours (deux mois sans encaissement). Besoin de démarrage (DT) ?",
+      "answer": 41000,
+      "tolerance": 0.002,
+      "unit": "DT",
+      "calcul": "26000+4000+2*5500",
+      "hints": [
+        "Investissements + stock + trésorerie de démarrage."
+      ],
+      "explanation": "Trésorerie de démarrage : 2 × 5 500 = 11 000 DT. Besoin : 26 000 + 4 000 + 11 000 = 41 000 DT."
+    },
+    {
+      "id": "ent-prev-3",
+      "conceptId": "ent-previsionnel",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Bilan d'ouverture : capital apporté par 5 associés à 4 000 DT chacun ; emprunt bancaire 15 000 DT ; crédit fournisseur 2 000 DT ; immobilisations 24 000 DT ; stock initial 5 000 DT ; le reste est en banque.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Total des ressources (DT).",
+          "answer": 37000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "5*4000+15000+2000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Liquidités au bilan d'ouverture (DT).",
+          "answer": 8000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "5*4000+15000+2000-24000-5000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Fonds de roulement (DT).",
+          "answer": 11000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "5*4000+15000-24000"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Besoin en fonds de roulement (DT).",
+          "answer": 3000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "5000-2000"
+        }
+      ],
+      "hints": [
+        "Trésorerie = FR − BFR : vérifiez."
+      ],
+      "explanation": "a) 20 000 + 15 000 + 2 000 = 37 000 DT. b) 37 000 − 24 000 − 5 000 = 8 000 DT. c) Capitaux permanents 35 000 − immobilisations 24 000 = 11 000 DT. d) 5 000 − 2 000 = 3 000 DT ; et 11 000 − 3 000 = 8 000 DT de trésorerie : le bilan est cohérent."
+    },
+    {
+      "id": "ent-prev-4",
+      "conceptId": "ent-previsionnel",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Prévisions de l'an 1 : 300 capteurs vendus 200 DT (coût variable 80 DT par capteur) ; 60 abonnements actifs en moyenne à 25 DT par mois (coût de connectivité 4 DT par abonnement et par mois) ; charges fixes décaissées 38 000 DT ; dotations aux amortissements 6 000 DT ; intérêts 1 200 DT ; impôt sur les sociétés 15 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Chiffre d'affaires (DT).",
+          "answer": 78000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "300*200+60*25*12"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Résultat avant impôt (DT).",
+          "answer": 5920,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "300*200+60*25*12-(300*80+60*12*4)-38000-6000-1200"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Résultat net (DT).",
+          "answer": 5032,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "(300*200+60*25*12-(300*80+60*12*4)-38000-6000-1200)*0.85"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Capacité d'autofinancement (DT).",
+          "answer": 11032,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "(300*200+60*25*12-(300*80+60*12*4)-38000-6000-1200)*0.85+6000"
+        }
+      ],
+      "hints": [
+        "Charges variables : 300 × 80 + 60 × 12 × 4."
+      ],
+      "explanation": "a) 60 000 + 18 000 = 78 000 DT. b) Charges variables 24 000 + 2 880 = 26 880 DT ; 78 000 − 26 880 − 38 000 − 6 000 − 1 200 = 5 920 DT. c) × 0,85 = 5 032 DT. d) 5 032 + 6 000 = 11 032 DT."
+    },
+    {
+      "id": "ent-prev-5",
+      "conceptId": "ent-previsionnel",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes sur le prévisionnel.",
+      "choices": [
+        "Les hypothèses de prix et de volume doivent être explicitées et justifiées",
+        "Une subvention d'investissement figure parmi les capitaux propres",
+        "Le chiffre d'affaires d'une année est toujours égal à ses encaissements",
+        "Une dotation aux amortissements réduit le résultat sans sortie de trésorerie"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "Pensez aux délais de paiement des clients."
+      ],
+      "explanation": "Les délais de paiement décalent les encaissements : les créances clients de fin d'année forment un BFR. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "ent-prev-6",
+      "conceptId": "ent-previsionnel",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Trésorerie de départ 15 000 DT ; charges de 6 000 DT par mois ; les clients paient à 60 jours, si bien que rien n'est encaissé pendant les deux premiers mois. Trésorerie à la fin du deuxième mois (DT) ?",
+      "answer": 3000,
+      "tolerance": 0.002,
+      "unit": "DT",
+      "calcul": "15000-2*6000",
+      "hints": [
+        "Deux mois de charges sans recette."
+      ],
+      "explanation": "15 000 − 2 × 6 000 = 3 000 DT : c'est le point bas du plan de trésorerie. Un retard de paiement d'un seul client important suffirait à le rendre négatif."
+    },
+    {
+      "id": "ent-rent-1",
+      "conceptId": "ent-rentabilite",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le seuil de rentabilité est :",
+      "choices": [
+        "le chiffre d'affaires maximal possible",
+        "le montant des charges variables",
+        "le résultat net de la première année",
+        "le chiffre d'affaires pour lequel le résultat est nul"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Ni bénéfice, ni perte."
+      ],
+      "explanation": "Au seuil de rentabilité, la marge sur coût variable couvre exactement les charges fixes : SR = charges fixes/taux de MCV."
+    },
+    {
+      "id": "ent-rent-2",
+      "conceptId": "ent-rentabilite",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Chiffre d'affaires prévu 150 000 DT ; charges variables 60 000 DT ; charges fixes (amortissements et intérêts compris) 81 000 DT. Ventes régulières sur l'année.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Taux de marge sur coût variable (%).",
+          "answer": 60,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "(150000-60000)/150000*100"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Seuil de rentabilité (DT).",
+          "answer": 135000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "81000/((150000-60000)/150000)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Point mort (mois).",
+          "answer": 10.8,
+          "tolerance": 0.005,
+          "unit": "mois",
+          "calcul": "81000/((150000-60000)/150000)/150000*12"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Marge de sécurité (%).",
+          "answer": 10,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "(150000-81000/((150000-60000)/150000))/150000*100"
+        }
+      ],
+      "hints": [
+        "SR = charges fixes/taux de MCV."
+      ],
+      "explanation": "a) 90 000/150 000 = 60 %. b) 81 000/0,6 = 135 000 DT. c) 135/150 × 12 = 10,8 mois, fin novembre. d) 15 000/150 000 = 10 % : une baisse des ventes de 10 % suffit à annuler le bénéfice, le projet est fragile."
+    },
+    {
+      "id": "ent-rent-3",
+      "conceptId": "ent-rentabilite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Analyse de sensibilité : 600 unités vendues par an à 120 DT, coût variable 45 DT par unité, charges fixes 36 000 DT.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Résultat prévu (DT).",
+          "answer": 9000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "600*(120-45)-36000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Résultat si le prix baisse de 10 % (DT).",
+          "answer": 1800,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "600*(108-45)-36000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Quantité vendue nécessaire pour l'équilibre au prix réduit.",
+          "answer": 571.4,
+          "tolerance": 0.002,
+          "unit": "unités",
+          "calcul": "36000/(108-45)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Conclusion :",
+          "choices": [
+            "le prix n'a presque pas d'effet sur le résultat",
+            "il faut baisser le prix pour vendre plus",
+            "le prix est une hypothèse critique, à tester en priorité auprès des clients"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "Prix réduit : 108 DT."
+      ],
+      "explanation": "a) 600 × 75 − 36 000 = 9 000 DT. b) 600 × 63 − 36 000 = 1 800 DT : − 10 % de prix divise le résultat par cinq. c) 36 000/63 ≈ 571 unités, contre 480 au prix initial. d) Le prix est l'hypothèse la plus sensible : on la valide par des entretiens et des précommandes avant de figer le plan."
+    },
+    {
+      "id": "ent-rent-4",
+      "conceptId": "ent-rentabilite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Projet de création : investissement et BFR initial 40 000 DT en an 0 (dont 3 000 DT de BFR). CAF prévues : 12 000, 20 000 et 26 000 DT pour les années 1 à 3 ; le BFR augmente de 6 000, 2 000 puis 1 000 DT. CMPC : 14 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Flux net de l'année 1 (DT).",
+          "answer": 6000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "12000-6000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) VAN sur 3 ans sans récupération du BFR (DT, négative si besoin).",
+          "answer": -4012,
+          "tolerance": 0.01,
+          "unit": "DT",
+          "calcul": "npv(0.14; -40000; 6000; 18000; 25000)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) VAN si l'on récupère tout le BFR (12 000 DT) en fin d'année 3 (DT).",
+          "answer": 4087.5,
+          "tolerance": 0.01,
+          "unit": "DT",
+          "calcul": "npv(0.14; -40000; 6000; 18000; 25000+12000)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Que présenter au jury ?",
+          "choices": [
+            "Les deux résultats : la décision dépend d'une hypothèse qu'il faut expliciter, et la version prudente est négative",
+            "Seulement la VAN positive",
+            "Seulement la VAN négative, sans explication"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "Flux = CAF − ΔBFR.",
+        "BFR total : 3 000 + 6 000 + 2 000 + 1 000."
+      ],
+      "explanation": "a) 12 000 − 6 000 = 6 000 DT. b) Flux 6 000, 18 000, 25 000 : VAN ≈ 5 263 + 13 850 + 16 874 − 40 000 ≈ − 4 012 DT. c) + 12 000/1,14³ ≈ + 8 100 : VAN ≈ + 4 088 DT. d) L'hypothèse de récupération du BFR change le signe : on la rend explicite et l'on présente les deux résultats, avec ce qui permettrait d'améliorer la version prudente (délais clients plus courts, horizon plus long)."
+    },
+    {
+      "id": "ent-rent-5",
+      "conceptId": "ent-rentabilite",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Une startup est financée à 50 % par capitaux propres, dont le coût exigé est de 20 %, et à 50 % par un emprunt à 8 % ; impôt 15 %. Coût moyen pondéré du capital (%) ?",
+      "answer": 13.4,
+      "tolerance": 0.005,
+      "unit": "%",
+      "calcul": "0.5*20+0.5*8*0.85",
+      "hints": [
+        "La dette coûte k_d(1 − τ)."
+      ],
+      "explanation": "0,5 × 20 + 0,5 × 8 × 0,85 = 10 + 3,4 = 13,4 %."
+    },
+    {
+      "id": "ent-rent-6",
+      "conceptId": "ent-rentabilite",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "Le coût des capitaux propres d'une startup est faible, car les associés ne réclament pas d'intérêts",
+        "Le point mort en mois suppose des ventes réparties régulièrement sur l'année",
+        "Ne pas récupérer le BFR en fin d'horizon est une hypothèse prudente",
+        "Une faible marge de sécurité signifie qu'une petite baisse des ventes entraîne une perte"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Que demandent des associés qui prennent un gros risque ?"
+      ],
+      "explanation": "Les associés supportent le risque le plus élevé : ils exigent une rentabilité élevée (souvent 20 % et plus). Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "ent-fin-1",
+      "conceptId": "ent-financement",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La valorisation post-money est égale à :",
+      "choices": [
+        "la valorisation pré-money moins le montant levé",
+        "le montant levé seul",
+        "le capital social de départ",
+        "la valorisation pré-money plus le montant levé"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Après l'entrée de l'argent."
+      ],
+      "explanation": "Post-money = pré-money + montant levé ; la part de l'investisseur vaut montant levé/post-money."
+    },
+    {
+      "id": "ent-fin-2",
+      "conceptId": "ent-financement",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Un business angel investit 75 000 DT sur une valorisation pré-money de 300 000 DT.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Valorisation post-money (DT).",
+          "answer": 375000,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "300000+75000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Part du capital détenue par l'investisseur (%).",
+          "answer": 20,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "75000/(300000+75000)*100"
+        }
+      ],
+      "hints": [
+        "Part = montant/post-money."
+      ],
+      "explanation": "a) 300 000 + 75 000 = 375 000 DT. b) 75 000/375 000 = 20 %."
+    },
+    {
+      "id": "ent-fin-3",
+      "conceptId": "ent-financement",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Les fondateurs détiennent 100 % du capital. Amorçage : un business angel apporte 100 000 DT sur 400 000 DT pré-money. Série A : un fonds apporte 500 000 DT sur 1 500 000 DT pré-money.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Part des fondateurs après l'amorçage (%).",
+          "answer": 80,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "(1-100000/(400000+100000))*100"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Part des fondateurs après la série A (%).",
+          "answer": 60,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "(1-100000/(400000+100000))*(1-500000/(1500000+500000))*100"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Part du business angel après la série A (%).",
+          "answer": 15,
+          "tolerance": 0.002,
+          "unit": "%",
+          "calcul": "100000/(400000+100000)*(1-500000/(1500000+500000))*100"
+        }
+      ],
+      "hints": [
+        "À chaque tour, chaque part est multipliée par (1 − part cédée)."
+      ],
+      "explanation": "a) Le business angel prend 100/500 = 20 % : fondateurs 80 %. b) Le fonds prend 500/2 000 = 25 % : fondateurs 80 × 0,75 = 60 %. c) 20 × 0,75 = 15 %. La part du business angel, qui valait 100 000 DT, en vaut désormais 15 % × 2 000 000 = 300 000 DT."
+    },
+    {
+      "id": "ent-fin-4",
+      "conceptId": "ent-financement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Une startup dispose de 90 000 DT en banque et consomme en net 7 500 DT par mois. Runway (mois) ?",
+      "answer": 12,
+      "tolerance": 0.002,
+      "unit": "mois",
+      "calcul": "90000/7500",
+      "hints": [
+        "Trésorerie/consommation mensuelle nette."
+      ],
+      "explanation": "90 000/7 500 = 12 mois. Comme une levée de fonds prend souvent six mois, la suivante doit commencer au plus tard à mi-parcours."
+    },
+    {
+      "id": "ent-fin-5",
+      "conceptId": "ent-financement",
+      "type": "ordering",
+      "difficulty": 2,
+      "text": "Remettez dans l'ordre les temps d'un pitch de projet.",
+      "items": [
+        "Accroche : une question au public ou un chiffre fort",
+        "Le problème et qui le subit",
+        "La solution et sa preuve",
+        "Le marché et le modèle économique",
+        "Les chiffres clés et la demande au jury",
+        "La phrase de conclusion à retenir"
+      ],
+      "hints": [
+        "On commence par capter l'attention, on finit par ce qu'il faut retenir."
+      ],
+      "explanation": "Accroche, problème, solution, marché et modèle, chiffres et demande, conclusion mémorable : le public doit comprendre le problème avant d'entendre la solution."
+    },
+    {
+      "id": "ent-fin-6",
+      "conceptId": "ent-financement",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Sources de financement : cochez les affirmations exactes.",
+      "choices": [
+        "Faire entrer un investisseur au capital dilue les associés existants",
+        "Un prêt d'honneur est un prêt personnel sans intérêt ni garantie accordé au fondateur",
+        "Un business angel investit son propre argent et apporte souvent conseil et réseau",
+        "Une subvention doit toujours être remboursée avec intérêts"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Subvention et prêt sont deux choses différentes."
+      ],
+      "explanation": "Une subvention n'est pas remboursable si ses conditions sont respectées. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "ent-fin-7",
+      "conceptId": "ent-financement",
+      "type": "single-choice",
+      "difficulty": 3,
+      "text": "Un membre du jury objecte : « Votre point mort, à onze mois, n'est-il pas trop tardif ? » Quelle réponse est la meilleure ?",
+      "choices": [
+        "Affirmer que les ventes seront meilleures que prévu",
+        "Reconnaître le point, donner la marge de sécurité et sa cause, puis le test prévu et son effet chiffré (par exemple sur le prix)",
+        "Répondre que les chiffres sont provisoires et passer à la suite",
+        "Contester la question, car le point mort n'est pas un indicateur important"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Un jury teste la lucidité de l'équipe."
+      ],
+      "explanation": "Une bonne réponse est chiffrée et honnête : « oui, la marge de sécurité n'est que de 8 %, à cause de nos charges fixes ; nos entretiens testent un prix plus élevé qui ramènerait le point mort à neuf mois ». Esquiver ou promettre sans preuve détruit la crédibilité."
+    },
+    {
+      "id": "ent-fin-8",
+      "conceptId": "ent-financement",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : une bonne diapositive de pitch porte une idée principale, avec des mots-clés et un visuel plutôt que des paragraphes.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Le public écoute ou lit, rarement les deux."
+      ],
+      "explanation": "Vrai : le public retient une idée par diapositive ; le détail se dit à l'oral ou va en annexe pour les questions du jury."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-ent-indp2-1",
+      "title": "Examen blanc n°1 — Culture entrepreneuriale",
+      "session": "INDP2 · type session principale",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Étude de cas en trois parties. Irrigo, startup fondée par quatre élèves ingénieurs, commercialise des capteurs d'humidité du sol connectés en LoRaWAN et un abonnement à une application qui pilote l'irrigation des serres. Montants en dinars tunisiens (DT).",
+      "sections": [
+        {
+          "title": "Partie A — Démarche, modèle d'affaires et pitch (5 pts · 1 pt par question)",
+          "context": "Une ou plusieurs réponses peuvent être justes.",
+          "items": [
+            {
+              "id": "x-ent-1-a1",
+              "points": 1,
+              "conceptId": "ent-bmc",
+              "question": {
+                "type": "single-choice",
+                "text": "Dans le Business Model Canvas d'Irrigo, l'opérateur qui fournit la connectivité LoRaWAN est :",
+                "choices": [
+                  "un segment de clientèle",
+                  "un canal de distribution",
+                  "un partenaire clé",
+                  "un flux de revenus"
+                ],
+                "correctIndex": 2,
+                "explanation": "Il fournit une ressource indispensable sans payer pour la proposition de valeur : partenaire clé."
+              }
+            },
+            {
+              "id": "x-ent-1-a2",
+              "points": 1,
+              "conceptId": "ent-esprit",
+              "question": {
+                "type": "single-choice",
+                "text": "Quelle hypothèse Irrigo peut-elle réellement tester avant sa création ?",
+                "choices": [
+                  "Au moins 10 des 40 maraîchers rencontrés d'ici mars acceptent un pilote payant de trois mois",
+                  "Les agriculteurs veulent économiser l'eau",
+                  "Notre application sera la plus simple du marché",
+                  "Le marché agricole tunisien est très grand"
+                ],
+                "correctIndex": 0,
+                "explanation": "Seule l'hypothèse des 10 maraîchers sur 40 fixe un échantillon, un critère chiffré, une échéance et un engagement payant."
+              }
+            },
+            {
+              "id": "x-ent-1-a3",
+              "points": 1,
+              "conceptId": "ent-marche",
+              "question": {
+                "type": "single-choice",
+                "text": "Les serres en goutte-à-goutte du Sahel, joignables via les coopératives avec lesquelles Irrigo a des contacts, constituent :",
+                "choices": [
+                  "le marché total (TAM)",
+                  "le marché accessible (SAM)",
+                  "le marché objectif (SOM)",
+                  "un concurrent indirect"
+                ],
+                "correctIndex": 1,
+                "explanation": "C'est la part du marché total atteignable avec l'offre, la zone et les canaux d'Irrigo. Le SOM serait la part de ce marché visée à un horizon donné."
+              }
+            },
+            {
+              "id": "x-ent-1-a4",
+              "points": 1,
+              "conceptId": "ent-financement",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Financement d'Irrigo : cochez les affirmations exactes.",
+                "choices": [
+                  "L'entrée d'un business angel au capital dilue les fondateurs",
+                  "La subvention de l'incubateur devra être remboursée avec intérêts",
+                  "La valorisation post-money est égale à la pré-money augmentée du montant levé",
+                  "Un prêt d'honneur ne fait pas entrer de nouvel associé au capital"
+                ],
+                "correctIndexes": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation": "Une subvention n'est pas remboursable si ses conditions sont respectées. Le prêt d'honneur est une dette personnelle du fondateur, sans dilution."
+              }
+            },
+            {
+              "id": "x-ent-1-a5",
+              "points": 1,
+              "conceptId": "ent-financement",
+              "question": {
+                "type": "single-choice",
+                "text": "Le jury demande : « Et si vos clients refusent votre prix ? » La meilleure réponse est :",
+                "choices": [
+                  "Affirmer que le prix ne sera pas un problème",
+                  "Promettre de baisser le prix autant que nécessaire",
+                  "Répondre que la question sort du cadre de la présentation",
+                  "Donner l'effet chiffré d'une baisse de prix sur le résultat et le test prévu pour valider le prix"
+                ],
+                "correctIndex": 3,
+                "explanation": "On répond par la sensibilité chiffrée et par le test qui lèvera le doute : c'est ce qui montre que l'équipe maîtrise ses hypothèses."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Partie B — Plan financier de démarrage (8 pts)",
+          "context": "Besoin de démarrage : prototypes et capteurs de démonstration 14 000 ; passerelles LoRaWAN et serveur 9 000 ; développement de l'application 12 000 ; homologation et dépôt de marque 3 000 ; stock initial de capteurs 6 000 ; trésorerie de démarrage 16 000. Financement : capital de 4 associés à 5 000 chacun ; subvention d'investissement d'un programme d'incubation 8 000 ; emprunt bancaire 30 000 sur 5 ans à 8 % ; crédit fournisseur 2 000. Prévisions de l'an 1 : 400 capteurs vendus 180 DT (coût variable 70 DT par capteur) ; en moyenne 100 abonnements actifs à 30 DT par mois (coût de connectivité et d'hébergement 5 DT par abonnement et par mois) ; charges fixes décaissées 56 000 DT ; prototypes, passerelles et serveur amortis sur 5 ans, application et homologation sur 3 ans ; intérêts de l'année 2 400 DT ; impôt sur les sociétés 15 %.",
+          "items": [
+            {
+              "id": "x-ent-1-b1",
+              "points": 1,
+              "conceptId": "ent-previsionnel",
+              "question": {
+                "type": "numeric",
+                "text": "Total des actifs non courants du bilan d'ouverture (DT).",
+                "answer": 38000,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "14000+9000+12000+3000",
+                "explanation": "Prototypes 14 000 + passerelles et serveur 9 000 + application 12 000 + homologation 3 000 = 38 000 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-b2",
+              "points": 1.5,
+              "conceptId": "ent-previsionnel",
+              "question": {
+                "type": "numeric",
+                "text": "Fonds de roulement d'ouverture (DT).",
+                "answer": 20000,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "(4*5000+8000+30000)-(14000+9000+12000+3000)",
+                "explanation": "Capitaux permanents : capital 20 000 + subvention 8 000 + emprunt 30 000 = 58 000 DT ; FR = 58 000 − 38 000 = 20 000 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-b3",
+              "points": 1,
+              "conceptId": "ent-previsionnel",
+              "question": {
+                "type": "numeric",
+                "text": "Besoin en fonds de roulement d'ouverture (DT).",
+                "answer": 4000,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "6000-2000",
+                "explanation": "Stock 6 000 − crédit fournisseur 2 000 = 4 000 DT ; trésorerie = 20 000 − 4 000 = 16 000 DT, conforme au plan."
+              }
+            },
+            {
+              "id": "x-ent-1-b4",
+              "points": 2,
+              "conceptId": "ent-previsionnel",
+              "question": {
+                "type": "numeric",
+                "text": "Résultat net prévisionnel de l'an 1 (DT).",
+                "answer": 5100,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "(400*180+100*30*12-(400*70+100*12*5)-56000-((14000+9000)/5+(12000+3000)/3)-30000*0.08)*0.85",
+                "explanation": "CA : 72 000 + 36 000 = 108 000 DT. Charges variables : 28 000 + 6 000 = 34 000 DT. Amortissements : 23 000/5 + 15 000/3 = 4 600 + 5 000 = 9 600 DT. Résultat avant impôt : 108 000 − 34 000 − 56 000 − 9 600 − 2 400 = 6 000 DT ; résultat net : 6 000 × 0,85 = 5 100 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-b5",
+              "points": 1.5,
+              "conceptId": "ent-previsionnel",
+              "question": {
+                "type": "numeric",
+                "text": "Capacité d'autofinancement de l'an 1 (DT).",
+                "answer": 14700,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "(400*180+100*30*12-(400*70+100*12*5)-56000-((14000+9000)/5+(12000+3000)/3)-30000*0.08)*0.85+(14000+9000)/5+(12000+3000)/3",
+                "explanation": "CAF = résultat net + dotations = 5 100 + 9 600 = 14 700 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-b6",
+              "points": 1,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Taux de marge sur coût variable de l'an 1 (%).",
+                "answer": 68.52,
+                "tolerance": 0.005,
+                "unit": "%",
+                "calcul": "(400*180+100*30*12-(400*70+100*12*5))/(400*180+100*30*12)*100",
+                "explanation": "(108 000 − 34 000)/108 000 ≈ 68,5 %."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Partie C — Rentabilité, valeur et levée de fonds (7 pts)",
+          "context": "Mêmes données que la partie B ; les charges fixes de l'an 1 comprennent les charges décaissées, les amortissements et les intérêts. Ventes supposées régulières sur l'année. Pour la VAN : investissement et BFR initial 42 000 DT en an 0 ; CAF de 14 700, 26 000 et 32 000 DT pour les années 1 à 3 ; le BFR augmente de 9 000 DT en an 1, 2 000 en an 2 et 1 000 en an 3 et, par prudence, n'est pas récupéré en fin d'horizon ; coût moyen pondéré du capital retenu : 13,4 %. En fin d'an 1, un business angel propose d'investir 60 000 DT sur une valorisation pré-money de 240 000 DT.",
+          "items": [
+            {
+              "id": "x-ent-1-c1",
+              "points": 1.5,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Seuil de rentabilité de l'an 1 (DT).",
+                "answer": 99243,
+                "tolerance": 0.005,
+                "unit": "DT",
+                "calcul": "(56000+9600+2400)/((108000-34000)/108000)",
+                "explanation": "Charges fixes : 56 000 + 9 600 + 2 400 = 68 000 DT ; SR = 68 000/0,6852 ≈ 99 243 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-c2",
+              "points": 1,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Point mort de l'an 1 (mois).",
+                "answer": 11.03,
+                "tolerance": 0.01,
+                "unit": "mois",
+                "calcul": "(56000+9600+2400)/((108000-34000)/108000)/108000*12",
+                "explanation": "99 243/108 000 × 12 ≈ 11,0 mois : le seuil n'est atteint que début décembre."
+              }
+            },
+            {
+              "id": "x-ent-1-c3",
+              "points": 1,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Marge de sécurité de l'an 1 (%).",
+                "answer": 8.11,
+                "tolerance": 0.01,
+                "unit": "%",
+                "calcul": "(108000-(56000+9600+2400)/((108000-34000)/108000))/108000*100",
+                "explanation": "(108 000 − 99 243)/108 000 ≈ 8,1 % : une baisse des ventes d'environ 8 % suffit à créer une perte."
+              }
+            },
+            {
+              "id": "x-ent-1-c4",
+              "points": 1.5,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "VAN du projet sur 3 ans au CMPC (DT).",
+                "answer": 2947.6,
+                "tolerance": 0.01,
+                "unit": "DT",
+                "calcul": "npv(0.134; -42000; 14700-9000; 26000-2000; 32000-1000)",
+                "explanation": "Flux : 14 700 − 9 000 = 5 700 ; 26 000 − 2 000 = 24 000 ; 32 000 − 1 000 = 31 000 DT. VAN = − 42 000 + 5 700/1,134 + 24 000/1,134² + 31 000/1,134³ ≈ − 42 000 + 5 026 + 18 663 + 21 258 ≈ + 2 948 DT. Si le BFR (16 000 DT au total) était récupéré en fin d'an 3, la VAN atteindrait environ + 13 900 DT."
+              }
+            },
+            {
+              "id": "x-ent-1-c5",
+              "points": 1,
+              "conceptId": "ent-financement",
+              "question": {
+                "type": "numeric",
+                "text": "Part du capital que détiendrait le business angel (%).",
+                "answer": 20,
+                "tolerance": 0.002,
+                "unit": "%",
+                "calcul": "60000/(240000+60000)*100",
+                "explanation": "Post-money : 240 000 + 60 000 = 300 000 DT ; part : 60 000/300 000 = 20 %. Chaque fondateur passe de 25 % à 20 %."
+              }
+            },
+            {
+              "id": "x-ent-1-c6",
+              "points": 1,
+              "conceptId": "ent-rentabilite",
+              "question": {
+                "type": "single-choice",
+                "text": "Quelle synthèse présenter au jury ?",
+                "choices": [
+                  "Projet sans risque : le résultat est positif dès la première année",
+                  "Projet à abandonner : la VAN est négative",
+                  "Projet rentable dès l'an 1 mais fragile : marge de sécurité d'environ 8 % et VAN positive mais modeste ; volumes et prix sont à valider par le pilote avant la levée",
+                  "Le point mort tardif prouve une erreur dans le prévisionnel"
+                ],
+                "correctIndex": 2,
+                "explanation": "Résultat net positif (5 100 DT) et VAN positive (≈ 2 900 DT), mais une baisse des ventes de 8 % suffirait à créer une perte : l'équipe doit présenter ces limites et le pilote qui validera les hypothèses de volume et de prix."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

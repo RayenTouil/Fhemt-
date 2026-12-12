@@ -1,0 +1,85 @@
+<app-page-header
+  eyebrow="Catalogue"
+  heading="Les cours"
+  subtitle="Inscris-toi à un cours pour suivre tes leçons, faire ses exercices et voir ta progression."
+>
+  @if (auth.isTeacher()) {
+    <a class="btn btn--primary" routerLink="/teacher/courses/new">+ Créer un cours</a>
+  }
+</app-page-header>
+
+@if (error()) {
+  <p class="alert alert--error" role="alert">{{ error() }}</p>
+}
+
+<div [attr.aria-busy]="catalogue.isLoading()">
+  @if (catalogue.error()) {
+    <app-error-state [message]="errorMessage(catalogue.error())" (retry)="catalogue.reload()" />
+  } @else if (!catalogue.hasValue()) {
+    <app-skeleton variant="list" [count]="4" label="Chargement des cours…" />
+  } @else if (all().length === 0) {
+    <app-empty-state
+      heading="Aucun cours pour l'instant"
+      message="Les cours publiés par les enseignants apparaîtront ici."
+    />
+  } @else {
+    @if (teaching().length) {
+      <h2>Mes cours (enseignant)</h2>
+      <div class="grid grid--3 course-grid">
+        @for (c of teaching(); track c.id) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: c }" />
+        }
+      </div>
+    }
+    @if (mine().length) {
+      <h2>Mes cours</h2>
+      <div class="grid grid--3 course-grid">
+        @for (c of mine(); track c.id) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: c }" />
+        }
+      </div>
+    }
+    @if (others().length) {
+      <h2>Autres cours</h2>
+      <div class="grid grid--3 course-grid">
+        @for (c of others(); track c.id) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: c }" />
+        }
+      </div>
+    }
+  }
+</div>
+
+<ng-template #card let-c>
+  <article class="card course-card">
+    <p class="eyebrow">
+      {{ c.code }}
+      @if (!c.published) {
+        <span class="badge">brouillon</span>
+      }
+    </p>
+    <h3>{{ c.title }}</h3>
+    <p class="muted small">
+      {{ c.ownerName }} · {{ c.chapterCount }} chapitre{{ c.chapterCount > 1 ? 's' : '' }}
+    </p>
+    <p>{{ c.description }}</p>
+    <div class="course-card__actions">
+      @if (c.enrolled || c.canEdit) {
+        <button type="button" class="btn btn--primary btn--small" (click)="open(c)">Ouvrir</button>
+      } @else {
+        <button type="button" class="btn btn--small btn--ghost" (click)="open(c)">Découvrir</button>
+        <button
+          type="button"
+          class="btn btn--primary btn--small"
+          [disabled]="joining() === c.id"
+          (click)="join(c)"
+        >
+          {{ joining() === c.id ? 'Inscription…' : 'S’inscrire' }}
+        </button>
+      }
+      @if (c.canEdit) {
+        <a class="btn btn--small btn--ghost" [routerLink]="['/teacher/courses', c.id]">Modifier</a>
+      }
+    </div>
+  </article>
+</ng-template>

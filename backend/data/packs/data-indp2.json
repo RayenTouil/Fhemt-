@@ -1,0 +1,1385 @@
+{
+  "course": {
+    "id": "c-data-indp2",
+    "code": "DATA-INDP2",
+    "title": "Ingénierie des données",
+    "description": "INDP2, période 2. Science et ingénierie des données, méthodologie CRISP-DM, types et sources de données, analyse exploratoire et qualité, nettoyage et imputation sous Pandas, intégration et transformation, pipelines (ETL/ELT, batch et flux) et architectures (lac et entrepôt de données). Exercices de calcul et de code au niveau de l'examen.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "de-intro",
+      "title": "Science et ingénierie des données, CRISP-DM",
+      "short": "CRISP-DM",
+      "summary": "Rôles de l'ingénieur, du scientifique et de l'analyste de données, les « V » des données massives, les six phases de CRISP-DM.",
+      "prerequisites": []
+    },
+    {
+      "id": "de-types",
+      "title": "Types et sources de données",
+      "short": "Types de données",
+      "summary": "Données numériques (discrètes, continues) et catégorielles (nominales, ordinales), structurées, semi-structurées et non structurées, sources internes et externes.",
+      "prerequisites": [
+        "de-intro"
+      ]
+    },
+    {
+      "id": "de-eda",
+      "title": "Analyse exploratoire et qualité des données",
+      "short": "EDA & qualité",
+      "summary": "Statistiques descriptives sous Pandas, médiane et quartiles, valeurs aberrantes par l'écart interquartile, corrélation, dimensions de la qualité des données.",
+      "prerequisites": [
+        "de-types"
+      ]
+    },
+    {
+      "id": "de-nettoyage",
+      "title": "Nettoyage et imputation des données",
+      "short": "Nettoyage",
+      "summary": "Données manquantes (MCAR, MAR, MNAR), suppression et imputation, doublons, valeurs aberrantes, fonctions Pandas isna, fillna, dropna, drop_duplicates.",
+      "prerequisites": [
+        "de-eda"
+      ]
+    },
+    {
+      "id": "de-transformation",
+      "title": "Intégration et transformation des données",
+      "short": "Intégration & transformation",
+      "summary": "Jointures avec merge (inner, left, right, outer), concaténation, normalisation min-max, standardisation, encodage one-hot, discrétisation.",
+      "prerequisites": [
+        "de-nettoyage"
+      ]
+    },
+    {
+      "id": "de-pipelines",
+      "title": "Pipelines et architectures de données",
+      "short": "Pipelines",
+      "summary": "ETL et ELT, traitements par lots et en flux, lac et entrepôt de données, formats CSV, JSON et Parquet, services cloud et dimensionnement des volumes.",
+      "prerequisites": [
+        "de-transformation"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "de-intro",
+      "intro": "Les données sont partout : capteurs, réseaux, transactions, journaux d'applications. Les transformer en décisions demande une méthode et plusieurs métiers. L'ingénierie des données construit l'infrastructure qui collecte, nettoie et met les données à disposition ; la science des données en tire des modèles. Ce chapitre situe ces rôles et présente la méthodologie de référence, CRISP-DM.",
+      "sections": [
+        {
+          "heading": "Rôles et positionnement",
+          "body": "Le data engineer conçoit et exploite les pipelines : ingestion, stockage, nettoyage, transformation, qualité, disponibilité. Le data scientist explore les données, construit et évalue des modèles statistiques ou d'apprentissage automatique. Le data analyst produit indicateurs et tableaux de bord pour la décision. Sans données fiables et accessibles, aucun modèle n'est utile : c'est pourquoi la préparation des données représente souvent 60 à 80 % de l'effort d'un projet."
+        },
+        {
+          "heading": "Les « V » des données massives",
+          "body": "Volume (téraoctets à pétaoctets), Vélocité (flux continus à traiter en quasi temps réel), Variété (tables, textes, images, journaux), Véracité (incertitude et qualité), Valeur (ce qu'on en retire). Ces caractéristiques imposent des architectures distribuées et des traitements adaptés (par lots ou en flux)."
+        },
+        {
+          "heading": "La méthodologie CRISP-DM",
+          "body": "CRISP-DM (Cross-Industry Standard Process for Data Mining) enchaîne six phases, avec des retours en arrière fréquents : (1) compréhension du métier (objectifs, critères de succès) ; (2) compréhension des données (collecte, exploration, qualité) ; (3) préparation des données (nettoyage, intégration, transformation) ; (4) modélisation ; (5) évaluation (au regard des objectifs métier) ; (6) déploiement. Le processus est itératif : l'évaluation peut renvoyer à la compréhension du métier."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Phases de CRISP-DM",
+          "expression": "Métier → Données → Préparation → Modélisation → Évaluation → Déploiement",
+          "note": "itératif"
+        },
+        {
+          "label": "Les 5 V",
+          "expression": "Volume, Vélocité, Variété, Véracité, Valeur",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Un opérateur veut réduire la résiliation de ses abonnés (churn). Comment se déroule le projet selon CRISP-DM ?",
+        "steps": [
+          "Métier : objectif « réduire le churn de 2 points », critère de succès mesurable.",
+          "Données : appels, factures, réclamations, données réseau ; exploration et qualité.",
+          "Préparation : nettoyage, jointure des sources par identifiant client, création de variables.",
+          "Modélisation : un classifieur qui prédit le risque de départ.",
+          "Évaluation : le modèle permet-il des actions rentables ? Sinon, retour au métier.",
+          "Déploiement : score quotidien transmis au service clients."
+        ],
+        "result": "La majeure partie de l'effort porte sur les phases 2 et 3 : c'est le cœur de l'ingénierie des données."
+      }
+    },
+    {
+      "conceptId": "de-types",
+      "intro": "Le type d'une donnée détermine les opérations qui ont un sens (on ne calcule pas la moyenne d'une couleur), les graphiques adaptés et les transformations à appliquer avant un modèle. Il faut aussi connaître sa structure et sa source pour choisir le stockage et l'outil.",
+      "sections": [
+        {
+          "heading": "Numériques et catégorielles",
+          "body": "Données numériques : discrètes (comptages : nombre d'appels, de pannes) ou continues (mesures : débit, latence, température). Données catégorielles : nominales, sans ordre (ville, opérateur, type de terminal) ; ordinales, avec un ordre mais des écarts non mesurables (niveau de satisfaction faible/moyen/élevé, classe énergétique). Un code postal est nominal même s'il s'écrit en chiffres : sa moyenne n'a pas de sens."
+        },
+        {
+          "heading": "Structure des données",
+          "body": "Structurées : tables à schéma fixe (bases relationnelles, CSV). Semi-structurées : structure flexible et auto-décrite (JSON, XML, journaux), avec des champs qui varient d'un enregistrement à l'autre. Non structurées : textes libres, images, sons, vidéos. Sous Pandas, une colonne a un dtype (int64, float64, object, category, datetime64, bool) : vérifier les types est la première étape de toute exploration (df.dtypes, df.info())."
+        },
+        {
+          "heading": "Sources",
+          "body": "Internes (bases de production, ERP, CRM, journaux, capteurs du réseau) ou externes (open data, API, données achetées, web). On distingue aussi les données collectées en continu (flux) des extractions périodiques (lots). Chaque source a une fiabilité, une fréquence de mise à jour et des contraintes légales (données personnelles : consentement, finalité, minimisation)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Numériques",
+          "expression": "discrètes (comptages) | continues (mesures)",
+          "note": ""
+        },
+        {
+          "label": "Catégorielles",
+          "expression": "nominales (sans ordre) | ordinales (ordonnées)",
+          "note": ""
+        },
+        {
+          "label": "Structure",
+          "expression": "structurées | semi-structurées (JSON, XML) | non structurées",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Typez les colonnes d'une table d'abonnés : nombre d'appels du mois, durée moyenne d'appel, ville, satisfaction (1 à 5 étoiles), offre souscrite.",
+        "steps": [
+          "Nombre d'appels : numérique discrète.",
+          "Durée moyenne : numérique continue.",
+          "Ville : catégorielle nominale.",
+          "Satisfaction en étoiles : catégorielle ordinale (l'écart entre 1 et 2 étoiles n'est pas forcément celui entre 4 et 5).",
+          "Offre souscrite : catégorielle nominale (à encoder en one-hot pour un modèle)."
+        ],
+        "result": "Deux numériques, deux nominales, une ordinale : les traitements (moyenne, encodage, graphiques) en découlent."
+      }
+    },
+    {
+      "conceptId": "de-eda",
+      "intro": "Avant de transformer ou de modéliser, il faut comprendre les données : leur distribution, leurs valeurs extrêmes, leurs relations, leurs défauts. L'analyse exploratoire des données (EDA) combine statistiques descriptives et graphiques ; elle débouche sur un diagnostic de qualité qui guide le nettoyage.",
+      "sections": [
+        {
+          "heading": "Statistiques descriptives sous Pandas",
+          "body": "df.describe() donne effectif, moyenne, écart-type (empirique, ddof = 1), minimum, quartiles et maximum ; df['col'].value_counts() les fréquences d'une catégorielle. La moyenne est sensible aux valeurs extrêmes, la médiane non : sur 12, 15, 15, 18, 20, 22, 25, 90, la moyenne vaut 27,1 et la médiane 19. Quand moyenne et médiane divergent fortement, la distribution est asymétrique ou contient des valeurs aberrantes."
+        },
+        {
+          "heading": "Quartiles et valeurs aberrantes",
+          "body": "Pandas calcule les quantiles par interpolation linéaire : pour n valeurs triées, le quantile p est à la position (n − 1)·p (en partant de 0). L'écart interquartile vaut IQR = Q3 − Q1. Règle de Tukey : une valeur est aberrante si elle est inférieure à Q1 − 1,5·IQR ou supérieure à Q3 + 1,5·IQR (les « moustaches » du diagramme en boîte). Une valeur aberrante n'est pas forcément une erreur : il faut l'investiguer avant de la supprimer."
+        },
+        {
+          "heading": "Relations et qualité",
+          "body": "La corrélation (df.corr()) mesure les liaisons linéaires entre variables numériques ; un nuage de points ou un tableau croisé (pd.crosstab) complète l'analyse. Dimensions de la qualité : complétude (valeurs manquantes), exactitude (valeurs correctes), cohérence (pas de contradiction entre sources ou champs), unicité (pas de doublons), actualité (données à jour), validité (format et domaine respectés). df.isna().mean() donne le taux de valeurs manquantes par colonne."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Quantile (Pandas, interpolation linéaire)",
+          "expression": "position (n − 1)·p dans la série triée",
+          "note": ""
+        },
+        {
+          "label": "Écart interquartile",
+          "expression": "IQR = Q3 − Q1",
+          "note": ""
+        },
+        {
+          "label": "Règle de Tukey",
+          "expression": "aberrante si x < Q1 − 1,5·IQR ou x > Q3 + 1,5·IQR",
+          "note": ""
+        },
+        {
+          "label": "Taux de valeurs manquantes",
+          "expression": "df.isna().mean()",
+          "note": "par colonne"
+        }
+      ],
+      "example": {
+        "statement": "Durées de session (minutes) : 12, 15, 15, 18, 20, 22, 25, 90. Y a-t-il une valeur aberrante ?",
+        "steps": [
+          "Moyenne : 217/8 = 27,125 ; médiane : (18 + 20)/2 = 19.",
+          "Q1 : position 7 × 0,25 = 1,75, entre 15 et 15 : Q1 = 15.",
+          "Q3 : position 5,25, entre 22 et 25 : Q3 = 22 + 0,25 × 3 = 22,75 ; IQR = 7,75.",
+          "Borne haute : 22,75 + 1,5 × 7,75 = 34,375 : la valeur 90 est aberrante."
+        ],
+        "result": "90 minutes est une valeur aberrante ; sans elle, la moyenne tombe à 18,1, proche de la médiane."
+      }
+    },
+    {
+      "conceptId": "de-nettoyage",
+      "intro": "Des données réelles contiennent des trous, des doublons, des formats incohérents et des valeurs impossibles. Le nettoyage corrige ce qui peut l'être, documente ce qui est supprimé, et évite d'introduire des biais. C'est l'étape la plus longue d'un projet et celle qui conditionne la fiabilité de tout le reste.",
+      "sections": [
+        {
+          "heading": "Mécanismes des données manquantes",
+          "body": "MCAR (manquantes complètement au hasard) : l'absence ne dépend de rien (perte aléatoire de paquets) ; supprimer les lignes ne biaise pas les estimations, mais réduit l'échantillon. MAR (au hasard conditionnellement) : l'absence dépend de variables observées (les plus jeunes renseignent moins leur revenu). MNAR (pas au hasard) : l'absence dépend de la valeur manquante elle-même (les plus hauts revenus ne répondent pas) : aucune méthode simple n'est sans biais."
+        },
+        {
+          "heading": "Supprimer ou imputer",
+          "body": "df.dropna() supprime les lignes (ou, avec axis=1, les colonnes) incomplètes : simple, mais coûteux si beaucoup de lignes sont touchées. df.fillna(valeur) impute : moyenne (variables symétriques), médiane (robuste aux valeurs aberrantes), mode (catégorielles), valeur précédente (séries temporelles, method ffill), ou imputation par modèle (k plus proches voisins, régression).\n\nAttention : l'imputation par la moyenne conserve la moyenne mais RÉDUIT la variance (les valeurs imputées sont toutes au centre) et affaiblit les corrélations. On ajoute souvent une colonne indicatrice « valeur imputée »."
+        },
+        {
+          "heading": "Doublons, formats et aberrations",
+          "body": "df.duplicated() repère les lignes identiques, df.drop_duplicates(subset=[…]) les supprime (sur des clés métier). On harmonise les formats : dates (pd.to_datetime), casse et espaces (str.strip().str.lower()), unités. Les valeurs impossibles (âge négatif, latence de 10^6 ms) sont corrigées ou mises à NaN ; les valeurs aberrantes plausibles sont gardées, plafonnées (écrêtage) ou traitées par des méthodes robustes."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Mécanismes",
+          "expression": "MCAR | MAR | MNAR",
+          "note": ""
+        },
+        {
+          "label": "Imputation médiane",
+          "expression": "df['x'] = df['x'].fillna(df['x'].median())",
+          "note": "robuste"
+        },
+        {
+          "label": "Doublons",
+          "expression": "df = df.drop_duplicates(subset=['id'])",
+          "note": ""
+        },
+        {
+          "label": "Effet de l'imputation par la moyenne",
+          "expression": "variance réduite d'un facteur ≈ (n_obs − 1)/(n − 1)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Colonne x : 10, NaN, 14, NaN, 16. Imputer par la moyenne et comparer les variances (ddof = 1).",
+        "steps": [
+          "Moyenne des valeurs observées : (10 + 14 + 16)/3 ≈ 13,33.",
+          "Variance des 3 valeurs observées : (11,11 + 0,44 + 7,11)/2 ≈ 9,33.",
+          "Après imputation (deux fois 13,33) : même somme des carrés des écarts, divisée par 4 : ≈ 4,67.",
+          "La moyenne est inchangée mais la variance est divisée par 2."
+        ],
+        "result": "L'imputation par la moyenne écrase la dispersion : à signaler, ou à remplacer par une imputation plus réaliste."
+      }
+    },
+    {
+      "conceptId": "de-transformation",
+      "intro": "Les données utiles sont rarement dans une seule table. Il faut les intégrer (joindre des sources par une clé commune), puis les mettre sous une forme exploitable : échelles comparables, variables catégorielles encodées, nouvelles variables. Une jointure mal choisie fait silencieusement perdre ou dupliquer des lignes.",
+      "sections": [
+        {
+          "heading": "Jointures avec merge",
+          "body": "pd.merge(A, B, on='cle', how=…) : inner garde les clés présentes dans les deux tables ; left garde toutes les lignes de A (NaN là où B n'a pas la clé) ; right l'inverse ; outer garde toutes les clés (union). Si une clé apparaît plusieurs fois dans B, chaque ligne de A correspondante est dupliquée : il faut vérifier l'unicité des clés (argument validate='one_to_one' ou 'many_to_one'). pd.concat([A, B]) empile des tables de mêmes colonnes (intégration verticale)."
+        },
+        {
+          "heading": "Mise à l'échelle",
+          "body": "Normalisation min-max : x' = (x − min)/(max − min), dans [0, 1], sensible aux valeurs extrêmes. Standardisation (z-score) : z = (x − μ)/σ, moyenne 0 et écart-type 1. Elle est nécessaire pour les méthodes fondées sur des distances (k plus proches voisins, k-moyennes) et utile pour la descente de gradient. Les paramètres (min, max, μ, σ) se calculent sur les données d'apprentissage seulement, puis s'appliquent aux données de test."
+        },
+        {
+          "heading": "Encodage et discrétisation",
+          "body": "Encodage one-hot (pd.get_dummies) : une variable nominale à k modalités devient k colonnes binaires (k − 1 avec drop_first=True, pour éviter la redondance dans un modèle linéaire). Une variable ordinale peut être encodée par des entiers qui respectent l'ordre. Discrétisation (pd.cut, pd.qcut) : transformer une variable continue en classes (tranches d'âge, de débit). Variables dérivées : jour de la semaine à partir d'une date, ratio, agrégats par client (groupby)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Jointure",
+          "expression": "pd.merge(A, B, on='cle', how='inner' | 'left' | 'right' | 'outer')",
+          "note": ""
+        },
+        {
+          "label": "Min-max",
+          "expression": "x' = (x − min)/(max − min)",
+          "note": ""
+        },
+        {
+          "label": "Z-score",
+          "expression": "z = (x − μ)/σ",
+          "note": ""
+        },
+        {
+          "label": "One-hot",
+          "expression": "k modalités → k colonnes (k − 1 avec drop_first)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "A contient les clients 1, 2, 3, 4 ; B contient les contrats des clients 3, 4, 5 (un contrat chacun). Combien de lignes pour chaque jointure sur l'identifiant client ?",
+        "steps": [
+          "inner : clés communes {3, 4} : 2 lignes.",
+          "left : les 4 clients de A, dont 1 et 2 avec des NaN pour le contrat : 4 lignes.",
+          "right : les 3 contrats de B : 3 lignes.",
+          "outer : l'union {1, 2, 3, 4, 5} : 5 lignes."
+        ],
+        "result": "2, 4, 3 et 5 lignes. Si le client 3 avait deux contrats, la jointure inner donnerait 3 lignes."
+      }
+    },
+    {
+      "conceptId": "de-pipelines",
+      "intro": "En production, la préparation des données n'est pas un script lancé une fois : c'est un pipeline automatisé qui ingère les données en continu ou par lots, les stocke, les transforme et les sert aux applications, avec surveillance de la qualité et des volumes. Son architecture dépend des débits, des délais acceptables et des usages.",
+      "sections": [
+        {
+          "heading": "ETL et ELT",
+          "body": "ETL (Extract, Transform, Load) : les données sont extraites, transformées sur un serveur intermédiaire, puis chargées propres dans l'entrepôt. ELT : on charge d'abord les données brutes dans la plateforme cible (lac de données ou entrepôt cloud), puis on les transforme sur place grâce à sa puissance de calcul (SQL, Spark). L'ELT garde l'historique brut et permet de rejouer les transformations."
+        },
+        {
+          "heading": "Lots et flux",
+          "body": "Traitement par lots (batch) : on traite périodiquement un volume accumulé (chaque nuit, chaque heure) ; simple et économique, mais avec un délai. Traitement en flux (streaming) : chaque événement est traité à son arrivée (détection de fraude, supervision du réseau, alertes) ; plus complexe (ordre des événements, fenêtres temporelles, reprise sur erreur). Les architectures modernes combinent les deux."
+        },
+        {
+          "heading": "Stockage et formats",
+          "body": "Lac de données (data lake) : stockage économique de données brutes de tout format (structurées ou non), le schéma étant appliqué à la lecture. Entrepôt de données (data warehouse) : données structurées, nettoyées, modélisées pour l'analyse (schéma à l'écriture, requêtes SQL rapides). Formats : CSV (simple, lent, sans types), JSON (semi-structuré), Parquet (colonnaire, compressé, typé, idéal pour l'analytique : on ne lit que les colonnes utiles). Dans le cloud, par exemple chez AWS : S3 (lac), Glue (ETL et catalogue), Kinesis (flux), Redshift (entrepôt), Athena (SQL sur le lac)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Volume quotidien",
+          "expression": "débit (évts/s) × taille (octets) × 86 400 s",
+          "note": ""
+        },
+        {
+          "label": "ETL / ELT",
+          "expression": "transformer avant / après le chargement",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Un réseau émet 2 000 événements de supervision par seconde, de 1 ko chacun. Volume brut par jour, et stockage en Parquet avec un taux de compression de 5 ?",
+        "steps": [
+          "Par jour : 2 000 × 1 000 octets × 86 400 s = 1,728·10^11 octets ≈ 172,8 Go.",
+          "En Parquet compressé d'un facteur 5 : ≈ 34,6 Go par jour.",
+          "Sur un an : environ 12,6 To en Parquet, contre 63 To bruts."
+        ],
+        "result": "≈ 173 Go/jour bruts, ≈ 35 Go/jour en Parquet : un lac de données sur stockage objet, et un traitement en flux pour les alertes."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "de-intro-1",
+      "conceptId": "de-intro",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Dans un projet de données, quelle phase de CRISP-DM consomme en général le plus d'effort ?",
+      "choices": [
+        "La modélisation",
+        "Le déploiement",
+        "L'évaluation",
+        "La préparation des données"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Les données réelles sont rarement propres."
+      ],
+      "explanation": "La préparation (nettoyage, intégration, transformation) représente souvent 60 à 80 % de l'effort ; c'est le cœur du métier d'ingénieur des données."
+    },
+    {
+      "id": "de-intro-2",
+      "conceptId": "de-intro",
+      "type": "ordering",
+      "difficulty": 2,
+      "text": "Remettez dans l'ordre les six phases de la méthodologie CRISP-DM.",
+      "items": [
+        "Compréhension du métier",
+        "Compréhension des données",
+        "Préparation des données",
+        "Modélisation",
+        "Évaluation",
+        "Déploiement"
+      ],
+      "hints": [
+        "On commence par l'objectif, pas par les données."
+      ],
+      "explanation": "Métier → données → préparation → modélisation → évaluation → déploiement, avec des retours en arrière : l'évaluation au regard des objectifs métier peut relancer tout le cycle."
+    },
+    {
+      "id": "de-intro-3",
+      "conceptId": "de-intro",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes sur les rôles.",
+      "choices": [
+        "La qualité des données ne concerne que le data scientist",
+        "Le data analyst produit indicateurs et tableaux de bord",
+        "Le data engineer construit et exploite les pipelines de données",
+        "Le data scientist construit et évalue des modèles"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Qui garantit des données fiables en amont ?"
+      ],
+      "explanation": "La qualité des données est d'abord la responsabilité de l'ingénierie (contrôles dans les pipelines), puis de tous les utilisateurs. Les trois autres affirmations décrivent correctement les rôles."
+    },
+    {
+      "id": "de-intro-4",
+      "conceptId": "de-intro",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Parmi ces propositions, lesquelles sont des « V » des données massives ?",
+      "choices": [
+        "Volume",
+        "Validation croisée",
+        "Variété",
+        "Vélocité"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "La validation croisée est une technique de modélisation."
+      ],
+      "explanation": "Volume, vélocité, variété (et véracité, valeur) caractérisent les données massives. La validation croisée sert à évaluer un modèle."
+    },
+    {
+      "id": "de-intro-5",
+      "conceptId": "de-intro",
+      "type": "single-choice",
+      "difficulty": 3,
+      "text": "Un modèle de prédiction du churn atteint 95 % de précision, mais seuls 3 % des clients résilient. Lors de la phase d'évaluation, que faut-il conclure ?",
+      "choices": [
+        "Le critère est trompeur : un modèle qui prédit « personne ne part » ferait 97 % ; il faut un critère adapté (rappel, F1, gain métier) et peut-être revenir à la phase métier",
+        "Le modèle est excellent et peut être déployé",
+        "Il faut augmenter la précision à 99 %",
+        "Il faut supprimer les clients qui résilient des données"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Classes déséquilibrées."
+      ],
+      "explanation": "Avec 3 % de positifs, prédire toujours « reste » donne 97 % d'exactitude sans aucune utilité. L'évaluation CRISP-DM juge le modèle au regard de l'objectif métier : détecter les clients à risque (rappel, précision sur la classe rare, gain des actions de rétention)."
+    },
+    {
+      "id": "de-types-1",
+      "conceptId": "de-types",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le niveau de satisfaction d'un client (faible, moyen, élevé) est une variable :",
+      "choices": [
+        "catégorielle nominale",
+        "catégorielle ordinale",
+        "numérique continue",
+        "numérique discrète"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Les modalités sont-elles ordonnées ?"
+      ],
+      "explanation": "Les modalités ont un ordre naturel, mais les écarts entre elles ne sont pas mesurables : variable ordinale."
+    },
+    {
+      "id": "de-types-2",
+      "conceptId": "de-types",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les associations exactes.",
+      "choices": [
+        "Latence en millisecondes : numérique continue",
+        "Opérateur de l'abonné : catégorielle nominale",
+        "Code postal : numérique continue",
+        "Nombre de pannes par mois : numérique discrète"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "La moyenne de deux codes postaux a-t-elle un sens ?"
+      ],
+      "explanation": "Un code postal est une étiquette (catégorielle nominale), même s'il s'écrit avec des chiffres. Les trois autres associations sont exactes."
+    },
+    {
+      "id": "de-types-3",
+      "conceptId": "de-types",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Des journaux d'application au format JSON, dont les champs varient selon le type d'événement, sont des données :",
+      "choices": [
+        "structurées",
+        "non structurées",
+        "semi-structurées",
+        "ordinales"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Structure auto-décrite, mais pas de schéma fixe."
+      ],
+      "explanation": "Le JSON porte sa propre structure (clés, imbrication) sans schéma fixe commun à tous les enregistrements : données semi-structurées."
+    },
+    {
+      "id": "de-types-4",
+      "conceptId": "de-types",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Un DataFrame de 2 400 lignes contient une colonne 'debit' dont 120 valeurs sont manquantes, et une colonne 'satisfaction' notée de 1 à 5 étoiles.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Taux de valeurs manquantes de 'debit' (%).",
+          "answer": 5,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "120/2400*100"
+        },
+        {
+          "type": "single-choice",
+          "text": "b) Quel dtype Pandas convient le mieux à 'satisfaction' pour une analyse ?",
+          "choices": [
+            "float64",
+            "datetime64",
+            "category ordonné (ordered=True)",
+            "bool"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Que renvoie df['debit'].isna().mean() ?",
+          "choices": [
+            "La moyenne des débits",
+            "La proportion de valeurs manquantes",
+            "Le nombre de lignes",
+            "Une erreur"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "isna() renvoie des booléens ; leur moyenne est une proportion."
+      ],
+      "explanation": "a) 120/2400 = 5 %. b) Une catégorie ordonnée respecte l'ordre sans prétendre que les écarts sont égaux, et permet les comparaisons et tris. c) La moyenne d'une série de booléens (True = 1) est la proportion de True, ici 0,05."
+    },
+    {
+      "id": "de-types-5",
+      "conceptId": "de-types",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : des images de caméras de surveillance sont des données non structurées.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Y a-t-il des colonnes ?"
+      ],
+      "explanation": "Vrai : images, sons, vidéos et textes libres n'ont pas de structure tabulaire ; on en extrait des caractéristiques (métadonnées, vecteurs) pour les analyser."
+    },
+    {
+      "id": "de-eda-1",
+      "conceptId": "de-eda",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Quelle statistique est la plus robuste aux valeurs aberrantes ?",
+      "choices": [
+        "La moyenne",
+        "L'écart-type",
+        "Le maximum",
+        "La médiane"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Remplacez la plus grande valeur par 1000 : qui bouge ?"
+      ],
+      "explanation": "La médiane ne dépend que du rang central : une valeur extrême ne la déplace pas, alors qu'elle tire fortement la moyenne et l'écart-type."
+    },
+    {
+      "id": "de-eda-2",
+      "conceptId": "de-eda",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Durées de session (minutes) : 12, 15, 15, 18, 20, 22, 25, 90.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Moyenne.",
+          "answer": 27.125,
+          "tolerance": 0.002,
+          "unit": "min",
+          "calcul": "(12+15+15+18+20+22+25+90)/8"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Médiane.",
+          "answer": 19,
+          "tolerance": 0.002,
+          "unit": "min",
+          "calcul": "(18+20)/2"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Moyenne sans la valeur 90.",
+          "answer": 18.14,
+          "tolerance": 0.003,
+          "unit": "min",
+          "calcul": "(12+15+15+18+20+22+25)/7"
+        }
+      ],
+      "hints": [
+        "8 valeurs : la médiane est la moyenne des 4e et 5e."
+      ],
+      "explanation": "a) 217/8 = 27,125. b) (18 + 20)/2 = 19. c) 127/7 ≈ 18,14 : une seule valeur extrême déplaçait la moyenne de 9 minutes."
+    },
+    {
+      "id": "de-eda-3",
+      "conceptId": "de-eda",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Même série : 12, 15, 15, 18, 20, 22, 25, 90. Quartiles calculés comme Pandas (interpolation linéaire, position (n − 1)·p).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Premier quartile Q1.",
+          "answer": 15,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "15+0.75*(15-15)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Troisième quartile Q3.",
+          "answer": 22.75,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "22+0.25*(25-22)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Borne haute de Tukey Q3 + 1,5·IQR.",
+          "answer": 34.375,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "(22+0.25*(25-22))+1.5*((22+0.25*(25-22))-15)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) La valeur 90 est-elle aberrante selon cette règle ?",
+          "choices": [
+            "Oui",
+            "Non"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "Q3 : position 7 × 0,75 = 5,25 (en comptant à partir de 0)."
+      ],
+      "explanation": "a) Position 1,75 entre 15 et 15 : Q1 = 15. b) Position 5,25 entre 22 et 25 : Q3 = 22,75. c) IQR = 7,75 ; borne haute = 22,75 + 11,625 = 34,375. d) 90 > 34,375 : aberrante. À investiguer : erreur de mesure, ou session réellement longue (utilisateur resté connecté) ?"
+    },
+    {
+      "id": "de-eda-4",
+      "conceptId": "de-eda",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Quelles sont des dimensions de la qualité des données ?",
+      "choices": [
+        "Exactitude",
+        "Complétude",
+        "Cohérence",
+        "Vélocité"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "La vélocité caractérise un flux, pas sa qualité."
+      ],
+      "explanation": "Complétude, exactitude, cohérence (et unicité, actualité, validité) mesurent la qualité. La vélocité est un « V » des données massives."
+    },
+    {
+      "id": "de-eda-5",
+      "conceptId": "de-eda",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Que donne df.describe() pour une colonne numérique ?",
+      "choices": [
+        "effectif, moyenne, écart-type, minimum, quartiles, maximum",
+        "les valeurs manquantes uniquement",
+        "la corrélation avec les autres colonnes",
+        "le type de chaque colonne"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Le résumé statistique classique."
+      ],
+      "explanation": "describe() résume count, mean, std (ddof = 1), min, 25 %, 50 %, 75 % et max. Le type s'obtient avec dtypes ou info(), la corrélation avec corr()."
+    },
+    {
+      "id": "de-net-1",
+      "conceptId": "de-nettoyage",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Des données sont manquantes « complètement au hasard » (MCAR) quand :",
+      "choices": [
+        "l'absence dépend d'une autre variable observée",
+        "l'absence dépend de la valeur manquante elle-même",
+        "l'absence ne dépend ni des valeurs observées ni de la valeur manquante",
+        "toutes les valeurs d'une colonne manquent"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Comme une panne aléatoire."
+      ],
+      "explanation": "MCAR : l'absence est indépendante de tout (perte aléatoire). Si elle dépend d'une variable observée, c'est MAR ; de la valeur elle-même, MNAR."
+    },
+    {
+      "id": "de-net-2",
+      "conceptId": "de-nettoyage",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Colonne x : 10, NaN, 14, NaN, 16. On impute les valeurs manquantes par la moyenne des valeurs observées (variances empiriques avec ddof = 1).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Valeur imputée.",
+          "answer": 13.333,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "(10+14+16)/3"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Variance des 3 valeurs observées.",
+          "answer": 9.333,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "((10-40/3)^2+(14-40/3)^2+(16-40/3)^2)/(3-1)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Variance des 5 valeurs après imputation.",
+          "answer": 4.667,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "((10-40/3)^2+(14-40/3)^2+(16-40/3)^2)/(5-1)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Conséquence :",
+          "choices": [
+            "la moyenne est conservée mais la dispersion est artificiellement réduite",
+            "la variance est conservée",
+            "la moyenne change"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "Les valeurs imputées n'ajoutent aucun écart à la moyenne."
+      ],
+      "explanation": "a) 40/3 ≈ 13,33. b) (11,11 + 0,44 + 7,11)/2 ≈ 9,33. c) Même somme des carrés (18,67), divisée par 4 : ≈ 4,67. d) La variance est divisée par 2 : les modèles sous-estimeront l'incertitude ; une imputation par modèle ou multiple, avec un indicateur d'imputation, est plus honnête."
+    },
+    {
+      "id": "de-net-3",
+      "conceptId": "de-nettoyage",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Une colonne de revenus contient des valeurs manquantes et quelques revenus extrêmes. Quelle imputation simple choisir ?",
+      "choices": [
+        "La moyenne",
+        "La médiane",
+        "Zéro",
+        "Le maximum"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Robustesse aux valeurs extrêmes."
+      ],
+      "explanation": "La médiane n'est pas tirée par les revenus extrêmes ; la moyenne surestimerait la valeur typique, et 0 créerait des revenus fictifs."
+    },
+    {
+      "id": "de-net-4",
+      "conceptId": "de-nettoyage",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les instructions Pandas correctes.",
+      "choices": [
+        "df.isna() remplace les valeurs manquantes par 0",
+        "df.drop_duplicates(subset=['id']) supprime les doublons sur la clé id",
+        "df['x'].fillna(df['x'].median()) remplace les NaN de x par sa médiane",
+        "df.dropna() supprime les lignes contenant au moins une valeur manquante"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "isna() teste, il ne remplace rien."
+      ],
+      "explanation": "isna() renvoie un masque booléen des valeurs manquantes ; c'est fillna(0) qui remplacerait par 0. Les trois autres instructions sont correctes."
+    },
+    {
+      "id": "de-net-5",
+      "conceptId": "de-nettoyage",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Un fichier de 10 000 lignes contient 300 lignes en double (copies exactes d'autres lignes). Combien de lignes reste-t-il après drop_duplicates() ?",
+      "answer": 9700,
+      "tolerance": 0.001,
+      "unit": "",
+      "calcul": "10000-300",
+      "hints": [
+        "La première occurrence est gardée."
+      ],
+      "explanation": "drop_duplicates() garde la première occurrence de chaque ligne et supprime les 300 copies : 9 700 lignes."
+    },
+    {
+      "id": "de-tr-1",
+      "conceptId": "de-transformation",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "pd.merge(A, B, on='id', how='left') garde :",
+      "choices": [
+        "seulement les clés communes",
+        "toutes les lignes de B",
+        "l'union de toutes les clés",
+        "toutes les lignes de A, complétées par B quand la clé existe"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "La table de gauche est A."
+      ],
+      "explanation": "La jointure à gauche conserve toutes les lignes de A ; les colonnes de B valent NaN quand la clé n'y figure pas."
+    },
+    {
+      "id": "de-tr-2",
+      "conceptId": "de-transformation",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "A contient les clients 1, 2, 3, 4 (une ligne chacun) ; B contient des contrats pour les clients 3, 4, 5 (une ligne chacun). Jointures sur l'identifiant client.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Nombre de lignes de la jointure inner.",
+          "answer": 2,
+          "tolerance": 0,
+          "unit": "",
+          "calcul": "2"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Nombre de lignes de la jointure left.",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "",
+          "calcul": "4"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Nombre de lignes de la jointure outer.",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "",
+          "calcul": "5"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Jointure inner si le client 3 a DEUX contrats dans B.",
+          "answer": 3,
+          "tolerance": 0,
+          "unit": "",
+          "calcul": "2+1"
+        }
+      ],
+      "hints": [
+        "Une clé dupliquée duplique les lignes correspondantes."
+      ],
+      "explanation": "a) Clés communes {3, 4} : 2 lignes. b) Les 4 clients de A. c) Union {1, …, 5} : 5 lignes. d) Le client 3 apparaît deux fois : 3 lignes. D'où l'intérêt de validate='many_to_one' pour détecter les clés dupliquées inattendues."
+    },
+    {
+      "id": "de-tr-3",
+      "conceptId": "de-transformation",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Mise à l'échelle d'une valeur x = 70.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Normalisation min-max si la colonne va de 20 à 120.",
+          "answer": 0.5,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "(70-20)/(120-20)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Z-score si la moyenne vaut 60 et l'écart-type 8.",
+          "answer": 1.25,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "(70-60)/8"
+        }
+      ],
+      "hints": [
+        "x' = (x − min)/(max − min) ; z = (x − μ)/σ."
+      ],
+      "explanation": "a) (70 − 20)/100 = 0,5. b) (70 − 60)/8 = 1,25 : la valeur est à 1,25 écart-type au-dessus de la moyenne."
+    },
+    {
+      "id": "de-tr-4",
+      "conceptId": "de-transformation",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Une colonne 'ville' prend 5 valeurs distinctes. Combien de colonnes crée pd.get_dummies(df, columns=['ville'], drop_first=True) ?",
+      "answer": 4,
+      "tolerance": 0,
+      "unit": "",
+      "calcul": "5-1",
+      "hints": [
+        "drop_first retire une modalité de référence."
+      ],
+      "explanation": "5 modalités donnent 5 colonnes binaires, 4 avec drop_first=True : la ville de référence correspond à des zéros partout, ce qui évite la redondance dans un modèle linéaire."
+    },
+    {
+      "id": "de-tr-5",
+      "conceptId": "de-transformation",
+      "type": "multiple-answer",
+      "difficulty": 3,
+      "text": "Standardisation avant un modèle : cochez les affirmations exactes.",
+      "choices": [
+        "Les paramètres (moyenne, écart-type) se calculent sur les données d'apprentissage uniquement",
+        "Calculer μ et σ sur toutes les données (test compris) provoque une fuite d'information",
+        "La standardisation est importante pour les méthodes fondées sur des distances",
+        "Une variable nominale doit être standardisée plutôt qu'encodée"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Le jeu de test simule des données jamais vues."
+      ],
+      "explanation": "Utiliser le test pour calculer μ et σ fait « voir » au modèle des informations sur le test (fuite) et surestime ses performances. Les variables nominales s'encodent (one-hot), elles ne se standardisent pas."
+    },
+    {
+      "id": "de-pip-1",
+      "conceptId": "de-pipelines",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Dans un pipeline ELT :",
+      "choices": [
+        "on transforme les données avant de les charger",
+        "on ne transforme jamais les données",
+        "on charge d'abord les données brutes dans la cible, puis on les transforme sur place",
+        "on supprime les données brutes après chargement"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "L'ordre des lettres."
+      ],
+      "explanation": "ELT = Extract, Load, Transform : la puissance de calcul de la plateforme cible (entrepôt cloud, lac + Spark) réalise les transformations, et les données brutes restent disponibles."
+    },
+    {
+      "id": "de-pip-2",
+      "conceptId": "de-pipelines",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "Parquet est un format colonnaire compressé, adapté à l'analytique",
+        "Le CSV conserve les types des colonnes",
+        "Un entrepôt de données contient des données structurées et modélisées pour l'analyse",
+        "Un lac de données stocke des données brutes de tout format"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Un CSV n'est que du texte."
+      ],
+      "explanation": "Le CSV est du texte sans types : tout est relu comme chaîne puis interprété (dates, nombres), source fréquente d'erreurs. Parquet stocke les types et le schéma."
+    },
+    {
+      "id": "de-pip-3",
+      "conceptId": "de-pipelines",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Pour détecter en quelques secondes une fraude ou une panne de réseau, on choisit un traitement :",
+      "choices": [
+        "en flux (streaming)",
+        "par lots nocturnes",
+        "manuel hebdomadaire",
+        "ETL mensuel"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Délai acceptable."
+      ],
+      "explanation": "Le traitement en flux traite chaque événement à son arrivée (fenêtres temporelles), condition d'une alerte en temps réel. Les lots conviennent aux rapports et aux agrégats historiques."
+    },
+    {
+      "id": "de-pip-4",
+      "conceptId": "de-pipelines",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Un réseau émet 2 000 événements par seconde de 1 ko (1 000 octets) chacun.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Volume brut par jour (Go, 1 Go = 10^9 octets).",
+          "answer": 172.8,
+          "tolerance": 0.002,
+          "unit": "Go",
+          "calcul": "2000*86400*1000/1e9"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Volume par jour en Parquet avec un taux de compression de 5 (Go).",
+          "answer": 34.56,
+          "tolerance": 0.002,
+          "unit": "Go",
+          "calcul": "2000*86400*1000/1e9/5"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Architecture la plus adaptée :",
+          "choices": [
+            "tout dans un fichier CSV sur un poste",
+            "ingestion en flux vers un lac de données (stockage objet, Parquet), agrégats chargés dans un entrepôt",
+            "une base relationnelle unique sans partitionnement"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "86 400 secondes par jour."
+      ],
+      "explanation": "a) 2 000 × 1 000 × 86 400 = 1,728·10^11 octets ≈ 172,8 Go/jour. b) ≈ 34,6 Go/jour, soit environ 12,6 To/an. c) Ingestion en flux (alertes), stockage économique partitionné (par date) dans un lac, et entrepôt pour les analyses sur agrégats."
+    },
+    {
+      "id": "de-pip-5",
+      "conceptId": "de-pipelines",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : en ETL, les données sont transformées avant d'être chargées dans l'entrepôt.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Extract, Transform, Load."
+      ],
+      "explanation": "Vrai : l'entrepôt ne reçoit que des données déjà nettoyées et modélisées."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-data-indp2-1",
+      "title": "Examen blanc n°1 — Ingénierie des données",
+      "session": "INDP2 · type session principale",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Trois parties indépendantes. Pour les quantiles, appliquez la convention de Pandas (interpolation linéaire, position (n − 1)·p dans la série triée, en comptant à partir de 0).",
+      "sections": [
+        {
+          "title": "Partie A — QCM (6 pts · 1 pt par question)",
+          "context": "Une ou plusieurs réponses peuvent être justes.",
+          "items": [
+            {
+              "id": "x-data-1-a1",
+              "points": 1,
+              "conceptId": "de-intro",
+              "question": {
+                "type": "single-choice",
+                "text": "Quelle phase de CRISP-DM représente en général la plus grande part de l'effort ?",
+                "choices": [
+                  "La modélisation",
+                  "Le déploiement",
+                  "La compréhension du métier",
+                  "La préparation des données"
+                ],
+                "correctIndex": 3,
+                "explanation": "Nettoyage, intégration et transformation représentent souvent 60 à 80 % de l'effort d'un projet."
+              }
+            },
+            {
+              "id": "x-data-1-a2",
+              "points": 1,
+              "conceptId": "de-types",
+              "question": {
+                "type": "single-choice",
+                "text": "La classe énergétique d'un bâtiment (A, B, C, D, E) est une variable :",
+                "choices": [
+                  "catégorielle nominale",
+                  "catégorielle ordinale",
+                  "numérique discrète",
+                  "numérique continue"
+                ],
+                "correctIndex": 1,
+                "explanation": "Les classes sont ordonnées (A meilleure que B…) sans écart mesurable entre elles : variable ordinale."
+              }
+            },
+            {
+              "id": "x-data-1-a3",
+              "points": 1,
+              "conceptId": "de-types",
+              "question": {
+                "type": "single-choice",
+                "text": "Des journaux d'événements au format JSON, aux champs variables, sont des données :",
+                "choices": [
+                  "semi-structurées",
+                  "structurées",
+                  "non structurées",
+                  "ordinales"
+                ],
+                "correctIndex": 0,
+                "explanation": "Structure auto-décrite (clés, imbrication) sans schéma fixe commun : semi-structurées."
+              }
+            },
+            {
+              "id": "x-data-1-a4",
+              "points": 1,
+              "conceptId": "de-pipelines",
+              "question": {
+                "type": "multiple-answer",
+                "text": "ETL, ELT et stockage :",
+                "choices": [
+                  "En ELT, les données brutes sont chargées puis transformées dans la cible",
+                  "En ETL, les données sont transformées avant le chargement",
+                  "Un entrepôt de données stocke surtout des fichiers vidéo bruts",
+                  "Un lac de données accepte des données brutes de tout format"
+                ],
+                "correctIndexes": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "L'entrepôt contient des données structurées et modélisées pour l'analyse ; les données brutes non structurées vont dans le lac."
+              }
+            },
+            {
+              "id": "x-data-1-a5",
+              "points": 1,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Quelles sont des dimensions de la qualité des données ?",
+                "choices": [
+                  "Unicité",
+                  "Variété",
+                  "Cohérence",
+                  "Complétude"
+                ],
+                "correctIndexes": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation": "La variété est un « V » des données massives, pas un critère de qualité."
+              }
+            },
+            {
+              "id": "x-data-1-a6",
+              "points": 1,
+              "conceptId": "de-nettoyage",
+              "question": {
+                "type": "single-choice",
+                "text": "Les abonnés aux plus gros revenus ne renseignent pas leur revenu. Les données manquantes sont :",
+                "choices": [
+                  "MCAR",
+                  "MAR",
+                  "inexistantes",
+                  "MNAR (dépendantes de la valeur manquante)"
+                ],
+                "correctIndex": 3,
+                "explanation": "L'absence dépend de la valeur elle-même (revenu élevé) : MNAR. Supprimer ces lignes ou imputer par la moyenne sous-estimerait les revenus."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Partie B — Exploration et nettoyage (7 pts)",
+          "context": "On étudie la colonne 'duree' (minutes) d'un échantillon de sessions : 12, 15, 15, 18, 20, 22, 25, 90.",
+          "items": [
+            {
+              "id": "x-data-1-b1",
+              "points": 1,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "numeric",
+                "text": "Moyenne de la colonne.",
+                "answer": 27.125,
+                "tolerance": 0.002,
+                "unit": "min",
+                "calcul": "(12+15+15+18+20+22+25+90)/8",
+                "explanation": "217/8 = 27,125 minutes."
+              }
+            },
+            {
+              "id": "x-data-1-b2",
+              "points": 1,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "numeric",
+                "text": "Médiane de la colonne.",
+                "answer": 19,
+                "tolerance": 0.002,
+                "unit": "min",
+                "calcul": "(18+20)/2",
+                "explanation": "8 valeurs : moyenne des 4e et 5e valeurs triées, (18 + 20)/2 = 19 minutes."
+              }
+            },
+            {
+              "id": "x-data-1-b3",
+              "points": 1.5,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "numeric",
+                "text": "Troisième quartile Q3 (convention Pandas).",
+                "answer": 22.75,
+                "tolerance": 0.002,
+                "unit": "min",
+                "calcul": "22+0.25*(25-22)",
+                "explanation": "Position (8 − 1) × 0,75 = 5,25 : entre la 6e valeur (22, position 5) et la 7e (25) : 22 + 0,25 × 3 = 22,75."
+              }
+            },
+            {
+              "id": "x-data-1-b4",
+              "points": 1.5,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "numeric",
+                "text": "Borne haute de Tukey, Q3 + 1,5·IQR (Q1 = 15).",
+                "answer": 34.375,
+                "tolerance": 0.002,
+                "unit": "min",
+                "calcul": "(22+0.25*(25-22))+1.5*((22+0.25*(25-22))-15)",
+                "explanation": "IQR = 22,75 − 15 = 7,75 ; borne haute = 22,75 + 11,625 = 34,375 minutes."
+              }
+            },
+            {
+              "id": "x-data-1-b5",
+              "points": 1,
+              "conceptId": "de-nettoyage",
+              "question": {
+                "type": "single-choice",
+                "text": "Que faire de la valeur 90 ?",
+                "choices": [
+                  "La supprimer systématiquement",
+                  "La remplacer par 0",
+                  "L'investiguer (erreur ou cas réel) avant de décider : la garder, la corriger ou l'écrêter",
+                  "Supprimer toute la colonne"
+                ],
+                "correctIndex": 2,
+                "explanation": "90 > 34,375 : aberrante selon Tukey. Mais une valeur aberrante n'est pas forcément une erreur (utilisateur resté connecté) : on remonte à la source, on documente la décision, et l'on préfère des statistiques robustes (médiane)."
+              }
+            },
+            {
+              "id": "x-data-1-b6",
+              "points": 1,
+              "conceptId": "de-eda",
+              "question": {
+                "type": "numeric",
+                "text": "Moyenne si l'on exclut la valeur 90.",
+                "answer": 18.143,
+                "tolerance": 0.002,
+                "unit": "min",
+                "calcul": "(12+15+15+18+20+22+25)/7",
+                "explanation": "127/7 ≈ 18,14 : proche de la médiane (19) ; la valeur 90 tirait la moyenne de 9 minutes."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Partie C — Intégration et transformation (7 pts)",
+          "context": "La table clients contient les identifiants 1, 2, 3, 4 (une ligne chacun) ; la table contrats contient une ligne pour chacun des clients 3, 4 et 5. La colonne 'ville' a 5 modalités. Une colonne 'debit' va de 20 à 120 Mbit/s, de moyenne 60 et d'écart-type 8.",
+          "items": [
+            {
+              "id": "x-data-1-c1",
+              "points": 1,
+              "conceptId": "de-transformation",
+              "question": {
+                "type": "numeric",
+                "text": "Nombre de lignes de pd.merge(clients, contrats, on='id', how='inner').",
+                "answer": 2,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "2",
+                "explanation": "Seules les clés présentes des deux côtés, {3, 4}, sont gardées : 2 lignes."
+              }
+            },
+            {
+              "id": "x-data-1-c2",
+              "points": 1,
+              "conceptId": "de-transformation",
+              "question": {
+                "type": "numeric",
+                "text": "Nombre de lignes avec how='outer'.",
+                "answer": 5,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "5",
+                "explanation": "Union des clés {1, 2, 3, 4, 5} : 5 lignes, avec des NaN pour les informations absentes d'un côté."
+              }
+            },
+            {
+              "id": "x-data-1-c3",
+              "points": 1,
+              "conceptId": "de-transformation",
+              "question": {
+                "type": "numeric",
+                "text": "Nombre de colonnes créées par pd.get_dummies(df, columns=['ville']) (sans drop_first).",
+                "answer": 5,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "5",
+                "explanation": "Une colonne binaire par modalité : 5 colonnes (4 avec drop_first=True)."
+              }
+            },
+            {
+              "id": "x-data-1-c4",
+              "points": 1,
+              "conceptId": "de-transformation",
+              "question": {
+                "type": "numeric",
+                "text": "Valeur normalisée min-max d'un débit de 70 Mbit/s.",
+                "answer": 0.5,
+                "tolerance": 0.002,
+                "unit": "",
+                "calcul": "(70-20)/(120-20)",
+                "explanation": "(70 − 20)/(120 − 20) = 0,5."
+              }
+            },
+            {
+              "id": "x-data-1-c5",
+              "points": 1,
+              "conceptId": "de-transformation",
+              "question": {
+                "type": "numeric",
+                "text": "Z-score d'un débit de 70 Mbit/s.",
+                "answer": 1.25,
+                "tolerance": 0.002,
+                "unit": "",
+                "calcul": "(70-60)/8",
+                "explanation": "(70 − 60)/8 = 1,25 écart-type au-dessus de la moyenne."
+              }
+            },
+            {
+              "id": "x-data-1-c6",
+              "points": 2,
+              "conceptId": "de-pipelines",
+              "question": {
+                "type": "ordering",
+                "text": "Remettez dans l'ordre les étapes d'un script de préparation sous Pandas.",
+                "items": [
+                  "Lire les données : df = pd.read_csv('ventes.csv')",
+                  "Supprimer les doublons : df = df.drop_duplicates()",
+                  "Imputer les prix manquants par la médiane : df['prix'] = df['prix'].fillna(df['prix'].median())",
+                  "Joindre les clients : df = df.merge(clients, on='client_id', how='left')",
+                  "Encoder la ville : df = pd.get_dummies(df, columns=['ville'])",
+                  "Écrire le résultat : df.to_parquet('ventes_propres.parquet')"
+                ],
+                "explanation": "Lecture, puis nettoyage (doublons avant imputation, pour ne pas fausser la médiane), intégration (jointure à gauche pour ne perdre aucune vente), transformation (encodage), et écriture dans un format typé et compressé."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

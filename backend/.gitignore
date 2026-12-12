@@ -1,3 +1,9 @@
 node_modules/
 # Runtime database (created from data/seed on first start)
 data/db.json
+data/db.json.*.tmp
+# Secrets locaux (clé Groq, secret des jetons) : ne jamais les publier
+.env
+data/db.backup-*.json
+# Résultats bruts de npm run eval:ai (réponses du modèle, régénérables)
+eval/results/

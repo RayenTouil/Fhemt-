@@ -26,6 +26,7 @@
   <div id="nav-menu" class="nav__menu">
     <nav class="nav__links" aria-label="Navigation principale">
       @if (auth.isLoggedIn()) {
+        <a routerLink="/courses" routerLinkActive="is-active" ariaCurrentWhenActive="page">Cours</a>
         @if (auth.isTeacher()) {
           <a
             routerLink="/teacher"
@@ -38,7 +39,7 @@
             routerLink="/teacher/questions"
             routerLinkActive="is-active"
             ariaCurrentWhenActive="page"
-            >Questions</a
+            >Exercices</a
           >
         } @else {
           <a routerLink="/dashboard" routerLinkActive="is-active" ariaCurrentWhenActive="page"
@@ -48,7 +49,7 @@
             >Mon parcours</a
           >
           <a routerLink="/concepts" routerLinkActive="is-active" ariaCurrentWhenActive="page"
-            >Carte des concepts</a
+            >Carte</a
           >
         }
       } @else {

@@ -1,0 +1,3121 @@
+[
+  {
+    "conceptId": "signals",
+    "intro": "Un signal porte une information qui varie dans le temps. On peut le décrire de deux façons équivalentes : par son évolution temporelle x(t), ou par son contenu en fréquences X(f), son spectre. Toute la suite du cours repose sur ce double regard.",
+    "sections": [
+      {
+        "heading": "Domaine temporel et domaine fréquentiel",
+        "body": "Un signal périodique de période T se décompose en une somme de sinusoïdes de fréquences f0 = 1/T, 2f0, 3f0… (série de Fourier) : son spectre est fait de raies. Un signal non périodique a un spectre continu, obtenu par la transformée de Fourier X(f).\n\nPour un signal réel, |X(−f)| = |X(f)| : le spectre bilatéral est symétrique, et l'on raisonne souvent sur les fréquences positives."
+      },
+      {
+        "heading": "Bande passante",
+        "body": "La bande passante B d'un signal est la largeur de la plage de fréquences où se trouve l'essentiel de son énergie. Un signal en bande de base occupe [0, B]. Plus un signal varie vite dans le temps, plus son spectre est large : un signal de durée limitée a même un spectre de largeur infinie, d'où l'usage de bandes « à x % de l'énergie »."
+      },
+      {
+        "heading": "Puissance",
+        "body": "La puissance moyenne d'une sinusoïde d'amplitude A est A²/2 (sur une résistance de 1 Ω). Pour une somme de sinusoïdes de fréquences différentes, les puissances s'additionnent (théorème de Parseval)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fréquence et période",
+        "expression": "f = 1 / T",
+        "note": "f en Hz, T en s"
+      },
+      {
+        "label": "Pulsation",
+        "expression": "ω = 2πf",
+        "note": "en rad/s"
+      },
+      {
+        "label": "Puissance d'une sinusoïde",
+        "expression": "P = A² / 2",
+        "note": "sur 1 Ω"
+      },
+      {
+        "label": "Transformée de Fourier",
+        "expression": "X(f) = ∫ x(t)·e^(−j2πft) dt",
+        "note": "passage temps → fréquence"
+      }
+    ],
+    "example": {
+      "statement": "Quel est le spectre de x(t) = 2cos(2π·500t) ?",
+      "steps": [
+        "cos(2πf0t) = (e^(j2πf0t) + e^(−j2πf0t)) / 2 : deux raies, en +f0 et −f0.",
+        "Avec l'amplitude 2, chaque raie vaut 2/2 = 1.",
+        "La puissance vaut A²/2 = 4/2 = 2 W."
+      ],
+      "result": "Deux raies d'amplitude 1 à ±500 Hz ; puissance 2 W."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "sampling",
+    "intro": "Échantillonner, c'est relever la valeur d'un signal à intervalles réguliers Te. On passe ainsi d'un signal à temps continu à une suite de nombres x[n] = x(nTe), première étape de toute numérisation.",
+    "sections": [
+      {
+        "heading": "Effet sur le spectre",
+        "body": "L'échantillonnage idéal multiplie le signal par un peigne de Dirac. Dans le domaine fréquentiel, cela revient à RÉPÉTER le spectre d'origine tous les fe = 1/Te. Le signal échantillonné contient donc le spectre d'origine et une infinité de copies centrées sur fe, 2fe, 3fe…"
+      },
+      {
+        "heading": "La chaîne de numérisation",
+        "body": "1. Un filtre anti-repliement limite la bande du signal. 2. L'échantillonneur prélève les valeurs tous les Te. 3. Le quantificateur arrondit chaque valeur à un nombre fini de niveaux. 4. Le codeur écrit chaque niveau en binaire.\n\nÀ la réception, un filtre passe-bas de reconstruction ne garde que la copie centrée sur 0."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fréquence d'échantillonnage",
+        "expression": "fe = 1 / Te",
+        "note": "échantillons par seconde"
+      },
+      {
+        "label": "Spectre échantillonné",
+        "expression": "Xe(f) = fe · Σ X(f − k·fe)",
+        "note": "copies tous les fe"
+      }
+    ],
+    "example": {
+      "statement": "Un CAN prélève un échantillon toutes les 20,8 µs. Que vaut fe, et où se trouve la première copie du spectre ?",
+      "steps": [
+        "fe = 1 / Te = 1 / 20,8·10⁻⁶ ≈ 48 000 Hz.",
+        "Le spectre est répété tous les fe : la première copie est centrée sur 48 kHz."
+      ],
+      "result": "fe ≈ 48 kHz ; première copie centrée sur 48 kHz."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "nyquist",
+    "intro": "Les copies du spectre créées par l'échantillonnage ne doivent pas se chevaucher, sinon on ne peut plus retrouver le signal d'origine. Le critère de Nyquist–Shannon dit à quelle vitesse il faut échantillonner.",
+    "sections": [
+      {
+        "heading": "Le critère",
+        "body": "Un signal de bande B (spectre dans [0, B]) peut être reconstruit exactement à partir de ses échantillons si fe ≥ 2B. La fréquence 2B est la fréquence de Nyquist ; fe/2 est la limite au-delà de laquelle une fréquence ne peut pas être représentée."
+      },
+      {
+        "heading": "Le repliement (aliasing)",
+        "body": "Si fe < 2B, les copies se chevauchent : une composante de fréquence f > fe/2 réapparaît à une fausse fréquence |f − k·fe| (la plus proche dans [0, fe/2]). Ce défaut est irréversible : il faut l'empêcher AVANT l'échantillonnage avec un filtre anti-repliement.\n\nEn pratique on échantillonne un peu au-dessus de 2B (ex. audio : B = 20 kHz, fe = 44,1 kHz) pour laisser une marge au filtre, qui n'est jamais parfaitement raide."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Critère de Nyquist",
+        "expression": "fe ≥ 2B",
+        "note": "B = fréquence maximale du signal"
+      },
+      {
+        "label": "Fréquence repliée",
+        "expression": "fa = |f − k·fe|, ramenée dans [0, fe/2]",
+        "note": "k entier le plus proche de f/fe"
+      }
+    ],
+    "example": {
+      "statement": "Une sinusoïde de 9 kHz est échantillonnée à 12 kHz sans filtre. Qu'entend-on après reconstruction ?",
+      "steps": [
+        "fe/2 = 6 kHz < 9 kHz : il y a repliement.",
+        "k le plus proche de 9/12 = 0,75 est k = 1 : fa = |9 − 12| = 3 kHz.",
+        "3 kHz est bien dans [0, 6 kHz]."
+      ],
+      "result": "Une sinusoïde à 3 kHz, absente du signal d'origine."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "quantization",
+    "intro": "Après l'échantillonnage, chaque échantillon peut prendre une infinité de valeurs. La quantification les arrondit à un nombre fini de niveaux pour pouvoir les écrire avec n bits : c'est le principe de la MIC (modulation par impulsions codées).",
+    "sections": [
+      {
+        "heading": "Niveaux et pas de quantification",
+        "body": "Avec n bits, on dispose de L = 2^n niveaux. Si le signal occupe une plage de largeur A (par exemple [−Vmax, +Vmax], A = 2Vmax), le pas de quantification uniforme vaut q = A / 2^n."
+      },
+      {
+        "heading": "Bruit de quantification",
+        "body": "L'arrondi introduit une erreur comprise entre −q/2 et +q/2, que l'on modélise comme un bruit de puissance q²/12. Pour une sinusoïde pleine échelle, le rapport signal sur bruit de quantification vaut environ 6,02n + 1,76 dB : chaque bit supplémentaire gagne 6 dB."
+      },
+      {
+        "heading": "Débit de la MIC",
+        "body": "Le débit binaire est D = n · fe. En téléphonie : fe = 8 kHz et n = 8 bits donnent 64 kbit/s, le débit d'une voie téléphonique numérique."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Nombre de niveaux",
+        "expression": "L = 2^n",
+        "note": "n bits par échantillon"
+      },
+      {
+        "label": "Pas de quantification",
+        "expression": "q = A / 2^n",
+        "note": "A = largeur de la plage"
+      },
+      {
+        "label": "RSB de quantification",
+        "expression": "RSBq ≈ 6,02·n + 1,76 dB",
+        "note": "sinusoïde pleine échelle"
+      },
+      {
+        "label": "Débit binaire MIC",
+        "expression": "D = n · fe",
+        "note": "bit/s"
+      }
+    ],
+    "example": {
+      "statement": "Un signal dans [−5 V, +5 V] est quantifié sur 8 bits et échantillonné à 10 kHz. Pas, RSB et débit ?",
+      "steps": [
+        "L = 2⁸ = 256 niveaux ; q = 10 V / 256 ≈ 39 mV.",
+        "RSBq ≈ 6,02 × 8 + 1,76 ≈ 49,9 dB.",
+        "D = 8 × 10 000 = 80 kbit/s."
+      ],
+      "result": "q ≈ 39 mV, RSBq ≈ 50 dB, D = 80 kbit/s."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "linecodes",
+    "intro": "Pour transmettre des bits sur un câble, il faut les représenter par des impulsions électriques : c'est le codage en ligne (en bande de base). Le choix du code fixe la bande nécessaire, la présence d'une composante continue et la facilité de synchronisation.",
+    "sections": [
+      {
+        "heading": "NRZ",
+        "body": "Le code NRZ (non-retour à zéro) associe un niveau à chaque bit (+V pour 1, −V pour 0) pendant toute la durée du bit. Simple et économe en bande, il a une composante continue et ne donne aucune transition pendant une longue suite de bits identiques : le récepteur peut perdre l'horloge."
+      },
+      {
+        "heading": "Manchester",
+        "body": "Le code Manchester place une transition au MILIEU de chaque bit (le sens de la transition code le bit). Il n'a pas de composante continue et le récepteur récupère l'horloge à chaque bit. En contrepartie, il demande deux fois plus de bande que le NRZ : la rapidité de modulation vaut le double du débit."
+      },
+      {
+        "heading": "Débit et rapidité de modulation",
+        "body": "Le débit binaire D compte les bits par seconde ; la rapidité de modulation R compte les symboles (états élémentaires du signal) par seconde, en bauds. Avec M niveaux possibles, chaque symbole porte log2(M) bits."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Débit binaire",
+        "expression": "D = R · log2(M)",
+        "note": "R en bauds, M niveaux"
+      },
+      {
+        "label": "Manchester",
+        "expression": "R = 2 · D",
+        "note": "deux demi-bits par bit"
+      }
+    ],
+    "example": {
+      "statement": "On transmet 2 Mbit/s en NRZ bipolaire, puis en Manchester. Rapidité de modulation dans chaque cas ?",
+      "steps": [
+        "NRZ binaire : un symbole par bit, M = 2 : R = D = 2 Mbauds.",
+        "Manchester : deux demi-bits par bit : R = 2D = 4 Mbauds."
+      ],
+      "result": "2 Mbauds en NRZ, 4 Mbauds en Manchester."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "modulation",
+    "intro": "Pour transmettre sur une bande de fréquences éloignée de zéro (radio, fibre, ADSL…), on module une porteuse : on fait varier son amplitude, sa phase, ou les deux, au rythme des bits.",
+    "sections": [
+      {
+        "heading": "ASK, PSK et QAM",
+        "body": "ASK : l'amplitude porte l'information. PSK : la phase porte l'information (BPSK : 2 phases, QPSK : 4, 8-PSK : 8). QAM : amplitude ET phase, les symboles forment une grille dans le plan I/Q (16-QAM, 64-QAM…). Avec M symboles, chaque symbole porte k = log2(M) bits."
+      },
+      {
+        "heading": "Constellation et compromis",
+        "body": "Plus M est grand, plus on transporte de bits par symbole… mais plus les points de la constellation sont proches : pour une même puissance, le bruit fait plus facilement confondre deux symboles. Les modulations d'ordre élevé demandent donc un meilleur rapport signal sur bruit."
+      },
+      {
+        "heading": "Bande occupée",
+        "body": "Avec un filtrage de Nyquist en cosinus surélevé de facteur de retombée α (0 ≤ α ≤ 1), un signal modulé à R bauds occupe une bande B = R(1 + α) autour de la porteuse."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Bits par symbole",
+        "expression": "k = log2(M)",
+        "note": "M = nombre de symboles"
+      },
+      {
+        "label": "Débit binaire",
+        "expression": "D = R · log2(M)",
+        "note": "R en bauds"
+      },
+      {
+        "label": "Bande occupée (passe-bande)",
+        "expression": "B = R · (1 + α)",
+        "note": "α = facteur de retombée"
+      }
+    ],
+    "example": {
+      "statement": "On veut 6 Mbit/s en 64-QAM avec α = 0,2. Rapidité de modulation et bande occupée ?",
+      "steps": [
+        "k = log2(64) = 6 bits par symbole.",
+        "R = D / k = 6·10⁶ / 6 = 1 Mbaud.",
+        "B = R(1 + α) = 1 MHz × 1,2 = 1,2 MHz."
+      ],
+      "result": "R = 1 Mbaud, B = 1,2 MHz."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "noise",
+    "intro": "Tout canal ajoute du bruit au signal. Le modèle de base est le canal à bruit blanc gaussien additif (BBGA) : on mesure la qualité de la liaison par le rapport signal sur bruit, et la qualité du résultat par le taux d'erreur binaire.",
+    "sections": [
+      {
+        "heading": "Rapport signal sur bruit",
+        "body": "Le RSB est le rapport des puissances S/N. On l'exprime souvent en décibels : RSB(dB) = 10·log10(S/N). Repères : un rapport de 10 vaut 10 dB, 100 vaut 20 dB, 1000 vaut 30 dB ; doubler la puissance gagne environ 3 dB."
+      },
+      {
+        "heading": "Eb/N0",
+        "body": "Pour comparer des modulations de débits différents, on utilise Eb/N0 : l'énergie par bit rapportée à la densité spectrale du bruit. Il est lié au RSB par S/N = (Eb/N0) · (D / B)."
+      },
+      {
+        "heading": "Taux d'erreur binaire",
+        "body": "Le TEB est la proportion de bits reçus faux. Il diminue quand Eb/N0 augmente. À TEB égal, une modulation d'ordre élevé (16-QAM) demande un Eb/N0 plus grand qu'une modulation robuste (BPSK) : c'est le prix des bits supplémentaires par symbole."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "RSB en décibels",
+        "expression": "RSB(dB) = 10 · log10(S / N)",
+        "note": ""
+      },
+      {
+        "label": "Lien RSB et Eb/N0",
+        "expression": "S/N = (Eb/N0) · (D / B)",
+        "note": "D débit, B bande"
+      },
+      {
+        "label": "Retour au linéaire",
+        "expression": "S/N = 10^(RSB(dB) / 10)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Un récepteur reçoit 4 µW de signal et 20 nW de bruit. RSB en dB ?",
+      "steps": [
+        "S/N = 4·10⁻⁶ / 20·10⁻⁹ = 200.",
+        "RSB = 10·log10(200) = 10 × 2,301 ≈ 23 dB."
+      ],
+      "result": "RSB ≈ 23 dB."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "capacity",
+    "intro": "Combien de bits par seconde peut-on faire passer, sans erreur, dans un canal de bande B perturbé par du bruit ? Shannon a donné la réponse en 1948 : c'est la capacité du canal, une limite qu'aucun système ne peut dépasser.",
+    "sections": [
+      {
+        "heading": "La formule de Shannon",
+        "body": "Pour un canal BBGA de bande B et de rapport signal sur bruit S/N (linéaire), la capacité vaut C = B·log2(1 + S/N) bit/s. Au-dessous de C, des codes correcteurs permettent un TEB aussi faible que l'on veut ; au-dessus, c'est impossible."
+      },
+      {
+        "heading": "Bande et puissance",
+        "body": "La capacité croît linéairement avec la bande mais seulement logarithmiquement avec le RSB : doubler la puissance ne fait gagner qu'environ 1 bit/s/Hz à fort RSB. L'efficacité spectrale η = C/B (bit/s/Hz) mesure ce que l'on tire de chaque hertz."
+      },
+      {
+        "heading": "Lien avec Nyquist",
+        "body": "Nyquist limite le nombre de symboles par seconde (au plus 2B en bande de base) ; Shannon limite le nombre de bits que ces symboles peuvent porter malgré le bruit. Ce chapitre réunit donc le bruit et le critère de Nyquist."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Capacité de Shannon",
+        "expression": "C = B · log2(1 + S/N)",
+        "note": "S/N linéaire, pas en dB"
+      },
+      {
+        "label": "Efficacité spectrale",
+        "expression": "η = C / B",
+        "note": "bit/s/Hz"
+      },
+      {
+        "label": "RSB minimal pour un débit D",
+        "expression": "S/N ≥ 2^(D/B) − 1",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Canal téléphonique : B = 3,1 kHz, RSB = 30 dB. Capacité ?",
+      "steps": [
+        "S/N = 10^(30/10) = 1000.",
+        "log2(1001) ≈ 9,97.",
+        "C = 3100 × 9,97 ≈ 30 900 bit/s."
+      ],
+      "result": "C ≈ 31 kbit/s (d'où la limite des anciens modems)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "osi",
+    "intro": "Un réseau fait collaborer des matériels et des logiciels très différents. Pour s'y retrouver, on découpe la communication en couches : chaque couche rend un service à la couche du dessus et s'appuie sur celle du dessous.",
+    "sections": [
+      {
+        "heading": "Les 7 couches OSI",
+        "body": "1 Physique (bits sur le support), 2 Liaison (trames entre voisins, adresses MAC), 3 Réseau (paquets de bout en bout, adresses IP, routage), 4 Transport (segments, fiabilité, ports), 5 Session, 6 Présentation, 7 Application."
+      },
+      {
+        "heading": "Le modèle TCP/IP",
+        "body": "Internet utilise un modèle en 4 couches : Accès réseau (OSI 1-2), Internet (IP, OSI 3), Transport (TCP, UDP, OSI 4), Application (HTTP, DNS… OSI 5-7)."
+      },
+      {
+        "heading": "Encapsulation",
+        "body": "En descendant les couches, chaque couche ajoute son en-tête aux données reçues de la couche du dessus : données → segment TCP → paquet IP → trame Ethernet → bits. Le récepteur retire les en-têtes en remontant."
+      }
+    ],
+    "formulas": [],
+    "example": {
+      "statement": "Un navigateur envoie une requête HTTP. Dans quel ordre les en-têtes sont-ils ajoutés ?",
+      "steps": [
+        "La requête HTTP (application) est confiée à TCP, qui ajoute l'en-tête TCP (ports) : segment.",
+        "IP ajoute l'en-tête IP (adresses IP) : paquet.",
+        "Ethernet ajoute l'en-tête et la fin de trame (adresses MAC) : trame, émise en bits."
+      ],
+      "result": "HTTP → TCP → IP → Ethernet → bits."
+    },
+    "updatedBy": "u-teacher2",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ipv4",
+    "intro": "Une adresse IPv4 est un nombre de 32 bits, écrit en quatre octets décimaux (ex. 192.168.1.10). Le masque indique quelle partie désigne le réseau et quelle partie désigne la machine.",
+    "sections": [
+      {
+        "heading": "Masque et notation CIDR",
+        "body": "Le masque a ses bits « réseau » à 1 puis ses bits « hôte » à 0. En notation CIDR, /24 signifie 24 bits de réseau (masque 255.255.255.0). L'adresse de réseau a tous ses bits hôte à 0 ; l'adresse de diffusion les a tous à 1."
+      },
+      {
+        "heading": "Nombre d'hôtes",
+        "body": "Avec h bits d'hôte, on a 2^h adresses, dont deux réservées (réseau et diffusion) : 2^h − 2 machines possibles. Un /26 laisse h = 6 bits : 64 adresses, 62 machines."
+      },
+      {
+        "heading": "Découper en sous-réseaux",
+        "body": "Emprunter s bits à la partie hôte crée 2^s sous-réseaux, chacun avec 2^(h−s) − 2 machines. On choisit s pour avoir assez de sous-réseaux tout en gardant assez de machines par sous-réseau."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Machines par réseau",
+        "expression": "2^h − 2",
+        "note": "h = bits d'hôte = 32 − préfixe"
+      },
+      {
+        "label": "Sous-réseaux créés",
+        "expression": "2^s",
+        "note": "s = bits empruntés"
+      }
+    ],
+    "example": {
+      "statement": "Adresse 172.16.5.130/25 : adresse de réseau, de diffusion et nombre de machines ?",
+      "steps": [
+        "/25 : masque 255.255.255.128, 7 bits d'hôte.",
+        "130 = 1000 0010 : le bit de poids fort du dernier octet est à 1 → réseau 172.16.5.128.",
+        "Diffusion : bits hôte à 1 → 172.16.5.255 ; machines : 2⁷ − 2 = 126."
+      ],
+      "result": "Réseau 172.16.5.128, diffusion 172.16.5.255, 126 machines."
+    },
+    "updatedBy": "u-teacher2",
+    "updatedAt": "2026-11-01T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-intro",
+    "intro": "Les données sont partout : capteurs, réseaux, transactions, journaux d'applications. Les transformer en décisions demande une méthode et plusieurs métiers. L'ingénierie des données construit l'infrastructure qui collecte, nettoie et met les données à disposition ; la science des données en tire des modèles. Ce chapitre situe ces rôles et présente la méthodologie de référence, CRISP-DM.",
+    "sections": [
+      {
+        "heading": "Rôles et positionnement",
+        "body": "Le data engineer conçoit et exploite les pipelines : ingestion, stockage, nettoyage, transformation, qualité, disponibilité. Le data scientist explore les données, construit et évalue des modèles statistiques ou d'apprentissage automatique. Le data analyst produit indicateurs et tableaux de bord pour la décision. Sans données fiables et accessibles, aucun modèle n'est utile : c'est pourquoi la préparation des données représente souvent 60 à 80 % de l'effort d'un projet."
+      },
+      {
+        "heading": "Les « V » des données massives",
+        "body": "Volume (téraoctets à pétaoctets), Vélocité (flux continus à traiter en quasi temps réel), Variété (tables, textes, images, journaux), Véracité (incertitude et qualité), Valeur (ce qu'on en retire). Ces caractéristiques imposent des architectures distribuées et des traitements adaptés (par lots ou en flux)."
+      },
+      {
+        "heading": "La méthodologie CRISP-DM",
+        "body": "CRISP-DM (Cross-Industry Standard Process for Data Mining) enchaîne six phases, avec des retours en arrière fréquents : (1) compréhension du métier (objectifs, critères de succès) ; (2) compréhension des données (collecte, exploration, qualité) ; (3) préparation des données (nettoyage, intégration, transformation) ; (4) modélisation ; (5) évaluation (au regard des objectifs métier) ; (6) déploiement. Le processus est itératif : l'évaluation peut renvoyer à la compréhension du métier."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Phases de CRISP-DM",
+        "expression": "Métier → Données → Préparation → Modélisation → Évaluation → Déploiement",
+        "note": "itératif"
+      },
+      {
+        "label": "Les 5 V",
+        "expression": "Volume, Vélocité, Variété, Véracité, Valeur",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Un opérateur veut réduire la résiliation de ses abonnés (churn). Comment se déroule le projet selon CRISP-DM ?",
+      "steps": [
+        "Métier : objectif « réduire le churn de 2 points », critère de succès mesurable.",
+        "Données : appels, factures, réclamations, données réseau ; exploration et qualité.",
+        "Préparation : nettoyage, jointure des sources par identifiant client, création de variables.",
+        "Modélisation : un classifieur qui prédit le risque de départ.",
+        "Évaluation : le modèle permet-il des actions rentables ? Sinon, retour au métier.",
+        "Déploiement : score quotidien transmis au service clients."
+      ],
+      "result": "La majeure partie de l'effort porte sur les phases 2 et 3 : c'est le cœur de l'ingénierie des données."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-types",
+    "intro": "Le type d'une donnée détermine les opérations qui ont un sens (on ne calcule pas la moyenne d'une couleur), les graphiques adaptés et les transformations à appliquer avant un modèle. Il faut aussi connaître sa structure et sa source pour choisir le stockage et l'outil.",
+    "sections": [
+      {
+        "heading": "Numériques et catégorielles",
+        "body": "Données numériques : discrètes (comptages : nombre d'appels, de pannes) ou continues (mesures : débit, latence, température). Données catégorielles : nominales, sans ordre (ville, opérateur, type de terminal) ; ordinales, avec un ordre mais des écarts non mesurables (niveau de satisfaction faible/moyen/élevé, classe énergétique). Un code postal est nominal même s'il s'écrit en chiffres : sa moyenne n'a pas de sens."
+      },
+      {
+        "heading": "Structure des données",
+        "body": "Structurées : tables à schéma fixe (bases relationnelles, CSV). Semi-structurées : structure flexible et auto-décrite (JSON, XML, journaux), avec des champs qui varient d'un enregistrement à l'autre. Non structurées : textes libres, images, sons, vidéos. Sous Pandas, une colonne a un dtype (int64, float64, object, category, datetime64, bool) : vérifier les types est la première étape de toute exploration (df.dtypes, df.info())."
+      },
+      {
+        "heading": "Sources",
+        "body": "Internes (bases de production, ERP, CRM, journaux, capteurs du réseau) ou externes (open data, API, données achetées, web). On distingue aussi les données collectées en continu (flux) des extractions périodiques (lots). Chaque source a une fiabilité, une fréquence de mise à jour et des contraintes légales (données personnelles : consentement, finalité, minimisation)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Numériques",
+        "expression": "discrètes (comptages) | continues (mesures)",
+        "note": ""
+      },
+      {
+        "label": "Catégorielles",
+        "expression": "nominales (sans ordre) | ordinales (ordonnées)",
+        "note": ""
+      },
+      {
+        "label": "Structure",
+        "expression": "structurées | semi-structurées (JSON, XML) | non structurées",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Typez les colonnes d'une table d'abonnés : nombre d'appels du mois, durée moyenne d'appel, ville, satisfaction (1 à 5 étoiles), offre souscrite.",
+      "steps": [
+        "Nombre d'appels : numérique discrète.",
+        "Durée moyenne : numérique continue.",
+        "Ville : catégorielle nominale.",
+        "Satisfaction en étoiles : catégorielle ordinale (l'écart entre 1 et 2 étoiles n'est pas forcément celui entre 4 et 5).",
+        "Offre souscrite : catégorielle nominale (à encoder en one-hot pour un modèle)."
+      ],
+      "result": "Deux numériques, deux nominales, une ordinale : les traitements (moyenne, encodage, graphiques) en découlent."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-eda",
+    "intro": "Avant de transformer ou de modéliser, il faut comprendre les données : leur distribution, leurs valeurs extrêmes, leurs relations, leurs défauts. L'analyse exploratoire des données (EDA) combine statistiques descriptives et graphiques ; elle débouche sur un diagnostic de qualité qui guide le nettoyage.",
+    "sections": [
+      {
+        "heading": "Statistiques descriptives sous Pandas",
+        "body": "df.describe() donne effectif, moyenne, écart-type (empirique, ddof = 1), minimum, quartiles et maximum ; df['col'].value_counts() les fréquences d'une catégorielle. La moyenne est sensible aux valeurs extrêmes, la médiane non : sur 12, 15, 15, 18, 20, 22, 25, 90, la moyenne vaut 27,1 et la médiane 19. Quand moyenne et médiane divergent fortement, la distribution est asymétrique ou contient des valeurs aberrantes."
+      },
+      {
+        "heading": "Quartiles et valeurs aberrantes",
+        "body": "Pandas calcule les quantiles par interpolation linéaire : pour n valeurs triées, le quantile p est à la position (n − 1)·p (en partant de 0). L'écart interquartile vaut IQR = Q3 − Q1. Règle de Tukey : une valeur est aberrante si elle est inférieure à Q1 − 1,5·IQR ou supérieure à Q3 + 1,5·IQR (les « moustaches » du diagramme en boîte). Une valeur aberrante n'est pas forcément une erreur : il faut l'investiguer avant de la supprimer."
+      },
+      {
+        "heading": "Relations et qualité",
+        "body": "La corrélation (df.corr()) mesure les liaisons linéaires entre variables numériques ; un nuage de points ou un tableau croisé (pd.crosstab) complète l'analyse. Dimensions de la qualité : complétude (valeurs manquantes), exactitude (valeurs correctes), cohérence (pas de contradiction entre sources ou champs), unicité (pas de doublons), actualité (données à jour), validité (format et domaine respectés). df.isna().mean() donne le taux de valeurs manquantes par colonne."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Quantile (Pandas, interpolation linéaire)",
+        "expression": "position (n − 1)·p dans la série triée",
+        "note": ""
+      },
+      {
+        "label": "Écart interquartile",
+        "expression": "IQR = Q3 − Q1",
+        "note": ""
+      },
+      {
+        "label": "Règle de Tukey",
+        "expression": "aberrante si x < Q1 − 1,5·IQR ou x > Q3 + 1,5·IQR",
+        "note": ""
+      },
+      {
+        "label": "Taux de valeurs manquantes",
+        "expression": "df.isna().mean()",
+        "note": "par colonne"
+      }
+    ],
+    "example": {
+      "statement": "Durées de session (minutes) : 12, 15, 15, 18, 20, 22, 25, 90. Y a-t-il une valeur aberrante ?",
+      "steps": [
+        "Moyenne : 217/8 = 27,125 ; médiane : (18 + 20)/2 = 19.",
+        "Q1 : position 7 × 0,25 = 1,75, entre 15 et 15 : Q1 = 15.",
+        "Q3 : position 5,25, entre 22 et 25 : Q3 = 22 + 0,25 × 3 = 22,75 ; IQR = 7,75.",
+        "Borne haute : 22,75 + 1,5 × 7,75 = 34,375 : la valeur 90 est aberrante."
+      ],
+      "result": "90 minutes est une valeur aberrante ; sans elle, la moyenne tombe à 18,1, proche de la médiane."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-nettoyage",
+    "intro": "Des données réelles contiennent des trous, des doublons, des formats incohérents et des valeurs impossibles. Le nettoyage corrige ce qui peut l'être, documente ce qui est supprimé, et évite d'introduire des biais. C'est l'étape la plus longue d'un projet et celle qui conditionne la fiabilité de tout le reste.",
+    "sections": [
+      {
+        "heading": "Mécanismes des données manquantes",
+        "body": "MCAR (manquantes complètement au hasard) : l'absence ne dépend de rien (perte aléatoire de paquets) ; supprimer les lignes ne biaise pas les estimations, mais réduit l'échantillon. MAR (au hasard conditionnellement) : l'absence dépend de variables observées (les plus jeunes renseignent moins leur revenu). MNAR (pas au hasard) : l'absence dépend de la valeur manquante elle-même (les plus hauts revenus ne répondent pas) : aucune méthode simple n'est sans biais."
+      },
+      {
+        "heading": "Supprimer ou imputer",
+        "body": "df.dropna() supprime les lignes (ou, avec axis=1, les colonnes) incomplètes : simple, mais coûteux si beaucoup de lignes sont touchées. df.fillna(valeur) impute : moyenne (variables symétriques), médiane (robuste aux valeurs aberrantes), mode (catégorielles), valeur précédente (séries temporelles, method ffill), ou imputation par modèle (k plus proches voisins, régression).\n\nAttention : l'imputation par la moyenne conserve la moyenne mais RÉDUIT la variance (les valeurs imputées sont toutes au centre) et affaiblit les corrélations. On ajoute souvent une colonne indicatrice « valeur imputée »."
+      },
+      {
+        "heading": "Doublons, formats et aberrations",
+        "body": "df.duplicated() repère les lignes identiques, df.drop_duplicates(subset=[…]) les supprime (sur des clés métier). On harmonise les formats : dates (pd.to_datetime), casse et espaces (str.strip().str.lower()), unités. Les valeurs impossibles (âge négatif, latence de 10^6 ms) sont corrigées ou mises à NaN ; les valeurs aberrantes plausibles sont gardées, plafonnées (écrêtage) ou traitées par des méthodes robustes."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Mécanismes",
+        "expression": "MCAR | MAR | MNAR",
+        "note": ""
+      },
+      {
+        "label": "Imputation médiane",
+        "expression": "df['x'] = df['x'].fillna(df['x'].median())",
+        "note": "robuste"
+      },
+      {
+        "label": "Doublons",
+        "expression": "df = df.drop_duplicates(subset=['id'])",
+        "note": ""
+      },
+      {
+        "label": "Effet de l'imputation par la moyenne",
+        "expression": "variance réduite d'un facteur ≈ (n_obs − 1)/(n − 1)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Colonne x : 10, NaN, 14, NaN, 16. Imputer par la moyenne et comparer les variances (ddof = 1).",
+      "steps": [
+        "Moyenne des valeurs observées : (10 + 14 + 16)/3 ≈ 13,33.",
+        "Variance des 3 valeurs observées : (11,11 + 0,44 + 7,11)/2 ≈ 9,33.",
+        "Après imputation (deux fois 13,33) : même somme des carrés des écarts, divisée par 4 : ≈ 4,67.",
+        "La moyenne est inchangée mais la variance est divisée par 2."
+      ],
+      "result": "L'imputation par la moyenne écrase la dispersion : à signaler, ou à remplacer par une imputation plus réaliste."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-transformation",
+    "intro": "Les données utiles sont rarement dans une seule table. Il faut les intégrer (joindre des sources par une clé commune), puis les mettre sous une forme exploitable : échelles comparables, variables catégorielles encodées, nouvelles variables. Une jointure mal choisie fait silencieusement perdre ou dupliquer des lignes.",
+    "sections": [
+      {
+        "heading": "Jointures avec merge",
+        "body": "pd.merge(A, B, on='cle', how=…) : inner garde les clés présentes dans les deux tables ; left garde toutes les lignes de A (NaN là où B n'a pas la clé) ; right l'inverse ; outer garde toutes les clés (union). Si une clé apparaît plusieurs fois dans B, chaque ligne de A correspondante est dupliquée : il faut vérifier l'unicité des clés (argument validate='one_to_one' ou 'many_to_one'). pd.concat([A, B]) empile des tables de mêmes colonnes (intégration verticale)."
+      },
+      {
+        "heading": "Mise à l'échelle",
+        "body": "Normalisation min-max : x' = (x − min)/(max − min), dans [0, 1], sensible aux valeurs extrêmes. Standardisation (z-score) : z = (x − μ)/σ, moyenne 0 et écart-type 1. Elle est nécessaire pour les méthodes fondées sur des distances (k plus proches voisins, k-moyennes) et utile pour la descente de gradient. Les paramètres (min, max, μ, σ) se calculent sur les données d'apprentissage seulement, puis s'appliquent aux données de test."
+      },
+      {
+        "heading": "Encodage et discrétisation",
+        "body": "Encodage one-hot (pd.get_dummies) : une variable nominale à k modalités devient k colonnes binaires (k − 1 avec drop_first=True, pour éviter la redondance dans un modèle linéaire). Une variable ordinale peut être encodée par des entiers qui respectent l'ordre. Discrétisation (pd.cut, pd.qcut) : transformer une variable continue en classes (tranches d'âge, de débit). Variables dérivées : jour de la semaine à partir d'une date, ratio, agrégats par client (groupby)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Jointure",
+        "expression": "pd.merge(A, B, on='cle', how='inner' | 'left' | 'right' | 'outer')",
+        "note": ""
+      },
+      {
+        "label": "Min-max",
+        "expression": "x' = (x − min)/(max − min)",
+        "note": ""
+      },
+      {
+        "label": "Z-score",
+        "expression": "z = (x − μ)/σ",
+        "note": ""
+      },
+      {
+        "label": "One-hot",
+        "expression": "k modalités → k colonnes (k − 1 avec drop_first)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "A contient les clients 1, 2, 3, 4 ; B contient les contrats des clients 3, 4, 5 (un contrat chacun). Combien de lignes pour chaque jointure sur l'identifiant client ?",
+      "steps": [
+        "inner : clés communes {3, 4} : 2 lignes.",
+        "left : les 4 clients de A, dont 1 et 2 avec des NaN pour le contrat : 4 lignes.",
+        "right : les 3 contrats de B : 3 lignes.",
+        "outer : l'union {1, 2, 3, 4, 5} : 5 lignes."
+      ],
+      "result": "2, 4, 3 et 5 lignes. Si le client 3 avait deux contrats, la jointure inner donnerait 3 lignes."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "de-pipelines",
+    "intro": "En production, la préparation des données n'est pas un script lancé une fois : c'est un pipeline automatisé qui ingère les données en continu ou par lots, les stocke, les transforme et les sert aux applications, avec surveillance de la qualité et des volumes. Son architecture dépend des débits, des délais acceptables et des usages.",
+    "sections": [
+      {
+        "heading": "ETL et ELT",
+        "body": "ETL (Extract, Transform, Load) : les données sont extraites, transformées sur un serveur intermédiaire, puis chargées propres dans l'entrepôt. ELT : on charge d'abord les données brutes dans la plateforme cible (lac de données ou entrepôt cloud), puis on les transforme sur place grâce à sa puissance de calcul (SQL, Spark). L'ELT garde l'historique brut et permet de rejouer les transformations."
+      },
+      {
+        "heading": "Lots et flux",
+        "body": "Traitement par lots (batch) : on traite périodiquement un volume accumulé (chaque nuit, chaque heure) ; simple et économique, mais avec un délai. Traitement en flux (streaming) : chaque événement est traité à son arrivée (détection de fraude, supervision du réseau, alertes) ; plus complexe (ordre des événements, fenêtres temporelles, reprise sur erreur). Les architectures modernes combinent les deux."
+      },
+      {
+        "heading": "Stockage et formats",
+        "body": "Lac de données (data lake) : stockage économique de données brutes de tout format (structurées ou non), le schéma étant appliqué à la lecture. Entrepôt de données (data warehouse) : données structurées, nettoyées, modélisées pour l'analyse (schéma à l'écriture, requêtes SQL rapides). Formats : CSV (simple, lent, sans types), JSON (semi-structuré), Parquet (colonnaire, compressé, typé, idéal pour l'analytique : on ne lit que les colonnes utiles). Dans le cloud, par exemple chez AWS : S3 (lac), Glue (ETL et catalogue), Kinesis (flux), Redshift (entrepôt), Athena (SQL sur le lac)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Volume quotidien",
+        "expression": "débit (évts/s) × taille (octets) × 86 400 s",
+        "note": ""
+      },
+      {
+        "label": "ETL / ELT",
+        "expression": "transformer avant / après le chargement",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Un réseau émet 2 000 événements de supervision par seconde, de 1 ko chacun. Volume brut par jour, et stockage en Parquet avec un taux de compression de 5 ?",
+      "steps": [
+        "Par jour : 2 000 × 1 000 octets × 86 400 s = 1,728·10^11 octets ≈ 172,8 Go.",
+        "En Parquet compressé d'un facteur 5 : ≈ 34,6 Go par jour.",
+        "Sur un an : environ 12,6 To en Parquet, contre 63 To bruts."
+      ],
+      "result": "≈ 173 Go/jour bruts, ≈ 35 Go/jour en Parquet : un lac de données sur stockage objet, et un traitement en flux pour les alertes."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-esprit",
+    "intro": "Un ingénieur sait résoudre des problèmes ; un entrepreneur transforme une solution en valeur pour des clients qui acceptent de payer. Entreprendre n'est pas un titre, c'est une manière de travailler : partir d'un problème réel, formuler ce que l'on croit, le tester vite et à faible coût, et décider sur des preuves plutôt que sur des convictions.",
+    "sections": [
+      {
+        "heading": "De l'idée à l'opportunité",
+        "body": "Une idée n'a de valeur que si elle répond à un problème réel, vécu par des clients identifiables, prêts à payer pour une solution techniquement faisable, au bon moment. C'est la différence entre une idée (« des capteurs pour l'irrigation ») et une opportunité (« les maraîchers sous serre du Sahel perdent de l'eau et du rendement faute de savoir quand irriguer, et paient déjà des conseillers »). L'ingénieur part souvent de la technologie qu'il maîtrise ; l'entrepreneur part du problème du client et choisit la technologie ensuite."
+      },
+      {
+        "heading": "Hypothèses testables, MVP et pilote",
+        "body": "Tout projet repose sur des hypothèses : technique (la solution fonctionne), de marché (des clients l'achètent), économique (on gagne de l'argent). Une hypothèse utile est testable : une affirmation précise, un test, un critère de succès chiffré et une échéance, fixés AVANT le test. Exemple : « au moins 15 des 50 maraîchers rencontrés d'ici fin janvier acceptent un pilote payant de trois mois ».\n\nLe produit minimum viable (MVP) est la version la plus simple qui permet de tester une hypothèse : un prototype, une page de précommande, un pilote chez quelques clients. On suit la boucle construire, mesurer, apprendre, puis on persévère ou on pivote : changer un élément du modèle (segment, canal, prix, offre) au vu des résultats, sans abandonner ce que l'on a appris."
+      },
+      {
+        "heading": "Entreprendre pendant ses études",
+        "body": "Les études offrent un cadre rare : accès aux laboratoires, aux enseignants et aux mentors, projets d'équipe, concours et hackathons, incubateurs d'écoles, et surtout un coût d'échec faible. Commencer tôt ne veut pas dire créer une société demain : c'est apprendre à identifier des problèmes, à constituer une équipe complémentaire et à expliquer clairement une idée technique. Une solution que personne ne comprend n'existe pas pour ses clients ni pour ses financeurs."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Opportunité",
+        "expression": "problème réel + clients prêts à payer + solution faisable + bon moment",
+        "note": ""
+      },
+      {
+        "label": "Hypothèse testable",
+        "expression": "affirmation + test + critère de succès chiffré + échéance",
+        "note": "fixés avant le test"
+      },
+      {
+        "label": "Boucle lean",
+        "expression": "Construire → Mesurer → Apprendre → persévérer ou pivoter",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Une équipe veut lancer des capteurs d'humidité du sol connectés pour piloter l'irrigation des serres. Formulez ses trois hypothèses clés et le test de chacune.",
+      "steps": [
+        "H1, technique : l'humidité mesurée s'écarte de moins de 3 points de la mesure de référence en laboratoire, sur 4 semaines et 10 capteurs.",
+        "H2, marché : au moins 15 des 50 maraîchers rencontrés d'ici fin janvier acceptent un pilote payant de 3 mois.",
+        "H3, économique : sur le pilote, la consommation d'eau baisse d'au moins 20 % par rapport à une serre témoin.",
+        "Si H2 échoue malgré H1, on interroge les refus : le prix, l'usage ou le segment ? On peut pivoter vers les golfs et les jardins d'hôtels."
+      ],
+      "result": "Chaque hypothèse a un test, un critère chiffré et une échéance : la décision de continuer ou de pivoter repose sur des preuves."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-bmc",
+    "intro": "Le Business Model Canvas décrit sur une page comment une entreprise crée, délivre et capture de la valeur. Il oblige à expliciter pour qui l'on travaille, ce qu'on leur apporte, comment on les atteint, qui paie, et ce que cela coûte. On le remplit au crayon : c'est un ensemble d'hypothèses à tester, pas un document figé.",
+    "sections": [
+      {
+        "heading": "Les neuf blocs",
+        "body": "À droite, le côté client : segments de clientèle, proposition de valeur, canaux, relations clients, flux de revenus. À gauche, le côté production : activités clés, ressources clés, partenaires clés, structure de coûts. On commence par les segments et la proposition de valeur, puis on vérifie la cohérence de l'ensemble : les revenus doivent couvrir les coûts, et chaque coût doit servir la proposition de valeur."
+      },
+      {
+        "heading": "Erreurs classiques",
+        "body": "Trop de segments sans priorité : on choisit un premier segment d'entrée (le plus accessible et le plus demandeur) et l'on garde les autres pour plus tard. Confondre clients et partenaires : celui qui paie pour la proposition de valeur est un client ; celui qui fournit une ressource ou une activité (connectivité, fabrication, homologation) est un partenaire. Promettre ce qui n'est pas prouvé (« 50 % d'eau économisée garantis ») : tant que le test n'est pas fait, c'est une hypothèse. Sous-estimer les coûts : chaque bloc doit être chiffré de façon cohérente avec le plan financier."
+      },
+      {
+        "heading": "Modèles de revenus et économie unitaire",
+        "body": "Vente unique, abonnement (revenus récurrents), commission, licence, freemium (base gratuite, version avancée payante). Pour un abonnement, on raisonne par client : revenu mensuel moyen (ARPU), taux de marge brute, taux de résiliation mensuel (churn). Durée de vie moyenne = 1/churn ; valeur vie client LTV = ARPU × marge × durée de vie. On la compare au coût d'acquisition d'un client (CAC) : un ratio LTV/CAC d'au moins 3 et un CAC récupéré en moins de 12 à 18 mois sont les repères habituels."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Durée de vie moyenne d'un abonné",
+        "expression": "1/churn mensuel",
+        "note": "en mois"
+      },
+      {
+        "label": "Valeur vie client",
+        "expression": "LTV = ARPU × taux de marge × durée de vie",
+        "note": ""
+      },
+      {
+        "label": "Ratio d'efficacité commerciale",
+        "expression": "LTV/CAC ≥ 3",
+        "note": "repère"
+      },
+      {
+        "label": "Récupération du CAC",
+        "expression": "CAC/(ARPU × taux de marge)",
+        "note": "en mois"
+      }
+    ],
+    "example": {
+      "statement": "Abonnement de pilotage de l'irrigation à 30 DT par mois, marge brute 80 %, churn mensuel 2 %, coût d'acquisition d'un client 300 DT. Le modèle est-il sain ?",
+      "steps": [
+        "Durée de vie moyenne : 1/0,02 = 50 mois.",
+        "LTV = 30 × 0,8 × 50 = 1 200 DT.",
+        "LTV/CAC = 1 200/300 = 4, au-dessus du repère de 3.",
+        "Récupération du CAC : 300/(30 × 0,8) = 12,5 mois."
+      ],
+      "result": "Modèle sain si le churn de 2 % se confirme pendant le pilote : c'est l'hypothèse à surveiller en priorité."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-marche",
+    "intro": "L'étude de marché répond à trois questions : combien de clients potentiels, lesquels viser d'abord, et contre qui. Un investisseur se méfie d'un « marché énorme » sans point d'entrée précis ; il veut voir un marché total crédible, un segment accessible et un objectif réaliste, justifiés par des chiffres sourcés et un travail de terrain.",
+    "sections": [
+      {
+        "heading": "Marché total, accessible, objectif",
+        "body": "Marché total (TAM) : l'ensemble des clients qui ont le besoin, multiplié par leur dépense annuelle. Marché accessible (SAM) : la partie réellement atteignable avec son offre, sa zone et ses canaux (par exemple les serres en goutte-à-goutte du Sahel, joignables via les coopératives). Marché objectif (SOM) : la part du marché accessible que l'on vise à un horizon donné, compatible avec ses moyens commerciaux. Estimation descendante : on part des statistiques globales et l'on applique des filtres. Estimation ascendante : on part de ses capacités réelles (commerciaux, visites, taux de conversion). Les deux doivent se recouper."
+      },
+      {
+        "heading": "Concurrence et positionnement",
+        "body": "Concurrents directs : même solution pour le même client. Concurrents indirects : autre solution au même besoin (conseiller agricole, programmateur à minuterie). Substituts et statu quo : ne rien changer est souvent le premier concurrent. L'absence de concurrents n'est pas une bonne nouvelle : elle signale souvent l'absence de marché. Une carte de positionnement compare les offres sur deux critères qui comptent pour les clients (prix, précision, simplicité, service) et montre l'espace que l'on occupe ; l'avantage concurrentiel doit être difficile à copier."
+      },
+      {
+        "heading": "Enquêtes de terrain et biais",
+        "body": "Interroger les vrais clients cibles, pas son entourage : 200 étudiants enthousiastes ne disent rien de la demande des agriculteurs. Une intention déclarée (« j'achèterais sûrement ») surestime l'achat réel : on cherche un engagement (précommande, pilote payant, lettre d'intention). Avec n réponses et une proportion p, la marge d'erreur à 95 % vaut environ 1,96·√(p(1 − p)/n) : avec 300 réponses et p = 30 %, ± 5,2 points. Les entretiens qualitatifs (problèmes, habitudes, budget actuel) précèdent le questionnaire chiffré."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Marché total",
+        "expression": "TAM = nombre de clients potentiels × dépense annuelle",
+        "note": ""
+      },
+      {
+        "label": "Marché accessible",
+        "expression": "SAM = part du TAM atteignable (offre, zone, canaux)",
+        "note": ""
+      },
+      {
+        "label": "Marché objectif",
+        "expression": "SOM = part visée × SAM",
+        "note": "à un horizon donné"
+      },
+      {
+        "label": "Estimation ascendante",
+        "expression": "commerciaux × visites × semaines × taux de conversion",
+        "note": ""
+      },
+      {
+        "label": "Marge d'erreur d'un sondage (95 %)",
+        "expression": "1,96·√(p(1 − p)/n)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Une région compte 25 000 exploitations irriguées, qui dépenseraient 240 DT par an pour un service de pilotage. 30 % sont accessibles (serres en goutte-à-goutte membres d'une coopérative). Objectif à 3 ans : 4 % du marché accessible.",
+      "steps": [
+        "TAM = 25 000 × 240 = 6 000 000 DT par an.",
+        "SAM = 30 % × 6 000 000 = 1 800 000 DT par an.",
+        "SOM = 4 % × 1 800 000 = 72 000 DT par an, soit 300 exploitations.",
+        "Vérification ascendante : 2 commerciaux × 15 visites par semaine × 40 semaines × 10 % de conversion = 120 clients par an, soit environ 300 en 3 ans en tenant compte de la montée en charge."
+      ],
+      "result": "Un objectif de 300 clients est cohérent avec les moyens commerciaux : c'est ce chiffre, plus que le TAM, qui convainc un jury."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-previsionnel",
+    "intro": "Le plan financier traduit le projet en chiffres : de quoi a-t-on besoin pour démarrer, comment le finance-t-on, et l'activité dégage-t-elle un bénéfice ? Chaque chiffre repose sur une hypothèse explicite (prix, volumes, délais de paiement, salaires) que le jury pourra contester : on les écrit noir sur blanc.",
+    "sections": [
+      {
+        "heading": "Le besoin de démarrage",
+        "body": "Il additionne les investissements (prototypes, équipements, développement logiciel, homologation, frais d'établissement), le besoin en fonds de roulement initial (stock de départ, net du crédit des fournisseurs) et une trésorerie de démarrage. Celle-ci n'est pas un luxe : si les clients paient à 60 jours, il faut couvrir au moins deux mois de charges avant les premiers encaissements. Une startup meurt plus souvent d'un manque de trésorerie que d'un manque de rentabilité."
+      },
+      {
+        "heading": "Plan de financement et bilan d'ouverture",
+        "body": "Ressources : capital apporté par les associés, subventions et prix de concours, prêts d'honneur, emprunt bancaire, crédit fournisseur. Le bilan d'ouverture présente à l'actif les immobilisations, le stock et les liquidités ; au passif, les capitaux propres (capital, subvention d'investissement), les passifs non courants (emprunt) et les passifs courants (fournisseurs). On y lit l'équilibre de départ : FR = capitaux permanents − actifs non courants, BFR = stock − fournisseurs, trésorerie = FR − BFR."
+      },
+      {
+        "heading": "L'état de résultat prévisionnel",
+        "body": "Sur trois ans en général. Chiffre d'affaires = Σ volume × prix, par flux de revenus (ventes de matériel, abonnements). Charges variables, proportionnelles aux volumes (coût d'un capteur, connectivité par abonné) ; charges fixes (salaires ou indemnités des fondateurs, loyer, marketing) ; dotations aux amortissements ; intérêts ; impôt. Le résultat net mesure la rentabilité comptable ; la capacité d'autofinancement (résultat net + dotations) mesure les ressources réellement dégagées. Le chiffre d'affaires d'une année n'est pas égal à ses encaissements : les délais de paiement créent un BFR qui grandit avec l'activité."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Besoin de démarrage",
+        "expression": "Investissements + BFR initial + Trésorerie de démarrage",
+        "note": ""
+      },
+      {
+        "label": "Trésorerie de démarrage",
+        "expression": "≥ charges mensuelles × mois sans encaissement",
+        "note": ""
+      },
+      {
+        "label": "Équilibre d'ouverture",
+        "expression": "Trésorerie = FR − BFR",
+        "note": ""
+      },
+      {
+        "label": "Chiffre d'affaires",
+        "expression": "CA = Σ volume × prix",
+        "note": "par flux de revenus"
+      },
+      {
+        "label": "Capacité d'autofinancement",
+        "expression": "CAF = Résultat net + Dotations",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Investissements 30 000 DT, stock initial 3 000 DT dont 1 000 payables au fournisseur dans 2 mois, charges mensuelles 5 000 DT, clients payés à 60 jours. Capital 20 000 DT. Besoin de démarrage et emprunt nécessaire ?",
+      "steps": [
+        "Trésorerie de démarrage : 2 mois × 5 000 = 10 000 DT.",
+        "Besoin : 30 000 + 3 000 + 10 000 = 43 000 DT.",
+        "Ressources hors emprunt : capital 20 000 + crédit fournisseur 1 000 = 21 000 DT.",
+        "Emprunt nécessaire : 43 000 − 21 000 = 22 000 DT."
+      ],
+      "result": "Besoin de 43 000 DT, financé par 20 000 de capital, 22 000 d'emprunt et 1 000 de crédit fournisseur."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-rentabilite",
+    "intro": "Être bénéficiaire sur le papier ne suffit pas : à partir de quel chiffre d'affaires l'entreprise couvre-t-elle ses charges, à quelle date de l'année, avec quelle marge de manœuvre si les ventes déçoivent, et le projet crée-t-il de la valeur pour ceux qui le financent ? Ce chapitre fournit les outils pour le dire et pour tester la solidité des hypothèses.",
+    "sections": [
+      {
+        "heading": "Seuil de rentabilité, point mort, marge de sécurité",
+        "body": "Taux de marge sur coût variable : (CA − charges variables)/CA. Seuil de rentabilité (SR) : chiffre d'affaires pour lequel le résultat est nul, SR = charges fixes/taux de MCV, les charges fixes incluant amortissements et intérêts. Point mort : date à laquelle le SR est atteint, SR/CA × 12 mois si les ventes sont régulières (prudence pour une activité saisonnière). Marge de sécurité : (CA − SR)/CA, la baisse de ventes supportable avant de subir une perte. En dessous de 10 %, le projet est fragile."
+      },
+      {
+        "heading": "Analyse de sensibilité",
+        "body": "On fait varier une hypothèse à la fois (prix, volume, nombre de gros clients) pour voir son effet sur le résultat : si une baisse de prix de 10 % divise le bénéfice par cinq, le prix est une hypothèse critique à valider en priorité auprès des clients. On présente aussi des scénarios (pessimiste, central, optimiste) plutôt qu'un chiffre unique."
+      },
+      {
+        "heading": "VAN du projet de création",
+        "body": "Les flux annuels valent CAF − augmentation du BFR ; en an 0, l'investissement et le BFR initial. On les actualise au coût moyen pondéré du capital, CMPC = k_e·E/V + k_d(1 − τ)·D/V, où le coût des capitaux propres d'une startup est élevé (souvent 20 % et plus) car le risque est fort : les associés ne réclament pas d'intérêts, mais ils exigent une rentabilité. L'horizon est souvent court (3 à 5 ans). Récupérer ou non le BFR en fin d'horizon change parfois le signe de la VAN : l'hypothèse prudente est de ne pas le récupérer, et l'on indique les deux résultats."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Taux de marge sur coût variable",
+        "expression": "(CA − CV)/CA",
+        "note": ""
+      },
+      {
+        "label": "Seuil de rentabilité",
+        "expression": "SR = Charges fixes/Taux de MCV",
+        "note": ""
+      },
+      {
+        "label": "Point mort",
+        "expression": "SR/CA × 12 mois",
+        "note": "ventes régulières"
+      },
+      {
+        "label": "Marge de sécurité",
+        "expression": "(CA − SR)/CA",
+        "note": ""
+      },
+      {
+        "label": "Flux du projet",
+        "expression": "Flux = CAF − ΔBFR",
+        "note": ""
+      },
+      {
+        "label": "CMPC",
+        "expression": "k_e·E/V + k_d(1 − τ)·D/V",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Chiffre d'affaires prévu 120 000 DT, charges variables 40 000 DT, charges fixes (amortissements et intérêts compris) 64 000 DT. Seuil, point mort, marge de sécurité ?",
+      "steps": [
+        "Taux de MCV : 80 000/120 000 = 2/3.",
+        "SR = 64 000/(2/3) = 96 000 DT.",
+        "Point mort : 96 000/120 000 × 12 = 9,6 mois, vers la mi-octobre.",
+        "Marge de sécurité : (120 000 − 96 000)/120 000 = 20 %."
+      ],
+      "result": "Les ventes peuvent baisser de 20 % avant que l'entreprise ne perde de l'argent : acceptable pour un lancement, à condition de tenir les volumes."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "ent-financement",
+    "intro": "Un projet se finance par étapes, et chaque étape a ses financeurs : les fondateurs et leurs proches, les programmes d'accompagnement, les business angels, puis le capital-risque ou les banques. Les investisseurs en capital deviennent associés : il faut savoir ce que l'on cède. Et rien ne se lève sans un pitch clair et une défense solide devant un jury.",
+    "sections": [
+      {
+        "heading": "Sources de financement selon le stade",
+        "body": "Amorçage : apports des fondateurs et de leurs proches, prêts d'honneur (prêt personnel sans intérêt ni garantie, accordé au fondateur, qui renforce les fonds propres et rassure les banques), subventions et prix de concours (non remboursables si les conditions sont respectées), incubateurs. Puis business angels, qui investissent leur propre argent et apportent conseil et réseau ; capital-risque pour les projets à forte croissance, une fois le marché prouvé ; emprunt bancaire pour financer des actifs ou un BFR quand l'activité est lancée. En Tunisie, le Startup Act de 2018 instaure un label « startup » ouvrant droit à des avantages, notamment un congé et une bourse pour les fondateurs et des avantages fiscaux."
+      },
+      {
+        "heading": "Valorisation, dilution et runway",
+        "body": "Valorisation post-money = pré-money + montant levé ; la part de l'investisseur vaut montant levé/post-money. À chaque tour, les associés existants sont dilués : leur part est multipliée par (1 − part cédée). Exemple : 100 % → 80 % après un tour où l'on cède 20 %, puis 60 % après un tour où l'on cède 25 %. On lève pour atteindre la prochaine étape (preuve de marché, rentabilité) : le runway, trésorerie/consommation mensuelle nette, dit combien de mois il reste pour y arriver."
+      },
+      {
+        "heading": "Le pitch et la défense devant le jury",
+        "body": "Structure : une accroche (une question au public, un chiffre fort), le problème, la solution, le marché et le modèle économique, la preuve (pilote, premiers clients), les chiffres clés et la demande, une phrase de conclusion mémorable. Une idée par diapositive, des mots-clés et un visuel plutôt que des paragraphes ; on anticipe les objections (« vous vous dites sans doute… »), on joue sur le contraste et les pauses. Devant le jury, on répond par des chiffres, on reconnaît les limites et les hypothèses non prouvées, et l'on montre le test prévu et l'effet chiffré d'un scénario défavorable."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Post-money",
+        "expression": "Post-money = Pré-money + Montant levé",
+        "note": ""
+      },
+      {
+        "label": "Part de l'investisseur",
+        "expression": "Montant levé/Post-money",
+        "note": ""
+      },
+      {
+        "label": "Dilution d'un associé",
+        "expression": "Part après = Part avant × (1 − part cédée)",
+        "note": ""
+      },
+      {
+        "label": "Runway",
+        "expression": "Trésorerie/Consommation mensuelle nette",
+        "note": "en mois"
+      }
+    ],
+    "example": {
+      "statement": "Les fondateurs détiennent 100 %. Tour d'amorçage : 100 000 DT sur une valorisation pré-money de 400 000 DT. Série A : 500 000 DT sur 1 500 000 DT pré-money. Parts finales ?",
+      "steps": [
+        "Amorçage : post-money 500 000 DT ; le business angel détient 100 000/500 000 = 20 %, les fondateurs 80 %.",
+        "Série A : post-money 2 000 000 DT ; le nouvel investisseur prend 25 %.",
+        "Fondateurs : 80 % × 0,75 = 60 % ; business angel : 20 % × 0,75 = 15 %."
+      ],
+      "result": "Fondateurs 60 %, business angel 15 %, fonds de série A 25 % : la valeur de leur part, elle, a fortement augmenté."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-bilan",
+    "intro": "Le bilan est une photographie du patrimoine de l'entreprise à une date donnée : à gauche ce qu'elle possède et ce qu'on lui doit (les emplois, ou actifs), à droite l'origine des ressources qui les financent (capitaux propres et dettes). Il est toujours équilibré, et c'est cet équilibre qui permet de déterminer le résultat de l'exercice.",
+    "sections": [
+      {
+        "heading": "Les actifs",
+        "body": "Actifs non courants, destinés à rester durablement dans l'entreprise : immobilisations incorporelles (licences d'exploitation, logiciels, fonds commercial, brevets), immobilisations corporelles (antennes et équipements réseau, matériel informatique, matériel de transport, mobilier, bâtiments), immobilisations financières (titres de participation, prêts à plus d'un an, dépôts et cautionnements versés), et autres actifs non courants (frais préliminaires).\n\nActifs courants, liés au cycle d'exploitation : stocks (marchandises destinées à la vente, cartes SIM, consommables), créances clients (y compris les effets à recevoir), autres actifs courants (avances au personnel), et liquidités (caisse, banque)."
+      },
+      {
+        "heading": "Capitaux propres et passifs",
+        "body": "Capitaux propres : capital social, réserves, subventions d'investissement, résultat de l'exercice. Passifs non courants : emprunts et dettes à plus d'un an (emprunt bancaire à long terme, fournisseurs d'immobilisations à plus d'un an). Passifs courants : dettes à moins d'un an (fournisseurs d'exploitation, dettes fiscales et sociales, fournisseurs d'immobilisations à moins d'un an, concours bancaires courants).\n\nLe critère de classement est la destination (durable ou cycle d'exploitation) et l'échéance (plus ou moins d'un an). Ainsi un prêt accordé à un salarié, remboursable dans deux ans, est une immobilisation financière ; une avance sur salaire est un actif courant."
+      },
+      {
+        "heading": "Résultat et situation nette comptable",
+        "body": "L'égalité Total actif = Total capitaux propres et passifs permet de déterminer le résultat quand il manque : Résultat = Total actif − (capitaux propres hors résultat + passifs). Un résultat positif est un bénéfice, négatif une perte.\n\nLa situation nette comptable (SNC) est la valeur de ce qui revient aux associés : SNC = Total actif − Total des dettes (passifs) = capitaux propres. Lors d'un apport en nature d'un commerce, le fonds commercial se déduit de la valeur d'apport convenue : Fonds commercial = valeur d'apport − (actifs apportés − dettes reprises)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Équilibre du bilan",
+        "expression": "Actif = Capitaux propres + Passifs",
+        "note": ""
+      },
+      {
+        "label": "Résultat déduit du bilan",
+        "expression": "Résultat = Actif − (CP hors résultat + Passifs)",
+        "note": ""
+      },
+      {
+        "label": "Situation nette comptable",
+        "expression": "SNC = Actif − Dettes = Capitaux propres",
+        "note": ""
+      },
+      {
+        "label": "Fonds commercial",
+        "expression": "FC = Valeur d'apport − (Actifs apportés − Dettes)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Une entreprise de télécoms présente : licence 60 000, équipements réseau 90 000, matériel de transport 25 000, titres de participation 20 000, stocks 40 000, créances clients 35 000, liquidités 30 000 ; capital 200 000, réserves 15 000, emprunt à long terme 50 000, fournisseurs d'exploitation 25 000 (en DT). Bilan, résultat et SNC ?",
+      "steps": [
+        "Actifs non courants : 60 000 + 90 000 + 25 000 + 20 000 = 195 000 DT.",
+        "Actifs courants : 40 000 + 35 000 + 30 000 = 105 000 DT ; total actif 300 000 DT.",
+        "Ressources hors résultat : 200 000 + 15 000 + 50 000 + 25 000 = 290 000 DT.",
+        "Résultat = 300 000 − 290 000 = 10 000 DT (bénéfice).",
+        "SNC = 200 000 + 15 000 + 10 000 = 225 000 DT (= 300 000 − 75 000 de dettes)."
+      ],
+      "result": "Bénéfice de 10 000 DT et situation nette comptable de 225 000 DT."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-resultat",
+    "intro": "Le bilan dit ce que l'entreprise possède ; l'état de résultat dit ce qu'elle a gagné ou perdu pendant l'exercice. Il oppose les produits (ventes, produits financiers) aux charges (achats, personnel, amortissements, intérêts, impôt) et fait apparaître des résultats intermédiaires qui permettent de comprendre d'où vient la performance.",
+    "sections": [
+      {
+        "heading": "Du chiffre d'affaires au résultat net",
+        "body": "Résultat d'exploitation = produits d'exploitation (chiffre d'affaires…) − charges d'exploitation (achats consommés, charges de personnel, autres charges d'exploitation, dotations aux amortissements et provisions). On ajoute le résultat financier (produits financiers − charges financières, dont les intérêts d'emprunt) pour obtenir le résultat avant impôt, sur lequel on calcule l'impôt sur les bénéfices : Résultat net = Résultat avant impôt × (1 − τ).\n\nUn achat de machine n'est pas une charge de l'exercice : c'est une immobilisation, dont la consommation est étalée par les amortissements."
+      },
+      {
+        "heading": "Amortissements",
+        "body": "L'amortissement constate la dépréciation d'une immobilisation sur sa durée d'utilisation. Linéaire : annuité = valeur d'origine/durée. Dégressif : taux = taux linéaire × coefficient, appliqué à la valeur nette comptable (VNC) restante. La dotation est une charge NON DÉCAISSÉE : elle réduit le résultat (donc l'impôt) sans sortie d'argent."
+      },
+      {
+        "heading": "Capacité d'autofinancement et seuil de rentabilité",
+        "body": "La capacité d'autofinancement (CAF) mesure les ressources internes dégagées : CAF = résultat net + dotations aux amortissements et provisions − reprises (méthode additive simplifiée). Elle finance investissements, remboursements et dividendes.\n\nSeuil de rentabilité : la marge sur coût variable unitaire (prix − coût variable unitaire) doit couvrir les charges fixes, amortissements compris. Quantité seuil = charges fixes totales/marge unitaire. Au-delà, chaque unité vendue rapporte sa marge."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Résultat d'exploitation",
+        "expression": "RE = Produits d'exploitation − Charges d'exploitation",
+        "note": ""
+      },
+      {
+        "label": "Résultat net",
+        "expression": "RN = (RE + produits financiers − charges financières)(1 − τ)",
+        "note": ""
+      },
+      {
+        "label": "Amortissement linéaire",
+        "expression": "Annuité = Valeur d'origine/Durée",
+        "note": ""
+      },
+      {
+        "label": "Amortissement dégressif",
+        "expression": "Annuité = VNC × taux linéaire × coefficient",
+        "note": ""
+      },
+      {
+        "label": "CAF (additive simplifiée)",
+        "expression": "CAF = RN + Dotations − Reprises",
+        "note": ""
+      },
+      {
+        "label": "Seuil de rentabilité",
+        "expression": "Q* = Charges fixes/(Prix − CV unitaire)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Chiffre d'affaires 800 000 DT, achats consommés 300 000, charges de personnel 200 000, autres charges d'exploitation 80 000, dotations aux amortissements 60 000, charges financières 20 000, produits financiers 5 000, impôt 30 %. Résultats et CAF ?",
+      "steps": [
+        "RE = 800 000 − 300 000 − 200 000 − 80 000 − 60 000 = 160 000 DT.",
+        "Résultat avant impôt = 160 000 − 20 000 + 5 000 = 145 000 DT.",
+        "Résultat net = 145 000 × 0,7 = 101 500 DT.",
+        "CAF = 101 500 + 60 000 = 161 500 DT."
+      ],
+      "result": "Résultat net 101 500 DT ; CAF 161 500 DT : l'amortissement, non décaissé, s'ajoute aux ressources internes."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-equilibre",
+    "intro": "Une entreprise rentable peut faire faillite si elle manque de trésorerie. L'analyse de l'équilibre financier vérifie que les emplois durables sont financés par des ressources durables, et que le cycle d'exploitation (stocks, crédit aux clients, crédit des fournisseurs) ne crée pas un besoin que l'entreprise ne sait pas couvrir.",
+    "sections": [
+      {
+        "heading": "Fonds de roulement",
+        "body": "Fonds de roulement : FR = capitaux permanents − actifs non courants, avec capitaux permanents = capitaux propres + passifs non courants. Un FR positif signifie que les ressources durables financent tous les emplois durables et qu'il en reste pour financer le cycle d'exploitation : c'est la règle de l'équilibre financier minimum."
+      },
+      {
+        "heading": "Besoin en fonds de roulement et trésorerie",
+        "body": "BFR = (stocks + créances d'exploitation) − dettes d'exploitation. Il naît du décalage entre les décaissements (achats, salaires) et les encaissements (clients). Trésorerie nette : TN = FR − BFR = liquidités − concours bancaires courants.\n\nTN > 0 : le FR finance tout le BFR, avec un excédent placé ou disponible. TN < 0 : une partie du BFR est financée par des crédits bancaires à court terme, coûteux et fragiles. Le BFR s'exprime aussi en jours de chiffre d'affaires, à partir des délais clients, fournisseurs et de la rotation des stocks."
+      },
+      {
+        "heading": "Délais et ratios",
+        "body": "Délai clients (jours) = créances clients/CA × 360 ; délai fournisseurs = dettes fournisseurs/achats × 360 ; rotation des stocks = stock moyen/coût des achats (ou des ventes) × 360. Ratios de structure : autonomie financière = capitaux propres/total du passif ; endettement = dettes financières/capitaux propres ; liquidité générale = actif courant/passif courant. Réduire le délai clients ou allonger le délai fournisseurs réduit le BFR et améliore la trésorerie."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fonds de roulement",
+        "expression": "FR = (CP + Passifs non courants) − Actifs non courants",
+        "note": ""
+      },
+      {
+        "label": "Besoin en fonds de roulement",
+        "expression": "BFR = Stocks + Créances d'exploitation − Dettes d'exploitation",
+        "note": ""
+      },
+      {
+        "label": "Trésorerie nette",
+        "expression": "TN = FR − BFR = Liquidités − Concours bancaires",
+        "note": ""
+      },
+      {
+        "label": "Délai clients",
+        "expression": "Créances clients/CA × 360 jours",
+        "note": ""
+      },
+      {
+        "label": "Autonomie financière",
+        "expression": "Capitaux propres/Total passif",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Capitaux propres 250 000, dettes à long terme 150 000, actifs non courants 320 000, stocks 60 000, créances clients 90 000, fournisseurs 60 000, liquidités 15 000, concours bancaires 25 000 (DT). FR, BFR, TN ?",
+      "steps": [
+        "FR = 250 000 + 150 000 − 320 000 = 80 000 DT.",
+        "BFR = 60 000 + 90 000 − 60 000 = 90 000 DT.",
+        "TN = 80 000 − 90 000 = −10 000 DT, vérification : 15 000 − 25 000 = −10 000 DT."
+      ],
+      "result": "Le FR ne couvre pas tout le BFR : 10 000 DT sont financés par des concours bancaires. Piste : réduire le délai clients (45 jours de CA)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-rentabilite",
+    "intro": "Une entreprise ou un placement se jugent sur deux dimensions : ce qu'ils rapportent (la rentabilité) et l'incertitude de ce rendement (le risque). L'endettement et la diversification sont les deux leviers classiques qui modifient cet équilibre.",
+    "sections": [
+      {
+        "heading": "Rentabilités économique et financière",
+        "body": "Rentabilité économique (après impôt) : Re = résultat d'exploitation × (1 − τ)/actif économique. Elle mesure la performance de l'outil, indépendamment de son financement. Rentabilité financière : Rf = résultat net/capitaux propres, ce que gagnent les actionnaires."
+      },
+      {
+        "heading": "L'effet de levier",
+        "body": "Avec des dettes D au taux i et des capitaux propres CP : Rf = Re + (Re − i(1 − τ))·D/CP. Tant que la rentabilité économique dépasse le coût de la dette après impôt, s'endetter augmente la rentabilité des capitaux propres ; dans le cas contraire (effet de massue), l'endettement la détruit. Le levier amplifie aussi la variabilité de Rf : plus de dettes, plus de risque pour l'actionnaire."
+      },
+      {
+        "heading": "Risque et diversification",
+        "body": "Le rendement d'un titre est une variable aléatoire : espérance E(R) = Σ p_s·R_s et risque mesuré par l'écart-type σ. Pour un portefeuille de deux titres de poids w et 1 − w : E = w·E1 + (1 − w)·E2 et σ² = w²σ1² + (1 − w)²σ2² + 2w(1 − w)ρσ1σ2. Si la corrélation ρ est inférieure à 1, l'écart-type du portefeuille est inférieur à la moyenne pondérée des écarts-types : c'est le gain de diversification, d'autant plus fort que ρ est faible."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Rentabilité économique",
+        "expression": "Re = RE(1 − τ)/Actif économique",
+        "note": ""
+      },
+      {
+        "label": "Rentabilité financière",
+        "expression": "Rf = RN/CP",
+        "note": ""
+      },
+      {
+        "label": "Effet de levier",
+        "expression": "Rf = Re + (Re − i(1 − τ))·D/CP",
+        "note": ""
+      },
+      {
+        "label": "Espérance",
+        "expression": "E(R) = Σ p_s R_s",
+        "note": ""
+      },
+      {
+        "label": "Variance d'un portefeuille",
+        "expression": "σ² = w²σ1² + (1−w)²σ2² + 2w(1−w)ρσ1σ2",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Actif économique 1 000 000 DT, résultat d'exploitation 150 000, impôt 30 %, financé par 600 000 de capitaux propres et 400 000 de dettes à 8 %. Rentabilités économique et financière ?",
+      "steps": [
+        "Re = 150 000 × 0,7/1 000 000 = 10,5 %.",
+        "Intérêts : 0,08 × 400 000 = 32 000 ; résultat net = (150 000 − 32 000) × 0,7 = 82 600 DT.",
+        "Rf = 82 600/600 000 ≈ 13,77 %.",
+        "Vérification : 10,5 + (10,5 − 5,6) × 400/600 ≈ 13,77 %."
+      ],
+      "result": "Levier positif : le coût de la dette après impôt (5,6 %) est inférieur à Re (10,5 %), la rentabilité financière monte à 13,8 %."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-investissement",
+    "intro": "Investir, c'est dépenser aujourd'hui pour encaisser demain. Pour comparer des montants perçus à des dates différentes, on les actualise : un dinar dans un an vaut moins qu'un dinar aujourd'hui. Les critères de choix (VAN, TRI, indice de profitabilité, délai de récupération) reposent tous sur les cash-flows nets du projet.",
+    "sections": [
+      {
+        "heading": "Les cash-flows nets d'un projet",
+        "body": "Chaque année : CF = (recettes − dépenses décaissées − amortissements)(1 − τ) + amortissements, soit le résultat net additionnel plus l'amortissement (charge non décaissée, qui ne joue que par l'économie d'impôt qu'elle procure). On ajoute la valeur résiduelle nette d'impôt la dernière année, et la récupération éventuelle du BFR. L'investissement initial est un flux négatif en t = 0."
+      },
+      {
+        "heading": "VAN, TRI, IP",
+        "body": "Valeur actuelle nette au taux d'actualisation i : VAN = −I0 + Σ CF_t/(1 + i)^t. Un projet crée de la valeur si VAN > 0. Le taux de rentabilité interne (TRI) est le taux qui annule la VAN : on accepte le projet si TRI > i ; on le trouve par essais et interpolation linéaire entre deux taux qui encadrent le zéro. Indice de profitabilité : IP = (Σ CF actualisés)/I0 = 1 + VAN/I0 : création de valeur par dinar investi, acceptable si IP > 1.\n\nPour des flux constants pendant n ans : Σ CF/(1 + i)^t = CF·(1 − (1 + i)^−n)/i."
+      },
+      {
+        "heading": "Conflits de critères et délai de récupération",
+        "body": "Pour un projet isolé, VAN, TRI et IP donnent la même décision. Pour des projets exclusifs de tailles différentes, ils peuvent diverger : la VAN favorise le projet qui crée le plus de valeur en dinars, l'IP celui qui en crée le plus par dinar investi (utile si le capital est rationné). Sans contrainte de capital, on retient la VAN.\n\nLe délai de récupération (années nécessaires pour récupérer l'investissement par les cash-flows) mesure le risque de liquidité mais ignore les flux postérieurs : c'est un critère d'appoint."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Cash-flow net",
+        "expression": "CF = (R − D − Amort)(1 − τ) + Amort",
+        "note": ""
+      },
+      {
+        "label": "VAN",
+        "expression": "VAN = −I0 + Σ CF_t/(1 + i)^t",
+        "note": ""
+      },
+      {
+        "label": "Annuité actualisée",
+        "expression": "Σ_{t=1..n} CF/(1+i)^t = CF·(1 − (1+i)^−n)/i",
+        "note": "flux constants"
+      },
+      {
+        "label": "TRI",
+        "expression": "VAN(TRI) = 0",
+        "note": ""
+      },
+      {
+        "label": "Indice de profitabilité",
+        "expression": "IP = Σ CF actualisés/I0 = 1 + VAN/I0",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Machine de 30 000 DT amortie linéairement sur 5 ans (VR nulle) ; 6 000 unités/an vendues 20 DT, coût variable 12 DT/unité ; charges fixes décaissées 36 000 DT/an ; impôt 30 % ; taux 10 %. Cash-flows, VAN, IP, TRI ?",
+      "steps": [
+        "Amortissement : 6 000 DT/an. Résultat avant impôt : 120 000 − 72 000 − 36 000 − 6 000 = 6 000 DT.",
+        "CF = 6 000 × 0,7 + 6 000 = 10 200 DT/an.",
+        "VAN = −30 000 + 10 200 × (1 − 1,1^−5)/0,1 = −30 000 + 38 666 ≈ 8 666 DT.",
+        "IP = 38 666/30 000 ≈ 1,29 ; TRI ≈ 20,8 % (VAN nulle)."
+      ],
+      "result": "VAN > 0, IP > 1 et TRI > 10 % : le projet est rentable selon les trois critères."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "fin-financement",
+    "intro": "Une fois l'investissement décidé, il faut le financer : par les ressources internes (autofinancement), par emprunt, par augmentation de capital ou par crédit-bail. Chaque source a un coût, et le coût moyen pondéré du capital sert de taux d'actualisation pour juger les projets.",
+    "sections": [
+      {
+        "heading": "Emprunt à annuités constantes",
+        "body": "Un emprunt C au taux i sur n ans se rembourse par annuités constantes a = C·i/(1 − (1 + i)^−n). Chaque annuité comprend les intérêts de l'année (capital restant dû × i) et un amortissement du capital (a − intérêts) : les intérêts diminuent et l'amortissement augmente au fil du temps. Le tableau d'amortissement suit le capital restant dû année par année."
+      },
+      {
+        "heading": "Coût des ressources",
+        "body": "Coût de la dette après impôt : k_d(1 − τ), car les intérêts sont déductibles du résultat imposable. Coût des capitaux propres : rentabilité exigée par les actionnaires, souvent estimée par le MEDAF : k_e = r_f + β·(E(R_m) − r_f), où β mesure la sensibilité du titre au marché. Le coût moyen pondéré du capital : CMPC = k_e·E/(E + D) + k_d(1 − τ)·D/(E + D), en valeurs de marché."
+      },
+      {
+        "heading": "Choisir un mode de financement",
+        "body": "Autofinancement (à partir de la CAF) : indépendance, mais ressources limitées et coût d'opportunité. Emprunt : levier et économie d'impôt, mais risque financier et remboursements. Augmentation de capital : renforce l'autonomie, dilue le contrôle si de nouveaux associés souscrivent. Crédit-bail : pas de décaissement initial, loyers déductibles. On compare les modes en actualisant leurs flux nets d'impôt au coût de la dette après impôt."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Annuité constante",
+        "expression": "a = C·i/(1 − (1 + i)^−n)",
+        "note": ""
+      },
+      {
+        "label": "Intérêts de l'année t",
+        "expression": "I_t = Capital restant dû × i",
+        "note": ""
+      },
+      {
+        "label": "Coût de la dette après impôt",
+        "expression": "k_d(1 − τ)",
+        "note": ""
+      },
+      {
+        "label": "MEDAF",
+        "expression": "k_e = r_f + β(E(R_m) − r_f)",
+        "note": ""
+      },
+      {
+        "label": "CMPC",
+        "expression": "CMPC = k_e·E/V + k_d(1 − τ)·D/V",
+        "note": "V = E + D"
+      }
+    ],
+    "example": {
+      "statement": "Emprunt de 100 000 DT à 8 % sur 5 ans, remboursé par annuités constantes. Annuité et première ligne du tableau d'amortissement ?",
+      "steps": [
+        "a = 100 000 × 0,08/(1 − 1,08^−5) ≈ 25 045,65 DT.",
+        "Intérêts de l'année 1 : 100 000 × 8 % = 8 000 DT.",
+        "Amortissement du capital : 25 045,65 − 8 000 = 17 045,65 DT.",
+        "Capital restant dû fin d'année 1 : 82 954,35 DT."
+      ],
+      "result": "Annuité 25 045,65 DT, dont 8 000 d'intérêts la première année ; coût total des intérêts : 5 × 25 045,65 − 100 000 ≈ 25 228 DT."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-regression",
+    "intro": "La régression cherche à expliquer une variable Y (variable de sortie, à expliquer) par une ou plusieurs variables explicatives X, à partir de N observations. Le critère des moindres carrés ordinaires (MCO) choisit les paramètres qui minimisent la somme des carrés des écarts entre les observations et le modèle. C'est le premier estimateur du cours, et le plus utilisé.",
+    "sections": [
+      {
+        "heading": "Régression linéaire simple",
+        "body": "Modèle Ŷ = β0 + β1·X. Les MCO minimisent S(β0, β1) = Σ(y_n − β0 − β1x_n)². En annulant les dérivées partielles (équations normales) :\n\nβ̂1 = Sxy/Sxx = Σ(x_n − x̄)(y_n − ȳ)/Σ(x_n − x̄)² et β̂0 = ȳ − β̂1·x̄.\n\nConséquences : la droite passe toujours par le point moyen (x̄, ȳ) ; le signe de la pente est celui de la covariance empirique (un nuage qui « monte » donne β̂1 > 0) ; la somme des résidus est nulle."
+      },
+      {
+        "heading": "Qualité de l'ajustement",
+        "body": "La variance totale se décompose : SST = Σ(y_n − ȳ)² = SSR + SSE, avec SSR = β̂1²·Sxx (part expliquée) et SSE = Σ(y_n − ŷ_n)² (résidus). Le coefficient de détermination R² = SSR/SST ∈ [0, 1] mesure la part de variance expliquée. L'erreur quadratique moyenne des résidus, SSE/N, permet de comparer deux modèles sur les mêmes données : le modèle de plus faible EQM est le plus précis."
+      },
+      {
+        "heading": "Régression multiple et linéarité",
+        "body": "Avec plusieurs variables explicatives, la régression est MULTIPLE ; avec une seule, elle est SIMPLE. Forme matricielle : y = Xβ + e, et les MCO donnent β̂ = (XᵀX)⁻¹Xᵀy (XᵀX inversible : au moins autant d'observations que de paramètres, colonnes indépendantes).\n\nUn modèle est dit linéaire s'il est linéaire par rapport aux PARAMÈTRES, même s'il ne l'est pas par rapport aux variables : Ŷ = β0 + β1·log(X + 2) + β2·e^{−3B} est linéaire en β, non linéaire en X et B. On pose u = log(X + 2), v = e^{−3B} et l'on retrouve une régression linéaire multiple. Un modèle séparable (linéaire en certains paramètres seulement) s'estime en résolvant d'abord les paramètres linéaires à paramètres non linéaires fixés."
+      },
+      {
+        "heading": "Régression sans constante",
+        "body": "Pour le modèle Ŷ = β·X (passant par l'origine), β̂ = Σx_n·y_n/Σx_n². La droite passe alors par l'origine, PAS nécessairement par le point moyen, et la somme des résidus n'est plus nulle. Prédire hors du domaine observé (extrapolation) reste risqué dans tous les cas."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Pente MCO",
+        "expression": "β̂1 = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²",
+        "note": ""
+      },
+      {
+        "label": "Ordonnée à l'origine",
+        "expression": "β̂0 = ȳ − β̂1·x̄",
+        "note": "la droite passe par (x̄, ȳ)"
+      },
+      {
+        "label": "Forme matricielle",
+        "expression": "β̂ = (XᵀX)⁻¹Xᵀy",
+        "note": ""
+      },
+      {
+        "label": "Coefficient de détermination",
+        "expression": "R² = SSR/SST = β̂1²·Sxx/Σ(y − ȳ)²",
+        "note": ""
+      },
+      {
+        "label": "Sans constante",
+        "expression": "β̂ = Σxy/Σx²",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Données : x = (1, 2, 3, 4, 5), y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). Droite des MCO et prédiction en x = 7 ?",
+      "steps": [
+        "x̄ = 3 et ȳ = 35,1/5 = 7,02 ; Sxx = 4 + 1 + 0 + 1 + 4 = 10.",
+        "Sxy = (−2)(−3,92) + (−1)(−2,12) + 0 + (1)(1,78) + (2)(4,08) = 19,9.",
+        "β̂1 = 19,9/10 = 1,99 et β̂0 = 7,02 − 1,99 × 3 = 1,05.",
+        "Prédiction : ŷ(7) = 1,05 + 1,99 × 7 = 14,98 (extrapolation : à prendre avec prudence)."
+      ],
+      "result": "Ŷ = 1,05 + 1,99·X, avec R² ≈ 0,997 ; ŷ(7) ≈ 14,98."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-estimateurs",
+    "intro": "Un estimateur est une fonction des observations aléatoires (une variable aléatoire) ; l'estimation est sa valeur sur un échantillon donné. On juge un estimateur par son biais, sa variance et son erreur quadratique moyenne (EQM), et par son comportement quand la taille N de l'échantillon augmente.",
+    "sections": [
+      {
+        "heading": "Biais, variance, EQM",
+        "body": "Biais : b(θ̂) = E[θ̂] − θ. Variance : Var(θ̂) = E[(θ̂ − E[θ̂])²]. Erreur quadratique moyenne : EQM = E[(θ̂ − θ)²] = Var(θ̂) + b². Un estimateur sans biais a une EQM égale à sa variance.\n\nUn estimateur biaisé peut avoir une EQM plus faible qu'un estimateur sans biais (par exemple en « rétrécissant » l'estimation vers 0), mais le gain dépend souvent de la valeur inconnue de θ : on ne peut pas en profiter sans information supplémentaire."
+      },
+      {
+        "heading": "Moyenne et variance empiriques",
+        "body": "Pour N observations i.i.d. de moyenne μ et de variance σ² : la moyenne empirique x̄ est sans biais et Var(x̄) = σ²/N. La variance empirique (1/N)·Σ(x_n − x̄)² est biaisée : son espérance vaut (N − 1)σ²/N, d'où le biais −σ²/N. L'estimateur corrigé S² = (1/(N − 1))·Σ(x_n − x̄)² est sans biais."
+      },
+      {
+        "heading": "Convergence",
+        "body": "Un estimateur est convergent (consistant) s'il tend vers θ quand N → ∞. Une condition suffisante : biais et variance tendent vers 0 (convergence en moyenne quadratique). x̄ est convergent puisque Var(x̄) = σ²/N → 0 ; la variance empirique biaisée aussi, car son biais −σ²/N tend vers 0."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Biais",
+        "expression": "b = E[θ̂] − θ",
+        "note": ""
+      },
+      {
+        "label": "Erreur quadratique moyenne",
+        "expression": "EQM = Var(θ̂) + b²",
+        "note": ""
+      },
+      {
+        "label": "Variance de la moyenne",
+        "expression": "Var(x̄) = σ²/N",
+        "note": "i.i.d."
+      },
+      {
+        "label": "Variance sans biais",
+        "expression": "S² = Σ(x − x̄)²/(N − 1)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "x_n = A + w_n, w_n i.i.d. N(0, 1), N = 10. On compare Â1 = x̄ et Â3 = 0,9·x̄ (rétréci). EQM de chacun pour A = 1 et A = 2 ?",
+      "steps": [
+        "Â1 : sans biais, EQM = Var = 1/10 = 0,1 quel que soit A.",
+        "Â3 : biais = −0,1A, variance = 0,81 × 0,1 = 0,081.",
+        "A = 1 : EQM(Â3) = 0,081 + 0,01 = 0,091 < 0,1.",
+        "A = 2 : EQM(Â3) = 0,081 + 0,04 = 0,121 > 0,1."
+      ],
+      "result": "L'estimateur rétréci est meilleur si A est petit, moins bon sinon : sans connaissance de A, on garde x̄, sans biais."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-mv",
+    "intro": "Le maximum de vraisemblance (MV) choisit la valeur du paramètre qui rend les observations les plus probables. C'est une méthode générale, qui donne souvent les estimateurs « naturels » (moyenne, proportion) et qui possède de très bonnes propriétés asymptotiques.",
+    "sections": [
+      {
+        "heading": "Vraisemblance et log-vraisemblance",
+        "body": "Pour des observations indépendantes, la loi conjointe de X = (X1, …, XN) est le produit des densités : f(x; θ) = Π f(x_n; θ), définie sur le domaine de la loi (attention au support, par exemple R+ pour une loi exponentielle). Vue comme fonction de θ à x fixé, c'est la vraisemblance L(θ).\n\nLe logarithme transforme le produit en somme et a le même maximum : on résout l'équation de vraisemblance ∂ln L/∂θ = 0, puis on vérifie qu'il s'agit d'un maximum (dérivée seconde négative) ou du bord du domaine."
+      },
+      {
+        "heading": "Estimateurs usuels",
+        "body": "Gaussienne N(μ, σ²) : μ̂ = x̄ ; σ̂² = (1/N)Σ(x_n − x̄)² (biaisé). Si la moyenne est connue et nulle : σ̂² = (1/N)Σx_n². Exponentielle f(x) = λe^{−λx} : λ̂ = N/Σx_n = 1/x̄. Bernoulli : p̂ = proportion de succès. Uniforme U[0, θ] : L(θ) = θ^{−N} pour θ ≥ max(x_n), décroissante : θ̂ = max(x_n), un cas où l'équation de vraisemblance ne sert pas (maximum au bord)."
+      },
+      {
+        "heading": "Invariance et propriétés",
+        "body": "Invariance : si θ̂ est l'EMV de θ, l'EMV de g(θ) est g(θ̂). Par exemple, l'EMV de l'écart-type est √σ̂².\n\nSous des conditions de régularité, l'EMV est asymptotiquement sans biais, convergent, gaussien et efficace (sa variance tend vers la borne de Cramér–Rao). À taille finie, il peut être biaisé (σ̂², θ̂ = max) : on le corrige si nécessaire, par exemple (N + 1)/N·max(x_n) pour l'uniforme."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Vraisemblance (i.i.d.)",
+        "expression": "L(θ) = Π f(x_n; θ)",
+        "note": ""
+      },
+      {
+        "label": "Équation de vraisemblance",
+        "expression": "∂ln L(θ)/∂θ = 0",
+        "note": "puis vérifier le maximum"
+      },
+      {
+        "label": "Exponentielle",
+        "expression": "λ̂ = N/Σx_n",
+        "note": ""
+      },
+      {
+        "label": "Uniforme U[0, θ]",
+        "expression": "θ̂ = max(x_n)",
+        "note": "biais : E = Nθ/(N + 1)"
+      },
+      {
+        "label": "Invariance",
+        "expression": "EMV(g(θ)) = g(θ̂)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "x_n = A + w_n, n = 1…N, w_n i.i.d. N(0, σ²) avec σ² connu. Loi conjointe et EMV de A.",
+      "steps": [
+        "f(x; A) = Π (2πσ²)^{−1/2}·exp(−(x_n − A)²/(2σ²)), définie sur R^N.",
+        "ln L(A) = −(N/2)·ln(2πσ²) − Σ(x_n − A)²/(2σ²).",
+        "∂ln L/∂A = Σ(x_n − A)/σ² = 0 donne Â = (1/N)Σx_n = x̄.",
+        "∂²ln L/∂A² = −N/σ² < 0 : c'est bien un maximum."
+      ],
+      "result": "Â_MV = x̄, sans biais, de variance σ²/N."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-crb",
+    "intro": "Quelle précision peut-on espérer au mieux ? La borne de Cramér–Rao (BCR) donne la plus petite variance possible pour un estimateur sans biais. Elle sert d'étalon : un estimateur qui l'atteint est dit efficace, et l'on ne peut pas faire mieux sans biais.",
+    "sections": [
+      {
+        "heading": "Régularité et information de Fisher",
+        "body": "Condition de régularité : E[∂ln f(X; θ)/∂θ] = 0 pour tout θ (vérifiée quand le support de la loi ne dépend pas de θ ; elle échoue pour U[0, θ]). L'information de Fisher vaut I(θ) = −E[∂²ln f(X; θ)/∂θ²] = E[(∂ln f/∂θ)²]. Pour N observations i.i.d., elle est N fois celle d'une observation."
+      },
+      {
+        "heading": "La borne et l'efficacité",
+        "body": "Pour tout estimateur sans biais : Var(θ̂) ≥ BCR = 1/I(θ). La borne diminue en 1/N : asymptotiquement, plus on observe, plus on peut être précis.\n\nUn estimateur efficace existe si et seulement si le score se factorise : ∂ln f(x; θ)/∂θ = I(θ)·(g(x) − θ). Alors θ̂ = g(x) est efficace (sans biais, de variance 1/I(θ)), et c'est l'EMV. Exemple : pour x_n = A + w_n, ∂ln f/∂A = (N/σ²)(x̄ − A) : x̄ est efficace, de variance σ²/N."
+      },
+      {
+        "heading": "Paramétrage et absence d'efficacité",
+        "body": "L'efficacité dépend du paramétrage. Loi exponentielle de paramètre λ : ∂ln f/∂λ = N/λ − Σx_n ne se met pas sous la forme I(λ)(g(x) − λ) : aucun estimateur sans biais de λ n'atteint la borne λ²/N. Mais pour θ = 1/λ (la moyenne), ∂ln f/∂θ = (N/θ²)(x̄ − θ) : x̄ est efficace, de variance θ²/N.\n\nPour un signal sinusoïdal d'amplitude A connu en fréquence, x_n = A·cos(2πf0n) + w_n : BCR(A) = σ²/Σcos²(2πf0n) ≈ 2σ²/N."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Condition de régularité",
+        "expression": "E[∂ln f(X; θ)/∂θ] = 0",
+        "note": ""
+      },
+      {
+        "label": "Information de Fisher",
+        "expression": "I(θ) = −E[∂²ln f/∂θ²]",
+        "note": "N fois l'information d'une observation"
+      },
+      {
+        "label": "Borne de Cramér–Rao",
+        "expression": "Var(θ̂) ≥ 1/I(θ)",
+        "note": "estimateurs sans biais"
+      },
+      {
+        "label": "Factorisation (efficacité)",
+        "expression": "∂ln f/∂θ = I(θ)·(g(x) − θ)",
+        "note": ""
+      },
+      {
+        "label": "Niveau continu dans un bruit blanc gaussien",
+        "expression": "BCR(A) = σ²/N",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Loi exponentielle f(x; λ) = λe^{−λx}, x ≥ 0, N = 50 observations, λ = 2. Calculer la BCR pour λ et pour la moyenne θ = 1/λ.",
+      "steps": [
+        "ln f = ln λ − λx ; ∂²ln f/∂λ² = −1/λ², donc I1(λ) = 1/λ² et I(λ) = N/λ².",
+        "BCR(λ) = λ²/N = 4/50 = 0,08.",
+        "Pour θ = 1/λ : I(θ) = N/θ², BCR(θ) = θ²/N = 0,25/50 = 0,005.",
+        "Le score en θ se factorise : (N/θ²)(x̄ − θ), donc x̄ est efficace pour θ ; pas d'estimateur efficace sans biais pour λ."
+      ],
+      "result": "BCR(λ) = 0,08 et BCR(1/λ) = 0,005 ; seule la moyenne admet un estimateur efficace (x̄)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-bayes",
+    "intro": "En estimation bayésienne, le paramètre θ est lui-même une variable aléatoire, de loi a priori connue. Les observations mettent à jour cette loi : la loi a posteriori résume tout ce que l'on sait de θ après les mesures. L'estimateur dépend alors du coût choisi.",
+    "sections": [
+      {
+        "heading": "Lois a priori, marginale et a posteriori",
+        "body": "À partir de la loi conjointe f(x, θ), on obtient la loi a priori f(θ) = ∫f(x, θ)dx, la loi conditionnelle f(x|θ) = f(x, θ)/f(θ), la loi marginale f(x) = ∫f(x|θ)f(θ)dθ, puis la loi a posteriori par la formule de Bayes :\n\nf(θ|x) = f(x|θ)·f(θ)/f(x) ∝ vraisemblance × a priori.\n\nPour un échantillon i.i.d., f(x|θ) = Π f(x_k|θ). Le dénominateur f(x) ne dépend pas de θ : il ne sert qu'à normaliser."
+      },
+      {
+        "heading": "MMSE et MAP",
+        "body": "Avec un coût quadratique, le risque bayésien est minimisé par la moyenne a posteriori : θ̂_MMSE = E[θ|x] = ∫θ·f(θ|x)dθ. Avec un coût « tout ou rien », par le mode a posteriori : θ̂_MAP = argmax f(θ|x) = argmax [ln f(x|θ) + ln f(θ)], qui ne demande pas de calculer f(x). Avec un a priori uniforme, le MAP coïncide avec l'EMV. Pour une loi a posteriori gaussienne (symétrique et unimodale), MMSE et MAP coïncident."
+      },
+      {
+        "heading": "Lois conjuguées",
+        "body": "Gaussien–gaussien : θ ~ N(μ0, σ0²) et x_n = θ + w_n, w_n ~ N(0, σ²). Alors θ|x ~ N(μ_N, σ_N²) avec μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²) et σ_N² = σ²σ0²/(σ² + Nσ0²) : une moyenne pondérée entre l'a priori et la mesure.\n\nGamma–exponentielle : λ ~ Gamma(α, β), de densité ∝ λ^{α−1}e^{−βλ}, et x_k|λ ~ Exp(λ). Alors λ|x ~ Gamma(α + N, β + Σx_k) : MMSE = (α + N)/(β + Σx_k), MAP = (α + N − 1)/(β + Σx_k). Quand N grandit, l'a priori compte de moins en moins et les deux tendent vers l'EMV N/Σx_k."
+      },
+      {
+        "heading": "Estimateur linéaire optimal (LMMSE)",
+        "body": "Si l'on se limite aux estimateurs affines θ̂ = a·x + b, l'optimum ne demande que les moments d'ordre 1 et 2 : θ̂_LMMSE = E[θ] + Cov(θ, x)·Var(x)⁻¹·(x − E[x]), avec une erreur minimale Var(θ) − Cov(θ, x)²/Var(x). Pour x = θ + w (θ et w indépendants) : Cov = σθ² et Var(x) = σθ² + σw². Pour des variables conjointement gaussiennes, le LMMSE est l'estimateur MMSE."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Bayes",
+        "expression": "f(θ|x) = f(x|θ)f(θ)/f(x)",
+        "note": ""
+      },
+      {
+        "label": "MMSE",
+        "expression": "θ̂ = E[θ|x] = ∫θ f(θ|x)dθ",
+        "note": "coût quadratique"
+      },
+      {
+        "label": "MAP",
+        "expression": "θ̂ = argmax_θ [ln f(x|θ) + ln f(θ)]",
+        "note": ""
+      },
+      {
+        "label": "Gaussien–gaussien",
+        "expression": "μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²)",
+        "note": "σ_N² = σ²σ0²/(σ² + Nσ0²)"
+      },
+      {
+        "label": "Gamma–exponentielle",
+        "expression": "λ|x ~ Gamma(α + N, β + Σx)",
+        "note": "MMSE (α+N)/(β+Σx), MAP (α+N−1)/(β+Σx)"
+      },
+      {
+        "label": "LMMSE",
+        "expression": "θ̂ = E[θ] + Cov(θ,x)Var(x)⁻¹(x − E[x])",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "θ ~ N(10, 4), x_n = θ + w_n avec w_n ~ N(0, 9), N = 9 mesures de moyenne x̄ = 12. Loi a posteriori, MMSE et MAP ?",
+      "steps": [
+        "Poids : σ² = 9 pour l'a priori, Nσ0² = 36 pour la mesure.",
+        "μ_N = (9 × 10 + 36 × 12)/(9 + 36) = 522/45 = 11,6.",
+        "σ_N² = 9 × 4/45 = 0,8 (plus petit que σ0² = 4 et que σ²/N = 1).",
+        "Loi a posteriori gaussienne : θ̂_MMSE = θ̂_MAP = 11,6."
+      ],
+      "result": "θ|x ~ N(11,6 ; 0,8) : l'estimation se place entre l'a priori (10) et la mesure (12), plus près de la mesure, qui est plus précise."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "inf-ic",
+    "intro": "Une estimation ponctuelle ne dit rien de sa précision. Un intervalle de confiance donne une plage de valeurs plausibles avec un niveau garanti, et la théorie de la détection décide entre deux hypothèses en contrôlant le risque de fausse alarme. Les deux reposent sur les mêmes lois d'échantillonnage.",
+    "sections": [
+      {
+        "heading": "Intervalle de confiance d'une moyenne",
+        "body": "Variance σ² connue : x̄ ~ N(μ, σ²/N), d'où l'intervalle x̄ ± z·σ/√N, avec z = 1,96 à 95 % et z = 2,576 à 99 %. Interprétation fréquentiste : 95 % des intervalles construits ainsi contiennent μ ; un intervalle donné contient μ ou non.\n\nVariance inconnue : on la remplace par S et la loi normale par la loi de Student à N − 1 degrés de liberté : x̄ ± t_{N−1}·S/√N (t > z pour de petits N). Taille d'échantillon pour une demi-largeur e : N ≥ (z·σ/e)²."
+      },
+      {
+        "heading": "Détection : test de Neyman–Pearson",
+        "body": "On décide entre H0 (bruit seul) et H1 (signal présent). Deux erreurs : fausse alarme (décider H1 sous H0), de probabilité Pfa, et non-détection (1 − Pd). Le lemme de Neyman–Pearson : à Pfa fixée, le test qui maximise Pd compare le rapport de vraisemblance L(x) = f(x; H1)/f(x; H0) à un seuil fixé par la Pfa visée (les multiplicateurs de Lagrange donnent ce résultat).\n\nNiveau continu A dans un bruit blanc gaussien de variance σ² : le test se ramène à x̄ > γ, avec Pfa = Q(γ√N/σ) et Pd = Q((γ − A)√N/σ). Pour une Pfa donnée, Pd = Q(Q⁻¹(Pfa) − √(N·A²/σ²)) : la détectabilité ne dépend que du rapport signal à bruit N·A²/σ²."
+      },
+      {
+        "heading": "Approche bayésienne de la décision",
+        "body": "Si l'on connaît les probabilités a priori des hypothèses, on minimise plutôt la probabilité d'erreur moyenne : on décide H1 si L(x) > P(H0)/P(H1) (test MAP). Neyman–Pearson est utilisé quand ces probabilités sont inconnues ou que les deux erreurs n'ont pas le même coût, comme en radar."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "IC, σ connu",
+        "expression": "x̄ ± z·σ/√N",
+        "note": "z = 1,96 à 95 %"
+      },
+      {
+        "label": "IC, σ inconnu",
+        "expression": "x̄ ± t_{N−1}·S/√N",
+        "note": "loi de Student"
+      },
+      {
+        "label": "Taille d'échantillon",
+        "expression": "N ≥ (z·σ/e)²",
+        "note": "e : demi-largeur"
+      },
+      {
+        "label": "Fausse alarme",
+        "expression": "Pfa = Q(γ√N/σ)",
+        "note": "test x̄ > γ"
+      },
+      {
+        "label": "Détection",
+        "expression": "Pd = Q(Q⁻¹(Pfa) − √(N A²/σ²))",
+        "note": "niveau A dans un BBG"
+      }
+    ],
+    "example": {
+      "statement": "H0 : x_n = w_n, H1 : x_n = 1 + w_n, w_n ~ N(0, 1), N = 4. Seuil pour Pfa = 1 % et probabilité de détection ?",
+      "steps": [
+        "Sous H0, x̄ ~ N(0, 1/4) : écart-type 0,5.",
+        "Pfa = Q(γ/0,5) = 0,01 donne γ = 0,5 × Q⁻¹(0,01) = 0,5 × 2,326 ≈ 1,163.",
+        "Sous H1, x̄ ~ N(1, 1/4) : Pd = Q((1,163 − 1)/0,5) = Q(0,326) ≈ 0,372.",
+        "Avec N = 16 : γ ≈ 0,582 et Pd = Q((0,582 − 1)/0,25) = Q(−1,674) ≈ 0,953."
+      ],
+      "result": "γ ≈ 1,163 et Pd ≈ 0,37 pour N = 4 ; quadrupler N fait passer Pd à 0,95."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-fibre",
+    "intro": "Une fibre optique guide la lumière dans un cœur de silice d'indice n1, entouré d'une gaine d'indice n2 légèrement plus faible. Ce faible écart d'indice suffit à piéger la lumière sur des milliers de kilomètres. Ce chapitre explique comment, et combien de « chemins » (modes) la lumière peut emprunter.",
+    "sections": [
+      {
+        "heading": "Réflexion totale et ouverture numérique",
+        "body": "À l'interface cœur–gaine, la loi de Snell–Descartes s'écrit n1·sin θ1 = n2·sin θ2. Au-delà de l'angle critique θc = arcsin(n2/n1) (mesuré par rapport à la normale), il n'y a plus de rayon réfracté : la réflexion est totale et la lumière reste dans le cœur.\n\nCôté entrée, seuls les rayons qui arrivent sous un angle inférieur à l'angle d'acceptance θa sont guidés : l'ouverture numérique vaut NA = sin θa = √(n1² − n2²) (dans l'air) ≈ n1·√(2Δ), avec Δ = (n1 − n2)/n1. Pour n1 = 1,48 et n2 = 1,46 : NA ≈ 0,24, θa ≈ 14°."
+      },
+      {
+        "heading": "Modes et fréquence normalisée",
+        "body": "En optique ondulatoire, seuls certains profils de champ (modes) se propagent. Leur nombre est gouverné par la fréquence normalisée V = (2πa/λ)·NA, où a est le rayon du cœur.\n\nSi V < 2,405, seul le mode fondamental se propage : la fibre est monomode. La longueur d'onde de coupure λc = 2πa·NA/2,405 sépare les deux régimes : la fibre est monomode pour λ > λc. Une fibre à saut d'indice très multimode transporte environ V²/2 modes."
+      },
+      {
+        "heading": "Fibres usuelles",
+        "body": "Multimode à saut d'indice (cœur de 50 à 200 µm) : grand NA, connexion facile, mais forte dispersion intermodale. Multimode à gradient d'indice (cœur de 50 ou 62,5 µm) : l'indice décroît du centre vers la gaine, ce qui égalise les temps de parcours des modes. Monomode (cœur d'environ 8 à 9 µm, gaine de 125 µm) : la fibre des liaisons longue distance, monomode au-delà de λc ≈ 1260 nm."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Snell–Descartes",
+        "expression": "n1·sin θ1 = n2·sin θ2",
+        "note": ""
+      },
+      {
+        "label": "Angle critique",
+        "expression": "θc = arcsin(n2/n1)",
+        "note": "réflexion totale au-delà"
+      },
+      {
+        "label": "Ouverture numérique",
+        "expression": "NA = sin θa = √(n1² − n2²) ≈ n1√(2Δ)",
+        "note": "Δ = (n1 − n2)/n1"
+      },
+      {
+        "label": "Fréquence normalisée",
+        "expression": "V = (2πa/λ)·NA",
+        "note": "monomode si V < 2,405"
+      },
+      {
+        "label": "Longueur d'onde de coupure",
+        "expression": "λc = 2πa·NA/2,405",
+        "note": ""
+      },
+      {
+        "label": "Nombre de modes (saut d'indice)",
+        "expression": "M ≈ V²/2",
+        "note": "V grand"
+      }
+    ],
+    "example": {
+      "statement": "Fibre de rayon de cœur a = 4,1 µm et d'ouverture numérique NA = 0,12. Est-elle monomode à 1310 nm ? à 850 nm ?",
+      "steps": [
+        "À 1310 nm : V = 2π × 4,1/1,31 × 0,12 ≈ 2,36 < 2,405 : monomode.",
+        "Coupure : λc = 2π × 4,1 × 0,12/2,405 ≈ 1,285 µm.",
+        "À 850 nm : V ≈ 3,64 > 2,405 : quelques modes se propagent."
+      ],
+      "result": "Monomode au-delà de 1285 nm (donc à 1310 et 1550 nm), multimode à 850 nm."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-attenuation",
+    "intro": "Même dans une silice ultra-pure, la lumière s'affaiblit en se propageant. L'atténuation, exprimée en dB/km, fixe la distance entre l'émetteur et le récepteur (ou entre deux amplificateurs). Le bilan de liaison vérifie qu'il reste assez de puissance au récepteur, avec une marge.",
+    "sections": [
+      {
+        "heading": "Décibels et dBm",
+        "body": "L'atténuation d'une liaison vaut A = 10·log10(Pe/Pr) dB. Une puissance s'exprime en dBm par rapport à 1 mW : P(dBm) = 10·log10(P/1 mW) ; 0 dBm = 1 mW, −3 dBm ≈ 0,5 mW, −30 dBm = 1 µW. Le grand avantage : les pertes en dB s'ADDITIONNENT le long de la liaison, Pr(dBm) = Pe(dBm) − Σ pertes(dB)."
+      },
+      {
+        "heading": "Origines de l'atténuation",
+        "body": "Diffusion Rayleigh, due aux fluctuations microscopiques de densité de la silice : elle varie en 1/λ⁴ et domine aux courtes longueurs d'onde. Absorption infrarouge au-delà de 1,6 µm, et pic d'absorption des ions OH⁻ vers 1383 nm (supprimé dans les fibres modernes). Pertes par courbure et micro-courbures, pertes aux connecteurs et aux épissures.\n\nD'où les fenêtres de transmission : 850 nm (≈ 2,5 dB/km), 1310 nm (≈ 0,35 dB/km, dispersion chromatique nulle) et 1550 nm (≈ 0,2 dB/km, minimum d'atténuation, amplificateurs à erbium)."
+      },
+      {
+        "heading": "Bilan de liaison",
+        "body": "Pr = Pe − α·L − Nc·Ac − Ns·As − marge, avec α en dB/km, Nc connecteurs de perte Ac, Ns épissures de perte As (souvent une tous les quelques km, donc proportionnelles à L) et une marge (vieillissement, réparations), typiquement 3 à 6 dB. La liaison fonctionne si Pr ≥ S, la sensibilité du récepteur. Longueur maximale : L = (Pe − S − pertes fixes − marge)/(α + As/pas d'épissure).\n\nAu-delà, il faut un amplificateur optique ou un régénérateur ; et il faut aussi vérifier que la dispersion ne limite pas la distance avant l'atténuation (chapitre suivant)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Atténuation",
+        "expression": "A = 10·log10(Pe/Pr) dB",
+        "note": ""
+      },
+      {
+        "label": "dBm",
+        "expression": "P(dBm) = 10·log10(P/1 mW)",
+        "note": ""
+      },
+      {
+        "label": "Bilan",
+        "expression": "Pr = Pe − αL − Nc·Ac − Ns·As − marge",
+        "note": "en dBm et dB"
+      },
+      {
+        "label": "Rayleigh",
+        "expression": "α_R ∝ 1/λ⁴",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Émetteur 0 dBm, sensibilité du récepteur −34 dBm, fibre à 0,22 dB/km, 2 connecteurs de 0,5 dB, une épissure de 0,1 dB tous les 4 km, marge de 3 dB. Longueur maximale ?",
+      "steps": [
+        "Budget disponible : 0 − (−34) = 34 dB.",
+        "Pertes fixes : 2 × 0,5 + 3 = 4 dB ; il reste 30 dB pour la fibre et les épissures.",
+        "Pertes par km : 0,22 + 0,1/4 = 0,245 dB/km.",
+        "L ≤ 30/0,245 ≈ 122 km."
+      ],
+      "result": "Environ 122 km, à condition que la dispersion ne limite pas avant."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-dispersion",
+    "intro": "Une impulsion lumineuse s'élargit en se propageant : ses différentes composantes n'arrivent pas en même temps. Si l'élargissement devient comparable à la durée d'un bit, les impulsions voisines se chevauchent (interférence entre symboles) et le récepteur se trompe. La dispersion limite donc le produit débit × distance.",
+    "sections": [
+      {
+        "heading": "Dispersion intermodale",
+        "body": "Dans une fibre multimode à saut d'indice, le rayon axial et le rayon le plus incliné ne parcourent pas la même distance. L'écart de temps vaut Δτ ≈ L·n1·Δ/c (avec Δ = (n1 − n2)/n1). Pour n1 = 1,48 et Δ = 1 % : 49 ns/km, d'où un débit limité à environ 1/(2Δτ) ≈ 10 Mbit/s sur 1 km.\n\nFibre à gradient d'indice (profil parabolique) : les rayons inclinés traversent des zones d'indice plus faible, donc plus rapides ; l'écart tombe à Δτ ≈ L·n1·Δ²/(8c), environ 8/Δ = 800 fois moins. Fibre monomode : pas de dispersion intermodale."
+      },
+      {
+        "heading": "Dispersion chromatique",
+        "body": "La vitesse de groupe dépend de la longueur d'onde (dispersion du matériau et du guide). Une source de largeur spectrale Δλ produit un élargissement Δτ = |D|·L·Δλ, où D s'exprime en ps/(nm·km). Fibre monomode standard : D ≈ 0 vers 1310 nm, D ≈ 17 ps/(nm·km) à 1550 nm. Les fibres à dispersion décalée ramènent le zéro vers 1550 nm.\n\nCritère usuel (NRZ) : l'élargissement doit rester inférieur au quart de la durée d'un bit, B·|D|·L·Δλ ≤ 1/4. À débit B quatre fois plus grand, la distance permise est divisée par 4 (si Δλ reste fixé par la source)."
+      },
+      {
+        "heading": "Produit bande × longueur",
+        "body": "On caractérise une fibre multimode par son produit bande passante × longueur (en MHz·km) : 20 MHz·km pour un saut d'indice, 500 MHz·km à quelques GHz·km pour un gradient d'indice. La bande disponible décroît en raison inverse de la longueur. Compenser la dispersion (fibres DCF, réseaux de Bragg, traitement numérique en détection cohérente) permet d'aller bien au-delà."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Intermodale (saut d'indice)",
+        "expression": "Δτ ≈ L·n1·Δ/c",
+        "note": ""
+      },
+      {
+        "label": "Intermodale (gradient d'indice)",
+        "expression": "Δτ ≈ L·n1·Δ²/(8c)",
+        "note": ""
+      },
+      {
+        "label": "Chromatique",
+        "expression": "Δτ = |D|·L·Δλ",
+        "note": "D en ps/(nm·km)"
+      },
+      {
+        "label": "Limite (NRZ)",
+        "expression": "B·|D|·L·Δλ ≤ 1/4",
+        "note": ""
+      },
+      {
+        "label": "Débit limité par Δτ",
+        "expression": "B ≈ 1/(2Δτ)",
+        "note": "ordre de grandeur"
+      }
+    ],
+    "example": {
+      "statement": "Fibre monomode, D = 17 ps/(nm·km) à 1550 nm, source de largeur Δλ = 0,1 nm. Distance maximale à 10 Gbit/s et à 2,5 Gbit/s ?",
+      "steps": [
+        "|D|·Δλ = 17 × 0,1 = 1,7 ps/km.",
+        "À 10 Gbit/s : L ≤ 0,25/(10·10^9 × 1,7·10^-12) ≈ 14,7 km.",
+        "À 2,5 Gbit/s : L ≤ 0,25/(2,5·10^9 × 1,7·10^-12) ≈ 58,8 km."
+      ],
+      "result": "14,7 km à 10 Gbit/s contre 58,8 km à 2,5 Gbit/s : la dispersion chromatique, et non l'atténuation, limite ces liaisons."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-sources",
+    "intro": "Les sources des communications optiques sont des composants à semi-conducteur : diodes électroluminescentes (DEL) pour les liaisons courtes et bon marché, lasers pour le haut débit et la longue distance. Les deux émettent par recombinaison électron–trou ; le laser ajoute une cavité et l'émission stimulée.",
+    "sections": [
+      {
+        "heading": "Gap, photons et matériaux",
+        "body": "Un photon émis par recombinaison a une énergie proche du gap : E = hc/λ, soit λ(µm) ≈ 1,24/E(eV). GaAs (1,42 eV) émet vers 870 nm ; InGaAsP sur InP couvre 1,3 à 1,6 µm ; GaN (3,4 eV) émet dans le bleu.\n\nOn utilise des matériaux à gap DIRECT : le minimum de la bande de conduction et le maximum de la bande de valence sont au même vecteur d'onde, la recombinaison radiative ne demande pas de phonon et elle est efficace. Dans un gap indirect (silicium), elle est très peu probable."
+      },
+      {
+        "heading": "DEL",
+        "body": "La DEL émet par émission spontanée : spectre large (30 à 100 nm), lumière incohérente, puissance proportionnelle au courant, faible couplage dans la fibre. Puissance émise : P = η_int·η_ext·(hc/λ)·(I/q) ; le rendement interne baisse avec la température (recombinaisons non radiatives plus nombreuses) et le rendement d'extraction est limité par la réflexion totale à la surface du semi-conducteur."
+      },
+      {
+        "heading": "Laser à semi-conducteur : cavité, modes, seuil",
+        "body": "Les faces clivées forment une cavité de Fabry-Pérot (réflectivité R = ((n − 1)/(n + 1))² ≈ 0,31 pour n = 3,5). Modes longitudinaux espacés de Δλ = λ²/(2nL). Le laser oscille quand le gain compense les pertes : g_th = α_i + (1/(2L))·ln(1/(R1R2)), gain modal au seuil qui compense pertes internes et pertes par les miroirs.\n\nSous le seuil, l'émission spontanée domine (comme une DEL). Au-dessus, l'émission stimulée domine, le gain reste bloqué à g_th et la puissance croît linéairement : P = η_d·(I − I_th), η_d étant le rendement de pente (W/A). Une double hétérostructure confine à la fois les porteurs (barrières de gap) et la lumière (indice plus élevé de la couche active), ce qui abaisse le seuil. Un laser DFB (réseau de Bragg) ne garde qu'un mode : spectre très étroit, stabilité spectrale."
+      },
+      {
+        "heading": "Température",
+        "body": "Le courant de seuil croît exponentiellement avec la température : I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0), où T0 est la température caractéristique (≈ 50 à 70 K pour InGaAsP, plus pour GaAs). À courant constant, un laser qui chauffe émet donc moins ; la longueur d'onde dérive aussi (environ 0,1 nm/K pour un DFB). D'où la régulation thermique par module Peltier des lasers de transmission."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Énergie d'un photon",
+        "expression": "E = hc/λ ; λ(µm) ≈ 1,24/E(eV)",
+        "note": ""
+      },
+      {
+        "label": "Puissance d'une DEL",
+        "expression": "P = η_int·η_ext·(hc/λ)·I/q",
+        "note": ""
+      },
+      {
+        "label": "Réflectivité d'une face clivée",
+        "expression": "R = ((n − 1)/(n + 1))²",
+        "note": ""
+      },
+      {
+        "label": "Modes longitudinaux",
+        "expression": "Δλ = λ²/(2nL)",
+        "note": ""
+      },
+      {
+        "label": "Gain au seuil",
+        "expression": "g_th = α_i + (1/(2L))·ln(1/(R1R2))",
+        "note": ""
+      },
+      {
+        "label": "Courant de seuil",
+        "expression": "I_th(T) = I_ref·exp((T − T_ref)/T0)",
+        "note": ""
+      },
+      {
+        "label": "Puissance au-dessus du seuil",
+        "expression": "P = η_d·(I − I_th)",
+        "note": "η_d en W/A"
+      }
+    ],
+    "example": {
+      "statement": "Laser InGaAsP à 1310 nm, cavité de 250 µm, indice 3,5, faces clivées, pertes internes 20 cm⁻¹, bande de gain de 30 nm. Espacement des modes, nombre de modes et gain au seuil ?",
+      "steps": [
+        "Δλ = (1,31·10^-6)²/(2 × 3,5 × 250·10^-6) ≈ 0,98 nm.",
+        "Dans 30 nm de gain : environ 30/0,98 ≈ 30 modes.",
+        "R = (2,5/4,5)² ≈ 0,309 sur chaque face.",
+        "g_th = 20 + (1/(2 × 0,025 cm))·ln(1/0,309²) = 20 + 20 × 2,35 ≈ 67 cm⁻¹."
+      ],
+      "result": "Δλ ≈ 0,98 nm, une trentaine de modes (laser multimode longitudinal) et g_th ≈ 67 cm⁻¹, dont 47 cm⁻¹ de pertes par les miroirs."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-detecteurs",
+    "intro": "Le photodétecteur convertit la puissance optique reçue en courant électrique. Il doit être sensible à la longueur d'onde utilisée, rapide et peu bruyant. Deux familles : la photodiode PIN, simple et rapide, et la photodiode à avalanche (APD), qui amplifie le courant à l'intérieur même du composant.",
+    "sections": [
+      {
+        "heading": "Efficacité quantique et sensibilité",
+        "body": "L'efficacité quantique η est le nombre d'électrons collectés par photon incident. La sensibilité (responsivité) vaut R = I_ph/P = η·q·λ/(hc), soit R ≈ η·λ(µm)/1,24 A/W : à η égal, une photodiode est plus sensible aux grandes longueurs d'onde (chaque watt contient plus de photons).\n\nUn photon n'est absorbé que si son énergie dépasse le gap : longueur d'onde de coupure λc = hc/Eg (1,24/Eg en µm). Le silicium (λc ≈ 1,1 µm) convient à 850 nm, le GaAs (λc ≈ 870 nm) aussi, l'InGaAs (λc ≈ 1,7 µm) est utilisé à 1310 et 1550 nm. Au-delà de λc, η ≈ 0."
+      },
+      {
+        "heading": "Rapidité",
+        "body": "Deux limites : le temps de transit des porteurs dans la zone intrinsèque (une zone épaisse absorbe mieux mais est plus lente) et la constante de temps RC : f_RC = 1/(2π·R_L·C_j). Pour C_j = 1 pF et R_L = 50 Ω, f_RC ≈ 3,2 GHz. Pour accélérer sans trop perdre en rendement : réduire la surface (donc C_j), amincir la zone intrinsèque avec une architecture à éclairement latéral ou guide d'onde, et utiliser un amplificateur transimpédance plutôt qu'une forte résistance de charge."
+      },
+      {
+        "heading": "Photodiode à avalanche (APD)",
+        "body": "Sous forte polarisation inverse, les porteurs créent d'autres paires par ionisation par impact : le photocourant est multiplié par M (typiquement 10 à 100). Mais la multiplication est aléatoire : elle ajoute un bruit en excès, décrit par F(M) = k·M + (1 − k)·(2 − 1/M), où k est le rapport des coefficients d'ionisation (≈ 0,02 pour le silicium, 0,3 à 0,5 pour l'InGaAs). L'APD est intéressante quand le bruit thermique du récepteur domine ; elle demande une tension de polarisation élevée et sensible à la température."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Efficacité quantique",
+        "expression": "η = (I_ph/q)/(P/(hν))",
+        "note": ""
+      },
+      {
+        "label": "Sensibilité",
+        "expression": "R = ηqλ/(hc) ≈ η·λ(µm)/1,24 A/W",
+        "note": ""
+      },
+      {
+        "label": "Coupure",
+        "expression": "λc = hc/Eg ≈ 1,24/Eg(eV) µm",
+        "note": ""
+      },
+      {
+        "label": "Bande RC",
+        "expression": "f_RC = 1/(2π R_L C_j)",
+        "note": ""
+      },
+      {
+        "label": "Courant d'une APD",
+        "expression": "I = M·R·P",
+        "note": ""
+      },
+      {
+        "label": "Facteur de bruit en excès",
+        "expression": "F(M) = kM + (1 − k)(2 − 1/M)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Photodiode PIN en GaAs (coupure 870 nm), η = 0,75 à 850 nm, puissance reçue 0,5 mW. Sensibilité, photocourant, et comportement à 950 nm ?",
+      "steps": [
+        "R = 0,75 × 0,85/1,24 ≈ 0,514 A/W.",
+        "I_ph = R·P ≈ 0,514 × 0,5 mW ≈ 0,257 mA.",
+        "À 950 nm > λc = 870 nm : l'énergie des photons (1,31 eV) est inférieure au gap (1,42 eV) : pas d'absorption, η ≈ 0."
+      ],
+      "result": "R ≈ 0,51 A/W et I_ph ≈ 0,26 mA à 850 nm ; la photodiode GaAs est aveugle à 950 nm."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "opt-bruit",
+    "intro": "La qualité d'une réception optique se mesure par le rapport signal à bruit (SNR) du photocourant, qui fixe la probabilité d'erreur. Deux bruits dominent : le bruit de grenaille, lié à la nature corpusculaire du courant, et le bruit thermique de la résistance de charge. Le choix entre PIN et APD en découle.",
+    "sections": [
+      {
+        "heading": "Bruit de grenaille et bruit thermique",
+        "body": "Bruit de grenaille : σ_s² = 2q·(I_ph + I_d)·B, proportionnel au courant (I_d : courant d'obscurité). Bruit thermique de la charge R_L : σ_T² = 4k_B·T·B/R_L, indépendant du signal. À 300 K, sur 50 Ω et 2,5 GHz, il vaut environ 0,91 µA efficaces : il domine dès que le signal est faible."
+      },
+      {
+        "heading": "SNR d'un récepteur PIN et d'un récepteur APD",
+        "body": "PIN : SNR = I_ph²/(2q·I_ph·B + 4k_B·T·B/R_L). Limité par le bruit thermique à faible puissance (SNR ∝ P²), par la grenaille à forte puissance (SNR ∝ P).\n\nAPD : le signal est multiplié par M, le bruit de grenaille par M²·F(M), le bruit thermique ne change pas : SNR = (M·I_ph)²/(2q·I_ph·M²·F(M)·B + 4k_B·T·B/R_L). Le gain améliore fortement le SNR tant que le bruit thermique domine ; au-delà d'un gain optimal, le bruit en excès l'emporte. Une température plus élevée augmente le bruit thermique et modifie le gain d'avalanche à tension fixe."
+      },
+      {
+        "heading": "Puissance minimale détectable",
+        "body": "La puissance équivalente de bruit (NEP) est la puissance qui donne un SNR de 1 : P_min = i_bruit/(M·R) pour un bruit en courant i_bruit ramené à l'entrée. Elle s'exprime souvent par √Hz. Pour atteindre une probabilité d'erreur de 10^-9 en NRZ, il faut un facteur Q d'environ 6 (rapport signal/bruit sur les niveaux de décision), d'où des sensibilités typiques de −30 à −40 dBm."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Grenaille",
+        "expression": "σ_s² = 2q(I_ph + I_d)B",
+        "note": ""
+      },
+      {
+        "label": "Thermique",
+        "expression": "σ_T² = 4k_B T B/R_L",
+        "note": ""
+      },
+      {
+        "label": "SNR PIN",
+        "expression": "SNR = I_ph²/(2qI_phB + 4k_BTB/R_L)",
+        "note": ""
+      },
+      {
+        "label": "SNR APD",
+        "expression": "SNR = (M I_ph)²/(2qI_ph M² F(M) B + 4k_BTB/R_L)",
+        "note": ""
+      },
+      {
+        "label": "Puissance minimale",
+        "expression": "P_min = i_bruit/(M·R)",
+        "note": "SNR = 1"
+      }
+    ],
+    "example": {
+      "statement": "APD InGaAs à 1550 nm : η = 0,85, M = 15, k = 0,3, puissance reçue 0,5 µW, R_L = 50 Ω, B = 2,5 GHz, T = 300 K. SNR de l'APD et de la même photodiode sans gain (PIN) ?",
+      "steps": [
+        "R = 0,85 × 1,55/1,24 ≈ 1,063 A/W ; I_ph ≈ 0,531 µA ; M·I_ph ≈ 7,97 µA.",
+        "F(15) = 0,3 × 15 + 0,7 × (2 − 1/15) ≈ 5,85.",
+        "Bruit thermique : 4k_BTB/R_L ≈ 8,28·10^-13 A² ; bruit APD : 2qI_phM²F·B ≈ 2,8·10^-13 A².",
+        "SNR APD ≈ (7,97·10^-6)²/(1,11·10^-12) ≈ 57, soit 16,6 dB ; PIN : ≈ 0,34, soit −4,7 dB."
+      ],
+      "result": "L'APD gagne plus de 21 dB sur la PIN : à 0,5 µW et 2,5 GHz, le bruit thermique écrase le signal d'une PIN."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-bilan",
+    "intro": "Concevoir une liaison radio, c'est vérifier qu'à la distance visée, la puissance reçue dépasse assez le bruit du récepteur pour atteindre la qualité voulue. Le bilan de liaison additionne en décibels tout ce qui se passe entre l'émetteur et le démodulateur : puissance, gains d'antennes, affaiblissement de propagation, bruit et marges.",
+    "sections": [
+      {
+        "heading": "Bruit thermique et facteur de bruit",
+        "body": "Un récepteur à la température de référence T0 = 290 K reçoit un bruit thermique de densité kT0, soit −174 dBm/Hz. Dans la bande B, la puissance de bruit vaut N = kT0·B·F, où F est le facteur de bruit du récepteur, déterminé surtout par son premier étage (amplificateur faible bruit, LNA). En dBm : N = −174 + 10·log10(B) + NF(dB). Exemple : B = 1 MHz, NF = 6 dB : N ≈ −108 dBm."
+      },
+      {
+        "heading": "Sensibilité et SNR",
+        "body": "Le démodulateur exige un rapport signal à bruit minimal SNR_min pour atteindre la probabilité d'erreur visée. La sensibilité du récepteur, plus petite puissance reçue utilisable, vaut S = −174 + 10·log10(B) + NF + SNR_min (en dBm). Élargir la bande (débit plus élevé) dégrade la sensibilité de 10·log10 du rapport des bandes."
+      },
+      {
+        "heading": "Espace libre et bilan",
+        "body": "En espace libre, la puissance reçue suit la formule de Friis : Pr = Pt·Gt·Gr·(λ/(4πd))². L'affaiblissement L_fs = (4πd/λ)² s'écrit en dB : L_fs = 20·log10(4πd/λ) = 32,45 + 20·log10(f en MHz) + 20·log10(d en km). Doubler la distance ajoute 6 dB, doubler la fréquence aussi (à antennes de gain fixé).\n\nBilan en dB : Pr = Pt + Gt + Gr − L − pertes diverses, puis SNR = Pr − N. La liaison est bonne si SNR ≥ SNR_min plus les marges de masquage et d'évanouissement (chapitres suivants). En milieu réel, la propagation est bien plus pénalisante que l'espace libre."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Bruit thermique",
+        "expression": "N = kT0·B·F ; N(dBm) = −174 + 10log10(B) + NF",
+        "note": "T0 = 290 K"
+      },
+      {
+        "label": "Sensibilité",
+        "expression": "S = −174 + 10log10(B) + NF + SNR_min",
+        "note": "dBm"
+      },
+      {
+        "label": "Friis",
+        "expression": "Pr = Pt·Gt·Gr·(λ/(4πd))²",
+        "note": ""
+      },
+      {
+        "label": "Espace libre en dB",
+        "expression": "L_fs = 32,45 + 20log10(f_MHz) + 20log10(d_km)",
+        "note": ""
+      },
+      {
+        "label": "Bilan",
+        "expression": "Pr = Pt + Gt + Gr − L ; SNR = Pr − N",
+        "note": "dB et dBm"
+      }
+    ],
+    "example": {
+      "statement": "Émetteur 30 dBm, antenne d'émission 12 dBi, réception 0 dBi, f = 1,8 GHz, d = 2 km en espace libre, B = 200 kHz, NF = 8 dB. SNR reçu ?",
+      "steps": [
+        "λ = 3·10^8/1,8·10^9 ≈ 0,167 m ; L_fs = 20·log10(4π × 2000/0,167) ≈ 103,6 dB.",
+        "Pr = 30 + 12 + 0 − 103,6 ≈ −61,6 dBm.",
+        "N = −174 + 10·log10(2·10^5) + 8 ≈ −113,0 dBm.",
+        "SNR = −61,6 − (−113,0) ≈ 51,4 dB."
+      ],
+      "result": "SNR ≈ 51 dB en espace libre : une marge énorme, qui fondra avec la propagation urbaine, le masquage et les évanouissements."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-masquage",
+    "intro": "Entre l'espace libre et la réalité, deux effets à grande échelle s'ajoutent : un affaiblissement moyen qui croît plus vite que d², et des variations lentes dues aux obstacles (bâtiments, relief) qui masquent l'émetteur. Le masquage se traite statistiquement, par une marge choisie pour garantir un taux de couverture.",
+    "sections": [
+      {
+        "heading": "Modèle log-distance",
+        "body": "L'affaiblissement moyen suit L(d) = L(d0) + 10·n·log10(d/d0), où d0 est une distance de référence et n l'exposant d'affaiblissement : n = 2 en espace libre, 2,7 à 3,5 en milieu urbain, jusqu'à 4 à 6 en présence de nombreux obstacles. Les modèles empiriques (Okumura–Hata, COST 231) en sont des versions calées sur des mesures."
+      },
+      {
+        "heading": "Masquage log-normal",
+        "body": "Autour de cette moyenne, la puissance reçue en dB fluctue selon une loi gaussienne d'écart-type σ (6 à 10 dB en ville) : c'est le masquage log-normal, gaussien en dB parce qu'il résulte du produit de nombreuses atténuations indépendantes (une somme en dB). Il varie à l'échelle de la taille des obstacles (dizaines de mètres), bien plus lentement que les évanouissements multitrajets (échelle de la longueur d'onde)."
+      },
+      {
+        "heading": "Couverture et marge",
+        "body": "Si la puissance moyenne reçue en bordure de cellule est P̄ et le seuil S, la probabilité d'être couvert vaut P(Pr > S) = Q((S − P̄)/σ). Pour garantir une couverture de 90 % en bordure, il faut une marge de masquage M = σ·Q⁻¹(0,1) ≈ 1,28σ ; pour 95 %, M ≈ 1,64σ. Cette marge réduit le rayon de cellule : à budget fixé, R = 10^((budget − marge − L0)/(10n))."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Log-distance",
+        "expression": "L(d) = L(d0) + 10n·log10(d/d0) + X_σ",
+        "note": "X_σ ~ N(0, σ²) en dB"
+      },
+      {
+        "label": "Couverture en bordure",
+        "expression": "P(Pr > S) = Q((S − P̄)/σ)",
+        "note": ""
+      },
+      {
+        "label": "Marge de masquage",
+        "expression": "M = σ·Q⁻¹(1 − P_couverture)",
+        "note": "1,28σ à 90 %, 1,64σ à 95 %"
+      }
+    ],
+    "example": {
+      "statement": "En bordure de cellule, la puissance moyenne reçue vaut −95 dBm, la sensibilité −100 dBm et le masquage a un écart-type de 8 dB. Probabilité de couverture, et marge nécessaire pour 90 % ?",
+      "steps": [
+        "P(Pr > −100) = Q((−100 + 95)/8) = Q(−0,625) = 1 − Q(0,625) ≈ 0,734.",
+        "Marge pour 90 % : M = 8 × Q⁻¹(0,1) = 8 × 1,2816 ≈ 10,3 dB.",
+        "Puissance moyenne requise en bordure : −100 + 10,3 ≈ −89,7 dBm."
+      ],
+      "result": "73 % seulement de couverture en bordure avec 5 dB de marge ; il en faut 10,3 dB pour 90 %."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-fading",
+    "intro": "En milieu urbain, le signal arrive par de nombreux trajets (réflexions, diffractions, diffusions) qui s'additionnent avec des phases quasi aléatoires. Selon que ces contributions s'ajoutent ou s'annulent, la puissance reçue varie de plusieurs dizaines de dB sur une demi-longueur d'onde : ce sont les évanouissements multitrajets, le défi central des communications mobiles.",
+    "sections": [
+      {
+        "heading": "Le coefficient h et la loi de Rayleigh",
+        "body": "En bande étroite, le signal reçu s'écrit y = h·x + n, avec h = Σ a_k·e^{jφ_k}. Avec de nombreux trajets sans trajet dominant, h est gaussien complexe centré (théorème central limite) : son module R = |h| suit la loi de Rayleigh p(r) = (r/σ²)·e^{−r²/(2σ²)} et sa phase est uniforme. La puissance R² et le SNR instantané γ suivent alors une loi exponentielle : p(γ) = (1/γ̄)·e^{−γ/γ̄}, où γ̄ est le SNR moyen."
+      },
+      {
+        "heading": "Coupure et marge d'évanouissement",
+        "body": "La probabilité de coupure (outage) est la probabilité que le SNR passe sous le seuil γth : P_out = P(γ < γth) = 1 − e^{−γth/γ̄}. Pour une coupure de 1 %, il faut γ̄/γth ≈ 100, soit une marge d'évanouissement d'environ 20 dB : le prix d'un canal de Rayleigh sans diversité."
+      },
+      {
+        "heading": "Taux d'erreur moyen",
+        "body": "Le taux d'erreur moyen s'obtient en moyennant le taux d'erreur conditionnel sur la loi de γ. DPSK : Pb(γ) = (1/2)·e^{−γ} donne P̄b = 1/(2(γ̄ + 1)) ≈ 1/(2γ̄). BPSK cohérente : P̄b = (1/2)(1 − √(γ̄/(1 + γ̄))) ≈ 1/(4γ̄). La décroissance n'est plus exponentielle mais en 1/γ̄ : pour 10^-6, il faut environ 57 dB en DPSK, contre 11 dB sans évanouissement. C'est pourquoi les liaisons mobiles ont besoin de diversité, de codage et d'entrelacement."
+      },
+      {
+        "heading": "Canal de Rice",
+        "body": "S'il existe un trajet direct (ou dominant) d'amplitude A en plus de la composante diffuse de puissance 2σ², l'enveloppe suit la loi de Rice, de facteur K = A²/(2σ²). K = 0 redonne Rayleigh ; quand K augmente, les évanouissements profonds se raréfient et le canal tend vers un canal gaussien sans évanouissement."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Rayleigh (enveloppe)",
+        "expression": "p(r) = (r/σ²)·exp(−r²/(2σ²))",
+        "note": ""
+      },
+      {
+        "label": "SNR exponentiel",
+        "expression": "p(γ) = (1/γ̄)·exp(−γ/γ̄)",
+        "note": ""
+      },
+      {
+        "label": "Coupure",
+        "expression": "P_out = 1 − exp(−γth/γ̄)",
+        "note": ""
+      },
+      {
+        "label": "DPSK en Rayleigh",
+        "expression": "P̄b = 1/(2(γ̄ + 1))",
+        "note": ""
+      },
+      {
+        "label": "BPSK en Rayleigh",
+        "expression": "P̄b = (1/2)(1 − √(γ̄/(1 + γ̄))) ≈ 1/(4γ̄)",
+        "note": ""
+      },
+      {
+        "label": "Facteur de Rice",
+        "expression": "K = A²/(2σ²)",
+        "note": "K = 0 : Rayleigh"
+      }
+    ],
+    "example": {
+      "statement": "Une liaison sur canal de Rayleigh a un SNR moyen de 20 dB. Probabilité que le SNR tombe 10 dB sous sa moyenne, et taux d'erreur moyen en DPSK ?",
+      "steps": [
+        "γ̄ = 100 et γth = 10.",
+        "P_out = 1 − e^{−10/100} ≈ 0,095 : près de 10 % du temps.",
+        "DPSK : P̄b = 1/(2 × 101) ≈ 4,95·10^-3."
+      ],
+      "result": "Coupure ≈ 9,5 % et taux d'erreur ≈ 5·10^-3 : avec 20 dB de SNR moyen, un canal de Rayleigh reste médiocre."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-selectivite",
+    "intro": "Les trajets n'arrivent pas en même temps : leurs retards s'étalent sur quelques dizaines de nanosecondes à l'intérieur d'un bâtiment, et jusqu'à des dizaines de microsecondes en zone montagneuse. Si cet étalement n'est pas négligeable devant la durée d'un symbole, les symboles se mélangent et le canal filtre le signal : il devient sélectif en fréquence.",
+    "sections": [
+      {
+        "heading": "Profil de puissance des retards",
+        "body": "Le profil P(τ) donne la puissance reçue selon le retard. Ses moments : retard moyen τ̄ = ∫τP(τ)dτ/∫P(τ)dτ et étalement efficace στ = √(E[τ²] − τ̄²). Pour un profil uniforme sur [0, τmax] : τ̄ = τmax/2 et στ = τmax/√12 ≈ 0,289·τmax."
+      },
+      {
+        "heading": "Bande de cohérence",
+        "body": "La bande de cohérence Bc est l'écart de fréquence au-delà duquel deux composantes du signal subissent des évanouissements peu corrélés. Elle est inversement proportionnelle à l'étalement : Bc ≈ 1/(5στ) (corrélation d'environ 0,5). Le canal est plat (non sélectif) si la bande du signal Bs est petite devant Bc : tout le signal évanouit en bloc. Si Bs ≥ Bc, il est sélectif : de l'interférence entre symboles apparaît. Critère temporel équivalent : on néglige l'IES quand Ts ≥ 10·στ."
+      },
+      {
+        "heading": "Deux trajets et parades",
+        "body": "Avec deux trajets séparés de τ, la réponse en fréquence présente des creux espacés de 1/τ. Un signal de bande Bs ≪ 1/τ ne « voit » qu'une valeur de la réponse : canal plat (les deux trajets ne sont pas résolus) ; si Bs est de l'ordre de 1/τ ou plus, le canal est sélectif.\n\nParades : égalisation (filtre inverse du canal, estimé grâce à des séquences d'apprentissage), étalement de spectre avec récepteur RAKE (qui exploite les trajets résolus comme une diversité), ou OFDM, qui découpe la bande en sous-porteuses assez étroites pour que chacune voie un canal plat, avec un préfixe cyclique plus long que l'étalement des retards."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Étalement efficace",
+        "expression": "στ = √(E[τ²] − τ̄²)",
+        "note": "profil uniforme : τmax/√12"
+      },
+      {
+        "label": "Bande de cohérence",
+        "expression": "Bc ≈ 1/(5στ)",
+        "note": ""
+      },
+      {
+        "label": "Canal plat",
+        "expression": "Bs ≪ Bc, ou Ts ≥ 10στ",
+        "note": ""
+      },
+      {
+        "label": "Creux d'un canal à deux trajets",
+        "expression": "espacement 1/τ",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Étalement des retards : 50 ns en intérieur, 30 µs en extérieur montagneux. Débit symbole maximal sans IES (critère Ts ≥ 10στ) ?",
+      "steps": [
+        "Intérieur : Ts ≥ 0,5 µs, soit au plus 2 Msymb/s.",
+        "Extérieur : Ts ≥ 300 µs, soit au plus 3,3 ksymb/s.",
+        "Les systèmes réels (Wi-Fi, LTE) dépassent largement ces débits : ils utilisent l'OFDM (sous-porteuses de 15 à 312,5 kHz) et un préfixe cyclique."
+      ],
+      "result": "2 Msymb/s en intérieur et 3,3 ksymb/s en extérieur : au-delà, il faut égaliser ou passer en OFDM."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-doppler",
+    "intro": "Quand le mobile se déplace, chaque trajet subit un décalage de fréquence Doppler qui dépend de son angle d'arrivée. Le signal reçu n'est plus une raie mais un spectre étalé, et le canal varie dans le temps : on passe d'un évanouissement à l'autre en quelques millisecondes à vitesse urbaine.",
+    "sections": [
+      {
+        "heading": "Décalage et étalement Doppler",
+        "body": "Un trajet qui arrive sous l'angle α par rapport au déplacement subit un décalage fD·cos α, avec fD = v·fc/c le décalage Doppler maximal. Avec des trajets venant de toutes les directions, le spectre reçu s'étale sur [fc − fD, fc + fD] (spectre de Jakes, en forme de « U »). À 54 km/h (15 m/s) et 1 GHz : fD = 50 Hz."
+      },
+      {
+        "heading": "Temps de cohérence",
+        "body": "Le temps de cohérence Tc est la durée pendant laquelle le canal reste à peu près constant ; il est inversement proportionnel à fD. Une approximation courante : Tc ≈ 9/(16π·fD) ≈ 0,179/fD (d'autres définitions donnent 0,423/fD ou 1/fD ; il faut préciser la convention). À fD = 50 Hz : Tc ≈ 3,6 ms."
+      },
+      {
+        "heading": "Évanouissements lents et rapides",
+        "body": "Si la durée d'un symbole est très inférieure à Tc, le canal est constant sur de nombreux symboles : évanouissement lent (le cas usuel à fort débit) ; on peut estimer le canal et le suivre. Si Ts est de l'ordre de Tc ou plus, le canal varie pendant le symbole : évanouissement rapide, qui dégrade l'estimation et la démodulation cohérente. Le temps de cohérence fixe aussi la taille utile d'un entrelaceur : il doit étaler les bits d'un mot de code sur plusieurs Tc pour que le codage corrige les erreurs groupées."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Doppler maximal",
+        "expression": "fD = v·fc/c",
+        "note": ""
+      },
+      {
+        "label": "Temps de cohérence",
+        "expression": "Tc ≈ 9/(16π·fD)",
+        "note": "convention à préciser"
+      },
+      {
+        "label": "Évanouissement lent",
+        "expression": "Ts ≪ Tc",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Mobile à 120 km/h, porteuse à 2,6 GHz, 1 Msymb/s. Doppler maximal, temps de cohérence, nombre de symboles par temps de cohérence ?",
+      "steps": [
+        "v = 120/3,6 ≈ 33,3 m/s ; fD = 33,3 × 2,6·10^9/3·10^8 ≈ 289 Hz.",
+        "Tc ≈ 9/(16π × 289) ≈ 0,62 ms.",
+        "Ts = 1 µs : environ 620 symboles par temps de cohérence."
+      ],
+      "result": "fD ≈ 289 Hz et Tc ≈ 0,62 ms : évanouissement lent, mais le canal doit être réestimé toutes les quelques centaines de symboles."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "prop-diversite",
+    "intro": "Il est peu probable que plusieurs versions indépendantes d'un même signal soient en évanouissement profond au même instant. La diversité exploite cette idée : on reçoit le signal par plusieurs branches (antennes, fréquences, instants) et on les combine. Le gain est spectaculaire : avec L branches indépendantes, la probabilité d'erreur décroît en 1/γ̄^L.",
+    "sections": [
+      {
+        "heading": "Diversité d'espace et corrélation",
+        "body": "Deux antennes voient des évanouissements d'autant moins corrélés qu'elles sont éloignées. Avec des trajets uniformément répartis, le coefficient de corrélation des enveloppes suit approximativement ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)², qui s'annule pour la première fois en 2πd/λ = π, soit d = λ/2 : 15 cm à 1 GHz. Sur un mobile, λ/2 suffit ; à la station de base, peu entourée d'obstacles, il faut une dizaine de λ."
+      },
+      {
+        "heading": "Combinaison par sélection (SC)",
+        "body": "Le récepteur garde la branche de plus fort SNR : γ_SC = max(γ1, …, γL). Pour des branches indépendantes de Rayleigh, de SNR moyens γ̄i, la fonction de répartition est le produit des fonctions de répartition : F_SC(γ) = Π (1 − e^{−γ/γ̄i}), et la probabilité de coupure P_out(γth) = F_SC(γth). Pour deux branches : SNR moyen E[γ_SC] = γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2), soit 1,5γ̄ si elles sont identiques ; et, en DPSK, P̄b = 1/((γ̄ + 1)(γ̄ + 2)) ≈ 1/γ̄² contre 1/(2γ̄) pour une seule branche."
+      },
+      {
+        "heading": "Combinaison par rapport maximal (MRC) et ordre de diversité",
+        "body": "La MRC pondère chaque branche par le conjugué de son coefficient et additionne : le SNR combiné est la somme des SNR, γ_MRC = Σγi, de moyenne L·γ̄. C'est la combinaison qui maximise le SNR instantané. Pour deux branches identiques : P_out = 1 − e^{−x}(1 + x) avec x = γth/γ̄, meilleure que la sélection.\n\nL'ordre de diversité est la pente de la probabilité d'erreur en fonction du SNR moyen (en échelle log-log) : L pour L branches indépendantes, quelle que soit la combinaison. La diversité peut aussi venir de l'émission (code d'Alamouti : 2 antennes d'émission, ordre 2 avec une antenne de réception), de la fréquence ou du temps (codage et entrelacement)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Corrélation spatiale",
+        "expression": "ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)²",
+        "note": "nulle en d = λ/2"
+      },
+      {
+        "label": "Sélection : répartition",
+        "expression": "F_SC(γ) = Π (1 − e^{−γ/γ̄i})",
+        "note": "branches indépendantes"
+      },
+      {
+        "label": "Sélection : SNR moyen (2 branches)",
+        "expression": "γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2)",
+        "note": "1,5γ̄ si identiques"
+      },
+      {
+        "label": "Sélection + DPSK (2 branches identiques)",
+        "expression": "P̄b = 1/((γ̄ + 1)(γ̄ + 2))",
+        "note": ""
+      },
+      {
+        "label": "MRC",
+        "expression": "γ_MRC = Σγi ; E = Lγ̄",
+        "note": ""
+      },
+      {
+        "label": "MRC, 2 branches : coupure",
+        "expression": "P_out = 1 − e^{−x}(1 + x), x = γth/γ̄",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Deux branches de Rayleigh indépendantes de SNR moyen 10 dB, seuil 0 dB. Coupure et taux d'erreur DPSK, sans diversité et avec sélection ?",
+      "steps": [
+        "Sans diversité : P_out = 1 − e^{−1/10} ≈ 0,095 ; P̄b = 1/(2 × 11) ≈ 0,045.",
+        "Sélection : P_out = (1 − e^{−0,1})² ≈ 0,0091 ; P̄b = 1/(11 × 12) ≈ 0,0076.",
+        "SNR moyen de la sélection : 1,5 × 10 = 15 (11,8 dB), soit seulement 1,8 dB de gain en moyenne…",
+        "… mais la coupure est divisée par 10 : la diversité agit surtout sur les évanouissements profonds."
+      ],
+      "result": "La sélection d'ordre 2 divise la coupure par 10,5 et le taux d'erreur par 6 à 10 dB ; l'écart grandit avec le SNR (1/γ̄² contre 1/γ̄)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-concept",
+    "intro": "Les fréquences sont rares et chères ; une seule antenne très puissante couvrirait une ville mais ne servirait que quelques dizaines d'appels simultanés. Le concept cellulaire résout ce problème : on découpe le territoire en cellules de faible puissance et l'on RÉUTILISE les mêmes fréquences dans des cellules suffisamment éloignées. Le prix à payer est l'interférence co-canal, qu'il faut maîtriser par la planification.",
+    "sections": [
+      {
+        "heading": "Pavage hexagonal et motif",
+        "body": "On modélise les cellules par des hexagones : c'est la forme régulière la plus proche du cercle qui pave le plan sans trou ni recouvrement. Ce n'est pas la forme réelle (le relief et les bâtiments déforment la couverture), mais un outil de planification.\n\nUn motif (cluster) regroupe N cellules qui se partagent toutes les fréquences disponibles ; le motif est ensuite répété. Sur une grille hexagonale, N ne peut prendre que les valeurs N = i² + ij + j² (i, j entiers) : 1, 3, 4, 7, 9, 12, 13, 19… Si l'opérateur dispose de S canaux, chaque cellule en reçoit S/N."
+      },
+      {
+        "heading": "Distance de réutilisation et C/I",
+        "body": "Deux cellules co-canal (mêmes fréquences) sont séparées de D = R·√(3N), où R est le rayon de cellule. Le rapport D/R = √(3N) est le facteur de réutilisation.\n\nAvec un affaiblissement en d^−γ (γ entre 3 et 4 en milieu urbain) et les 6 cellules co-canal du premier anneau, un mobile en bordure de cellule reçoit C/I ≈ (D/R)^γ/6 = (√(3N))^γ/6. Pour N = 7 et γ = 4 : C/I = 21²/6 = 73,5, soit 18,7 dB, juste au-dessus des 18 dB visés en analogique (le GSM tolère environ 9 à 12 dB). Un petit motif augmente la capacité mais dégrade le C/I : c'est le compromis central."
+      },
+      {
+        "heading": "Sectorisation et micro-cellules",
+        "body": "Une BTS équipée d'antennes directives (3 secteurs de 120°) ne reçoit plus l'interférence que de 2 des 6 cellules co-canal du premier anneau : C/I ≈ (√(3N))^γ/2. On peut alors réduire le motif (par exemple de N = 7 à N = 4) à C/I quasi égal, ce qui augmente le nombre de canaux par cellule ; le gain d'antenne améliore aussi la portée sans augmenter la puissance émise. En contrepartie, chaque secteur forme un faisceau plus petit (perte d'efficacité de trafic, chapitre 2) et le nombre de handovers augmente.\n\nRéduire la taille des cellules (micro- et pico-cellules) multiplie la capacité par km² : la capacité croît comme 1/R². Le coût : plus de sites, plus de handovers, une planification plus fine."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Taille du motif",
+        "expression": "N = i² + ij + j²",
+        "note": "1, 3, 4, 7, 9, 12, 13…"
+      },
+      {
+        "label": "Distance de réutilisation",
+        "expression": "D = R·√(3N)",
+        "note": ""
+      },
+      {
+        "label": "C/I omnidirectionnel",
+        "expression": "C/I ≈ (√(3N))^γ/6",
+        "note": "6 interféreurs, premier anneau"
+      },
+      {
+        "label": "C/I tri-sectorisé",
+        "expression": "C/I ≈ (√(3N))^γ/2",
+        "note": "2 interféreurs"
+      },
+      {
+        "label": "Canaux par cellule",
+        "expression": "S/N",
+        "note": "S canaux au total"
+      }
+    ],
+    "example": {
+      "statement": "Un opérateur vise C/I ≥ 18 dB avec γ = 4. Quel motif omnidirectionnel choisir, et que permet la tri-sectorisation ?",
+      "steps": [
+        "Omnidirectionnel : il faut (3N)²/6 ≥ 10^1,8 ≈ 63,1, soit 3N ≥ 19,5 et N ≥ 6,5.",
+        "Le plus petit motif hexagonal possible est N = 7 : C/I = 21²/6 = 73,5 ≈ 18,7 dB.",
+        "Tri-sectorisé : (3N)²/2 ≥ 63,1 donne 3N ≥ 11,2, soit N ≥ 3,7 : N = 4 convient (C/I = 144/2 = 72 ≈ 18,6 dB).",
+        "Passer de N = 7 à N = 4 multiplie les canaux par cellule par 7/4 = 1,75."
+      ],
+      "result": "N = 7 sans sectorisation ; N = 4 avec trois secteurs, soit 75 % de canaux en plus par site au même C/I."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-trafic",
+    "intro": "Combien de canaux faut-il dans une cellule ? Trop peu, et les appels sont refusés ; trop, et l'on paie des équipements inutilisés. La théorie du trafic, due à A. K. Erlang, relie le trafic offert, le nombre de circuits et la probabilité de blocage. C'est l'outil de base du dimensionnement, des centraux téléphoniques aux cellules 4G.",
+    "sections": [
+      {
+        "heading": "L'erlang",
+        "body": "Le trafic d'une source est la fraction du temps pendant laquelle elle occupe un circuit : A = λ·h, où λ est le nombre d'appels par unité de temps et h la durée moyenne d'un appel. Un abonné qui téléphone 3 min pendant l'heure chargée génère 3/60 = 0,05 Erl = 50 mErl. Le trafic total d'une cellule est la somme des trafics de ses abonnés.\n\nOn dimensionne à l'heure chargée (l'heure de la journée la plus chargée), jamais sur la moyenne journalière."
+      },
+      {
+        "heading": "Formule d'Erlang B",
+        "body": "Avec N circuits, des appels arrivant selon un processus de Poisson et un appel bloqué perdu (pas de file d'attente), la probabilité de blocage vaut :\n\nB(A, N) = (A^N/N!) / Σ_{k=0}^{N} A^k/k!.\n\nOn la calcule par la récurrence stable B(A, 0) = 1, B(A, n) = A·B(A, n − 1)/(n + A·B(A, n − 1)). Le grade de service (GoS) visé est typiquement 1 à 2 %. On utilise la formule dans les deux sens : trafic maximal accepté par N circuits à GoS donné (tables d'Erlang), ou nombre minimal de circuits pour un trafic donné."
+      },
+      {
+        "heading": "Rendement des faisceaux et sectorisation",
+        "body": "Le trafic écoulé vaut A·(1 − B) et le rendement d'un faisceau de N circuits A·(1 − B)/N. Ce rendement CROÎT avec N : 10 circuits écoulent 5,08 Erl à 2 % (rendement ≈ 50 %), 30 circuits 21,9 Erl (≈ 72 %). C'est l'effet de multiplexage statistique.\n\nConséquence pratique : découper une cellule de 30 canaux en 3 secteurs de 10 canaux fait passer le trafic accepté de 21,9 Erl à 3 × 5,08 = 15,3 Erl, soit environ 30 % de moins à canaux égaux. La sectorisation n'augmente la capacité que parce qu'elle permet de réduire le motif (chapitre 1)."
+      },
+      {
+        "heading": "Dimensionner une cellule GSM",
+        "body": "Une porteuse GSM offre 8 intervalles de temps (timeslots). Une partie est réservée à la signalisation (BCCH, SDCCH…), le reste sert au trafic (TCH). Méthode : (1) compter les TCH ; (2) lire le trafic maximal à GoS donné ; (3) diviser par le trafic par abonné pour obtenir le nombre d'abonnés servis. Exemple : 3 porteuses, 2 timeslots de signalisation, 22 TCH ; à 2 % de blocage on écoule 14,9 Erl, soit 595 abonnés à 25 mErl."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Trafic",
+        "expression": "A = λ·h",
+        "note": "en erlangs"
+      },
+      {
+        "label": "Erlang B",
+        "expression": "B(A, N) = (A^N/N!) / Σ_{k=0..N} A^k/k!",
+        "note": "appels bloqués perdus"
+      },
+      {
+        "label": "Récurrence",
+        "expression": "B(A, n) = A·B(A, n−1)/(n + A·B(A, n−1)), B(A, 0) = 1",
+        "note": ""
+      },
+      {
+        "label": "Trafic écoulé",
+        "expression": "A_écoulé = A·(1 − B)",
+        "note": ""
+      },
+      {
+        "label": "Rendement",
+        "expression": "η = A·(1 − B)/N",
+        "note": "croît avec N"
+      }
+    ],
+    "example": {
+      "statement": "Une cellule a 2 porteuses GSM, dont 2 timeslots réservés à la signalisation. Avec un GoS de 2 % et 25 mErl par abonné, combien d'abonnés peut-elle servir ?",
+      "steps": [
+        "2 porteuses × 8 timeslots = 16, moins 2 de signalisation : 14 TCH.",
+        "Erlang B : 14 circuits à 2 % de blocage écoulent au plus 8,20 Erl.",
+        "Nombre d'abonnés : 8,20/0,025 ≈ 328."
+      ],
+      "result": "Environ 328 abonnés ; la même cellule avec 3 porteuses (22 TCH, 14,9 Erl) en sert 595 : +50 % de canaux, +81 % d'abonnés."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-gsm",
+    "intro": "Le GSM (2G) a fixé l'architecture dont héritent tous les réseaux suivants : un réseau d'accès radio qui gère les canaux, un cœur de réseau qui gère les abonnés, la mobilité et les appels, et des bases de données qui savent où se trouve chaque mobile. Le GPRS y ajoute un cœur paquet pour les données.",
+    "sections": [
+      {
+        "heading": "Les sous-systèmes et leurs entités",
+        "body": "BSS (sous-système radio) : la BTS (station de base : émetteurs-récepteurs, une cellule ou plusieurs secteurs) et le BSC (contrôleur : allocation des canaux, handovers internes, contrôle de puissance). Interfaces : Um (radio), Abis (BTS–BSC), A (BSC–MSC).\n\nNSS (sous-système réseau) : le MSC (commutateur : établissement des appels, handovers entre BSC, taxation) associé au VLR (base temporaire des abonnés présents dans sa zone) ; le HLR (base permanente : profil de l'abonné, services, MSC/VLR courant) ; l'AuC (centre d'authentification : clé secrète Ki) ; l'EIR (registre des terminaux, IMEI) ; le GMSC (passerelle pour les appels venant d'un autre réseau).\n\nGPRS : la PCU (dans le BSC) aiguille les paquets, le SGSN gère la mobilité et les sessions paquet, le GGSN est la passerelle vers l'internet (attribution d'adresse IP)."
+      },
+      {
+        "heading": "Interface radio",
+        "body": "Accès FDMA/TDMA : porteuses espacées de 200 kHz, chacune divisée en 8 intervalles de temps (timeslots). Trame TDMA de 120/26 ≈ 4,615 ms, timeslot de 576,9 µs, débit brut de 270,833 kbit/s par porteuse, modulation GMSK. GSM 900 : 890–915 MHz en montant, 935–960 MHz en descendant (écart duplex 45 MHz), 124 porteuses ; numéro de canal n : F_UL = 890 + 0,2·n MHz.\n\nL'avance en temps (timing advance, 64 valeurs, un pas = une durée de bit) compense le temps de propagation : elle limite le rayon d'une cellule à environ 35 km."
+      },
+      {
+        "heading": "Identités et sécurité",
+        "body": "IMSI : identité internationale de l'abonné, dans la carte SIM et le HLR. TMSI : identité temporaire attribuée par le VLR, utilisée sur la voie radio pour protéger la confidentialité. MSISDN : le numéro de téléphone composé par l'appelant. MSRN : numéro de routage temporaire attribué par le VLR pour acheminer un appel entrant. IMEI : identité du terminal (vérifiée par l'EIR).\n\nAuthentification : l'AuC partage avec la SIM une clé Ki qui ne circule jamais. Le réseau envoie un aléa RAND ; le mobile répond SRES = A3(Ki, RAND), comparé à la valeur attendue. A8(Ki, RAND) donne la clé de chiffrement Kc, utilisée par l'algorithme A5 sur la voie radio."
+      },
+      {
+        "heading": "Appel vers un mobile",
+        "body": "L'appelant compose le MSISDN ; l'appel arrive au GMSC du réseau du mobile. Le GMSC interroge le HLR, qui connaît le MSC/VLR où se trouve le mobile et lui demande un MSRN. Le VLR attribue un MSRN, que le HLR renvoie au GMSC. Le GMSC route l'appel vers le MSC/VLR grâce au MSRN ; celui-ci fait chercher le mobile (paging) dans toutes les cellules de sa zone de localisation, puis l'appel est établi après authentification."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Fréquence montante (GSM 900)",
+        "expression": "F_UL = 890 + 0,2·n MHz",
+        "note": "F_DL = F_UL + 45 MHz"
+      },
+      {
+        "label": "Timeslot",
+        "expression": "Tslot = (120/26)/8 ms ≈ 576,9 µs",
+        "note": ""
+      },
+      {
+        "label": "Débit brut par porteuse",
+        "expression": "270,833 kbit/s",
+        "note": "8 timeslots"
+      },
+      {
+        "label": "Rayon maximal (avance en temps)",
+        "expression": "d = c·63·Tb/2 ≈ 35 km",
+        "note": "Tb = 1/270 833 s"
+      },
+      {
+        "label": "Authentification",
+        "expression": "SRES = A3(Ki, RAND), Kc = A8(Ki, RAND)",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Calculer les fréquences du canal GSM 900 numéro 62 et la durée d'un timeslot.",
+      "steps": [
+        "F_UL = 890 + 0,2 × 62 = 902,4 MHz.",
+        "F_DL = F_UL + 45 = 947,4 MHz.",
+        "Trame TDMA : 120/26 ≈ 4,615 ms ; timeslot : 4,615/8 ≈ 576,9 µs."
+      ],
+      "result": "Canal 62 : 902,4 MHz en montant, 947,4 MHz en descendant ; timeslot de 576,9 µs."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-mobilite",
+    "intro": "Un réseau mobile doit savoir où joindre chaque abonné, et ne pas couper un appel quand l'abonné se déplace. Deux mécanismes distincts y répondent : la gestion de la localisation, pour les mobiles en veille, et le handover, pour les mobiles en communication.",
+    "sections": [
+      {
+        "heading": "Zones de localisation et paging",
+        "body": "Le réseau ne suit pas un mobile en veille cellule par cellule : il ne connaît que sa zone de localisation (LA, groupe de cellules). Pour un appel entrant, il diffuse un message de recherche (paging) dans TOUTES les cellules de la zone. Le mobile signale chaque entrée dans une nouvelle zone (mise à jour de localisation).\n\nCompromis : une grande zone réduit le nombre de mises à jour mais augmente la charge de paging (chaque appel entrant est annoncé dans plus de cellules) ; une petite zone fait l'inverse."
+      },
+      {
+        "heading": "Mises à jour : sur changement de zone, périodique, inter-VLR",
+        "body": "Sur changement de zone : la mise à jour n'a lieu que si le mobile se déplace ; elle peut aller jusqu'au HLR si la nouvelle zone dépend d'un autre MSC/VLR : le VLR2 crée l'entrée, le HLR enregistre le nouveau VLR et demande au VLR1 d'effacer l'ancienne.\n\nPériodique : chaque mobile se signale à intervalles réguliers, qu'il bouge ou non. Technique simple, elle permet de détecter un mobile éteint sans s'être détaché, mais consomme des ressources indépendamment de la mobilité de l'usager."
+      },
+      {
+        "heading": "Sélection de cellule et handover",
+        "body": "En veille, le mobile mesure les cellules voisines et choisit (sélection, puis resélection) la meilleure : il lit les informations diffusées (BCCH) et reste prêt à se connecter. En communication, c'est le réseau qui décide du handover, à partir des mesures du mobile : changement de cellule d'un terminal EN COMMUNICATION.\n\nTypes en GSM : intra-BSC (géré par le BSC), inter-BSC (par le MSC), inter-MSC (le MSC d'ancrage reste dans la chaîne de l'appel). Le handover GSM est « dur » (break before make). En UMTS, le soft handover utilise plusieurs liens radio simultanés, combinés par le RNC. Une hystérésis (la voisine doit dépasser la cellule serveuse de H dB) et une temporisation évitent l'effet ping-pong. Le handover influence la répartition du trafic entre cellules, le niveau d'interférence et la qualité du lien."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Charge de paging par cellule",
+        "expression": "messages = appels entrants vers toute la LA",
+        "note": "chaque appel est annoncé dans toutes les cellules de la LA"
+      },
+      {
+        "label": "Critère de handover avec hystérésis",
+        "expression": "P_voisine > P_serveuse + H",
+        "note": "en dBm, dB"
+      }
+    ],
+    "example": {
+      "statement": "Une zone de localisation regroupe 20 cellules ; chaque cellule voit 300 appels entrants par heure chargée vers ses mobiles. Quelle charge de paging subit chaque cellule, et que se passe-t-il si l'on scinde la zone en deux ?",
+      "steps": [
+        "Chaque appel entrant de la zone est annoncé dans ses 20 cellules : 20 × 300 = 6000 messages de paging par cellule et par heure.",
+        "Avec deux zones de 10 cellules : 10 × 300 = 3000 messages par cellule et par heure.",
+        "En contrepartie, les mobiles qui franchissent la nouvelle frontière font des mises à jour de localisation supplémentaires."
+      ],
+      "result": "6000 puis 3000 pagings par cellule et par heure : diviser la zone divise la charge de paging, au prix de mises à jour en plus."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-umts",
+    "intro": "L'UMTS (3G) a été conçu pour la mobilité universelle et les services multimédia : voix, vidéo, internet. Il remplace l'accès TDMA du GSM par l'accès W-CDMA : tous les utilisateurs d'une cellule émettent en même temps, sur la même fréquence, et sont séparés par leurs codes.",
+    "sections": [
+      {
+        "heading": "Bandes et accès radio",
+        "body": "UMTS FDD (Europe) : 1920–1980 MHz en montant, 2110–2170 MHz en descendant, porteuses de 5 MHz, débit chip de 3,84 Mcps, trame de 10 ms. UMTS TDD : une même bande partagée dans le temps entre montant et descendant, adaptée au trafic asymétrique, avec une meilleure efficacité spectrale sur de courtes distances.\n\nL'étalement multiplie chaque symbole par un code de SF chips (facteur d'étalement, de 4 à 512 en descendant) : débit symbole = 3,84 Mcps/SF. Les codes OVSF séparent les canaux d'une même cellule, les codes d'embrouillage séparent les cellules."
+      },
+      {
+        "heading": "Capacité limitée par l'interférence",
+        "body": "Le gain de traitement G = W/R (W = 3,84 Mcps, R = débit utile) mesure la robustesse : pour la voix AMR à 12,2 kbit/s, G = 315, soit environ 25 dB. Chaque utilisateur est un bruit pour les autres : la capacité dépend de l'Eb/I0 requis, de l'activité vocale ν et de l'interférence des autres cellules (facteur f).\n\nCapacité de pôle approchée : N ≈ 1 + (W/R)/(Eb/I0) × 1/((1 + f)·ν). On exploite en pratique la cellule à 50 à 75 % de ce pôle. Le contrôle de puissance rapide (1500 Hz) est indispensable : sans lui, un mobile proche éblouirait la station de base (effet près-loin)."
+      },
+      {
+        "heading": "UTRAN, soft handover et débits",
+        "body": "UTRAN : le Node B (station de base) et le RNC (contrôleur), reliés par l'interface Iub ; Iu vers le cœur de réseau. Toutes les cellules utilisant la même fréquence, un mobile peut être relié à plusieurs Node B à la fois : soft handover, les liens étant combinés (macro-diversité).\n\nDébits : R99 jusqu'à 2 Mbit/s par utilisateur ; HSDPA (R5) 14,4 Mbit/s partagés en descendant, puis HSPA+ 21 et 42 Mbit/s."
+      },
+      {
+        "heading": "Classes de qualité de service",
+        "body": "Conversationnelle (voix, visiophonie) : temps réel, délai faible et constant. Streaming (vidéo en flux) : temps réel unidirectionnel, tolère un tampon. Interactive (web, requête/réponse) : délai de réponse modéré, intégrité des données exigée. Background (courriel, téléchargement) : aucune exigence temps réel, intégrité exigée."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Débit symbole",
+        "expression": "Rs = 3,84 Mcps/SF",
+        "note": ""
+      },
+      {
+        "label": "Gain de traitement",
+        "expression": "G = W/R",
+        "note": "W = 3,84 Mcps"
+      },
+      {
+        "label": "Capacité de pôle",
+        "expression": "N ≈ 1 + (W/R)/(Eb/I0) · 1/((1 + f)ν)",
+        "note": "f : autres cellules, ν : activité"
+      },
+      {
+        "label": "Bandes FDD",
+        "expression": "UL 1920–1980 MHz, DL 2110–2170 MHz",
+        "note": "porteuses de 5 MHz"
+      }
+    ],
+    "example": {
+      "statement": "Voix AMR à 12,2 kbit/s, Eb/I0 requis = 5 dB, facteur d'interférence des autres cellules f = 0,65, activité vocale ν = 0,5. Capacité de pôle d'une cellule et capacité exploitée à 75 % ?",
+      "steps": [
+        "W/R = 3,84·10^6/12,2·10^3 ≈ 314,8 (24,98 dB).",
+        "Eb/I0 = 10^0,5 ≈ 3,162, donc (W/R)/(Eb/I0) ≈ 99,5.",
+        "N ≈ 1 + 99,5/(1,65 × 0,5) ≈ 1 + 120,6 ≈ 121,6 utilisateurs (pôle).",
+        "À 75 % de charge : environ 91 communications simultanées."
+      ],
+      "result": "Pôle ≈ 122 utilisateurs, soit environ 91 communications vocales en exploitation ; la capacité ne dépend pas d'un nombre de canaux mais du niveau d'interférence toléré."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "rc-lte5g",
+    "intro": "Le LTE (4G) abandonne le mode circuit : tout est IP, de la voix (VoLTE) aux données. Son architecture est aplatie (le contrôleur radio disparaît) et son interface radio repose sur l'OFDMA. La 5G prolonge ce mouvement avec une interface radio flexible et un cœur de réseau orienté services.",
+    "sections": [
+      {
+        "heading": "Architecture LTE/EPC",
+        "body": "Accès (E-UTRAN) : l'eNodeB, qui regroupe les fonctions de la BTS et du BSC/RNC (allocation radio, handover via l'interface X2). Cœur EPC : le MME (signalisation, mobilité, authentification avec le HSS) ; le S-GW (passerelle de service, ancre de mobilité du plan usager) ; le P-GW (passerelle vers les réseaux de données, adresse IP) ; le HSS (base des abonnés, successeur du HLR) ; le PCRF (règles de QoS et de taxation).\n\nPasser de GSM/GPRS à LTE-A : BTS + BSC → eNodeB ; MSC/VLR, HLR, SGSN, GGSN → MME, HSS, S-GW, P-GW (+ PCRF) ; accès TDMA → OFDMA. La voix passe par l'IMS (VoLTE), ou repasse en 2G/3G (CSFB)."
+      },
+      {
+        "heading": "Interface radio LTE",
+        "body": "Descendant : OFDMA ; montant : SC-FDMA (faible facteur de crête, ce qui économise la batterie du terminal). Sous-porteuses espacées de 15 kHz ; un bloc de ressources (RB) = 12 sous-porteuses (180 kHz) sur 0,5 ms (7 symboles en préfixe cyclique normal) ; sous-trame de 1 ms (14 symboles). Bandes de 1,4 à 20 MHz : 6, 15, 25, 50, 75 ou 100 RB ; 20 MHz = 100 RB = 1200 sous-porteuses.\n\nDébit crête : 1200 sous-porteuses × 14 symboles/ms × 6 bits (64-QAM) × 4 flux MIMO ≈ 403 Mbit/s bruts, environ 300 Mbit/s une fois retirés les signaux de référence et la signalisation. LTE-A agrège jusqu'à 5 porteuses de 20 MHz (100 MHz) et vise 1 Gbit/s."
+      },
+      {
+        "heading": "5G : NR et cœur 5GC",
+        "body": "Trois familles d'usages : eMBB (très haut débit mobile), URLLC (latence de l'ordre de la milliseconde, haute fiabilité) et mMTC (très grand nombre d'objets connectés). La radio NR utilise des numérologies : espacement 15·2^μ kHz et créneau (slot) de 14 symboles d'une durée 1/2^μ ms ; FR1 sous 7,125 GHz, FR2 en ondes millimétriques (24–52 GHz), jusqu'à 400 MHz de bande.\n\nLe cœur 5GC est orienté services : AMF (accès et mobilité), SMF (sessions), UPF (plan usager), AUSF/UDM (authentification, données d'abonnés), PCF (politiques). Le découpage en tranches (network slicing) partage une infrastructure entre réseaux logiques. Objectifs : trafic de voix, données, vidéo et objets connectés, tout IP, multimédia haut débit."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Bloc de ressources LTE",
+        "expression": "1 RB = 12 × 15 kHz = 180 kHz, 0,5 ms",
+        "note": ""
+      },
+      {
+        "label": "Débit brut LTE",
+        "expression": "D = Nsp × 14 000 symb/s × log2(M) × N_MIMO",
+        "note": "Nsp sous-porteuses"
+      },
+      {
+        "label": "Numérologie NR",
+        "expression": "Δf = 15·2^μ kHz, Tslot = 1/2^μ ms",
+        "note": "14 symboles par slot"
+      },
+      {
+        "label": "Durée utile d'un symbole OFDM",
+        "expression": "Tu = 1/Δf",
+        "note": "66,7 µs à 15 kHz"
+      }
+    ],
+    "example": {
+      "statement": "Estimer le débit crête LTE en 20 MHz, 64-QAM, MIMO 4×4, avec 25 % de surcoût.",
+      "steps": [
+        "100 RB × 12 = 1200 sous-porteuses ; 14 symboles par ms donnent 16,8·10^6 éléments de ressource par seconde.",
+        "64-QAM : 6 bits par élément, soit 100,8 Mbit/s par flux.",
+        "4 flux MIMO : 403,2 Mbit/s bruts.",
+        "Moins 25 % de surcoût : 0,75 × 403,2 ≈ 302 Mbit/s."
+      ],
+      "result": "Environ 300 Mbit/s, le débit crête annoncé du LTE Release 8 (catégorie 5)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-chaine",
+    "intro": "Une transmission numérique transporte une suite de bits à travers un canal analogique (câble, fibre, radio). L'émetteur transforme les bits en un signal physique adapté au canal ; le récepteur doit retrouver les bits malgré le filtrage et le bruit. Ce chapitre fixe le vocabulaire et les grandeurs utilisées dans tout le cours : symboles, rapidité de modulation, débit binaire, efficacité spectrale et rapport Eb/N0.",
+    "sections": [
+      {
+        "heading": "Les blocs de la chaîne",
+        "body": "Côté émetteur, le codeur de source supprime la redondance (compression), le codeur de canal ajoute une redondance contrôlée pour corriger les erreurs, puis le modulateur associe aux bits une forme d'onde. Le canal filtre le signal et ajoute du bruit, modélisé le plus souvent par un bruit blanc gaussien additif (BBGA) de densité spectrale de puissance bilatérale N0/2.\n\nCôté récepteur, on trouve les opérations inverses : démodulation (filtrage, échantillonnage, décision), décodage de canal puis de source. Dans ce cours, codeurs et source sont regroupés en une « source équivalente » de bits indépendants et équiprobables : on étudie le couple modulateur–démodulateur."
+      },
+      {
+        "heading": "Mapping binaire et M-aire",
+        "body": "Le mapping associe à chaque groupe de k bits un symbole a_n d'un alphabet de M = 2^k valeurs. En bande de base, l'alphabet usuel de la MDA-M (modulation par déplacement d'amplitude) est symétrique : {±1, ±3, …, ±(M − 1)}, multiplié par une amplitude A.\n\nLe signal émis s'écrit x(t) = Σ a_n·h(t − nT), où h(t) est le filtre d'émission (mise en forme) et T la période symbole. Un symbole porte log2(M) bits : augmenter M augmente le débit à rapidité égale, mais rapproche les niveaux, donc rend la décision plus sensible au bruit (chapitre 5)."
+      },
+      {
+        "heading": "Rapidité de modulation, débit, efficacité spectrale",
+        "body": "La rapidité de modulation R = 1/T s'exprime en bauds (symboles par seconde). Le débit binaire vaut Db = R·log2(M) bit/s et la durée d'un bit Tb = T/log2(M).\n\nL'efficacité spectrale η = Db/B (bit/s/Hz) mesure le débit obtenu par hertz de bande occupée. Avec un filtrage de Nyquist idéal (chapitre 3), la bande minimale en bande de base est B = R/2 : η vaut au plus 2·log2(M) bit/s/Hz. Sur porteuse, la bande double (B = R) mais les voies en phase et en quadrature compensent (chapitre 6)."
+      },
+      {
+        "heading": "Énergie par bit et rapport Eb/N0",
+        "body": "Les systèmes se comparent à énergie par bit égale. Si Es est l'énergie moyenne par symbole, Eb = Es/log2(M) ; la puissance émise vaut P = Es/T = Eb·Db. Le rapport Eb/N0, sans dimension, s'exprime souvent en dB : (Eb/N0)dB = 10·log10(Eb/N0).\n\nDeux pièges classiques : 3 dB correspondent à un facteur 2 (et non 3) ; le rapport signal sur bruit S/N (rapport de puissances dans la bande B) et Eb/N0 sont liés par S/N = (Eb/N0)·(Db/B). La capacité de Shannon C = B·log2(1 + S/N) borne tout débit sans erreur."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Débit binaire",
+        "expression": "Db = R·log2(M)",
+        "note": "R = 1/T en bauds"
+      },
+      {
+        "label": "Durée d'un bit",
+        "expression": "Tb = T/log2(M) = 1/Db",
+        "note": ""
+      },
+      {
+        "label": "Efficacité spectrale",
+        "expression": "η = Db/B",
+        "note": "bit/s/Hz"
+      },
+      {
+        "label": "Énergie par bit",
+        "expression": "Eb = Es/log2(M) = P/Db",
+        "note": ""
+      },
+      {
+        "label": "S/N et Eb/N0",
+        "expression": "S/N = (Eb/N0)·(Db/B)",
+        "note": "rapports linéaires"
+      },
+      {
+        "label": "Décibels",
+        "expression": "x_dB = 10·log10(x)",
+        "note": "3 dB = facteur 2"
+      }
+    ],
+    "example": {
+      "statement": "Une liaison en bande de base utilise une MDA-8 à R = 2 Mbauds dans une bande B = 1,25 MHz. Calculer le débit, la durée d'un bit et l'efficacité spectrale.",
+      "steps": [
+        "Une MDA-8 porte log2(8) = 3 bits par symbole.",
+        "Db = R·log2(M) = 2·10^6 × 3 = 6 Mbit/s.",
+        "Tb = 1/Db ≈ 0,167 µs ; la période symbole vaut T = 1/R = 0,5 µs = 3·Tb.",
+        "η = Db/B = 6/1,25 = 4,8 bit/s/Hz."
+      ],
+      "result": "Db = 6 Mbit/s, Tb ≈ 0,167 µs, η = 4,8 bit/s/Hz (la bande 1,25 MHz = R(1 + α)/2 correspond à un cosinus surélevé de facteur α = 0,25)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-codes",
+    "intro": "Un code en ligne est la forme concrète du signal en bande de base : il fixe l'alphabet des symboles et l'impulsion émise. Ce choix détermine la bande occupée, la présence d'une composante continue (gênante sur les lignes à transformateurs), la présence de raies (utiles à la récupération d'horloge) et la richesse en transitions. L'outil central pour comparer les codes est la densité spectrale de puissance (DSP).",
+    "sections": [
+      {
+        "heading": "La formule de Bennett",
+        "body": "Pour un signal x(t) = Σ a_n·h(t − nT) à symboles INDÉPENDANTS, de moyenne m_a et de variance σa², la DSP vaut :\n\nΓx(f) = (σa²/T)·|H(f)|² + (m_a²/T²)·Σ_k |H(k/T)|²·δ(f − k/T).\n\nLe premier terme est la partie continue, de la forme de |H(f)|². Le second est un peigne de raies aux multiples de la rapidité 1/T, pondérées par |H(k/T)|² : il n'existe que si les symboles ne sont pas centrés (m_a ≠ 0). Un code à symboles centrés n'a donc aucune raie. Convention : sinc(x) = sin(πx)/(πx)."
+      },
+      {
+        "heading": "NRZ et RZ",
+        "body": "NRZ bipolaire : a_n ∈ {−A, +A} équiprobables (m_a = 0, σa² = A²), impulsion rectangulaire de durée T. Comme |H(f)|² = T²·sinc²(fT), la DSP vaut A²T·sinc²(fT) : maximale en f = 0, premier zéro en 1/T, aucune raie. 90 % de la puissance est dans le lobe principal [−1/T, 1/T].\n\nRZ de durée τ < T : le spectre s'étale (premier zéro en 1/τ). Le RZ unipolaire (a_n ∈ {0, A}) a m_a = A/2 : des raies apparaissent aux multiples de 1/T, sauf là où H s'annule. Pour τ = T/2, les raies sont en 0 et aux multiples IMPAIRS de 1/T. Elles facilitent la récupération d'horloge."
+      },
+      {
+        "heading": "Bipolaire (AMI), HDB3 et Manchester",
+        "body": "Bipolaire (AMI) : un « 0 » donne 0, les « 1 » donnent alternativement +A et −A. Les symboles sont DÉPENDANTS : Bennett ne s'applique pas tel quel. Par la fonction d'autocorrélation des symboles (R(0) = A²/2, R(±1) = −A²/4), on obtient en NRZ Γ(f) = A²T·sinc²(fT)·sin²(πfT) : nulle en f = 0, donc pas de composante continue ; l'alternance permet aussi de détecter des erreurs. Défaut : une longue suite de « 0 » ne contient aucune transition. HDB3 remplace chaque suite de quatre « 0 » par une séquence comportant une violation de bipolarité.\n\nManchester (biphase) : chaque bit est codé par une transition au milieu du bit. Symboles centrés et H(0) = 0 : pas de composante continue, une transition par bit (horloge facile), mais la bande double par rapport au NRZ : Γ(f) = A²T·sinc²(fT/2)·sin²(πfT/2), premier zéro en 2/T."
+      },
+      {
+        "heading": "Choisir un code",
+        "body": "Les critères : bande occupée (le NRZ est le plus compact de ces codes), absence de composante continue (AMI, HDB3, Manchester), richesse en transitions (Manchester, HDB3), raies d'horloge (RZ unipolaire), détection d'erreurs (violations de l'AMI). Exemples réels : Ethernet 10BASE-T utilise le Manchester, les liaisons E1 à 2,048 Mbit/s utilisent le HDB3.\n\nMéthode d'examen : (1) écrire x(t) ; (2) calculer H(f) ; (3) calculer m_a et σa² (ou l'autocorrélation si les symboles sont dépendants) ; (4) appliquer Bennett ; (5) repérer les raies là où |H(k/T)| ≠ 0."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Formule de Bennett",
+        "expression": "Γx(f) = (σa²/T)|H(f)|² + (m_a²/T²) Σ_k |H(k/T)|² δ(f − k/T)",
+        "note": "symboles indépendants"
+      },
+      {
+        "label": "NRZ bipolaire",
+        "expression": "Γ(f) = A²T·sinc²(fT)",
+        "note": "sinc(x) = sin(πx)/(πx)"
+      },
+      {
+        "label": "Bipolaire AMI (NRZ)",
+        "expression": "Γ(f) = A²T·sinc²(fT)·sin²(πfT)",
+        "note": "bits équiprobables"
+      },
+      {
+        "label": "Manchester",
+        "expression": "Γ(f) = A²T·sinc²(fT/2)·sin²(πfT/2)",
+        "note": ""
+      },
+      {
+        "label": "Puissance d'une raie",
+        "expression": "P_k = (m_a²/T²)·|H(k/T)|²",
+        "note": ""
+      }
+    ],
+    "example": {
+      "statement": "Code RZ unipolaire : a_n ∈ {0, A} équiprobables, impulsion rectangulaire d'amplitude 1 et de durée T/2. Calculer la DSP et la puissance de la raie en f = 1/T.",
+      "steps": [
+        "m_a = A/2 et σa² = A²/4.",
+        "H(f) = (T/2)·sinc(fT/2)·e^{−jπfT/2}, donc |H(f)|² = (T²/4)·sinc²(fT/2).",
+        "Partie continue : (σa²/T)|H(f)|² = (A²T/16)·sinc²(fT/2).",
+        "Raies : (m_a²/T²)|H(k/T)|² = (A²/16)·sinc²(k/2), nulles pour k pair non nul.",
+        "Pour k = 1 : sinc²(1/2) = 4/π², d'où P1 = A²/(4π²)."
+      ],
+      "result": "Raie en f = ±1/T de puissance A²/(4π²) ≈ 0,0253·A² chacune ; raie en 0 de puissance A²/16 ; aucune raie aux multiples pairs non nuls de 1/T."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-nyquist",
+    "intro": "Le canal et les filtres étalent chaque impulsion dans le temps : au moment de décider sur le symbole a_n, les impulsions des symboles voisins peuvent encore contribuer. C'est l'interférence entre symboles (IES). Le critère de Nyquist dit exactement à quelle condition le filtrage GLOBAL de la chaîne l'élimine aux instants d'échantillonnage, et quelle bande minimale cela coûte.",
+    "sections": [
+      {
+        "heading": "Le signal de décision",
+        "body": "Notons r(t) = (h ∗ c ∗ g)(t) le filtre global (émission h, canal c, réception g). Le signal reçu filtré, échantillonné en t0 + nT, vaut :\n\ny(t0 + nT) = a_n·r(t0) + Σ_{k≠n} a_k·r(t0 + (n − k)T) + b(t0 + nT).\n\nLe premier terme est utile, le deuxième est l'IES, le troisième le bruit filtré. Il n'y a pas d'IES si r(t0 + kT) = 0 pour tout k ≠ 0, avec r(t0) ≠ 0. Le critère porte sur le filtre global, jamais sur le seul filtre d'émission."
+      },
+      {
+        "heading": "Le critère en fréquence et la bande minimale",
+        "body": "Pour t0 = 0, la condition en temps équivaut à : Σ_k R(f − k/T) = T·r(0) pour tout f. La somme des copies du spectre global, décalées de 1/T, doit être constante.\n\nConséquence : un filtre de Nyquist occupe au moins la bande 1/(2T) (bande de Nyquist). Le filtre rectangulaire de largeur 1/(2T) atteint ce minimum, mais sa réponse r(t) = sinc(t/T) décroît comme 1/t : une petite erreur sur l'instant d'échantillonnage crée une IES importante, et le filtre n'est pas réalisable."
+      },
+      {
+        "heading": "Le cosinus surélevé",
+        "body": "Le filtre en cosinus surélevé de facteur de retombée (roll-off) α ∈ [0, 1] occupe la bande B = (1 + α)/(2T). Sa réponse impulsionnelle s'annule aux multiples non nuls de T et décroît comme 1/t³ : l'IES due à une erreur d'échantillonnage est bien plus faible. α = 0 redonne le filtre rectangulaire, α = 1 double la bande.\n\nDébit maximal sur un canal de bande B : R = 2B/(1 + α) bauds et Db = 2B·log2(M)/(1 + α). En pratique : α = 0,22 (DVB-S2 : 0,2 à 0,35), α = 0,35 en UMTS."
+      },
+      {
+        "heading": "Diagramme de l'œil et réponse partielle",
+        "body": "Le diagramme de l'œil superpose le signal reçu filtré sur des tranches de durée T (ou 2T). L'ouverture verticale mesure la marge contre le bruit, l'ouverture horizontale la tolérance aux erreurs d'instant d'échantillonnage. En pratique, l'instant d'échantillonnage est choisi là où l'ouverture verticale est maximale. Plus α est grand, plus l'œil est ouvert horizontalement.\n\nRéponse partielle (duobinaire) : on accepte une IES CONTRÔLÉE, r(0) = r(T) = 1, pour transmettre à la rapidité 1/T dans la bande minimale 1/(2T) avec un filtre réalisable. Les échantillons a_n + a_{n−1} prennent 3 niveaux ; un précodage évite la propagation des erreurs de décision."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Absence d'IES (temps)",
+        "expression": "r(t0 + kT) = 0 pour k ≠ 0, r(t0) ≠ 0",
+        "note": "filtre global"
+      },
+      {
+        "label": "Absence d'IES (fréquence, t0 = 0)",
+        "expression": "Σ_k R(f − k/T) = T·r(0)",
+        "note": ""
+      },
+      {
+        "label": "Bande minimale",
+        "expression": "Bmin = 1/(2T) = R/2",
+        "note": "bande de Nyquist"
+      },
+      {
+        "label": "Cosinus surélevé",
+        "expression": "B = (1 + α)/(2T)",
+        "note": "0 ≤ α ≤ 1"
+      },
+      {
+        "label": "Débit maximal",
+        "expression": "Db = 2B·log2(M)/(1 + α)",
+        "note": "bande de base"
+      }
+    ],
+    "example": {
+      "statement": "Une MDA-4 est transmise sur un canal passe-bas de bande 3 kHz avec un filtrage global en cosinus surélevé de facteur α = 0,5. Rapidité et débit maximaux ?",
+      "steps": [
+        "R = 2B/(1 + α) = 2 × 3000/1,5 = 4000 bauds.",
+        "Db = R·log2(4) = 4000 × 2 = 8000 bit/s.",
+        "Avec α = 0, on atteindrait 6000 bauds, mais l'œil serait très fermé horizontalement : la moindre gigue d'horloge créerait de l'IES."
+      ],
+      "result": "R = 4 kbauds et Db = 8 kbit/s."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-filtre",
+    "intro": "Au point de décision, deux défauts s'ajoutent au symbole utile : l'IES (chapitre 3) et le bruit. Le filtre de réception doit à la fois respecter le critère de Nyquist et maximiser le rapport signal à bruit (RSB) à l'instant d'échantillonnage. Le filtre adapté répond à la seconde exigence ; partager le filtrage de Nyquist entre émission et réception répond aux deux.",
+    "sections": [
+      {
+        "heading": "RSB au point de décision",
+        "body": "Un bruit blanc de DSP N0/2 filtré par g(t) a pour variance en sortie σ² = (N0/2)·∫|G(f)|²df = (N0/2)·∫g²(t)dt (égalité de Parseval). Avec une impulsion reçue h(t), le signal utile à l'instant t0 vaut (h ∗ g)(t0), et le RSB = [(h ∗ g)(t0)]²/σ²."
+      },
+      {
+        "heading": "Le filtre adapté",
+        "body": "L'inégalité de Cauchy–Schwarz donne RSB ≤ 2Eh/N0, où Eh = ∫h²(t)dt est l'énergie de l'impulsion reçue. L'égalité est atteinte pour g(t) = k·h(t0 − t) : le filtre adapté est la version RETOURNÉE ET RETARDÉE de l'impulsion (et non son inverse). En fréquence, G(f) = k·H*(f)·e^{−j2πft0}.\n\nSon rôle est de maximiser le RSB, pas d'éliminer l'IES. Pour qu'il soit causal, il faut t0 ≥ fin du support de h : pour une impulsion rectangulaire sur [0, T[, on échantillonne en t0 = T (récepteur « intégrer et vider »)."
+      },
+      {
+        "heading": "Nyquist et filtre adapté ensemble",
+        "body": "Avec un canal idéal et g adapté à h, le filtre global vaut r(t) = (h ∗ h̃)(t), de transformée |H(f)|² (à un retard près). Le critère de Nyquist porte alors sur |H(f)|² : on choisit pour H(f) la racine carrée d'un cosinus surélevé (filtre « racine de Nyquist »), à l'émission ET à la réception. On obtient en même temps l'absence d'IES et le RSB maximal ; c'est le choix de presque tous les systèmes réels (UMTS, LTE, DVB-S2)."
+      },
+      {
+        "heading": "Le bruit après le filtre et l'échantillonneur",
+        "body": "Le bruit en sortie du filtre de réception n'est plus blanc : sa DSP vaut (N0/2)|G(f)|². En revanche, si |G(f)|² est un filtre de Nyquist (cas du filtre adapté racine de Nyquist), les échantillons de bruit pris aux instants t0 + nT sont décorrélés, donc indépendants puisqu'ils sont gaussiens. La décision symbole par symbole est alors optimale, et c'est cette indépendance qui justifie les calculs de probabilité d'erreur du chapitre suivant."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Variance du bruit filtré",
+        "expression": "σ² = (N0/2)·∫g²(t)dt",
+        "note": ""
+      },
+      {
+        "label": "Filtre adapté",
+        "expression": "g(t) = k·h(t0 − t)",
+        "note": "G(f) = k·H*(f)e^{−j2πft0}"
+      },
+      {
+        "label": "RSB maximal",
+        "expression": "RSB_max = 2Eh/N0",
+        "note": "Eh : énergie de l'impulsion reçue"
+      },
+      {
+        "label": "Racine de Nyquist",
+        "expression": "|H(f)|² = cosinus surélevé",
+        "note": "même filtre à l'émission et à la réception"
+      }
+    ],
+    "example": {
+      "statement": "Impulsion reçue rectangulaire h(t) = A sur [0, T[, avec A = 1 V, T = 1 µs, et un bruit de DSP N0/2 avec N0 = 10^-8 W/Hz. Donner le filtre adapté et le RSB maximal.",
+      "steps": [
+        "g(t) = h(T − t) = A sur [0, T[ : le filtre adapté d'un rectangle est un rectangle, et l'on échantillonne en t0 = T.",
+        "Eh = A²T = 10^-6 J.",
+        "RSB_max = 2Eh/N0 = 2·10^-6/10^-8 = 200.",
+        "En décibels : 10·log10(200) ≈ 23,0 dB."
+      ],
+      "result": "RSB maximal = 200, soit environ 23 dB, obtenu en échantillonnant en t0 = T la sortie du filtre adapté."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-erreur",
+    "intro": "Après filtrage adapté et échantillonnage sans IES, le récepteur dispose de z_n = a_n + b_n, où b_n est gaussien centré de variance σ² = N0/2 (impulsion normalisée à l'énergie unité). Il reste à décider. Ce chapitre calcule la probabilité d'erreur des modulations en bande de base en fonction de Eb/N0, la grandeur qui permet de comparer des systèmes de débits différents.",
+    "sections": [
+      {
+        "heading": "Décision MAP et seuil optimal",
+        "body": "Binaire, a ∈ {−A, +A}, avec P(−A) = p0 et P(+A) = p1. La règle du maximum a posteriori (MAP) décide +A si p1·f(z|+A) > p0·f(z|−A). Pour un bruit gaussien de variance σ², cela donne un seuil S = (σ²/(2A))·ln(p0/p1) : on décide +A si z > S. Symboles équiprobables : S = 0 (maximum de vraisemblance).\n\nProbabilité d'erreur : Pb = p1·Q((A − S)/σ) + p0·Q((A + S)/σ), où Q(x) = P(X > x) pour X gaussienne centrée réduite. Le seuil se déplace vers le symbole le MOINS probable."
+      },
+      {
+        "heading": "Signalisations antipodale et unipolaire",
+        "body": "Antipodale (NRZ ±A, MDA-2) avec filtre adapté : A²/σ² = 2Eb/N0, d'où Pb = Q(√(2Eb/N0)). Il faut Eb/N0 ≈ 9,6 dB pour Pb = 10^-5 et 10,5 dB pour 10^-6.\n\nUnipolaire (tout ou rien, a ∈ {0, A}) : à énergie MOYENNE par bit égale, les niveaux sont moins espacés : Pb = Q(√(Eb/N0)), soit 3 dB de perte par rapport à l'antipodal."
+      },
+      {
+        "heading": "MDA-M et codage de Gray",
+        "body": "Niveaux {±1, ±3, …, ±(M − 1)}·A et seuils au milieu des niveaux. Les deux niveaux extrêmes n'ont qu'un voisin : Ps = 2(1 − 1/M)·Q(A/σ). L'énergie moyenne vaut Es = (M² − 1)A²/3 (impulsion d'énergie unité), d'où :\n\nPs = 2(1 − 1/M)·Q(√(6·log2(M)·Eb/((M² − 1)·N0))).\n\nAvec un codage de Gray, deux niveaux voisins ne diffèrent que d'un bit : une erreur symbole (le plus souvent vers un voisin) ne coûte qu'un bit faux, et Pb ≈ Ps/log2(M). Passer de M à 2M coûte environ 6 dB en Es/N0 à fort RSB."
+      },
+      {
+        "heading": "Au-delà du bruit gaussien",
+        "body": "La méthode (règle MAP, seuil, intégration de la densité du bruit au-delà du seuil) s'applique à tout bruit. Pour un bruit de Laplace f(n) = (1/(2b))·e^{−|n|/b}, de variance 2b², en antipodal équiprobable : Pb = (1/2)·e^{−A/b}. À variance égale (b = σ/√2), Pb = (1/2)·e^{−2√(Eb/N0)} : la probabilité d'erreur ne décroît qu'exponentiellement en √(Eb/N0), et non en Eb/N0 comme la queue gaussienne. À fort RSB, un bruit impulsif est donc bien plus pénalisant."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Seuil MAP (gaussien)",
+        "expression": "S = (σ²/(2A))·ln(p0/p1)",
+        "note": "décider +A si z > S"
+      },
+      {
+        "label": "Antipodal (MDA-2)",
+        "expression": "Pb = Q(√(2Eb/N0))",
+        "note": ""
+      },
+      {
+        "label": "Unipolaire",
+        "expression": "Pb = Q(√(Eb/N0))",
+        "note": "3 dB de perte"
+      },
+      {
+        "label": "MDA-M",
+        "expression": "Ps = 2(1 − 1/M)·Q(√(6·log2(M)·Eb/((M² − 1)N0)))",
+        "note": ""
+      },
+      {
+        "label": "Codage de Gray",
+        "expression": "Pb ≈ Ps/log2(M)",
+        "note": ""
+      },
+      {
+        "label": "Fonction Q",
+        "expression": "Q(x) = (1/√(2π))∫_x^∞ e^{−u²/2}du ≤ (1/2)e^{−x²/2}",
+        "note": "Q(x) = erfc(x/√2)/2"
+      }
+    ],
+    "example": {
+      "statement": "MDA-4 avec codage de Gray et Eb/N0 = 10 dB. Calculer Pb et comparer avec la MDA-2.",
+      "steps": [
+        "Eb/N0 = 10^(10/10) = 10.",
+        "Argument de Q : √(6 × 2 × 10/15) = √8 ≈ 2,828.",
+        "Q(2,828) ≈ 2,34·10^-3, donc Ps = 2 × (3/4) × 2,34·10^-3 ≈ 3,51·10^-3.",
+        "Gray : Pb ≈ Ps/2 ≈ 1,75·10^-3.",
+        "MDA-2 au même Eb/N0 : Pb = Q(√20) ≈ 3,9·10^-6."
+      ],
+      "result": "Pb ≈ 1,8·10^-3 en MDA-4 contre 3,9·10^-6 en MDA-2 : doubler l'efficacité spectrale coûte environ 4 dB (10·log10(2/0,8) = 3,98 dB)."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  },
+  {
+    "conceptId": "tn-porteuse",
+    "intro": "Pour passer dans une bande radio ou une fibre, le signal en bande de base module une porteuse de fréquence f0. En utilisant le cosinus et le sinus (deux porteuses en quadrature), on transmet deux signaux en bande de base dans la même bande : les modulations deviennent des constellations dans le plan complexe, et leurs performances se lisent sur les distances entre points.",
+    "sections": [
+      {
+        "heading": "Voies en phase et en quadrature",
+        "body": "x(t) = Σ a_n·h(t − nT)·cos(2πf0t) − Σ b_n·h(t − nT)·sin(2πf0t) = Re{s(t)·e^{j2πf0t}}, avec l'enveloppe complexe s(t) = Σ c_n·h(t − nT) et c_n = a_n + j·b_n.\n\nLe récepteur cohérent multiplie par 2cos(2πf0t + φ0) et −2sin(2πf0t + φ0) (oscillateur local synchronisé), filtre (filtre adapté) et échantillonne : il retrouve a_n et b_n. Une erreur de phase φ fait tourner la constellation et mélange les voies. Le spectre est translaté autour de ±f0 : la bande vaut B = (1 + α)/T, le double de la bande de base, mais pour deux voies."
+      },
+      {
+        "heading": "MDP-M (PSK) et MAQ-M (QAM)",
+        "body": "MDP-M : c_n = √Es·e^{jθ_n}, θ_n ∈ {2πk/M} ; tous les points sont sur un cercle (enveloppe constante, tolérée par les amplificateurs non linéaires). Distance minimale dmin = 2√Es·sin(π/M).\n\nMAQ-M carrée : a_n et b_n prennent chacun les valeurs {±1, ±3, …}·A ; pour M = 16, grille 4×4 et Es = 10A². À énergie égale, la MAQ espace mieux ses points que la MDP dès M ≥ 16 : la MAQ-16 gagne environ 4 dB sur la MDP-16."
+      },
+      {
+        "heading": "Borne de l'union et dmin",
+        "body": "Pour une constellation quelconque et un bruit gaussien de DSP N0/2 par dimension, Ps ≤ N̄·Q(dmin/√(2N0)), où N̄ est le nombre moyen de voisins à la distance minimale (approximation de la borne de l'union par les plus proches voisins). Avec Gray : Pb ≈ Ps/log2(M).\n\nRecette d'examen : (1) compter les voisins à dmin de chaque point et moyenner ; (2) calculer Es = moyenne des |c|² ; (3) exprimer dmin²/(2N0) en fonction de Eb/N0 avec Eb = Es/log2(M) ; (4) écrire Pb ≈ (N̄/log2 M)·Q(√(κ·Eb/N0)). La dégradation par rapport à la MDA-2 (κ = 2) vaut 10·log10(2/κ) dB."
+      },
+      {
+        "heading": "Résultats de référence",
+        "body": "MDP-2 et MDP-4 (QPSK) avec Gray : Pb = Q(√(2Eb/N0)) — la MDP-4 double le débit sans perte en Eb/N0, puisque ses deux voies sont deux MDP-2 indépendantes. MDP-M : Ps ≈ 2Q(√(2Es/N0)·sin(π/M)). MAQ-M carrée : Ps ≈ 4(1 − 1/√M)·Q(√(3Es/((M − 1)N0))).\n\nPour M = 16 : MAQ-16, κ = 0,8, soit 3,98 dB de dégradation par rapport à la MDA-2 ; MDP-16, κ = 8·sin²(π/16) ≈ 0,304, soit 8,17 dB. Pour M = 64 : MAQ-64, κ = 2/7, soit 8,45 dB."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Enveloppe complexe",
+        "expression": "x(t) = Re{s(t)·e^{j2πf0t}}, s(t) = Σ c_n h(t − nT)",
+        "note": ""
+      },
+      {
+        "label": "Bande sur porteuse",
+        "expression": "B = (1 + α)·R",
+        "note": "R = 1/T"
+      },
+      {
+        "label": "Borne de l'union",
+        "expression": "Ps ≤ N̄·Q(dmin/√(2N0))",
+        "note": ""
+      },
+      {
+        "label": "MDP-M",
+        "expression": "dmin = 2√Es·sin(π/M)",
+        "note": ""
+      },
+      {
+        "label": "MAQ-M carrée",
+        "expression": "Es = 2(M − 1)A²/3",
+        "note": "niveaux ±A, ±3A…"
+      },
+      {
+        "label": "Dégradation vs MDA-2",
+        "expression": "10·log10(2/κ) dB",
+        "note": "Pb ≈ (N̄/log2M)·Q(√(κEb/N0))"
+      }
+    ],
+    "example": {
+      "statement": "MAQ-16 carrée (niveaux ±1, ±3 par voie), codage de Gray, Eb/N0 = 12 dB. Estimer Pb.",
+      "steps": [
+        "Voisins à dmin = 2 : 4 coins × 2 + 8 bords × 3 + 4 points intérieurs × 4 = 48, d'où N̄ = 48/16 = 3.",
+        "Es = 2 × (1 + 9)/2 = 10 et Eb = Es/4 = 2,5.",
+        "dmin/√(2N0) = √(2/N0) = √(0,8·Eb/N0) ; Eb/N0 = 10^1,2 ≈ 15,85 donne √12,68 ≈ 3,561.",
+        "Q(3,561) ≈ 1,85·10^-4, donc Ps ≈ 3 × 1,85·10^-4 ≈ 5,5·10^-4.",
+        "Gray : Pb ≈ Ps/4 ≈ 1,39·10^-4."
+      ],
+      "result": "Pb ≈ 1,4·10^-4, contre environ 9·10^-9 en MDP-2 au même Eb/N0 : la MAQ-16 paie 3,98 dB pour 4 bits par symbole."
+    },
+    "updatedBy": "u-teacher",
+    "updatedAt": "2026-12-12T08:00:00.000Z"
+  }
+]
