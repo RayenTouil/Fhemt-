@@ -101,6 +101,15 @@
           <p class="small muted">{{ typeLabels[d.type] }} · difficulté {{ d.difficulty }}</p>
           <h3 class="qlist__text">{{ d.text }}</h3>
           <p class="small">{{ summary(d) }}</p>
+          @if (d.checks?.length) {
+            <ul class="small draft-checks" [class.draft-checks--warn]="!d.verified">
+              @for (c of d.checks; track $index) {
+                <li>
+                  {{ c.ok ? '✓' : '⚠' }} Réponse calculée par la plateforme : {{ checkText(c) }}
+                </li>
+              }
+            </ul>
+          }
           <button type="button" class="btn btn--small btn--ghost" (click)="useDraft(i)">
             Relire et modifier
           </button>

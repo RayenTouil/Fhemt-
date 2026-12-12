@@ -130,7 +130,7 @@ export class AnswerRepository extends AbstractRepository {
 }
 
 // La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,
-// ou le cours en général). { userId, threadKey, courseId, conceptId, messages: [{ role, content, at }] }
+// ou le cours en général). { userId, threadKey, courseId, conceptId, messages: [{ id, role, content, at, … }] }
 export class ConversationRepository extends AbstractRepository {
   /** @returns {Promise<object|null>} */
   find(userId, threadKey) { return this.notImplemented('find'); }
@@ -143,6 +143,30 @@ export class ConversationRepository extends AbstractRepository {
   remove(userId, threadKey) { return this.notImplemented('remove'); }
   /** @returns {Promise<object[]>} toutes les conversations d'un cours */
   findByCourse(courseId) { return this.notImplemented('findByCourse'); }
+  /**
+   * Note une réponse de l'assistant ('up' | 'down' | null pour annuler).
+   * @returns {Promise<boolean>} faux si ce message n'existe pas dans ce fil
+   */
+  rate(userId, threadKey, messageId, rating) { return this.notImplemented('rate'); }
+}
+
+// Les examens blancs d'un cours (contenu, comme les questions) : voir shared/exam-rules.js.
+export class ExamRepository extends AbstractRepository {
+  /** @returns {Promise<object[]>} les examens d'un cours */
+  findByCourse(courseId) { return this.notImplemented('findByCourse'); }
+  /** @returns {Promise<object|null>} */
+  findById(id) { return this.notImplemented('findById'); }
+}
+
+// Les copies rendues : { id, userId, examId, courseId, startedAt, submittedAt, minutes, late,
+// responses, score, total, sections, concepts, items }.
+export class ExamAttemptRepository extends AbstractRepository {
+  /** @returns {Promise<object>} la copie enregistrée */
+  record(attempt) { return this.notImplemented('record'); }
+  /** @returns {Promise<object[]>} les copies d'un étudiant pour un examen, de la plus récente à la plus ancienne */
+  findByUserAndExam(userId, examId) { return this.notImplemented('findByUserAndExam'); }
+  /** @returns {Promise<object[]>} toutes les copies d'un examen (vue enseignant) */
+  findByExam(examId) { return this.notImplemented('findByExam'); }
 }
 
 export class MessageRepository extends AbstractRepository {

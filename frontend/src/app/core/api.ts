@@ -1,14 +1,16 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { catchError, throwError } from 'rxjs';
+import { Observable, catchError, throwError } from 'rxjs';
 import { AuthService } from './auth';
 import {
   AiFeedback,
   AiInsights,
   AnswerResponse,
   AssistantContext,
+  AssistantEvent,
   AssistantMessage,
+  AssistantRating,
   AssistantReply,
   AuthSession,
   Concept,
@@ -18,6 +20,9 @@ import {
   CourseDetail,
   CourseInput,
   CourseSummary,
+  ExamResponse,
+  ExamResult,
+  ExamSummary,
   GenerateRequest,
   GenerateResponse,
   Heatmap,
@@ -65,6 +70,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   login(email: string, password: string) {
     return this.http.post<AuthSession>(`${API_URL}/auth/login`, { email, password });
@@ -201,6 +208,22 @@ export class ApiService {
     return this.http.post<GenerateResponse>(`${API_URL}/ai/generate`, request);
   }
 
+  // ---- examens blancs ------------------------------------------------------
+  exams(courseId: string) {
+    return this.http.get<{ exams: ExamSummary[] }>(`${API_URL}/exams`, { params: { courseId } });
+  }
+
+  exam(examId: string) {
+    return this.http.get<ExamResponse>(`${API_URL}/exams/${encodeURIComponent(examId)}`);
+  }
+
+  submitExam(examId: string, responses: Record<string, QuizAnswer>, startedAt: string) {
+    return this.http.post<ExamResult>(`${API_URL}/exams/${encodeURIComponent(examId)}/submit`, {
+      responses,
+      startedAt,
+    });
+  }
+
   // ---- l'assistant (agent avec outils, une conversation par chapitre) ------
   assistantConversation(context: AssistantContext) {
     return this.http.get<{ messages: AssistantMessage[] }>(`${API_URL}/assistant/conversation`, {
@@ -210,6 +233,62 @@ export class ApiService {
 
   assistantMessage(context: AssistantContext, message: string) {
     return this.http.post<AssistantReply>(`${API_URL}/assistant/message`, { ...context, message });
+  }
+
+  // La réponse EN DIRECT (POST /api/assistant/stream) : statut, texte morceau par morceau, puis
+  // la réponse complète. HttpClient ne lit pas un flux au fil de l'eau : fetch le fait.
+  // Une erreur HTTP (400, 403, 429…) arrive comme une erreur d'HttpClient (même errorMessage).
+  assistantStream(context: AssistantContext, message: string): Observable<AssistantEvent> {
+    return new Observable<AssistantEvent>((observer) => {
+      const abort = new AbortController();
+      const token = this.auth.token();
+      (async () => {
+        const res = await fetch(`${API_URL}/assistant/stream`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            ...(token ? { authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ ...context, message }),
+          signal: abort.signal,
+        });
+        if (!res.ok || !res.body) {
+          // fetch ne passe pas par l'intercepteur : même règle que lui pour une session expirée.
+          if (res.status === 401 && token) {
+            this.auth.logout();
+            void this.router.navigate(['/login']);
+          }
+          const error = await res.json().catch(() => ({}));
+          throw { status: res.status, error };
+        }
+        const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = '';
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += value;
+          let at: number;
+          while ((at = buffer.indexOf('\n')) >= 0) {
+            const line = buffer.slice(0, at).trim();
+            buffer = buffer.slice(at + 1);
+            if (line) observer.next(JSON.parse(line) as AssistantEvent);
+          }
+        }
+        observer.complete();
+      })().catch((err: unknown) => {
+        if (abort.signal.aborted) return;
+        observer.error(err instanceof TypeError ? { status: 0 } : err);
+      });
+      return () => abort.abort();
+    });
+  }
+
+  assistantFeedback(context: AssistantContext, messageId: string, rating: AssistantRating) {
+    return this.http.post<{ rating: AssistantRating }>(`${API_URL}/assistant/feedback`, {
+      ...contextParams(context),
+      messageId,
+      rating,
+    });
   }
 
   assistantClear(context: AssistantContext) {

@@ -14,6 +14,7 @@ import { authRoutes } from './routes/auth.js';
 import { conceptRoutes } from './routes/concepts.js';
 import { contactRoutes } from './routes/contact.js';
 import { courseRoutes } from './routes/courses.js';
+import { examRoutes } from './routes/exams.js';
 import { masteryRoutes } from './routes/mastery.js';
 import { pathRoutes } from './routes/path.js';
 import { quizRoutes } from './routes/quiz.js';
@@ -38,6 +39,7 @@ export function createApp({ config, services, loginLimiter }) {
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/courses', courseRoutes(deps));
   app.use('/api/concepts', conceptRoutes(deps));
+  app.use('/api/exams', examRoutes(deps));
   app.use('/api/ai', aiRoutes(deps));
   app.use('/api/assistant', assistantRoutes(deps));
   app.use('/api/contact', contactRoutes(deps));

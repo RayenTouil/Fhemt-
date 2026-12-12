@@ -1934,6 +1934,128 @@ fieldset.field--invalid {
   font: inherit;
   font-size: 0.85rem;
 }
+/* Réponse en cours : ce que fait l'assistant, puis le texte qui arrive (curseur clignotant). */
+.assistant__status {
+  color: var(--muted);
+  font-style: italic;
+}
+.assistant__text {
+  white-space: pre-line;
+}
+.assistant__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--navy);
+  animation: assistant-caret 1s steps(2) infinite;
+}
+@keyframes assistant-caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* Sources : « [1] Chapitre › Section », un clic ouvre la leçon à la bonne section. */
+.assistant__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.assistant__source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-2) 2px 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+.assistant__source:hover {
+  border-color: var(--navy);
+}
+.assistant__source:focus-visible,
+.assistant__rate-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.assistant__source-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  border-radius: var(--radius-pill);
+  background: var(--surface-blue);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.assistant__rate {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+.assistant__rate-btn {
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.assistant__rate-btn:hover,
+.assistant__rate-btn[aria-pressed='true'] {
+  opacity: 1;
+}
+.assistant__rate-btn[aria-pressed='true'] {
+  border-color: var(--line);
+  background: var(--card);
+}
+/* ---- Examens blancs (la page de l'examen a ses styles dans pages/exam/exam.css) ----- */
+.badge--warn {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+.exams {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+.exam-card__facts {
+  margin: 0 0 var(--space-2);
+}
+
+/* Exercices générés : la vérification des réponses numériques. */
+.draft-checks {
+  margin: var(--space-1) 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  border-radius: var(--radius-xs);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.draft-checks--warn {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+/* Une section de leçon ouverte depuis une source : repérée un instant. */
+.lesson-anchor:target {
+  animation: lesson-target 2s ease-out;
+  scroll-margin-top: 5rem;
+}
+@keyframes lesson-target {
+  from {
+    background: var(--info-bg);
+  }
+}
 @media print {
   .assistant,
   .assistant__fab {

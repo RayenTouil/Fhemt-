@@ -40,9 +40,10 @@
     } @else {
       <div class="lesson-layout">
         <article class="card lesson">
-          <p class="lead">{{ d.lesson.intro }}</p>
+          <!-- Les ancres (#intro, #s-1, #formules, #exemple) sont celles des sources de l'assistant. -->
+          <p class="lead lesson-anchor" id="intro">{{ d.lesson.intro }}</p>
           @for (s of d.lesson.sections; track $index) {
-            <section>
+            <section class="lesson-anchor" [id]="'s-' + ($index + 1)">
               <h2>{{ s.heading }}</h2>
               @for (p of paragraphs(s.body); track $index) {
                 <p>{{ p }}</p>
@@ -50,7 +51,7 @@
             </section>
           }
           @if (d.lesson.formulas.length) {
-            <section>
+            <section class="lesson-anchor" id="formules">
               <h2>Formules clés</h2>
               <dl class="formulas">
                 @for (f of d.lesson.formulas; track $index) {
@@ -68,7 +69,7 @@
             </section>
           }
           @if (d.lesson.example; as ex) {
-            <section class="example">
+            <section class="example lesson-anchor" id="exemple">
               <h2>Exemple résolu</h2>
               <p>
                 <strong>{{ ex.statement }}</strong>

@@ -5,7 +5,7 @@ import { filter, map, startWith } from 'rxjs/operators';
 import { ApiService, errorMessage } from './api';
 import { AuthService } from './auth';
 import { CourseContext } from './course-context';
-import { AssistantContext, AssistantMessage } from './models';
+import { AssistantContext, AssistantMessage, AssistantRating, AssistantReply } from './models';
 
 // Les suggestions de départ, selon la page (voir docs/AGENT.md, « Points d'entrée »).
 const STARTERS: Record<string, { student: string[]; teacher: string[] }> = {
@@ -48,6 +48,7 @@ const STARTERS: Record<string, { student: string[]; teacher: string[] }> = {
     student: [],
     teacher: ['Quels chapitres manquent d’exercices ?', 'Que faudrait-il ajouter à ce cours ?'],
   },
+  exam: { student: [], teacher: [] },
   other: { student: ['Comment fonctionne Fhemt ?'], teacher: ['Comment fonctionne Fhemt ?'] },
 };
 
@@ -58,6 +59,8 @@ export function contextFromUrl(url: string, courseId: string | null): AssistantC
   const base: AssistantContext = { place: 'other', ...(courseId ? { courseId } : {}) };
   if (seg[0] === 'lessons' && seg[1]) return { place: 'lesson', conceptId: seg[1] };
   if (seg[0] === 'quiz' && seg[1]) return { place: 'quiz', conceptId: seg[1] };
+  // Examen blanc : comme à un vrai examen, pas d'assistant (le panneau est caché).
+  if (seg[0] === 'exams') return { ...base, place: 'exam' };
   if (seg[0] === 'courses' && seg[1]) return { place: 'course', courseId: seg[1] };
   if (seg[0] === 'dashboard' || seg[0] === 'concepts') return { ...base, place: 'dashboard' };
   if (seg[0] === 'path') return { ...base, place: 'path' };
@@ -71,8 +74,9 @@ export function contextFromUrl(url: string, courseId: string | null): AssistantC
 }
 
 // L'ASSISTANT côté site : un seul panneau pour toute l'application. Il sait où se trouve
-// l'utilisateur, recharge la conversation de ce fil (une par chapitre) et envoie les questions
-// à l'agent du serveur (POST /api/assistant/message).
+// l'utilisateur (et, sur un quiz, quel exercice est affiché), recharge la conversation de ce fil
+// (une par chapitre) et envoie les questions à l'agent du serveur. La réponse arrive EN DIRECT
+// (POST /api/assistant/stream) : ce que fait l'assistant, puis le texte au fil de l'eau.
 @Injectable({ providedIn: 'root' })
 export class AssistantService {
   private readonly api = inject(ApiService);
@@ -95,7 +99,13 @@ export class AssistantService {
     ),
     { initialValue: this.router.url },
   );
-  readonly context = computed(() => contextFromUrl(this.url(), this.courses.courseId()));
+  // L'exercice affiché par la page du quiz (setFocus) : l'assistant aide sur CET exercice.
+  private readonly focus = signal<string | null>(null);
+  readonly context = computed<AssistantContext>(() => {
+    const c = contextFromUrl(this.url(), this.courses.courseId());
+    const questionId = this.focus();
+    return c.place === 'quiz' && questionId ? { ...c, questionId } : c;
+  });
   // La clé du fil : changer de chapitre = changer de conversation.
   private readonly threadKey = computed(() => {
     const c = this.context();
@@ -132,6 +142,11 @@ export class AssistantService {
     this.open.update((o) => !o);
   }
 
+  // Appelé par la page du quiz à chaque exercice (null en la quittant).
+  setFocus(questionId: string | null) {
+    this.focus.set(questionId);
+  }
+
   load() {
     this.loading.set(true);
     this.error.set('');
@@ -152,18 +167,71 @@ export class AssistantService {
     const message = raw.trim();
     if (message.length < 2 || this.sending()) return;
     const context = this.context();
-    this.messages.update((m) => [...m, { role: 'user', content: message }]);
+    // La question, puis une réponse « en cours » que le flux remplit.
+    this.messages.update((m) => [
+      ...m,
+      { role: 'user', content: message },
+      { role: 'assistant', content: '', pending: true, status: 'L’assistant réfléchit…' },
+    ]);
     this.sending.set(true);
     this.error.set('');
-    this.api.assistantMessage(context, message).subscribe({
-      next: ({ reply, actions }) => {
-        this.messages.update((m) => [...m, { role: 'assistant', content: reply, actions }]);
-        this.sending.set(false);
+    const patch = (change: (last: AssistantMessage) => AssistantMessage) =>
+      this.messages.update((m) => [...m.slice(0, -1), change(m[m.length - 1])]);
+    const fail = (err: unknown) => {
+      this.messages.update((m) => m.slice(0, -2)); // la question non traitée est retirée
+      this.error.set(errorMessage(err));
+      this.sending.set(false);
+    };
+    this.api.assistantStream(context, message).subscribe({
+      next: (event) => {
+        switch (event.type) {
+          case 'status':
+            return patch((last) => ({ ...last, status: event.text }));
+          case 'delta':
+            return patch((last) => ({
+              ...last,
+              content: last.content + event.text,
+              status: undefined,
+            }));
+          case 'reset':
+            return patch((last) => ({ ...last, content: '' }));
+          case 'done':
+            // La version finale (nettoyée, sources renumérotées) remplace le texte streamé.
+            patch(() => this.toMessage(event));
+            return this.sending.set(false);
+          case 'error':
+            return fail({ status: event.status, error: { error: event.error } });
+        }
       },
+      error: fail,
+      complete: () => this.sending.set(false),
+    });
+  }
+
+  private toMessage(reply: AssistantReply): AssistantMessage {
+    return {
+      id: reply.id,
+      role: 'assistant',
+      content: reply.reply,
+      actions: reply.actions,
+      sources: reply.sources,
+    };
+  }
+
+  // 👍 / 👎 (un second clic sur la même note l'annule).
+  rate(message: AssistantMessage, rating: Exclude<AssistantRating, null>) {
+    if (!message.id) return;
+    const next = message.rating === rating ? null : rating;
+    const set = (value: AssistantRating) =>
+      this.messages.update((list) =>
+        list.map((m) => (m.id === message.id ? { ...m, rating: value } : m)),
+      );
+    const previous = message.rating ?? null;
+    set(next);
+    this.api.assistantFeedback(this.context(), message.id, next).subscribe({
       error: (err) => {
-        this.messages.update((m) => m.slice(0, -1)); // la question non traitée est retirée
+        set(previous);
         this.error.set(errorMessage(err));
-        this.sending.set(false);
       },
     });
   }
@@ -175,7 +243,7 @@ export class AssistantService {
     });
   }
 
-  go(route: string[]) {
-    this.router.navigate(route);
+  go(route: string[], fragment?: string) {
+    this.router.navigate(route, fragment ? { fragment } : {});
   }
 }

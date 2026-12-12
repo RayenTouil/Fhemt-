@@ -28,8 +28,11 @@ import { DEMO_MODE } from './core/api';
       <router-outlet />
     </main>
     <app-footer />
-    <!-- L'assistant IA : un seul panneau pour tout le site (caché si l'IA n'est pas disponible) -->
-    <app-assistant-panel />
+    <!-- L'assistant IA : un seul panneau pour tout le site (caché si l'IA n'est pas disponible).
+         Chargé quand le navigateur est libre (@defer) : il ne pèse pas sur le premier affichage. -->
+    @defer (on idle) {
+      <app-assistant-panel />
+    }
   `,
 })
 export class App {

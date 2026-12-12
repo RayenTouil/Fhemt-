@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -11,6 +12,7 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ApiService, errorMessage } from '../../core/api';
+import { AssistantService } from '../../core/assistant';
 import { MASTERED } from '../../core/levels';
 import { AnswerResponse, PublicPart, QuizAnswer } from '../../core/models';
 import { ErrorState } from '../../shared/error-state/error-state';
@@ -92,6 +94,11 @@ export class Quiz {
       this.conceptId();
       untracked(() => this.resetProgress());
     });
+    // L'assistant sait quel exercice est affiché : il aide sur CELUI-CI, sans en donner la
+    // réponse tant que l'étudiant n'a pas répondu (garde-fou côté serveur).
+    const assistant = inject(AssistantService);
+    effect(() => assistant.setFocus(this.question()?.id ?? null));
+    inject(DestroyRef).onDestroy(() => assistant.setFocus(null));
   }
 
   private resetProgress() {

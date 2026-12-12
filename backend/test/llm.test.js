@@ -29,7 +29,8 @@ test('Ollama : warmUp() charge le modèle sans rien générer, et ne lève jamai
   let body;
   const client = new OllamaClient({ model: 'm', keepAlive: '1h', fetchImpl: async (url, init) => ((body = JSON.parse(init.body)), json(200, {})) });
   assert.equal(await client.warmUp(), true);
-  assert.deepEqual(body, { model: 'm', messages: [], keep_alive: '1h' });
+  // num_ctx identique aux vraies demandes : sinon Ollama rechargerait le modèle au premier appel
+  assert.deepEqual(body, { model: 'm', messages: [], keep_alive: '1h', options: { num_ctx: 8192 } });
   const down = new OllamaClient({ model: 'm', fetchImpl: async () => { throw new Error('ECONNREFUSED'); } });
   assert.equal(await down.warmUp(), false);
 });

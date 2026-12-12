@@ -21,6 +21,14 @@ if (typeof container.llm.warmUp === 'function') {
   });
 }
 
+// L'index de recherche dans les cours aussi (vectoriser les leçons prend du temps à froid).
+if (config.aiProvider !== 'none') {
+  container.repositories.courses.findAll().then(async (courses) => {
+    const semantic = await container.knowledge.warmUp(courses.map((c) => c.id));
+    console.log(`Recherche dans les cours : ${courses.length} cours indexés (${semantic ? 'par le sens et par les mots' : 'par les mots'}).`);
+  });
+}
+
 createApp(container).listen(config.port, () => {
   console.log(`API Fhemt ? prête sur http://localhost:${config.port}/api/health`);
 });

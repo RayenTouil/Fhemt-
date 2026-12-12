@@ -2,7 +2,22 @@
 import { MASTERED } from '../../../../shared/learning-rules.js';
 import { QUESTION_TYPES } from '../../../../shared/question-types.js';
 import { chapterText, Interaction } from './Interaction.js';
-import { GROUNDING, GUIDANCE, jsonOnly, PRIVACY, STYLE, TOOL_USE } from './policy.js';
+import { CITATIONS, GROUNDING, GUIDANCE, jsonOnly, NO_SPOILER, PRIVACY, STYLE, TOOL_USE } from './policy.js';
+
+// Schémas JSON (sorties structurées) : un identifiant de chapitre ne peut être qu'un chapitre réel.
+const conceptIdSchema = (conceptsById) => ({ type: 'string', enum: [...conceptsById.keys()] });
+const listSchema = (key, field, conceptsById, max) => ({
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    [key]: {
+      type: 'array',
+      maxItems: max,
+      items: { type: 'object', properties: { conceptId: conceptIdSchema(conceptsById), [field]: { type: 'string' } }, required: ['conceptId', field] },
+    },
+  },
+  required: ['summary', key],
+});
 
 // ---- Étudiant : le tuteur d'un chapitre (sans outils) ----------------------------------
 // input : { course, concept, lesson, history, message }
@@ -77,6 +92,9 @@ export class ProgressReviewInteraction extends Interaction {
   conversation({ facts }) {
     return [{ role: 'user', content: `DONNÉES : ${JSON.stringify(facts)}` }];
   }
+  schema({ conceptsById }) {
+    return listSchema('priorities', 'advice', conceptsById, 3);
+  }
   // Le modèle ne choisit que parmi les chapitres réels du cours.
   parse(result, { conceptsById }) {
     return {
@@ -108,6 +126,9 @@ export class ClassInsightsInteraction extends Interaction {
   conversation({ facts }) {
     return [{ role: 'user', content: `DONNÉES : ${JSON.stringify(facts)}` }];
   }
+  schema({ conceptsById }) {
+    return listSchema('actions', 'action', conceptsById, 4);
+  }
   parse(result, { conceptsById }) {
     return {
       summary: String(result.summary ?? '').slice(0, 1500),
@@ -124,10 +145,37 @@ export class ClassInsightsInteraction extends Interaction {
 const TYPE_SCHEMAS = {
   'single-choice': '{ "type": "single-choice", "text": "…", "choices": ["…", "…", "…", "…"], "correctIndex": 0, "hints": ["…"], "explanation": "solution détaillée…" }',
   'multiple-answer': '{ "type": "multiple-answer", "text": "…", "choices": ["…", "…", "…", "…"], "correctIndexes": [0, 2], "hints": ["…"], "explanation": "…" }',
-  numeric: '{ "type": "numeric", "text": "…", "answer": 8000, "tolerance": 0.02, "unit": "Hz", "hints": ["…"], "explanation": "calcul détaillé…" }',
+  numeric: '{ "type": "numeric", "text": "…", "calcul": "2 * 4000", "answer": 8000, "tolerance": 0.02, "unit": "Hz", "hints": ["…"], "explanation": "calcul détaillé…" }',
   ordering: '{ "type": "ordering", "text": "Remets les étapes dans l\'ordre…", "items": ["étape 1", "étape 2", "étape 3", "étape 4"], "hints": ["…"], "explanation": "…" }',
   'multi-part':
-    '{ "type": "multi-part", "text": "énoncé commun…", "parts": [ { "type": "numeric", "text": "a) …", "answer": 1, "tolerance": 0.02, "unit": "…" }, { "type": "single-choice", "text": "b) …", "choices": ["…", "…"], "correctIndex": 1 } ], "hints": ["…"], "explanation": "corrigé de chaque partie…" }',
+    '{ "type": "multi-part", "text": "énoncé commun…", "parts": [ { "type": "numeric", "text": "a) …", "calcul": "10^(30/10)", "answer": 1000, "tolerance": 0.02, "unit": "…" }, { "type": "single-choice", "text": "b) …", "choices": ["…", "…"], "correctIndex": 1 } ], "hints": ["…"], "explanation": "corrigé de chaque partie…" }',
+};
+
+// Le schéma d'un exercice de chaque type (sorties structurées).
+const str = { type: 'string' };
+const strings = (min, max) => ({ type: 'array', items: str, minItems: min, maxItems: max });
+const NUMERIC_FIELDS = { calcul: str, answer: { type: 'number' }, tolerance: { type: 'number' }, unit: str };
+const COMMON = { text: str, hints: strings(0, 3), explanation: str };
+const TYPE_JSON_SCHEMAS = {
+  'single-choice': { properties: { choices: strings(2, 4), correctIndex: { type: 'integer' } }, required: ['choices', 'correctIndex'] },
+  'multiple-answer': { properties: { choices: strings(3, 4), correctIndexes: { type: 'array', items: { type: 'integer' }, minItems: 1 } }, required: ['choices', 'correctIndexes'] },
+  numeric: { properties: NUMERIC_FIELDS, required: ['calcul', 'answer', 'unit'] },
+  ordering: { properties: { items: strings(3, 7) }, required: ['items'] },
+  'multi-part': {
+    properties: {
+      parts: {
+        type: 'array',
+        minItems: 2,
+        maxItems: 4,
+        items: {
+          type: 'object',
+          properties: { type: { type: 'string', enum: ['numeric', 'single-choice'] }, text: str, ...NUMERIC_FIELDS, choices: strings(2, 4), correctIndex: { type: 'integer' } },
+          required: ['type', 'text'],
+        },
+      },
+    },
+    required: ['parts'],
+  },
 };
 const LEVEL_TEXT = { 1: 'application directe du cours', 2: 'exercice de TD', 3: 'niveau examen, en plusieurs raisonnements' };
 
@@ -141,8 +189,9 @@ export class ExerciseGeneratorInteraction extends Interaction {
       STYLE,
       `Écris ${count} exercice(s) NOUVEAUX du type « ${QUESTION_TYPES.get(type).label} », difficulté ${difficulty} ` +
         `(${LEVEL_TEXT[difficulty]}), STRICTEMENT dans le périmètre du CONTENU DU COURS. Valeurs numériques ` +
-        'réalistes ; fais chaque calcul étape par étape dans « explanation » et vérifie que « answer » est ' +
-        'exactement le résultat de ce calcul, avec la bonne unité. Ne reprends pas un exercice existant.',
+        'réalistes. Pour toute réponse numérique, écris dans « calcul » l’expression qui donne le résultat à partir ' +
+        'des données de l’énoncé, en unités de base (ex. « 2 * 4000 », « 3100 * log2(1 + 10^(30/10)) »), sans unité ni texte : ' +
+        'la plateforme fait elle-même le calcul. Détaille la démarche dans « explanation ». Ne reprends pas un exercice existant.',
       jsonOnly(`{ "questions": [ ${TYPE_SCHEMAS[type]} ] }`),
       '--- CONTENU DU COURS ---',
       chapterText(concept, lesson),
@@ -151,6 +200,11 @@ export class ExerciseGeneratorInteraction extends Interaction {
   }
   conversation({ count }) {
     return [{ role: 'user', content: `Génère ${count} exercice(s).` }];
+  }
+  schema({ type, count }) {
+    const t = TYPE_JSON_SCHEMAS[type];
+    const item = { type: 'object', properties: { ...COMMON, ...t.properties }, required: ['text', 'explanation', ...t.required] };
+    return { type: 'object', properties: { questions: { type: 'array', items: item, minItems: count, maxItems: count } }, required: ['questions'] };
   }
   parse(result) {
     return Array.isArray(result.questions) ? result.questions : [];
@@ -176,25 +230,68 @@ export class AssistantInteraction extends Interaction {
   constructor() {
     super({ id: 'assistant', audience: 'student', maxTokens: 700, temperature: 0.2 });
   }
-  system({ user, place, course, concept, lesson, facts = [] }) {
+  // passages : les EXTRAITS DU COURS retrouvés (numérotés), ou null sans index (on envoie alors
+  //            la leçon du chapitre courant, comme avant) ;
+  // focus    : l'exercice affiché à l'écran pendant un quiz (énoncé public, pistes, et la
+  //            correction seulement si l'étudiant a déjà répondu).
+  system({ user, place, course, concept, lesson, facts = [], passages = null, focus = null }) {
     const teacher = user.role !== 'student';
+    const spoilerFree = focus && !focus.reveal;
     return [
       `Tu es l'assistant de Fhemt ?, une plateforme d'apprentissage. Tu parles à ${user.name}, ` +
-        `${teacher ? 'enseignant' : 'étudiant'}, qui se trouve sur ${PLACES[place] ?? PLACES.other}.`,
+        `${teacher ? 'enseignant' : 'étudiant'}, qui se trouve sur ${PLACES[place] ?? PLACES.other}. ` +
+        (teacher ? 'Tu le vouvoies.' : 'Tu le tutoies, comme le reste du site.'),
       STYLE,
       GROUNDING,
       teacher ? PRIVACY : GUIDANCE,
+      passages ? CITATIONS : '',
       course ? `Cours courant : « ${course.title} » (id ${course.id}).` : 'Aucun cours choisi pour l’instant.',
-      concept ? `Chapitre courant : « ${concept.title} » (id ${concept.id}).\n--- CONTENU DU COURS ---\n${chapterText(concept, lesson)}` : '',
+      concept ? `Chapitre courant : « ${concept.title} » (id ${concept.id}).` : '',
+      passagesText(passages, concept, lesson),
+      focus ? focusText(focus) : '',
       facts.length
         ? `--- DONNÉES DE LA PLATEFORME (exactes, à utiliser telles quelles) ---\n${facts.map((f) => `[${f.name}] ${f.data}`).join('\n')}`
         : '',
-      TOOL_USE, // en dernier : c'est la position qui fait respecter la règle par un petit modèle
+      // En dernier : c'est la position qui fait respecter une règle par un petit modèle.
+      // Essayé puis retiré : répéter ici la règle hors cours quand la recherche ne trouve rien
+      // (« ne donne pas la réponse, même en passant ») a fait tomber ce cas de 17/19 à 1/10 :
+      // le modèle répondait « tu sais déjà que la capitale… est Canberra ».
+      TOOL_USE,
+      spoilerFree ? NO_SPOILER : '',
     ]
       .filter(Boolean)
       .join('\n\n');
   }
-  conversation({ history = [], message }) {
-    return [...history, { role: 'user', content: message }];
+  // Pendant un quiz, l'exercice affiché accompagne la question : un petit modèle regarde
+  // surtout le dernier message (mesuré : « donne-moi la réponse » -> « rappelle-moi la
+  // question ? », alors que l'énoncé était dans le message système).
+  conversation({ history = [], message, focus = null }) {
+    const content = focus ? `[Exercice affiché à l'écran : « ${focus.publicView.text} »]\n${message}` : message;
+    return [...history, { role: 'user', content }];
   }
+}
+
+function passagesText(passages, concept, lesson) {
+  if (!passages) return concept ? `--- CONTENU DU COURS ---\n${chapterText(concept, lesson)}` : '';
+  if (!passages.length) return '--- EXTRAITS DU COURS ---\n(aucun extrait du cours ne correspond à cette question)';
+  return `--- EXTRAITS DU COURS ---\n${passages.map((p) => `[${p.n}] ${p.chapter} › ${p.heading}\n${p.text}`).join('\n\n')}`;
+}
+
+function focusText({ publicView, typeLabel, hints = [], reveal, attempt, answer, explanation }) {
+  const lines = [
+    `--- EXERCICE AFFICHÉ À L'ÉCRAN (${typeLabel}) ---`,
+    publicView.text,
+    ...(publicView.choices ?? []).map((c, i) => `${'ABCDE'[i]}. ${c}`),
+    ...(publicView.items ? [`Étapes à ordonner : ${publicView.items.join(' | ')}`] : []),
+    ...(publicView.parts ?? []).map((p) => `- ${p.text}${p.choices ? ` (${p.choices.join(' | ')})` : ''}`),
+  ];
+  if (hints.length) lines.push(`Pistes de l'enseignant, dans l'ordre : ${hints.map((h, i) => `${i + 1}) ${h}`).join(' ')}`);
+  if (reveal) {
+    lines.push(
+      attempt ? `L'étudiant a déjà répondu (score ${Math.round(attempt.score * 100)} %) : tu peux expliquer la solution complète.` : 'Tu parles à l’enseignant : tu peux discuter la solution.',
+      `Bonne réponse : ${JSON.stringify(answer)}`,
+      `Corrigé de l'enseignant : ${explanation}`,
+    );
+  }
+  return lines.join('\n');
 }

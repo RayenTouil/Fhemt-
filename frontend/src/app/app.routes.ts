@@ -82,6 +82,12 @@ export const routes: Routes = [
     title: 'Quiz · Fhemt ?',
   },
   {
+    path: 'exams/:examId',
+    loadComponent: () => import('./pages/exam/exam').then((m) => m.ExamPage),
+    canActivate: [authGuard],
+    title: 'Examen blanc · Fhemt ?',
+  },
+  {
     path: 'profile',
     loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
     canActivate: [authGuard],

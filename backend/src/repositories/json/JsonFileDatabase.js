@@ -13,6 +13,7 @@
 // des contrats de repositories/contracts.js.
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { mergeNewSeed } from '../../../../shared/seed-merge.js';
 
 export const COLLECTIONS = [
   'courses',
@@ -26,9 +27,11 @@ export const COLLECTIONS = [
   'messages',
   'answers',
   'conversations',
+  'exams',
+  'examAttempts',
 ];
 // Collections créées vides, sans fichier seed (données produites par l'utilisation).
-const RUNTIME_ONLY = ['answers', 'conversations'];
+const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts'];
 
 export class JsonFileDatabase {
   #file;
@@ -66,9 +69,12 @@ export class JsonFileDatabase {
     const seed = await this.#loadSeed();
     const missing = COLLECTIONS.filter((name) => !Array.isArray(this.#data[name]));
     for (const name of missing) this.#data[name] = seed[name];
+    // Le contenu ajouté aux seeds depuis (un nouveau cours, ses leçons, son examen) est
+    // ajouté lui aussi ; ce qui existe déjà n'est jamais modifié (shared/seed-merge.js).
+    const added = mergeNewSeed(this.#data, seed);
     const migrated = this.#migrate(this.#data);
-    if (missing.length || migrated) await this.#persist();
-    return { created: false, migrated: missing };
+    if (missing.length || Object.keys(added).length || migrated) await this.#persist();
+    return { created: false, migrated: missing, added };
   }
 
   // Remet la base dans l'état des fichiers seed (npm run reset, et les tests).

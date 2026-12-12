@@ -9,6 +9,7 @@
 //   3. les données de classe sont anonymes (aucun nom d'étudiant).
 import { buildHeatmap } from '../../../../shared/learning-rules.js';
 import { chapterText } from '../interactions/Interaction.js';
+import { calculate } from './calculator.js';
 
 export class Tool {
   constructor({ name, description, parameters = { type: 'object', properties: {} }, roles = ['student', 'teacher', 'admin'] }) {
@@ -136,6 +137,53 @@ export class GetStudentQuestionsTool extends Tool {
   }
 }
 
+// Recherche dans TOUT le cours (pas seulement le chapitre courant). Les passages trouvés
+// deviennent des sources numérotées, citables ([n]) et affichées sous la réponse.
+export class SearchCourseTool extends Tool {
+  constructor() {
+    super({
+      name: 'search_course',
+      description: 'Cherche dans les leçons du cours courant les passages qui parlent d’une notion (formule, définition, exemple). Renvoie des extraits numérotés à citer avec [n].',
+      parameters: { type: 'object', properties: { query: { type: 'string', description: 'la notion cherchée, en quelques mots' } }, required: ['query'] },
+    });
+  }
+  async run(args, ctx) {
+    const course = await courseOf(args, ctx);
+    if (!ctx.knowledge) return { error: 'Recherche indisponible.' };
+    const found = await ctx.knowledge.search(course.id, String(args.query ?? '').slice(0, 300), { k: 3 });
+    if (!found.length) return { results: [], note: 'Rien dans le cours sur ce sujet.' };
+    return { results: found.map((p) => ctx.cite(p)).map((p) => `[${p.n}] ${p.chapter} › ${p.heading} : ${p.text}`) };
+  }
+}
+
+// Une calculatrice exacte : un petit modèle calcule mal de tête (voir calculator.js).
+export class CalculateTool extends Tool {
+  constructor() {
+    super({
+      name: 'calculate',
+      description: 'Calcule exactement une expression numérique (ex. "3100 * log2(1 + 10^(30/10))"). Fonctions : log2, log10, ln, sqrt, exp, min, max ; constantes pi, e.',
+      parameters: { type: 'object', properties: { expression: { type: 'string' } }, required: ['expression'] },
+    });
+  }
+  async run(args) {
+    const expression = String(args.expression ?? '');
+    try {
+      const value = calculate(expression);
+      return { expression, result: Number(value.toPrecision(10)) };
+    } catch (err) {
+      // Une formule avec des lettres n'est pas un calcul : le modèle doit répondre sans calculer
+      // (et ne pas raconter l'erreur à l'utilisateur).
+      const symbolic = /inconnue|inattendu/.test(err.message) && /[a-z]/i.test(expression);
+      return {
+        expression,
+        error: symbolic
+          ? 'Ce n’est pas un calcul numérique (il y a des lettres). Réponds sans calculer, avec la formule du cours, et ne parle pas de cette erreur.'
+          : err.message,
+      };
+    }
+  }
+}
+
 // Le seul outil « d'action » : il n'agit pas, il PROPOSE un bouton à l'utilisateur.
 const ACTIONS = {
   open_lesson: { label: (c) => `Lire la leçon « ${c.title} »`, route: (c) => ['/lessons', c.id], needsConcept: true },
@@ -190,6 +238,8 @@ export function createTools() {
     new GetLessonTool(),
     new GetClassOverviewTool(),
     new GetStudentQuestionsTool(),
+    new SearchCourseTool(),
+    new CalculateTool(),
     new SuggestActionTool(),
   ];
 }

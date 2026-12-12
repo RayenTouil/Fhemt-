@@ -33,6 +33,11 @@ export function loadConfig(env = process.env) {
     ollamaModel: env.OLLAMA_MODEL || 'llama3.1:8b',
     ollamaTimeoutMs: Number(env.OLLAMA_TIMEOUT_MS) || 120_000,
     ollamaKeepAlive: env.OLLAMA_KEEP_ALIVE || '30m',
+    ollamaNumCtx: Number(env.OLLAMA_NUM_CTX) || 8192,
+    // Modèles qui « réfléchissent » (qwen3…) : OLLAMA_THINK=false pour des réponses directes.
+    ollamaThink: env.OLLAMA_THINK === undefined || env.OLLAMA_THINK === '' ? undefined : env.OLLAMA_THINK !== 'false',
+    // Recherche dans le cours par le sens (embeddings, avec Ollama) ; vide = recherche lexicale seule.
+    ollamaEmbedModel: env.OLLAMA_EMBED_MODEL || '',
     groqApiKey: env.GROQ_API_KEY || '',
     groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).

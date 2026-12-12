@@ -44,6 +44,45 @@
       </p>
     }
 
+    @if (exams.hasValue() && exams.value().exams.length) {
+      <section aria-labelledby="exams-title">
+        <h2 id="exams-title">Examens blancs</h2>
+        <div class="exams">
+          @for (x of exams.value().exams; track x.id) {
+            <article class="card">
+              <h3 class="chapter__title">{{ x.title }}</h3>
+              <p class="muted small exam-card__facts">
+                {{ x.session }} · {{ x.durationMinutes }} min · {{ fr(x.total) }} points ·
+                {{ x.itemCount }} questions · {{ x.documents }}
+              </p>
+              <p class="small">
+                @for (s of x.sections; track $index; let last = $last) {
+                  {{ s.title }}{{ last ? '' : ' · ' }}
+                }
+              </p>
+              @if (x.best !== null) {
+                <p class="small">
+                  Meilleure note : <strong>{{ fr(x.best) }} / {{ fr(x.total) }}</strong> ({{
+                    x.attempts
+                  }}
+                  copie{{ x.attempts > 1 ? 's' : '' }})
+                </p>
+              }
+              <div class="course-card__actions">
+                @if (d.canStudy || d.canEdit) {
+                  <a class="btn btn--small btn--primary" [routerLink]="['/exams', x.id]">{{
+                    x.attempts ? 'Repasser l’examen' : 'Passer l’examen blanc'
+                  }}</a>
+                } @else {
+                  <span class="small muted">Inscris-toi au cours pour passer l'examen.</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
     <ol class="chapters">
       @for (c of d.concepts; track c.id; let i = $index) {
         <li class="card chapter">

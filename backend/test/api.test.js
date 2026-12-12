@@ -284,7 +284,8 @@ describe('types de questions', () => {
 
 describe('fonctions IA (fournisseur simulé)', () => {
   test('statut : activée', async () => {
-    assert.deepEqual((await call('GET', '/ai/status', { as: STUDENT })).body, { enabled: true });
+    // search : recherche dans le cours par les mots (aucun modèle d'embeddings dans les tests)
+    assert.deepEqual((await call('GET', '/ai/status', { as: STUDENT })).body, { enabled: true, search: 'lexical' });
   });
 
   test('tuteur : la leçon du chapitre est envoyée au modèle avec la question', async () => {
@@ -354,7 +355,7 @@ describe('IA non configurée', () => {
         body: JSON.stringify({ email: 'amira@fhemt.tn', password: DEMO_PASSWORD }),
       })).json();
       const auth = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
-      assert.deepEqual(await (await fetch(`${url}/ai/status`, { headers: auth })).json(), { enabled: false });
+      assert.deepEqual(await (await fetch(`${url}/ai/status`, { headers: auth })).json(), { enabled: false, search: 'lexical' });
       const res = await fetch(`${url}/ai/tutor`, { method: 'POST', headers: auth, body: JSON.stringify({ conceptId: 'nyquist', message: 'Bonjour ?' }) });
       assert.equal(res.status, 503);
       assert.equal((await fetch(`${url}/quiz/nyquist`, { headers: auth })).status, 200);

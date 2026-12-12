@@ -65,6 +65,11 @@ export class Teacher {
       .sort((a, b) => b.count - a.count);
   }
 
+  // Les chapitres où des réponses de l'assistant ont été notées 👎.
+  unhelpful(counts: Record<string, number> | undefined) {
+    return this.perChapter(counts ?? {});
+  }
+
   askInsights() {
     const courseId = this.context.courseId();
     if (!courseId || this.insightsLoading()) return;

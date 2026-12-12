@@ -20,8 +20,18 @@ export class Interaction {
   async run(llm, input) {
     const messages = this.buildMessages(input);
     const options = { maxTokens: this.maxTokens, temperature: this.temperature };
-    const raw = this.output === 'json' ? await llm.completeJson(messages, options) : await llm.complete(messages, options);
+    const raw =
+      this.output === 'json'
+        ? await llm.completeJson(messages, { ...options, schema: this.schema(input) ?? undefined })
+        : await llm.complete(messages, options);
     return this.parse(raw, input);
+  }
+
+  // Pour une sortie JSON : le SCHÉMA que la réponse doit respecter (sorties structurées).
+  // Avec Ollama, la génération est contrainte par ce schéma ; ex. un identifiant de chapitre
+  // est une « enum » des chapitres réels : le modèle ne peut pas en inventer un.
+  schema() {
+    return null;
   }
 
   buildMessages(input) {

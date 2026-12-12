@@ -15,8 +15,8 @@
 // aiStatus() répond « désactivée » et les pages cachent les fonctions IA.
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, defer, forkJoin, of, throwError } from 'rxjs';
-import { delay, map, shareReplay, switchMap } from 'rxjs/operators';
+import { Observable, defer, forkJoin, from, of, throwError } from 'rxjs';
+import { catchError, delay, map, shareReplay, switchMap } from 'rxjs/operators';
 import {
   canSeeCourse,
   canStudyCourse,
@@ -31,6 +31,9 @@ import {
   statusOf,
 } from '@fhemt/shared/learning-rules.js';
 import { typeOf } from '@fhemt/shared/question-types.js';
+import type { ExamSource } from '@fhemt/shared/exam-rules.js';
+import { mergeNewSeed } from '@fhemt/shared/seed-merge.js';
+import type { ExamHost, StoredAttempt } from './demo-exams';
 import { ApiContract } from './api';
 import { AuthService } from './auth';
 import {
@@ -38,7 +41,9 @@ import {
   AiInsights,
   AnswerKey,
   AnswerResponse,
+  AssistantEvent,
   AssistantMessage,
+  AssistantRating,
   AssistantReply,
   AuthSession,
   Concept,
@@ -48,6 +53,9 @@ import {
   CourseDetail,
   CourseInput,
   CourseSummary,
+  ExamResponse,
+  ExamResult,
+  ExamSummary,
   GenerateResponse,
   Heatmap,
   Lesson,
@@ -91,6 +99,7 @@ interface Credential {
   userId: string;
   passwordHash: string; // SHA-256 : jamais le mot de passe en clair, même dans le localStorage
 }
+
 interface Enrollment {
   userId: string;
   courseId: string;
@@ -107,9 +116,12 @@ interface DemoState {
   questions: TeacherQuestion[];
   mastery: MasteryRow[];
   messages: Message[];
+  exams: ExamSource[];
   credentials: Credential[];
+  examAttempts: StoredAttempt[];
 }
-type SeededCollection = Exclude<keyof DemoState, 'credentials'>;
+type LocalCollection = 'credentials' | 'examAttempts';
+type SeededCollection = Exclude<keyof DemoState, LocalCollection>;
 const SEEDED: SeededCollection[] = [
   'users',
   'courses',
@@ -119,6 +131,7 @@ const SEEDED: SeededCollection[] = [
   'questions',
   'mastery',
   'messages',
+  'exams',
 ];
 
 // Le mot de passe des comptes de démonstration (le même que dans backend/data/seed).
@@ -140,19 +153,38 @@ export class DemoApi implements ApiContract {
   private readonly auth = inject(AuthService);
 
   // L'état modifiable : depuis le localStorage, ou depuis les fichiers seed la première fois.
-  // Une collection absente (sauvegarde faite par une version plus ancienne du site) est
-  // complétée depuis son fichier seed. defer + shareReplay : un seul chargement, partagé.
+  // Les fichiers seed sont TOUJOURS relus : une collection absente de la sauvegarde (version
+  // plus ancienne du site) en est complétée, et le contenu ajouté depuis (un nouveau cours,
+  // son examen…) est ajouté sans toucher à ce que le visiteur a déjà (shared/seed-merge.js).
+  // defer + shareReplay : un seul chargement, partagé.
   private state: DemoState | null = null;
   private readonly state$: Observable<DemoState> = defer(() => {
     const stored = readStored();
-    const requests = Object.fromEntries(
+    const requests: Record<string, Observable<unknown[]>> = Object.fromEntries(
       SEEDED.map((key) => [
         key,
-        stored?.[key] ? of(stored[key]) : this.http.get(`demo/${key}.json`),
+        this.http.get<unknown[]>(`demo/${key}.json`).pipe(catchError(() => of([] as unknown[]))),
       ]),
-    ) as { [K in SeededCollection]: Observable<DemoState[K]> };
+    );
     return forkJoin(requests).pipe(
-      map((seeded) => (this.state = { ...seeded, credentials: stored?.credentials ?? [] })),
+      map((loaded) => {
+        const seed = loaded as unknown as Pick<DemoState, SeededCollection>;
+        const state = {
+          ...seed,
+          ...Object.fromEntries(SEEDED.filter((k) => stored?.[k]).map((k) => [k, stored![k]])),
+          credentials: stored?.credentials ?? [],
+          examAttempts: stored?.examAttempts ?? [],
+        } as DemoState;
+        if (stored) {
+          const added = mergeNewSeed(
+            state as unknown as Record<string, unknown[]>,
+            seed as unknown as Record<string, unknown[]>,
+          );
+          this.state = state;
+          if (Object.keys(added).length) this.save();
+        }
+        return (this.state = state);
+      }),
     );
   }).pipe(shareReplay(1));
 
@@ -644,6 +676,46 @@ export class DemoApi implements ApiContract {
     return value as unknown as TeacherQuestion;
   }
 
+  // ---- Examens blancs : module chargé à la demande (core/demo-exams.ts) -----------------
+
+  private examHost(state: DemoState, me: User): ExamHost {
+    return {
+      state,
+      me,
+      fail: (status, error) => this.fail(status, error),
+      seeOrFail: (course) => this.seeOrFail(me, course),
+      studyOrFail: (course) => this.studyOrFail(state, me, course),
+      isEnrolled: (courseId) => this.enrolled(state, me.id, courseId),
+      ref: (course) => this.ref(course),
+      newId,
+      save: () => this.save(),
+    };
+  }
+
+  private withExams<T>(
+    work: (m: typeof import('./demo-exams'), host: ExamHost) => Observable<T>,
+  ): Observable<T> {
+    return this.withUser((state, me) =>
+      from(import('./demo-exams')).pipe(switchMap((m) => work(m, this.examHost(state, me)))),
+    );
+  }
+
+  exams(courseId: string): Observable<{ exams: ExamSummary[] }> {
+    return this.withExams((m, host) => m.listExams(host, courseId));
+  }
+
+  exam(examId: string): Observable<ExamResponse> {
+    return this.withExams((m, host) => m.getExam(host, examId));
+  }
+
+  submitExam(
+    examId: string,
+    responses: Record<string, QuizAnswer>,
+    startedAt: string,
+  ): Observable<ExamResult> {
+    return this.withExams((m, host) => m.submitExam(host, examId, responses, startedAt));
+  }
+
   // ---- IA : indisponible en mode démo -----------------------------------------
 
   aiStatus(): Observable<{ enabled: boolean }> {
@@ -665,6 +737,12 @@ export class DemoApi implements ApiContract {
     return of({ messages: [] });
   }
   assistantMessage(): Observable<AssistantReply> {
+    return this.fail(503, AI_DISABLED);
+  }
+  assistantStream(): Observable<AssistantEvent> {
+    return this.fail(503, AI_DISABLED);
+  }
+  assistantFeedback(): Observable<{ rating: AssistantRating }> {
     return this.fail(503, AI_DISABLED);
   }
   assistantClear(): Observable<{ deleted: boolean }> {

@@ -244,14 +244,29 @@ export interface ChatMessage {
 
 // ---- L'assistant de la plateforme (agent avec outils et mémoire) ---------------------
 export type AssistantPlace =
-  'lesson' | 'quiz' | 'dashboard' | 'path' | 'course' | 'teacher' | 'editor' | 'other';
+  'lesson' | 'quiz' | 'exam' | 'dashboard' | 'path' | 'course' | 'teacher' | 'editor' | 'other';
 
 // Où se trouve l'utilisateur : détermine le fil de conversation et les données de l'agent.
+// questionId : l'exercice affiché pendant un quiz (l'assistant le voit, sans en donner la réponse).
 export interface AssistantContext {
   place: AssistantPlace;
   courseId?: string;
   conceptId?: string;
+  questionId?: string;
 }
+
+// Une source citée par l'assistant : « [1] Chapitre › Section », qui ouvre la leçon à la
+// bonne section (route + fragment).
+export interface AssistantSource {
+  n: number;
+  conceptId: string;
+  chapter: string;
+  heading: string;
+  route: string[];
+  fragment: string;
+}
+
+export type AssistantRating = 'up' | 'down' | null;
 
 // Un bouton proposé par l'agent (il ne modifie rien : il ouvre une page).
 export interface AssistantAction {
@@ -261,20 +276,124 @@ export interface AssistantAction {
 }
 
 export interface AssistantMessage extends ChatMessage {
+  id?: string;
   actions?: AssistantAction[];
+  sources?: AssistantSource[];
+  rating?: AssistantRating;
   at?: string;
+  // Pendant le streaming : le texte arrive encore, et ce que fait l'assistant (« Je cherche… »).
+  pending?: boolean;
+  status?: string;
 }
 
 export interface AssistantReply {
+  id?: string;
   reply: string;
   actions: AssistantAction[];
+  sources: AssistantSource[];
   toolsUsed: string[];
+  guard?: 'rewritten' | 'replaced';
+}
+
+// POST /api/assistant/stream : le déroulé d'une réponse, en direct.
+export type AssistantEvent =
+  | { type: 'status'; text: string }
+  | { type: 'delta'; text: string }
+  | { type: 'reset' }
+  | ({ type: 'done' } & AssistantReply)
+  | { type: 'error'; status: number; error: string };
+
+// ---- Examens blancs (voir shared/exam-rules.js) --------------------------------------
+// GET /api/exams?courseId= : les examens d'un cours, avec mes résultats.
+export interface ExamSummary {
+  id: string;
+  title: string;
+  session: string;
+  durationMinutes: number;
+  documents: string;
+  total: number;
+  itemCount: number;
+  sections: { title: string; points: number }[];
+  attempts: number;
+  best: number | null;
+  last: { score: number; submittedAt: string } | null;
+}
+// Une question d'examen telle que l'étudiant la voit (jamais la réponse ni d'indice).
+export interface ExamQuestion extends PublicPart {
+  id: string;
+  parts?: PublicPart[];
+}
+export interface ExamItem {
+  id: string;
+  points: number;
+  conceptId: string;
+  question: ExamQuestion;
+}
+export interface ExamSection {
+  title: string;
+  context: string;
+  points: number;
+  items: ExamItem[];
+}
+export interface PublicExam {
+  id: string;
+  courseId: string;
+  title: string;
+  session: string;
+  durationMinutes: number;
+  documents: string;
+  instructions: string;
+  total: number;
+  sections: ExamSection[];
+}
+export interface ExamAttemptSummary {
+  id: string;
+  score: number;
+  total: number;
+  mention: string;
+  submittedAt: string;
+  minutes: number | null;
+  late: boolean;
+}
+// GET /api/exams/:id
+export interface ExamResponse {
+  exam: PublicExam;
+  course: CourseRef;
+  concepts: { id: string; title: string }[];
+  attempts: ExamAttemptSummary[];
+}
+// POST /api/exams/:id/submit : la copie corrigée.
+export interface GradedExamItem {
+  id: string;
+  conceptId: string;
+  points: number;
+  earned: number;
+  score: number;
+  answered: boolean;
+  response: QuizAnswer | null;
+  answer: AnswerKey;
+  explanation: string;
+}
+export interface ExamResult {
+  attemptId: string;
+  submittedAt: string;
+  minutes: number | null;
+  late: boolean;
+  score: number;
+  total: number;
+  mention: string;
+  sections: { title: string; earned: number; points: number }[];
+  concepts: Record<string, { earned: number; points: number }>;
+  items: GradedExamItem[];
+  mastery: Record<string, { before: number | null; after: number }>;
 }
 
 // GET /api/assistant/student-questions : les questions des étudiants, sans nom.
 export interface StudentQuestions {
   total: number;
   perChapter: Record<string, number>;
+  // Réponses de l'assistant notées 👎 par les étudiants, par chapitre.
+  unhelpful?: Record<string, number>;
   questions: { conceptId: string | null; chapter: string; question: string; at: string }[];
 }
 export interface AiFeedback {
@@ -291,7 +410,18 @@ export interface GenerateRequest {
   difficulty: Difficulty;
   count: number;
 }
+// La vérification d'une réponse numérique générée : le modèle a écrit le calcul, la
+// plateforme l'a fait (modelAnswer : ce que le modèle avait répondu, s'il se trompait).
+export interface DraftCheck {
+  part: string | null;
+  expression: string;
+  ok: boolean;
+  result?: number;
+  modelAnswer?: number | null;
+  error?: string;
+}
+export type GeneratedDraft = QuestionInput & { verified?: boolean; checks?: DraftCheck[] };
 export interface GenerateResponse {
-  drafts: QuestionInput[];
+  drafts: GeneratedDraft[];
   rejected: number;
 }

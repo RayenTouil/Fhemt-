@@ -4,6 +4,7 @@ import { AssistantService } from '../../core/assistant';
 const PLACE_LABELS: Record<string, string> = {
   lesson: 'cette leçon',
   quiz: 'ce quiz',
+  exam: 'cet examen',
   dashboard: 'ta progression',
   path: 'ton parcours',
   course: 'ce cours',
@@ -18,7 +19,7 @@ const PLACE_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-assistant-panel',
   template: `
-    @if (assistant.enabled()) {
+    @if (assistant.enabled() && assistant.context().place !== 'exam') {
       @if (assistant.open()) {
         <section
           class="assistant"
@@ -60,11 +61,39 @@ const PLACE_LABELS: Record<string, string> = {
               </p>
             }
             @for (m of assistant.messages(); track $index) {
-              <div class="tutor__msg" [class.tutor__msg--me]="m.role === 'user'">
+              <div
+                class="tutor__msg"
+                [class.tutor__msg--me]="m.role === 'user'"
+                [attr.aria-busy]="m.pending ? 'true' : null"
+              >
                 <span class="visually-hidden">{{
                   m.role === 'user' ? 'Toi :' : 'Assistant :'
                 }}</span>
-                {{ m.content }}
+                @if (m.pending && !m.content) {
+                  <span class="assistant__status">
+                    <span class="spinner" aria-hidden="true"></span> {{ m.status }}
+                  </span>
+                } @else {
+                  <span class="assistant__text">{{ m.content }}</span>
+                  @if (m.pending) {
+                    <span class="assistant__caret" aria-hidden="true"></span>
+                  }
+                }
+                @if (m.sources?.length) {
+                  <div class="assistant__sources" aria-label="Sources dans le cours">
+                    @for (src of m.sources; track src.n) {
+                      <button
+                        type="button"
+                        class="assistant__source"
+                        (click)="assistant.go(src.route, src.fragment)"
+                        [title]="'Ouvrir la leçon à la section « ' + src.heading + ' »'"
+                      >
+                        <span class="assistant__source-n">{{ src.n }}</span>
+                        {{ src.chapter }} › {{ src.heading }}
+                      </button>
+                    }
+                  </div>
+                }
                 @if (m.actions?.length) {
                   <div class="assistant__actions">
                     @for (a of m.actions; track a.label) {
@@ -78,19 +107,39 @@ const PLACE_LABELS: Record<string, string> = {
                     }
                   </div>
                 }
+                @if (m.role === 'assistant' && m.id && !m.pending) {
+                  <div class="assistant__rate">
+                    <button
+                      type="button"
+                      class="assistant__rate-btn"
+                      [attr.aria-pressed]="m.rating === 'up'"
+                      (click)="assistant.rate(m, 'up')"
+                      aria-label="Réponse utile"
+                      title="Réponse utile"
+                    >
+                      👍
+                    </button>
+                    <button
+                      type="button"
+                      class="assistant__rate-btn"
+                      [attr.aria-pressed]="m.rating === 'down'"
+                      (click)="assistant.rate(m, 'down')"
+                      aria-label="Réponse peu utile"
+                      title="Réponse peu utile (ton enseignant le verra, sans ton nom)"
+                    >
+                      👎
+                    </button>
+                  </div>
+                }
               </div>
             } @empty {
               @if (!assistant.loading()) {
                 <p class="small muted">
-                  Je réponds à partir de tes cours et de ta progression. Je ne modifie jamais rien :
-                  je te propose des pages à ouvrir. Vérifie toujours avec ton cours.
+                  Je réponds à partir de tes cours et de ta progression, et je cite les sections de
+                  la leçon que j’utilise. Pendant un quiz, je te guide sans donner la réponse. Je ne
+                  modifie jamais rien : je te propose des pages à ouvrir.
                 </p>
               }
-            }
-            @if (assistant.sending()) {
-              <div class="tutor__msg">
-                <span class="spinner" aria-hidden="true"></span> L'assistant réfléchit…
-              </div>
             }
           </div>
 

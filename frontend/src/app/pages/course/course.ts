@@ -23,6 +23,13 @@ export class CoursePage {
     params: () => this.courseId(),
     stream: ({ params }) => this.api.course(params),
   });
+  // Les examens blancs du cours (visibles par tous ceux qui voient le cours ; les passer
+  // demande d'être inscrit).
+  readonly exams = rxResource({
+    params: () => this.courseId(),
+    stream: ({ params }) => this.api.exams(params),
+  });
+  readonly fr = (x: number) => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
   readonly titles = computed(
     () =>
       new Map(

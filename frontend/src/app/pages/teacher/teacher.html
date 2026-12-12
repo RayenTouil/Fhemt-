@@ -73,6 +73,16 @@
               </li>
             }
           </ul>
+          @if (unhelpful(sq.unhelpful).length) {
+            <p class="small">
+              Réponses de l'assistant jugées peu utiles (👎) :
+              @for (entry of unhelpful(sq.unhelpful); track entry.chapter; let last = $last) {
+                {{ entry.chapter }} ({{ entry.count }}){{ last ? '' : ' · ' }}
+              }
+              . La leçon de ces chapitres gagnerait peut-être à être complétée : l'assistant répond
+              à partir d'elle.
+            </p>
+          }
           <p class="small muted">Anonyme : aucun nom ni identifiant d'étudiant n'est affiché.</p>
         }
       </section>

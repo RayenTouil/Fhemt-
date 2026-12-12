@@ -8,7 +8,9 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "reset": "node --env-file-if-exists=.env src/reset.js",
-    "test": "node --test"
+    "test": "node --test",
+    "eval:ai": "node --env-file-if-exists=.env eval/ai-eval.js",
+    "seed:build": "node scripts/build-seed.mjs"
   },
   "license": "MIT",
   "dependencies": {

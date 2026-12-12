@@ -7,7 +7,9 @@
 //   explain()  -> ExplainMistakeInteraction   (étudiant, après une réponse)
 //   feedback() -> ProgressReviewInteraction   (étudiant)
 //   insights() -> ClassInsightsInteraction    (enseignant du cours, données anonymes)
-//   generate() -> ExerciseGeneratorInteraction (enseignant du cours ; brouillons validés)
+//   generate() -> ExerciseGeneratorInteraction (enseignant du cours ; brouillons validés ; les
+//                 réponses numériques sont CALCULÉES par la plateforme à partir du « calcul »
+//                 écrit par le modèle, voir tools/calculator.js)
 import { buildDashboard, buildHeatmap, MASTERED } from '../../../shared/learning-rules.js';
 import { QUESTION_TYPES, typeOf, validateQuestion } from '../../../shared/question-types.js';
 import { hasErrors, validateTutorMessage } from '../../../shared/validation.js';
@@ -19,10 +21,11 @@ import {
   ProgressReviewInteraction,
   TutorInteraction,
 } from './interactions/interactions.js';
+import { calculate } from './tools/calculator.js';
 
 export class AiService {
-  constructor({ llm, limiter, courses, concepts, lessons, questions, mastery, answers, enrollments, users, access, courseService }) {
-    Object.assign(this, { llm, limiter, courses, concepts, lessons, questions, mastery, answers, enrollments, users, access, courseService });
+  constructor({ llm, limiter, courses, concepts, lessons, questions, mastery, answers, enrollments, users, access, courseService, knowledge = null }) {
+    Object.assign(this, { llm, limiter, courses, concepts, lessons, questions, mastery, answers, enrollments, users, access, courseService, knowledge });
     this.interactions = {
       tutor: new TutorInteraction(),
       explain: new ExplainMistakeInteraction(),
@@ -32,8 +35,10 @@ export class AiService {
     };
   }
 
+  // enabled : le site affiche les fonctions IA ; search : comment l'assistant cherche dans le
+  // cours ('semantic' = par le sens et par les mots, 'lexical' = par les mots).
   async status() {
-    return { enabled: await this.llm.ready() };
+    return { enabled: await this.llm.ready(), search: this.knowledge?.semantic ? 'semantic' : 'lexical' };
   }
 
   #spend(user) {
@@ -161,10 +166,42 @@ export class AiService {
     const drafts = [];
     let rejected = 0;
     for (const q of raw.slice(0, count)) {
-      const { value, errors: problems } = validateQuestion({ ...q, type, difficulty, conceptId: concept.id }, [concept.id]);
+      const checked = verifyNumbers({ ...q, type });
+      const { value, errors: problems } = validateQuestion({ ...checked.question, type, difficulty, conceptId: concept.id }, [concept.id]);
       if (hasErrors(problems)) rejected += 1;
-      else drafts.push(value);
+      else drafts.push({ ...value, ...(checked.checks.length ? { verified: checked.checks.every((c) => c.ok), checks: checked.checks } : {}) });
     }
     return { drafts, rejected };
   }
+}
+
+// Le modèle écrit le CALCUL, la plateforme le fait : la réponse d'un exercice numérique (ou
+// d'une partie numérique) est remplacée par le résultat exact de son « calcul ». Chaque
+// vérification est rendue à l'enseignant : calcul, résultat, et réponse du modèle si elle
+// était fausse. ok = false : calcul absent ou illisible, la réponse est à vérifier à la main.
+export function verifyNumbers(question) {
+  const checks = [];
+  const fix = (q, label) => {
+    if (q.type !== 'numeric') return q;
+    // « 2 * 4000 = 8000 » : la formule est avant le premier « = » (mesuré : le modèle recopie
+    // parfois son propre résultat, faux, après la formule).
+    const expression = typeof q.calcul === 'string' ? q.calcul.split('=')[0].trim() : '';
+    const { calcul, ...rest } = q; // eslint-disable-line no-unused-vars
+    try {
+      if (!expression) throw new Error('aucun calcul fourni');
+      const result = Number(calculate(expression).toPrecision(6));
+      const modelAnswer = typeof q.answer === 'number' ? q.answer : Number(q.answer);
+      const margin = Math.abs(result) * (q.tolerance ?? 0.02);
+      const corrected = !(Math.abs(modelAnswer - result) <= margin + 1e-12);
+      checks.push({ part: label, expression, result, ok: true, ...(corrected ? { modelAnswer: Number.isFinite(modelAnswer) ? modelAnswer : null } : {}) });
+      return { ...rest, answer: result };
+    } catch (err) {
+      checks.push({ part: label, expression, ok: false, error: err.message });
+      return rest;
+    }
+  };
+  const out = question.type === 'multi-part' && Array.isArray(question.parts)
+    ? { ...question, parts: question.parts.map((p, i) => fix(p, `partie ${i + 1}`)) }
+    : fix(question, null);
+  return { question: out, checks };
 }

@@ -13,6 +13,8 @@ import { ApiService, errorMessage, fieldErrors } from '../../core/api';
 import { CourseContext } from '../../core/course-context';
 import {
   Difficulty,
+  DraftCheck,
+  GeneratedDraft,
   QuestionFields,
   QuestionInput,
   QuestionType,
@@ -100,7 +102,7 @@ export class QuestionEditor {
   readonly genDifficulty = signal<Difficulty>(2);
   readonly genCount = signal(2);
   readonly generating = signal(false);
-  readonly drafts = signal<QuestionInput[]>([]);
+  readonly drafts = signal<GeneratedDraft[]>([]);
   readonly genStatus = signal('');
 
   readonly typeLabels = TYPE_LABELS;
@@ -175,7 +177,11 @@ export class QuestionEditor {
 
   useDraft(i: number) {
     this.editing.set(null);
-    this.load(this.drafts()[i]);
+    // La vérification n'est pas un champ de la question : elle reste hors du formulaire.
+    const { verified, checks, ...question } = this.drafts()[i];
+    void verified;
+    void checks;
+    this.load(question);
     this.drafts.update((list) => list.filter((_, j) => j !== i));
   }
 
@@ -246,7 +252,7 @@ export class QuestionEditor {
           this.drafts.set(drafts);
           this.genStatus.set(
             drafts.length
-              ? `${drafts.length} brouillon(s) prêt(s) à relire${rejected ? ` (${rejected} écarté(s) car invalide(s))` : ''}. Vérifie chaque calcul avant d'enregistrer.`
+              ? `${drafts.length} brouillon(s) prêt(s) à relire${rejected ? ` (${rejected} écarté(s) car invalide(s))` : ''}. Les réponses numériques ont été recalculées par la plateforme ; relis l'énoncé et le corrigé avant d'enregistrer.`
               : "L'IA n'a produit aucun exercice valide. Réessaie, ou complète la leçon.",
           );
         },
@@ -255,6 +261,18 @@ export class QuestionEditor {
           this.genStatus.set(errorMessage(err));
         },
       });
+  }
+
+  // La vérification d'une réponse numérique, en une phrase pour l'enseignant.
+  checkText(c: DraftCheck): string {
+    const where = c.part ? `${c.part} : ` : '';
+    if (!c.ok)
+      return `${where}calcul illisible (${c.error ?? 'absent'}) : vérifie la réponse à la main.`;
+    const fixed =
+      c.modelAnswer !== undefined
+        ? ` (l'IA avait répondu ${c.modelAnswer ?? '—'} : corrigé)`
+        : ' (identique à la réponse de l’IA)';
+    return `${where}${c.expression} = ${c.result}${fixed}`;
   }
 
   summary(q: QuestionInput): string {

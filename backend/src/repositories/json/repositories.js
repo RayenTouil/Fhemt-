@@ -8,6 +8,8 @@ import {
   CourseRepository,
   CredentialRepository,
   EnrollmentRepository,
+  ExamAttemptRepository,
+  ExamRepository,
   LessonRepository,
   MasteryRepository,
   MessageRepository,
@@ -276,7 +278,7 @@ export class JsonConversationRepository extends ConversationRepository {
         conv = { userId, threadKey, courseId, conceptId, messages: [], createdAt: now() };
         d.conversations.push(conv);
       }
-      conv.messages.push(...messages.map((m) => ({ ...m, at: now() })));
+      conv.messages.push(...messages.map((m) => ({ id: newId('msg'), ...m, at: now() })));
       conv.messages = conv.messages.slice(-keep);
       conv.updatedAt = now();
       return copy(conv);
@@ -291,6 +293,16 @@ export class JsonConversationRepository extends ConversationRepository {
   }
   async findByCourse(courseId) {
     return copy(this.db.collection('conversations').filter((c) => c.courseId === courseId));
+  }
+  rate(userId, threadKey, messageId, rating) {
+    return this.db.transaction((d) => {
+      const conv = d.conversations.find((c) => c.userId === userId && c.threadKey === threadKey);
+      const message = conv?.messages.find((m) => m.id === messageId && m.role === 'assistant');
+      if (!message) return false;
+      if (rating) message.rating = rating;
+      else delete message.rating;
+      return true;
+    });
   }
 }
 
@@ -312,6 +324,44 @@ export class JsonMessageRepository extends MessageRepository {
 }
 
 // Fabrique : toutes les implémentations JSON branchées sur la même base.
+export class JsonExamRepository extends ExamRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async findByCourse(courseId) {
+    return copy(this.db.collection('exams').filter((x) => x.courseId === courseId));
+  }
+  async findById(id) {
+    return copy(this.db.collection('exams').find((x) => x.id === id));
+  }
+}
+
+export class JsonExamAttemptRepository extends ExamAttemptRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  record(attempt) {
+    return this.db.transaction((d) => {
+      const row = { id: newId('att'), ...attempt, submittedAt: attempt.submittedAt ?? now() };
+      d.examAttempts.push(row);
+      return copy(row);
+    });
+  }
+  async findByUserAndExam(userId, examId) {
+    return copy(
+      this.db
+        .collection('examAttempts')
+        .filter((a) => a.userId === userId && a.examId === examId)
+        .sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt))),
+    );
+  }
+  async findByExam(examId) {
+    return copy(this.db.collection('examAttempts').filter((a) => a.examId === examId));
+  }
+}
+
 export function createJsonRepositories(db) {
   return {
     courses: new JsonCourseRepository(db),
@@ -325,5 +375,7 @@ export function createJsonRepositories(db) {
     answers: new JsonAnswerRepository(db),
     messages: new JsonMessageRepository(db),
     conversations: new JsonConversationRepository(db),
+    exams: new JsonExamRepository(db),
+    examAttempts: new JsonExamAttemptRepository(db),
   };
 }

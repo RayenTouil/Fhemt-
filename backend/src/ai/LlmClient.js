@@ -29,7 +29,9 @@ export class LlmClient {
 
   /**
    * @param {{ role: 'system'|'user'|'assistant', content: string }[]} messages
-   * @param {{ json?: boolean, maxTokens?: number, temperature?: number }} options
+   * @param {{ json?: boolean, schema?: object, maxTokens?: number, temperature?: number }} options
+   *   schema : un schéma JSON que la réponse DOIT respecter. Ollama s'en sert pour CONTRAINDRE
+   *   la génération (le modèle ne peut pas produire autre chose) ; ailleurs il sert de mode JSON.
    * @returns {Promise<string>} le texte de la réponse (du JSON si json: true)
    */
   // eslint-disable-next-line no-unused-vars
@@ -43,6 +45,8 @@ export class LlmClient {
    *   messages : { role: 'system'|'user'|'assistant', content, toolCalls? }
    *              | { role: 'tool', toolCallId, name, content }
    *   tools    : [{ name, description, parameters (schéma JSON) }]
+   *   options.onDelta(text) : si fourni, la réponse est STREAMÉE (le texte arrive morceau par
+   *   morceau, comme dans ChatGPT) ; le résultat final est le même.
    * @returns {Promise<{ content: string, toolCalls: { id: string, name: string, arguments: object }[] }>}
    * Par défaut (fournisseur sans outils) : une réponse texte, sans appel d'outil.
    */
@@ -50,14 +54,16 @@ export class LlmClient {
     const plain = messages
       .filter((m) => m.role !== 'tool' && !(m.toolCalls?.length && !m.content))
       .map(({ role, content }) => ({ role, content }));
-    return { content: await this.complete(plain, options), toolCalls: [] };
+    const content = await this.complete(plain, options);
+    options.onDelta?.(content);
+    return { content, toolCalls: [] };
   }
 
   // Demande du JSON et le décode ; une réponse illisible devient une erreur 502.
   async completeJson(messages, options = {}) {
     const raw = await this.complete(messages, { ...options, json: true });
     try {
-      return JSON.parse(raw);
+      return JSON.parse(stripFences(raw));
     } catch {
       throw new BadGatewayError("L'IA a renvoyé une réponse illisible. Réessaie.");
     }
@@ -80,8 +86,8 @@ export class GroqClient extends LlmClient {
 
   // Format OpenAI : les arguments d'un outil sont une CHAÎNE JSON, et chaque résultat
   // d'outil cite l'identifiant de l'appel.
-  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3 } = {}) {
-    const data = await this.#post({
+  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3, onDelta } = {}) {
+    const body = {
       model: this.model,
       messages: messages.map((m) => {
         if (m.role === 'tool') return { role: 'tool', tool_call_id: m.toolCallId, content: m.content };
@@ -101,8 +107,8 @@ export class GroqClient extends LlmClient {
       temperature,
       max_tokens: maxTokens,
       ...(tools.length ? { tools: tools.map((t) => ({ type: 'function', function: t })) } : {}),
-    });
-    const message = data?.choices?.[0]?.message ?? {};
+    };
+    const message = onDelta ? await this.#stream(body, onDelta) : (await this.#post(body))?.choices?.[0]?.message ?? {};
     return {
       content: (message.content ?? '').trim(),
       toolCalls: (message.tool_calls ?? []).map((c) => ({
@@ -135,7 +141,32 @@ export class GroqClient extends LlmClient {
     return content.trim();
   }
 
-  async #post(body) {
+  // Streaming (Server-Sent Events) : le texte arrive par morceaux ; les appels d'outils aussi,
+  // en fragments à recoller (par index).
+  async #stream(body, onDelta) {
+    const res = await this.#post({ ...body, stream: true }, { raw: true });
+    let content = '';
+    const calls = [];
+    for await (const line of lines(res.body)) {
+      if (!line.startsWith('data:')) continue;
+      const data = line.slice(5).trim();
+      if (data === '[DONE]') break;
+      const delta = safeJson(data)?.choices?.[0]?.delta ?? {};
+      if (delta.content) {
+        content += delta.content;
+        onDelta(delta.content);
+      }
+      for (const c of delta.tool_calls ?? []) {
+        const call = (calls[c.index ?? 0] ??= { id: '', function: { name: '', arguments: '' } });
+        if (c.id) call.id = c.id;
+        if (c.function?.name) call.function.name += c.function.name;
+        if (c.function?.arguments) call.function.arguments += c.function.arguments;
+      }
+    }
+    return { content, tool_calls: calls.filter(Boolean) };
+  }
+
+  async #post(body, { raw = false } = {}) {
     let res;
     try {
       res = await this.fetch(`${this.baseUrl}/chat/completions`, {
@@ -157,7 +188,7 @@ export class GroqClient extends LlmClient {
       console.error(`Groq : réponse ${res.status}`, (await res.text()).slice(0, 300));
       throw new BadGatewayError("L'IA a renvoyé une erreur. Réessaie.");
     }
-    return res.json();
+    return raw ? res : res.json();
   }
 }
 
@@ -171,10 +202,19 @@ export class OllamaClient extends LlmClient {
     model,
     timeoutMs = 120_000,
     keepAlive = '30m',
+    think,
+    numCtx = 8192,
     fetchImpl = fetch,
     now = () => Date.now(),
   }) {
     super();
+    // Modèles « qui réfléchissent » (qwen3, deepseek-r1…) : think=false les fait répondre
+    // directement (plus rapide). Non envoyé si non configuré (les autres modèles l'ignorent).
+    this.think = think;
+    // Taille du contexte (en jetons). Ollama COUPE le début d'un prompt trop long, donc le
+    // message système et ses règles en premier : on fixe une taille suffisante (8192 jetons,
+    // environ 300 Mo de mémoire pour un modèle de 3B).
+    this.numCtx = numCtx;
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.model = model;
     this.timeoutMs = timeoutMs; // un modèle local sur un portable peut être lent
@@ -207,7 +247,8 @@ export class OllamaClient extends LlmClient {
       const res = await this.fetch(`${this.baseUrl}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ model: this.model, messages: [], keep_alive: this.keepAlive }),
+        // Même num_ctx que les vraies demandes : sinon Ollama rechargerait le modèle au premier appel.
+        body: JSON.stringify({ model: this.model, messages: [], keep_alive: this.keepAlive, options: { num_ctx: this.numCtx } }),
         signal: AbortSignal.timeout(this.timeoutMs * 2),
       });
       return res.ok;
@@ -216,11 +257,12 @@ export class OllamaClient extends LlmClient {
     }
   }
 
-  async complete(messages, { json = false, maxTokens = 1024, temperature = 0.3 } = {}) {
+  async complete(messages, { json = false, schema, maxTokens = 1024, temperature = 0.3 } = {}) {
     const message = await this.#chatRequest({
       messages,
-      ...(json ? { format: 'json' } : {}),
-      options: { temperature, num_predict: maxTokens },
+      // Avec un schéma, Ollama CONTRAINT la génération : la sortie respecte la forme demandée.
+      ...(schema ? { format: schema } : json ? { format: 'json' } : {}),
+      options: { temperature, num_predict: maxTokens, num_ctx: this.numCtx },
     });
     const content = message?.content;
     if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA locale a renvoyé une réponse vide.");
@@ -229,8 +271,10 @@ export class OllamaClient extends LlmClient {
 
   // Format natif d'Ollama : les arguments d'un outil sont un OBJET, et un résultat d'outil
   // porte le nom de l'outil (tool_name).
-  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3 } = {}) {
+  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3, onDelta } = {}) {
     const message = await this.#chatRequest({
+      stream: !!onDelta,
+      onDelta,
       messages: messages.map((m) => {
         if (m.role === 'tool') return { role: 'tool', tool_name: m.name, content: m.content };
         if (m.toolCalls?.length) {
@@ -243,7 +287,7 @@ export class OllamaClient extends LlmClient {
         return { role: m.role, content: m.content };
       }),
       ...(tools.length ? { tools: tools.map((t) => ({ type: 'function', function: t })) } : {}),
-      options: { temperature, num_predict: maxTokens },
+      options: { temperature, num_predict: maxTokens, num_ctx: this.numCtx },
     });
     return {
       content: (message?.content ?? '').trim(),
@@ -255,13 +299,19 @@ export class OllamaClient extends LlmClient {
     };
   }
 
-  async #chatRequest(extra) {
+  async #chatRequest({ stream = false, onDelta, ...extra }) {
     let res;
     try {
       res = await this.fetch(`${this.baseUrl}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ model: this.model, stream: false, keep_alive: this.keepAlive, ...extra }),
+        body: JSON.stringify({
+          model: this.model,
+          stream,
+          keep_alive: this.keepAlive,
+          ...(this.think !== undefined ? { think: this.think } : {}),
+          ...extra,
+        }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (err) {
@@ -277,7 +327,20 @@ export class OllamaClient extends LlmClient {
       console.error(`Ollama : réponse ${res.status}`, (await res.text()).slice(0, 300));
       throw new BadGatewayError("L'IA locale a renvoyé une erreur. Réessaie.");
     }
-    return (await res.json())?.message;
+    if (!stream) return (await res.json())?.message;
+    // Streaming : une ligne JSON par morceau ; les appels d'outils arrivent dans un morceau.
+    const message = { content: '', tool_calls: [] };
+    for await (const line of lines(res.body)) {
+      const chunk = safeJson(line);
+      if (chunk.error) throw new BadGatewayError("L'IA locale a renvoyé une erreur. Réessaie.");
+      const part = chunk.message ?? {};
+      if (part.content) {
+        message.content += part.content;
+        onDelta?.(part.content);
+      }
+      if (part.tool_calls?.length) message.tool_calls.push(...part.tool_calls);
+    }
+    return message;
   }
 }
 
@@ -291,6 +354,8 @@ export function createLlmClient(config) {
         model: config.ollamaModel,
         timeoutMs: config.ollamaTimeoutMs,
         keepAlive: config.ollamaKeepAlive,
+        think: config.ollamaThink,
+        numCtx: config.ollamaNumCtx,
       });
     case 'groq':
       return config.groqApiKey
@@ -317,8 +382,32 @@ export class FakeLlmClient extends LlmClient {
   async chat(messages, options = {}) {
     this.calls.push({ messages, options });
     const out = await this.respond(messages, options);
-    return typeof out === 'string' ? { content: out, toolCalls: [] } : { content: out?.content ?? '', toolCalls: out?.toolCalls ?? [] };
+    const result = typeof out === 'string' ? { content: out, toolCalls: [] } : { content: out?.content ?? '', toolCalls: out?.toolCalls ?? [] };
+    // Streaming simulé : le texte arrive mot par mot.
+    if (options.onDelta && result.content) for (const piece of result.content.match(/\S+\s*/g) ?? []) options.onDelta(piece);
+    return result;
   }
+}
+
+// Les lignes d'un flux HTTP (NDJSON d'Ollama, SSE de Groq), au fur et à mesure.
+async function* lines(body) {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  for await (const bytes of body) {
+    buffer += decoder.decode(bytes, { stream: true });
+    let at;
+    while ((at = buffer.indexOf('\n')) >= 0) {
+      const line = buffer.slice(0, at).trim();
+      buffer = buffer.slice(at + 1);
+      if (line) yield line;
+    }
+  }
+  if (buffer.trim()) yield buffer.trim();
+}
+
+// Certains modèles entourent le JSON de ```json … ``` malgré la consigne.
+function stripFences(text) {
+  return String(text ?? '').replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '');
 }
 
 function safeJson(text) {
