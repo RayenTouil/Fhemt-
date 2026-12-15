@@ -14,6 +14,8 @@ import {
   MasteryRepository,
   ContactMessageRepository,
   PasswordResetRepository,
+  InboxRepository,
+  DirectMessageRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
@@ -403,6 +405,77 @@ export class MongoExamAttemptRepository extends ExamAttemptRepository {
   }
 }
 
+export class MongoInboxRepository extends InboxRepository {
+  #r;
+  constructor(db) {
+    super();
+    this.#r = new MongoRepository(db, 'inboxThreads');
+  }
+  async findById(id) {
+    return fromDoc(await this.#r.col.findOne({ _id: id }));
+  }
+  findForUser(userId) {
+    return all(this.#r.col.find({ participants: userId }).sort({ lastMessageAt: -1, _seq: -1 }));
+  }
+  async findOrCreate({ participants, courseId = null }) {
+    const sorted = [...participants].sort();
+    const pairKey = sorted.join('|');
+    const at = now();
+    const run = () =>
+      this.#r.col.findOneAndUpdate(
+        { pairKey, courseId },
+        {
+          $setOnInsert: {
+            _id: newId('th'),
+            participants: sorted,
+            lastMessage: null,
+            lastMessageAt: at,
+            unread: Object.fromEntries(sorted.map((id) => [id, 0])),
+            createdAt: at,
+            _seq: this.#r.db.nextSeq(),
+          },
+        },
+        { upsert: true, returnDocument: 'after' },
+      );
+    try {
+      return fromDoc(await run());
+    } catch (err) {
+      if (!isDuplicateKey(err)) throw err;
+      return fromDoc(await run()); // créé au même moment par une autre requête : il existe maintenant
+    }
+  }
+  async recordMessage(threadId, recipientId, { senderId, preview, at }) {
+    await this.#r.col.updateOne(
+      { _id: threadId },
+      { $set: { lastMessage: { senderId, preview, at }, lastMessageAt: at }, $inc: { [`unread.${recipientId}`]: 1 } },
+    );
+  }
+  async markRead(threadId, userId) {
+    await this.#r.col.updateOne({ _id: threadId }, { $set: { [`unread.${userId}`]: 0 } });
+  }
+  async unreadTotal(userId) {
+    const [row] = await this.#r.col
+      .aggregate([{ $match: { participants: userId } }, { $group: { _id: null, total: { $sum: { $ifNull: [`$unread.${userId}`, 0] } } } }])
+      .toArray();
+    return row?.total ?? 0;
+  }
+}
+
+export class MongoDirectMessageRepository extends DirectMessageRepository {
+  #r;
+  constructor(db) {
+    super();
+    this.#r = new MongoRepository(db, 'directMessages');
+  }
+  create({ threadId, senderId, text }) {
+    return this.#r.insert({ id: newId('dm'), threadId, senderId, text, at: now() });
+  }
+  async findByThread(threadId, limit = 200) {
+    const latest = await this.#r.col.find({ threadId }).sort({ at: -1, _seq: -1 }).limit(limit).toArray();
+    return latest.reverse().map(fromDoc);
+  }
+}
+
 // Fabrique : toutes les implémentations MongoDB branchées sur la même connexion.
 export function createMongoRepositories(db) {
   return {
@@ -417,6 +490,8 @@ export function createMongoRepositories(db) {
     answers: new MongoAnswerRepository(db),
     contactMessages: new MongoContactMessageRepository(db),
     passwordResets: new MongoPasswordResetRepository(db),
+    inboxThreads: new MongoInboxRepository(db),
+    directMessages: new MongoDirectMessageRepository(db),
     conversations: new MongoConversationRepository(db),
     exams: new MongoExamRepository(db),
     examAttempts: new MongoExamAttemptRepository(db),

@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth';
 import { ApiService, errorMessage } from '../../core/api';
 import { CourseContext } from '../../core/course-context';
 import { ErrorState } from '../../shared/error-state/error-state';
@@ -16,6 +17,9 @@ import { Skeleton } from '../../shared/skeleton/skeleton';
 export class CoursePage {
   private readonly api = inject(ApiService);
   private readonly context = inject(CourseContext);
+  private readonly auth = inject(AuthService);
+  // « Écrire à l'enseignant » : pour un étudiant inscrit (la règle est vérifiée par le serveur).
+  readonly isStudent = computed(() => this.auth.user()?.role === 'student');
 
   readonly courseId = input.required<string>(); // /courses/:courseId
 

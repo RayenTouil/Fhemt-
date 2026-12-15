@@ -68,6 +68,20 @@ export const routes: Routes = [
     title: 'Leçon · Fhemt ?',
   },
 
+  // Messagerie (connexion obligatoire)
+  {
+    path: 'messages',
+    loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+    title: 'Messages · Fhemt ?',
+  },
+  {
+    path: 'messages/:threadId',
+    loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+    title: 'Messages · Fhemt ?',
+  },
+
   // Espace étudiant (connexion obligatoire)
   {
     path: 'dashboard',

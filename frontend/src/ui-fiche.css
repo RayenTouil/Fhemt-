@@ -978,3 +978,8 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* ---- messagerie : la pastille au stylo rouge (la page : messages.css) ---- */
+:root[data-ui='fiche'] .nav__badge {
+  background: var(--pen);
+}

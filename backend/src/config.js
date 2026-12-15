@@ -45,6 +45,8 @@ export function loadConfig(env = process.env) {
     // « Mot de passe oublié », par fenêtre de 15 min : demandes par IP et par adresse (pas
     // d'envoi d'e-mails en masse), essais de lien par IP.
     resetLimits: { perIp: 10, perEmail: 3, attemptsPerIp: 10, windowMs: 15 * 60 * 1000 },
+    // Messagerie : messages envoyés par personne et par fenêtre de 10 min.
+    messageLimits: { max: 30, windowMs: 10 * 60 * 1000 },
     // IA : AI_PROVIDER = ollama (modèle local), groq (API en ligne) ou none.
     // Par défaut : groq s'il y a une clé, sinon aucune IA (le reste fonctionne normalement).
     aiProvider: (env.AI_PROVIDER || (env.GROQ_API_KEY ? 'groq' : 'none')).toLowerCase(),

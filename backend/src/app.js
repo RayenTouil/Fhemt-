@@ -15,13 +15,14 @@ import { conceptRoutes } from './routes/concepts.js';
 import { contactRoutes } from './routes/contact.js';
 import { courseRoutes } from './routes/courses.js';
 import { examRoutes } from './routes/exams.js';
+import { inboxRoutes } from './routes/inbox.js';
 import { masteryRoutes } from './routes/mastery.js';
 import { pathRoutes } from './routes/path.js';
 import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
 import { userRoutes } from './routes/users.js';
 
-export function createApp({ config, services, loginLimiter, resetLimiters, database }) {
+export function createApp({ config, services, loginLimiter, resetLimiters, messageLimiter, database }) {
   const app = express();
   app.disable('x-powered-by'); // ne pas annoncer la technologie du serveur
   if (config.production) app.set('trust proxy', 1); // derrière l'hébergeur (Render) : la vraie IP
@@ -34,7 +35,7 @@ export function createApp({ config, services, loginLimiter, resetLimiters, datab
   });
 
   const { requireUser, optionalUser } = createAuthMiddleware(services.auth);
-  const deps = { ...services, requireUser, optionalUser, loginLimiter, resetLimiters };
+  const deps = { ...services, requireUser, optionalUser, loginLimiter, resetLimiters, messageLimiter };
 
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/courses', courseRoutes(deps));
@@ -43,6 +44,7 @@ export function createApp({ config, services, loginLimiter, resetLimiters, datab
   app.use('/api/ai', aiRoutes(deps));
   app.use('/api/assistant', assistantRoutes(deps));
   app.use('/api/contact', contactRoutes(deps));
+  app.use('/api/inbox', inboxRoutes(deps));
   app.use('/api/quiz', quizRoutes(deps));
   app.use('/api/mastery', masteryRoutes(deps));
   app.use('/api/path', pathRoutes(deps));

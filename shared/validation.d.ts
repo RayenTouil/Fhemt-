@@ -51,12 +51,17 @@ export declare const LIMITS: {
   readonly lessonIntro: Limit;
   readonly lessonBody: Limit;
   readonly tutorMessage: Limit;
+  readonly directMessage: Limit;
 };
 export declare const CONTACT_SUBJECTS: readonly string[];
 export declare const UI_MODES: readonly UiMode[];
 
 export declare function validateLogin(input: Partial<LoginInput>): {
   value: LoginInput;
+  errors: FieldErrors;
+};
+export declare function validateDirectMessage(input: { text?: string }): {
+  value: { text: string };
   errors: FieldErrors;
 };
 export declare function validateForgotPassword(input: { email?: string }): {

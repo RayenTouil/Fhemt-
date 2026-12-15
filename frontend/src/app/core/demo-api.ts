@@ -53,11 +53,14 @@ import {
   CourseDetail,
   CourseInput,
   CourseSummary,
+  DirectMessage,
   ExamResponse,
   ExamResult,
   ExamSummary,
   GenerateResponse,
   Heatmap,
+  InboxPrepare,
+  InboxThread,
   Lesson,
   LessonResponse,
   MasteryResponse,
@@ -582,6 +585,26 @@ export class DemoApi implements ApiContract {
   }
 
   resetPassword(): Observable<{ ok: boolean; message: string }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+
+  // La messagerie relie de vraies personnes : seulement avec le serveur (503).
+  inbox(): Observable<{ threads: InboxThread[]; unread: number }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxUnread(): Observable<{ unread: number }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxPrepare(): Observable<InboxPrepare> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxThread(): Observable<{ thread: InboxThread; messages: DirectMessage[] }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxStart(): Observable<{ threadId: string; message: DirectMessage }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxReply(): Observable<{ threadId: string; message: DirectMessage }> {
     return this.fail(503, SERVER_ONLY);
   }
 

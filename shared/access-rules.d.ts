@@ -10,3 +10,9 @@ export declare function createsCycle(
   prerequisites: string[],
   others: { id: string; prerequisites: string[] }[],
 ): boolean;
+export declare function canMessage(
+  sender: UserLike,
+  recipient: UserLike,
+  course: CourseLike,
+  enrolledUserIds?: readonly string[],
+): boolean;

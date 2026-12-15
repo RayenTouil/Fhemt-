@@ -154,6 +154,39 @@ export class PasswordResetRepository extends AbstractRepository {
   invalidateForUser(userId) { return this.notImplemented('invalidateForUser'); }
 }
 
+// LA MESSAGERIE entre utilisateurs (distincte des conversations de l'assistant IA).
+// Un FIL relie deux personnes, à propos d'un cours (ou sans cours, pour l'administrateur) :
+// { id, participants: [a, b] (triés), pairKey: 'a|b', courseId, lastMessage: { senderId, preview,
+//   at } | null, lastMessageAt, unread: { [userId]: nombre de messages non lus }, createdAt }.
+export class InboxRepository extends AbstractRepository {
+  /** @returns {Promise<object|null>} */
+  findById(id) { return this.notImplemented('findById'); }
+  /** @returns {Promise<object[]>} les fils d'une personne, du plus récent au plus ancien */
+  findForUser(userId) { return this.notImplemented('findForUser'); }
+  /**
+   * Le fil entre ces deux personnes pour ce cours ; créé s'il n'existe pas (jamais en double).
+   * @returns {Promise<object>}
+   */
+  findOrCreate({ participants, courseId }) { return this.notImplemented('findOrCreate'); }
+  /**
+   * Note un nouveau message : aperçu, date, et un non-lu de plus pour le destinataire.
+   * @returns {Promise<void>}
+   */
+  recordMessage(threadId, recipientId, { senderId, preview, at }) { return this.notImplemented('recordMessage'); }
+  /** @returns {Promise<void>} plus aucun message non lu pour cette personne dans ce fil */
+  markRead(threadId, userId) { return this.notImplemented('markRead'); }
+  /** @returns {Promise<number>} le total de ses messages non lus, tous fils confondus */
+  unreadTotal(userId) { return this.notImplemented('unreadTotal'); }
+}
+
+// Les messages d'un fil : { id, threadId, senderId, text, at }.
+export class DirectMessageRepository extends AbstractRepository {
+  /** @returns {Promise<object>} le message enregistré */
+  create({ threadId, senderId, text }) { return this.notImplemented('create'); }
+  /** @returns {Promise<object[]>} les `limit` derniers messages du fil, du plus ancien au plus récent */
+  findByThread(threadId, limit) { return this.notImplemented('findByThread'); }
+}
+
 // La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,
 // ou le cours en général). { userId, threadKey, courseId, conceptId, messages: [{ id, role, content, at, … }] }
 export class ConversationRepository extends AbstractRepository {

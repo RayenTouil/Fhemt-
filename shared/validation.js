@@ -25,6 +25,7 @@ export const LIMITS = {
   lessonIntro: { min: 10, max: 1500 },
   lessonBody: { min: 10, max: 4000 },
   tutorMessage: { min: 2, max: 1000 },
+  directMessage: { min: 1, max: 2000 },
 };
 
 export const CONTACT_SUBJECTS = ['Question sur le cours', 'Signaler un problème', 'Suggestion', 'Autre'];
@@ -95,6 +96,14 @@ export function validateResetPassword(body = {}) {
   const errors = {};
   if (!value.token || value.token.length > 200) errors.token = 'Lien incomplet : demande un nouveau lien.';
   checkNewPassword(errors, value.password);
+  return { value, errors };
+}
+
+// POST /api/inbox et /api/inbox/:threadId : un message de la messagerie (1 à 2 000 caractères).
+export function validateDirectMessage(body = {}) {
+  const value = { text: text(body.text) };
+  const errors = {};
+  checkText(errors, 'text', value.text, LIMITS.directMessage);
   return { value, errors };
 }
 

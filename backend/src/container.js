@@ -28,6 +28,7 @@ import { ContactService } from './services/ContactService.js';
 import { CourseAccessPolicy } from './services/CourseAccessPolicy.js';
 import { CourseService } from './services/CourseService.js';
 import { ExamService } from './services/ExamService.js';
+import { InboxService } from './services/InboxService.js';
 import { LearningService } from './services/LearningService.js';
 import { PasswordResetService } from './services/PasswordResetService.js';
 import { ProfileService } from './services/ProfileService.js';
@@ -55,6 +56,7 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
     profile: new ProfileService(repositories),
     exams: new ExamService(shared),
     contact: new ContactService({ ...repositories, email, contactTo: config.contactTo }),
+    inbox: new InboxService(repositories),
   };
   // Un seul quota IA par utilisateur, partagé par toutes les fonctions IA.
   const aiLimiter = new RateLimiter({ max: config.aiRequestsPerHour, windowMs: 60 * 60 * 1000 });
@@ -72,6 +74,7 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
   });
 
   const loginLimiter = new RateLimiter({ max: config.loginAttempts, windowMs: config.loginWindowMs });
+  const messageLimiter = new RateLimiter(config.messageLimits);
   const { perIp, perEmail, attemptsPerIp, windowMs } = config.resetLimits;
   const resetLimiters = {
     byIp: new RateLimiter({ max: perIp, windowMs }),
@@ -79,7 +82,7 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
     resetByIp: new RateLimiter({ max: attemptsPerIp, windowMs }),
   };
 
-  return { config, db, opened, database, repositories, services, loginLimiter, resetLimiters, llm, knowledge, email };
+  return { config, db, opened, database, repositories, services, loginLimiter, resetLimiters, messageLimiter, llm, knowledge, email };
 }
 
 // Resend s'il y a une clé ; sinon les e-mails sont écrits dans les logs (en production, sans

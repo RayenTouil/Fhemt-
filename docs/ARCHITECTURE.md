@@ -94,6 +94,19 @@ classDiagram
     +create(data) Promise~Message~
     +findAll() Promise~Message[]~
   }
+  class InboxRepository {
+    <<abstract>>
+    +findForUser(userId) Promise~Thread[]~
+    +findOrCreate(participants, courseId) Promise~Thread~
+    +recordMessage(threadId, recipientId, last) Promise~void~
+    +markRead(threadId, userId) Promise~void~
+    +unreadTotal(userId) Promise~number~
+  }
+  class DirectMessageRepository {
+    <<abstract>>
+    +create(data) Promise~DirectMessage~
+    +findByThread(threadId, limit) Promise~DirectMessage[]~
+  }
 
   %% ---------- Implémentation JSON ----------
   class JsonFileDatabase {
@@ -176,6 +189,12 @@ classDiagram
   class ContactService {
     +send(input, userId)
   }
+  class InboxService {
+    +list(user)
+    +open(user, threadId)
+    +start(user, input)
+    +reply(user, threadId, input)
+  }
   class EmailSender {
     <<abstract>>
     +send(email) Promise~id~
@@ -196,6 +215,8 @@ classDiagram
   ProfileService --> UserRepository
   ContactService --> ContactMessageRepository
   ContactService --> EmailSender
+  InboxService --> InboxRepository
+  InboxService --> DirectMessageRepository
 
   %% ---------- Erreurs ----------
   class AppError {
