@@ -27,7 +27,7 @@ export class About {
   readonly stack = [
     { name: 'Angular 22', role: 'l’interface : pages, composants, routing' },
     { name: 'Node.js + Express 5', role: 'l’API REST et le contrôle des rôles' },
-    { name: 'Ollama ou Groq', role: 'le modèle de langue de l’assistant IA' },
+    { name: 'Groq', role: 'le modèle de langue de l’assistant IA' },
     { name: 'GitHub Actions', role: 'les tests automatiques à chaque push' },
     { name: 'GitHub Pages', role: 'l’hébergement du site sur fhemt.me' },
   ];

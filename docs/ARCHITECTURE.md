@@ -400,7 +400,7 @@ ancrée dans le cours.
 | Des leçons, pas seulement des quiz | `Lesson` (sections, formules, exemple résolu), une par chapitre |
 | De vrais exercices | 5 types de questions polymorphes, 3 niveaux de difficulté, indices, corrigé détaillé |
 | « Est-ce ton cours ? » | `CourseAccessPolicy` : voir / étudier / éditer, règles dans `shared/access-rules.js` |
-| Une plateforme intelligente | `AiService` derrière le contrat `LlmClient` (Ollama en local, ou Groq) |
+| Une plateforme intelligente | `AiService` derrière le contrat `LlmClient` (Groq, API en ligne) |
 
 ### Modèle du domaine (complété)
 
@@ -494,7 +494,6 @@ classDiagram
     +complete(messages, options) Promise~string~
     +completeJson(messages, options) Promise~object~
   }
-  class OllamaClient { baseUrl; model; timeout; +ready() }
   class GroqClient { -apiKey; model; timeout }
   class DisabledLlmClient { enabled = false }
   class FakeLlmClient { calls }
@@ -505,7 +504,6 @@ classDiagram
     +insights(user, courseId)
     +generate(user, input)
   }
-  LlmClient <|-- OllamaClient
   LlmClient <|-- GroqClient
   LlmClient <|-- DisabledLlmClient
   LlmClient <|-- FakeLlmClient
@@ -516,11 +514,12 @@ classDiagram
 ```
 
 - **Choix du fournisseur** : la fabrique `createLlmClient(config)` lit `AI_PROVIDER`
-  (`ollama`, `groq`, `none`) ; c'est le seul endroit qui connaît les classes concrètes.
-  Passer de Groq à Ollama n'a demandé qu'une sous-classe et un cas de plus : aucune ligne
-  d'`AiService` n'a changé (principe ouvert/fermé).
-- **Ollama (local)** : aucune clé, et les données ne quittent pas le serveur. `ready()`
-  vérifie qu'Ollama répond et que le modèle est téléchargé : sinon le site cache les boutons IA.
+  (`groq` ou `none`) ; c'est le seul endroit qui connaît les classes concrètes. Ajouter un
+  fournisseur = une sous-classe et un cas de plus : aucune ligne d'`AiService` ne change
+  (principe ouvert/fermé).
+- **Groq (en ligne)** : la clé `GROQ_API_KEY` reste sur le serveur ; la question et les
+  passages du cours utiles sont envoyés à Groq. Quand Groq est très demandé (429), l'utilisateur
+  lit « L'assistant est très demandé, réessaie dans une minute » (503, code `ai_busy`).
 - **Ancrage dans le cours** : chaque demande contient la leçon (tuteur, générateur), le corrigé
   (explication d'une erreur) ou les résultats (bilan, analyse de classe).
 - **Le modèle ne décide de rien seul** : les exercices générés passent par `validateQuestion`
@@ -542,7 +541,7 @@ sequenceDiagram
   participant A as AiService
   participant C as CourseAccessPolicy
   participant L as LessonRepository
-  participant G as LlmClient (Ollama ou Groq)
+  participant G as LlmClient (Groq)
 
   E->>P: « Pourquoi fe ≥ 2B ? »
   P->>R: POST /api/ai/tutor { conceptId, message, history }

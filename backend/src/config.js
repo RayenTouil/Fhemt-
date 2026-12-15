@@ -7,12 +7,18 @@ import { fileURLToPath } from 'node:url';
 const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const DEV_SECRET = 'fhemt-dev-secret-ne-pas-utiliser-en-production';
 
+const AI_PROVIDERS = ['groq', 'none'];
+
 export function loadConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';
   const tokenSecret = env.FHEMT_TOKEN_SECRET || (production ? '' : DEV_SECRET);
   if (!tokenSecret || tokenSecret.length < 32) {
     // Sans secret, n'importe qui pourrait fabriquer un jeton valide : on refuse de démarrer.
     throw new Error('FHEMT_TOKEN_SECRET (32 caractères minimum) est obligatoire en production.');
+  }
+  const aiProvider = (env.AI_PROVIDER || (env.GROQ_API_KEY ? 'groq' : 'none')).trim().toLowerCase();
+  if (!AI_PROVIDERS.includes(aiProvider)) {
+    throw new Error(`AI_PROVIDER doit valoir ${AI_PROVIDERS.join(' ou ')} (reçu : « ${aiProvider} »).`);
   }
   return {
     port: Number(env.PORT) || 3000,
@@ -47,18 +53,9 @@ export function loadConfig(env = process.env) {
     resetLimits: { perIp: 10, perEmail: 3, attemptsPerIp: 10, windowMs: 15 * 60 * 1000 },
     // Messagerie : messages envoyés par personne et par fenêtre de 10 min.
     messageLimits: { max: 30, windowMs: 10 * 60 * 1000 },
-    // IA : AI_PROVIDER = ollama (modèle local), groq (API en ligne) ou none.
-    // Par défaut : groq s'il y a une clé, sinon aucune IA (le reste fonctionne normalement).
-    aiProvider: (env.AI_PROVIDER || (env.GROQ_API_KEY ? 'groq' : 'none')).toLowerCase(),
-    ollamaUrl: env.OLLAMA_URL || 'http://localhost:11434',
-    ollamaModel: env.OLLAMA_MODEL || 'llama3.1:8b',
-    ollamaTimeoutMs: Number(env.OLLAMA_TIMEOUT_MS) || 120_000,
-    ollamaKeepAlive: env.OLLAMA_KEEP_ALIVE || '30m',
-    ollamaNumCtx: Number(env.OLLAMA_NUM_CTX) || 8192,
-    // Modèles qui « réfléchissent » (qwen3…) : OLLAMA_THINK=false pour des réponses directes.
-    ollamaThink: env.OLLAMA_THINK === undefined || env.OLLAMA_THINK === '' ? undefined : env.OLLAMA_THINK !== 'false',
-    // Recherche dans le cours par le sens (embeddings, avec Ollama) ; vide = recherche lexicale seule.
-    ollamaEmbedModel: env.OLLAMA_EMBED_MODEL || '',
+    // IA : AI_PROVIDER = groq (API en ligne) ou none. Par défaut : groq s'il y a une clé,
+    // sinon aucune IA (le reste de la plateforme fonctionne normalement).
+    aiProvider,
     groqApiKey: env.GROQ_API_KEY || '',
     groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).

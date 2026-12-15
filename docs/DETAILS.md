@@ -220,22 +220,21 @@ Après l'objectif 4, le MVP est devenu une plateforme complète (décembre 2026)
   - **il répond en direct**, comme ChatGPT : « Je cherche dans le cours… », puis le texte au fil de l'eau ;
   - **il calcule avec une vraie calculatrice**, et les réponses des exercices générés sont recalculées par la plateforme ;
   - **👍 / 👎** sur chaque réponse : les 👎 remontent, anonymes, à l'enseignant (« la leçon de ce chapitre gagnerait à être complétée »).
-- **Une IA évaluée** : `npm run eval:ai` (dans `backend`) joue 12 scénarios réalistes avec le vrai modèle, 3 fois chacun. Avec qwen2.5:3b : **77/78 (99 %)** ; sur les vérifications qui existaient avant ces ajouts, **33/45 → 44/45**. Détail, et les idées essayées puis retirées parce qu'elles faisaient pire : [`docs/AGENT.md`](../docs/AGENT.md#13-évaluation-avec-le-vrai-modèle-npm-run-evalai).
-- **L'IA**, ancrée dans le cours (modèle local avec **Ollama**, ou Groq en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
+- **Une IA évaluée** : `npm run eval:ai` (dans `backend`) joue 12 scénarios réalistes avec le vrai modèle, 3 fois chacun. Pendant la mise au point, avec un petit modèle de 3 milliards de paramètres (qwen2.5:3b) : **77/78 (99 %)** ; sur les vérifications qui existaient avant ces ajouts, **33/45 → 44/45**. Détail, et les idées essayées puis retirées parce qu'elles faisaient pire : [`docs/AGENT.md`](../docs/AGENT.md#13-évaluation-avec-le-vrai-modèle-npm-run-evalai).
+- **L'IA**, ancrée dans le cours (modèle de **Groq**, en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
 - **Les vrais cours d'INDP2** (Sup'Com, période 2) : Transmission numérique, Réseaux cellulaires, Inférence statistique, Communications optiques, Propagation multitrajets et diversité, Finance d'entreprise, Ingénierie des données, Culture entrepreneuriale. Pour chacun : 6 chapitres, une leçon par chapitre et 30 à 43 exercices au niveau de l'examen (301 en tout), écrits à partir des plans de cours et des sujets des années passées, sans en recopier le texte. Chaque réponse chiffrée porte son calcul (`"calcul": "npv(0.12; -40000; 15600; …)"`), que la plateforme refait avant de publier quoi que ce soit.
 - **Des examens blancs chronométrés** (un par cours) : sujet en parties sur 20 points, chronomètre avec alertes à 10 et 1 minute, brouillon sauvegardé et repris après un rechargement, envoi automatique à la fin du temps, note avec mention, points par partie, corrigé de chaque item, et la note de chaque chapitre qui fait avancer la maîtrise. Un exercice en plusieurs étapes est noté étape par étape. L'assistant est masqué pendant l'épreuve. Cela marche avec l'API comme en mode démo.
 - Données de démonstration : 10 cours (`COM-NUM`, `RES-PROT` et les 8 cours d'INDP2), deux enseignants, 58 leçons, 353 exercices et 8 examens blancs.
 
 **Ajouter un cours complet :** on écrit un fichier dans `backend/data/packs/` (cours, chapitres, leçons, exercices, examens), puis `npm run seed:build` (dans `backend`) le vérifie et régénère `backend/data/seed/` et `frontend/public/demo/`. La vérification refuse tout le lot s'il y a la moindre erreur : un calcul qui ne donne pas la réponse annoncée, un chapitre de moins de 5 exercices ou sans exercice difficile, un examen qui ne fait pas 20 points, une boucle de prérequis, un identifiant en double. Une base existante reçoit les nouveaux cours au démarrage, sans perdre ce que les utilisateurs y ont modifié.
 
-**Activer l'IA avec Ollama (local, sans clé) :**
+**Activer l'IA (Groq) :**
 
-1. Installe Ollama depuis [ollama.com/download](https://ollama.com/download), puis télécharge un modèle : `ollama pull qwen2.5:3b` (environ 2 Go ; il tient dans une carte graphique de 4 Go). Si le disque C est plein, range les modèles ailleurs avec la variable d'environnement `OLLAMA_MODELS` (par exemple `D:\ollama\models`) avant de lancer Ollama.
-2. Pour que l'assistant cherche dans le cours **par le sens** (et pas seulement par les mots) : `ollama pull qwen3-embedding:0.6b` (640 Mo, multilingue).
-3. Copie `backend/.env.example` en `backend/.env` (il contient déjà `AI_PROVIDER=ollama`, `OLLAMA_MODEL=qwen2.5:3b` et `OLLAMA_EMBED_MODEL=qwen3-embedding:0.6b`).
-4. Redémarre le backend : la console affiche `IA : ollama (…)`, charge le modèle en mémoire pour que la première réponse soit rapide, puis `Recherche dans les cours : 10 cours indexés (par le sens et par les mots)`. Les boutons IA apparaissent dès qu'Ollama répond et que le modèle est installé.
+1. Crée une clé gratuite sur [console.groq.com/keys](https://console.groq.com/keys).
+2. Copie `backend/.env.example` en `backend/.env` et colle la clé après `GROQ_API_KEY=`. Le modèle par défaut est `llama-3.3-70b-versatile` (réglable avec `GROQ_MODEL`).
+3. Redémarre le backend : la console affiche `IA : groq (llama-3.3-70b-versatile)`, puis `Recherche dans les cours : 10 cours indexés (par les mots)`. Les boutons IA apparaissent.
 
-Avec Ollama, les leçons, les réponses et les questions des étudiants ne quittent jamais la machine. Pour utiliser Groq à la place : `AI_PROVIDER=groq` et `GROQ_API_KEY=…`. Sans IA configurée, tout fonctionne sauf les boutons IA, qui sont cachés. Le mode démo de GitHub Pages n'a pas d'IA (pas de serveur).
+La question de l'étudiant et les passages du cours utiles sont envoyés à Groq pour produire la réponse ; la clé ne quitte jamais le serveur. Sans clé, tout fonctionne sauf les boutons IA, qui sont cachés. Quand le quota gratuit de Groq est atteint, l'assistant répond « L'assistant est très demandé, réessaie dans une minute ».
 
 Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué dans [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape).
 
@@ -282,7 +281,7 @@ Ce schéma montre ce qui est **réellement construit** dans ce dépôt.
 
 **③ Le code et la mise en ligne.** Chaque push sur GitHub lance la CI (compilation, tests, démarrage de l'API). `npm run deploy` compile le site et le publie dans le dépôt `RayenTouil.github.io`, que GitHub Pages sert sur fhemt.me grâce au DNS de Namecheap.
 
-**④ L'assistant IA (version finale, en local).** Le schéma ci-dessus date du MVP. Depuis, l'API contient aussi la couche IA : le panneau « Assistant » envoie la question à `POST /api/assistant/stream` ; l'agent cherche les passages utiles dans les leçons, appelle ses outils (qui passent par les mêmes services et les mêmes droits que le reste de l'API), demande la réponse au modèle (Ollama ou Groq) et la renvoie en direct, avec ses sources. La conversation est enregistrée dans la base comme le reste des données. Sur fhemt.me, sans serveur, l'IA est désactivée et ses boutons sont cachés. Diagrammes : [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape) et [`docs/AGENT.md`](../docs/AGENT.md).
+**④ L'assistant IA (version finale).** Le schéma ci-dessus date du MVP. Depuis, l'API contient aussi la couche IA : le panneau « Assistant » envoie la question à `POST /api/assistant/stream` ; l'agent cherche les passages utiles dans les leçons, appelle ses outils (qui passent par les mêmes services et les mêmes droits que le reste de l'API), demande la réponse au modèle de Groq et la renvoie en direct, avec ses sources. La conversation est enregistrée dans la base comme le reste des données. Sur fhemt.me, sans serveur, l'IA est désactivée et ses boutons sont cachés. Diagrammes : [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape) et [`docs/AGENT.md`](../docs/AGENT.md).
 
 ### Du MVP à l'architecture cible
 
@@ -294,7 +293,7 @@ L'objectif 1 décrivait une architecture événementielle plus large. La prioris
 | Node.js + Express | ✅ API REST en couches, contrôle des rôles et de la propriété des cours | vérification du jeton Firebase |
 | **MongoDB** | ✅ MongoDB Atlas (offre gratuite M0, Paris) derrière les contrats de repositories ; le fichier JSON reste pour développer hors ligne et pour les tests | — |
 | Connexion Google **Firebase** | ➖ e-mail + mot de passe, jetons signés, rôle côté serveur | à faire |
-| **Tuteur IA et RAG** (prévu : FastAPI + Qdrant + Groq) | ✅ construit dans l'API Node.js : agent avec outils, recherche dans les leçons (index en mémoire au lieu de Qdrant), Ollama ou Groq | Qdrant si le nombre de cours le demande |
+| **Tuteur IA et RAG** (prévu : FastAPI + Qdrant + Groq) | ✅ construit dans l'API Node.js : agent avec outils, recherche dans les leçons (index en mémoire au lieu de Qdrant), modèle de Groq | Qdrant si le nombre de cours le demande |
 | **Cloudinary** (fichiers du cours) | ➖ les leçons sont écrites dans le site, pas déposées en PDF | si l'on accepte des PDF |
 | Cache **Redis** / événements **RabbitMQ** | ➖ pas nécessaires à cette échelle : la mémoire de l'assistant est dans la base et ses réponses arrivent en direct (streaming) | si l'IA ralentit les autres requêtes |
 | E-mails (prévu : **Mailjet**) | ✅ **Resend**, par son API HTTP (Render gratuit bloque le SMTP) : formulaire de contact | — |
@@ -323,7 +322,7 @@ Les actions rapides reçoivent une réponse tout de suite. Les tâches lentes (I
 - **Express 5** en couches : routes minces → services (cas d'utilisation) → contrats de repositories, assemblés dans une racine de composition (`container.js`). Les règles métier sont des fonctions pures dans `shared/`, utilisées à la fois par le backend et par le mode démo. Diagrammes UML et justification : [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
 - **Un fichier JSON comme base de données** pour le MVP : aucune installation pour le correcteur. Les services ne dépendent que de contrats **asynchrones** (`repositories/contracts.js`) : passer à MongoDB, c'est écrire de nouvelles implémentations et changer `container.js`, sans toucher aux services ni aux routes.
 - **Connexion par e-mail et mot de passe** (empreintes scrypt, jetons signés HS256 valables 12 h, limite de tentatives), avec le rôle décidé côté serveur. La connexion Google via Firebase pourra remplacer `AuthService` sans toucher aux pages.
-- **L'assistant IA dans l'API Node.js** ([`backend/src/ai/`](../backend/src/ai/)), plutôt qu'un microservice Python séparé : un agent qui appelle des outils (lire la progression, chercher dans le cours, calculer, proposer un bouton), avec exactement les droits de l'utilisateur. La recherche dans le cours combine les mots (BM25) et le sens (embeddings d'Ollama) dans un index en mémoire, suffisant pour 10 cours ; Qdrant serait une autre implémentation du même contrat. Le modèle tourne en local avec **Ollama** (rien ne quitte la machine) ou en ligne avec **Groq**. Spécification complète : [`docs/AGENT.md`](../docs/AGENT.md).
+- **L'assistant IA dans l'API Node.js** ([`backend/src/ai/`](../backend/src/ai/)), plutôt qu'un microservice Python séparé : un agent qui appelle des outils (lire la progression, chercher dans le cours, calculer, proposer un bouton), avec exactement les droits de l'utilisateur. La recherche dans le cours se fait par les mots (BM25) dans un index en mémoire, suffisant pour 10 cours ; une recherche par le sens (embeddings, Qdrant) serait une autre implémentation du même contrat. Le modèle est celui de **Groq**, en ligne : la question et les passages utiles du cours lui sont envoyés, la clé reste sur le serveur. Spécification complète : [`docs/AGENT.md`](../docs/AGENT.md).
 
 ## 8. Le site en ligne : fhemt.me
 
@@ -387,7 +386,7 @@ Fhemt/
 │   ├── src/services/            cas d'utilisation : AuthService, CourseService, LearningService,
 │   │                            ExamService, TeacherService, CourseAccessPolicy (droits)…
 │   ├── src/ai/                  l'assistant IA : agent et outils, interactions et règles, recherche
-│   │                            dans le cours (RAG), garde-fou du quiz, client Ollama / Groq
+│   │                            dans le cours (RAG), garde-fou du quiz, client Groq
 │   ├── src/repositories/        contrats abstraits + implémentation JSON (prête pour MongoDB)
 │   ├── src/security/            mots de passe (scrypt), jetons signés, limite de tentatives
 │   ├── src/middleware/          authentification par jeton, rôles (RBAC), erreurs

@@ -85,6 +85,18 @@ export class ServiceUnavailableError extends AppError {
   }
 }
 
+// Le fournisseur d'IA refuse pour l'instant (trop de demandes chez lui : Groq répond 429).
+// Ce n'est ni une panne ni le quota de l'utilisateur : un message clair, et réessayer plus tard.
+export class AiBusyError extends AppError {
+  constructor() {
+    super("L'assistant est très demandé, réessaie dans une minute.", 503);
+    this.code = 'ai_busy';
+  }
+  toJSON() {
+    return { error: this.message, code: this.code };
+  }
+}
+
 // Le fournisseur d'IA a répondu par une erreur, ou par une réponse inutilisable.
 export class BadGatewayError extends AppError {
   constructor(message) {

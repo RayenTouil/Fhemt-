@@ -7,10 +7,9 @@ import fs from 'node:fs';
 import { calculate } from '../src/ai/tools/calculator.js';
 import { numbersIn, revealsAnswer } from '../src/ai/guards/AnswerGuard.js';
 import { InMemoryCourseIndex, passagesOf, tokens } from '../src/ai/knowledge/CourseIndex.js';
-import { FakeEmbedder } from '../src/ai/knowledge/Embedder.js';
 import { citedSources } from '../src/ai/AssistantAgent.js';
 import { verifyNumbers } from '../src/ai/AiService.js';
-import { GroqClient, OllamaClient } from '../src/ai/LlmClient.js';
+import { GroqClient } from '../src/ai/LlmClient.js';
 import { ExerciseGeneratorInteraction, ProgressReviewInteraction } from '../src/ai/interactions/interactions.js';
 
 const seed = (name) => JSON.parse(fs.readFileSync(new URL(`../data/seed/${name}.json`, import.meta.url), 'utf8'));
@@ -128,28 +127,16 @@ describe('recherche dans le cours (RAG)', () => {
     const others = await index.search('c-comnum', 'capacité du canal de Shannon', { exclude: ['capacity'] });
     assert.ok(others.every((p) => p.conceptId !== 'capacity'));
   });
-  test('hybride : avec des embeddings, les deux classements sont fusionnés', async () => {
-    const embedder = new FakeEmbedder();
-    embedder.ready = async () => true;
-    const index = new InMemoryCourseIndex(repos(), embedder, { minSemantic: 0.3 });
-    const found = await index.search('c-comnum', 'formule de Shannon pour la capacité');
-    assert.equal(found[0].conceptId, 'capacity');
-    assert.notEqual(found[0].match.semantic, null);
-    assert.equal(index.semantic, true);
-  });
-  test('une leçon modifiée est réindexée ; les passages inchangés ne sont pas revectorisés', async () => {
+  test('une leçon modifiée est réindexée', async () => {
     const list = structuredClone(lessons);
-    const embedder = new FakeEmbedder();
-    embedder.ready = async () => true;
-    const index = new InMemoryCourseIndex(repos(list), embedder);
+    const index = new InMemoryCourseIndex(repos(list));
     assert.deepEqual(await index.search('c-comnum', 'turbo LDPC'), []);
-    const calls = embedder.calls;
     const noise = list.find((l) => l.conceptId === 'noise');
     noise.sections.push({ heading: 'Turbo et LDPC', body: 'Les turbo-codes et les codes LDPC approchent la limite de Shannon.' });
     noise.updatedAt = '2026-12-12T10:00:00.000Z';
     const found = await index.search('c-comnum', 'turbo LDPC');
     assert.equal(found[0].id, 'noise#s-4');
-    assert.equal(embedder.calls, calls + 2); // le nouveau passage, puis la question
+    assert.deepEqual(Object.keys(found[0].match), ['lexical']);
   });
 });
 
@@ -217,33 +204,6 @@ const streamOf = (lines) => ({
 });
 
 describe('clients d’IA : schéma JSON et streaming', () => {
-  test('Ollama : un schéma devient « format » (génération contrainte)', async () => {
-    let body;
-    const client = new OllamaClient({
-      model: 'm',
-      fetchImpl: async (url, init) => ((body = JSON.parse(init.body)), { status: 200, ok: true, json: async () => ({ message: { content: '{"a":1}' } }) }),
-    });
-    const schema = { type: 'object', properties: { a: { type: 'number' } } };
-    assert.deepEqual(await client.completeJson([{ role: 'user', content: 'x' }], { schema }), { a: 1 });
-    assert.deepEqual(body.format, schema);
-    assert.equal(body.options.num_ctx, 8192);
-  });
-  test('Ollama : streaming NDJSON, morceaux coupés n’importe où, appel d’outil compris', async () => {
-    const client = new OllamaClient({
-      model: 'm',
-      fetchImpl: async () =>
-        streamOf([
-          '{"message":{"content":"Bon"}}\n{"message":{"con',
-          'tent":"jour"}}\n',
-          '{"message":{"content":"","tool_calls":[{"function":{"name":"calculate","arguments":{"expression":"2*3"}}}]}}\n{"done":true}',
-        ]),
-    });
-    const pieces = [];
-    const out = await client.chat([{ role: 'user', content: 'x' }], { onDelta: (t) => pieces.push(t) });
-    assert.deepEqual(pieces, ['Bon', 'jour']);
-    assert.equal(out.content, 'Bonjour');
-    assert.deepEqual(out.toolCalls, [{ id: 'call_0', name: 'calculate', arguments: { expression: '2*3' } }]);
-  });
   test('Groq : streaming SSE, arguments d’outil reçus en fragments', async () => {
     const client = new GroqClient({
       apiKey: 'k',

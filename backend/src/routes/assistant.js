@@ -11,6 +11,12 @@
 // GET    /api/assistant/student-questions?courseId=        -> questions des étudiants, anonymes (enseignant)
 import { Router } from 'express';
 
+export const STREAM_HEADERS = {
+  'content-type': 'application/x-ndjson; charset=utf-8',
+  'cache-control': 'no-cache, no-transform',
+  'x-accel-buffering': 'no',
+};
+
 export function assistantRoutes({ assistant, requireUser }) {
   const router = Router();
   router.use(requireUser);
@@ -26,11 +32,15 @@ export function assistantRoutes({ assistant, requireUser }) {
   // Streaming : les en-têtes ne partent qu'au premier événement. Une erreur AVANT (validation,
   // droits, quota) reste donc une réponse HTTP normale (400, 403, 429…) ; une erreur APRÈS
   // devient un événement { type: 'error' }.
+  // Pour que les morceaux arrivent UN PAR UN derrière le proxy de Render : pas de compression
+  // ni de transformation (no-transform), pas de mise en mémoire tampon (X-Accel-Buffering), et
+  // chaque écriture part tout de suite sur le réseau (setNoDelay).
   router.post('/stream', async (req, res) => {
     let open = false;
     const send = (event) => {
       if (!open) {
-        res.status(200).set({ 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' });
+        res.status(200).set(STREAM_HEADERS);
+        res.socket?.setNoDelay(true);
         res.flushHeaders();
         open = true;
       }
@@ -43,7 +53,12 @@ export function assistantRoutes({ assistant, requireUser }) {
     } catch (err) {
       if (!open) throw err; // le middleware d'erreurs répond avec le bon statut
       if (!err.status) console.error(err);
-      send({ type: 'error', status: err.status ?? 500, error: err.status ? err.message : 'Erreur inattendue. Réessaie.' });
+      send({
+        type: 'error',
+        status: err.status ?? 500,
+        error: err.status ? err.message : 'Erreur inattendue. Réessaie.',
+        ...(err.code ? { code: err.code } : {}),
+      });
       res.end();
     }
   });
