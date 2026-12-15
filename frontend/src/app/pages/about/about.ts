@@ -36,7 +36,7 @@ export class About {
     },
     {
       title: 'Objectif 3 · MVP',
-      text: 'Les sept pages du cœur de Fhemt ? : quiz, maîtrise, parcours, carte des concepts, carte de chaleur.',
+      text: 'Les sept pages du cœur de Fhemt ? : quiz, maîtrise, parcours, carte des chapitres, carte de chaleur.',
     },
     {
       title: 'Objectif 4 · Site finalisé',

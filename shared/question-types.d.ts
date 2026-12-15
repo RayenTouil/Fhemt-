@@ -33,5 +33,5 @@ export declare function shuffledOrder(seed: string, length: number): number[];
 export declare function typeOf(question: { type?: string } | null | undefined): QuestionTypeInfo | null;
 export declare function validateQuestion(
   body: Record<string, unknown>,
-  conceptIds: string[],
+  chapterIds: string[],
 ): { value: Record<string, unknown>; errors: FieldErrors };

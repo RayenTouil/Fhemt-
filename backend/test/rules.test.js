@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { buildHeatmap, buildPath, nextLevel, statusOf } from '../../shared/learning-rules.js';
 
 // Un mini-cours : A -> B -> C (A est un prérequis de B, B de C)
-const concepts = [
+const chapters = [
   { id: 'a', title: 'A', prerequisites: [] },
   { id: 'b', title: 'B', prerequisites: ['a'] },
   { id: 'c', title: 'C', prerequisites: ['b'] },
@@ -31,27 +31,27 @@ test('statut : maîtrisé à 70, en cours à 30, faible en dessous', () => {
 });
 
 test('parcours : sans évaluation, on commence par des quiz de diagnostic dans l’ordre du cours', () => {
-  const steps = buildPath(concepts, {});
-  assert.deepEqual(steps.map((s) => s.conceptId), ['a', 'b', 'c']);
+  const steps = buildPath(chapters, {});
+  assert.deepEqual(steps.map((s) => s.chapterId), ['a', 'b', 'c']);
   assert.ok(steps.every((s) => s.kind === 'diagnostic'));
 });
 
-test('parcours : un prérequis faible passe avant le concept qui en dépend, avec la raison', () => {
-  const steps = buildPath(concepts, { a: 20, b: 10 });
-  assert.equal(steps[0].conceptId, 'a');
+test('parcours : un prérequis faible passe avant le chapitre qui en dépend, avec la raison', () => {
+  const steps = buildPath(chapters, { a: 20, b: 10 });
+  assert.equal(steps[0].chapterId, 'a');
   assert.equal(steps[0].kind, 'prerequisite');
   assert.match(steps[0].reason, /prérequis pour « B »/);
 });
 
-test('parcours : les concepts maîtrisés sont ignorés', () => {
-  const steps = buildPath(concepts, { a: 90, b: 40 });
-  assert.equal(steps[0].conceptId, 'b');
+test('parcours : les chapitres maîtrisés sont ignorés', () => {
+  const steps = buildPath(chapters, { a: 90, b: 40 });
+  assert.equal(steps[0].chapterId, 'b');
   assert.equal(steps[0].kind, 'practice');
-  assert.ok(!steps.some((s) => s.conceptId === 'a'));
+  assert.ok(!steps.some((s) => s.chapterId === 'a'));
 });
 
 test('parcours : tout est maîtrisé, il est vide', () => {
-  assert.equal(buildPath(concepts, { a: 80, b: 80, c: 80 }).length, 0);
+  assert.equal(buildPath(chapters, { a: 80, b: 80, c: 80 }).length, 0);
 });
 
 test('parcours : au plus 3 étapes', () => {
@@ -59,17 +59,17 @@ test('parcours : au plus 3 étapes', () => {
   assert.equal(buildPath(many, {}).length, 3);
 });
 
-test('carte de chaleur : moyenne sur les étudiants évalués et concept bloquant', () => {
-  const heat = buildHeatmap(concepts, [
+test('carte de chaleur : moyenne sur les étudiants évalués et chapitre bloquant', () => {
+  const heat = buildHeatmap(chapters, [
     { id: 's1', name: 'S1', levels: { a: 80, b: 20 } },
     { id: 's2', name: 'S2', levels: { a: 60 } },
   ]);
   assert.deepEqual(heat.averages, { a: 70, b: 20, c: null }); // c : personne n'est évalué
-  assert.equal(heat.blockingConcept.id, 'b');
+  assert.equal(heat.blockingChapter.id, 'b');
 });
 
-test('carte de chaleur : aucun concept bloquant sans évaluation', () => {
-  assert.equal(buildHeatmap(concepts, []).blockingConcept, null);
+test('carte de chaleur : aucun chapitre bloquant sans évaluation', () => {
+  assert.equal(buildHeatmap(chapters, []).blockingChapter, null);
 });
 
 test('maîtrise : la difficulté pèse sur le gain, un score partiel donne un gain partiel', () => {

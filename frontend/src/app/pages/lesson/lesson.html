@@ -10,18 +10,18 @@
     @let d = data.value();
     <app-page-header
       [eyebrow]="d.course.code + ' · Leçon'"
-      [heading]="d.concept.title"
-      [subtitle]="d.concept.summary"
+      [heading]="d.chapter.title"
+      [subtitle]="d.chapter.summary"
     >
       <div class="hero__actions">
         <a class="btn btn--ghost" [routerLink]="['/courses', d.course.id]"
           >← {{ d.course.title }}</a
         >
         @if (d.canEdit) {
-          <a class="btn btn--ghost" [routerLink]="['/teacher/lessons', d.concept.id]">Modifier</a>
+          <a class="btn btn--ghost" [routerLink]="['/teacher/lessons', d.chapter.id]">Modifier</a>
         }
         @if (d.canStudy) {
-          <a class="btn btn--primary" [routerLink]="['/quiz', d.concept.id]">S'entraîner</a>
+          <a class="btn btn--primary" [routerLink]="['/quiz', d.chapter.id]">S'entraîner</a>
         }
       </div>
     </app-page-header>
@@ -32,7 +32,7 @@
         message="L'enseignant n'a pas encore écrit la leçon de ce chapitre."
       >
         @if (d.canEdit) {
-          <a class="btn btn--primary" [routerLink]="['/teacher/lessons', d.concept.id]"
+          <a class="btn btn--primary" [routerLink]="['/teacher/lessons', d.chapter.id]"
             >Écrire la leçon</a
           >
         }

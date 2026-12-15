@@ -1191,39 +1191,39 @@ fieldset.field--invalid {
 .next__title {
   font-size: 1.1rem;
 }
-.concepts {
+.mastery-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.concept {
+.mastery-item {
   padding: var(--space-4) 0;
   border-top: 1px solid var(--line);
 }
-.concept:first-child {
+.mastery-item:first-child {
   border-top: 0;
 }
-.concept__head {
+.mastery-item__head {
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
   align-items: flex-start;
 }
-.concept__title {
+.mastery-item__title {
   font-size: 1rem;
   color: var(--ink);
   margin-bottom: var(--space-1);
 }
-.concept__head p {
+.mastery-item__head p {
   margin: 0;
 }
-.concept__row {
+.mastery-item__row {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-2);
 }
-.concept__level {
+.mastery-item__level {
   min-width: 44px;
   text-align: right;
   font-weight: 700;
@@ -1363,7 +1363,7 @@ fieldset.field--invalid {
   margin: 0;
 }
 
-/* ---- carte des concepts --------------------------------------------------------------- */
+/* ---- carte des chapitres --------------------------------------------------------------- */
 .map {
   display: grid;
   gap: var(--space-4);
@@ -1454,7 +1454,7 @@ fieldset.field--invalid {
 .map__summary {
   margin-top: var(--space-2);
 }
-/* Liste des concepts : seulement sur petit écran, où le graphe devient trop petit. */
+/* Liste des chapitres : seulement sur petit écran, où le graphe devient trop petit. */
 .graph-list {
   display: none;
   list-style: none;

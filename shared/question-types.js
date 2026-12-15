@@ -70,14 +70,14 @@ export class QuestionType {
   }
 
   // Patron de méthode : les champs communs ici, les champs du type dans validateSpecific().
-  // `part` = true pour une étape d'un exercice à plusieurs parties (pas de concept ni de difficulté).
-  validate(body = {}, { conceptIds = [], part = false } = {}) {
+  // `part` = true pour une étape d'un exercice à plusieurs parties (pas de chapitre ni de difficulté).
+  validate(body = {}, { chapterIds = [], part = false } = {}) {
     const errors = {};
     const value = { type: this.id, text: text(body.text) };
     checkText(errors, 'text', value.text, LIMITS.text);
     if (!part) {
-      value.conceptId = text(body.conceptId);
-      if (!conceptIds.includes(value.conceptId)) errors.conceptId = 'Choisis un chapitre de la liste.';
+      value.chapterId = text(body.chapterId);
+      if (!chapterIds.includes(value.chapterId)) errors.chapterId = 'Choisis un chapitre de la liste.';
       value.difficulty = body.difficulty ?? 1;
       if (!DIFFICULTIES.includes(value.difficulty)) errors.difficulty = 'Difficulté : 1, 2 ou 3.';
       value.hints = Array.isArray(body.hints) ? body.hints.map(text).filter(Boolean) : [];
@@ -302,8 +302,8 @@ export function typeOf(question) {
 }
 
 // Validation d'une question envoyée par un enseignant (POST/PUT).
-export function validateQuestion(body = {}, conceptIds = []) {
+export function validateQuestion(body = {}, chapterIds = []) {
   const type = QUESTION_TYPES.get(body.type ?? 'single-choice');
   if (!type) return { value: {}, errors: { type: 'Type de question inconnu.' } };
-  return type.validate(body, { conceptIds });
+  return type.validate(body, { chapterIds });
 }

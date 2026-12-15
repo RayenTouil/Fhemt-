@@ -5,7 +5,7 @@ import { ApiService } from '../../core/api';
 import { CourseContext } from '../../core/course-context';
 
 // Le sélecteur du cours courant, en haut des pages « Ma maîtrise », « Mon parcours »,
-// « Carte des concepts » et « Ma classe ».
+// « Carte des chapitres » et « Ma classe ».
 //   mode 'study' : les cours où je suis inscrit (ou que j'enseigne) ;
 //   mode 'teach' : les cours que je peux modifier.
 // Si aucun cours n'est choisi (ou si le choix n'est plus valable), le premier est pris.

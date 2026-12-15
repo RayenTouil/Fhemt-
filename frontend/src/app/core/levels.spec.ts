@@ -11,7 +11,7 @@ describe('levels', () => {
     expect(labelOf('in-progress')).toBe('En cours');
   });
 
-  it('libellés : quiz de diagnostic tant que le concept n’est pas évalué', () => {
+  it('libellés : quiz de diagnostic tant que le chapitre n’est pas évalué', () => {
     expect(actionLabel(null)).toBe('Faire le quiz');
     expect(actionLabel(0)).toBe('M’entraîner');
     expect(levelText(null)).toBe('non évalué');

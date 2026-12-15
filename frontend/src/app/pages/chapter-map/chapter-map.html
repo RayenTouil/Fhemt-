@@ -1,5 +1,5 @@
 <app-page-header
-  eyebrow="Carte des concepts"
+  eyebrow="Carte des chapitres"
   heading="Le cours sous forme de graphe"
   subtitle="Une flèche signifie « à voir avant ». Les couleurs montrent ta maîtrise. Clique sur un chapitre (ou utilise les flèches du clavier)."
 >
@@ -24,8 +24,8 @@
           <!-- Pas de @defer ici, après mesure : il ajoutait ~10 kB au bundle initial (le code
              d'Angular qui gère les blocs différés) pour différer seulement 5,7 kB, alors que
              cette page est déjà chargée à la demande (loadComponent). Voir le README. -->
-          <app-concept-graph
-            [concepts]="concepts()"
+          <app-chapter-graph
+            [chapters]="chapters()"
             [selectedId]="selectedId()"
             [fiche]="ui.fiche()"
             (selectedChange)="toggle($event)"
@@ -35,7 +35,7 @@
 
         <aside class="card map__side" aria-live="polite">
           @if (selected(); as c) {
-            <p class="eyebrow">Concept sélectionné</p>
+            <p class="eyebrow">Chapter sélectionné</p>
             <h2>{{ c.title }}</h2>
             <app-status-badge [status]="c.status" />
             <p class="muted map__summary">{{ c.summary }}</p>
@@ -54,8 +54,8 @@
             <p class="eyebrow">Astuce</p>
             <h2>Commence par le haut</h2>
             <p class="muted">
-              Les concepts du haut n'ont aucun prérequis. Un concept rouge plus bas vient souvent
-              d'un concept faible au-dessus de lui. Ton <a routerLink="/path">parcours</a> utilise
+              Les chapitres du haut n'ont aucun prérequis. Un chapitre rouge plus bas vient souvent
+              d'un chapitre faible au-dessus de lui. Ton <a routerLink="/path">parcours</a> utilise
               exactement cette logique.
             </p>
           }

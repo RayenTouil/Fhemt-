@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "inf-regression",
       "title": "Régression et moindres carrés",
@@ -67,7 +67,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "intro": "La régression cherche à expliquer une variable Y (variable de sortie, à expliquer) par une ou plusieurs variables explicatives X, à partir de N observations. Le critère des moindres carrés ordinaires (MCO) choisit les paramètres qui minimisent la somme des carrés des écarts entre les observations et le modèle. C'est le premier estimateur du cours, et le plus utilisé.",
       "sections": [
         {
@@ -126,7 +126,7 @@
       }
     },
     {
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "intro": "Un estimateur est une fonction des observations aléatoires (une variable aléatoire) ; l'estimation est sa valeur sur un échantillon donné. On juge un estimateur par son biais, sa variance et son erreur quadratique moyenne (EQM), et par son comportement quand la taille N de l'échantillon augmente.",
       "sections": [
         {
@@ -176,7 +176,7 @@
       }
     },
     {
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "intro": "Le maximum de vraisemblance (MV) choisit la valeur du paramètre qui rend les observations les plus probables. C'est une méthode générale, qui donne souvent les estimateurs « naturels » (moyenne, proportion) et qui possède de très bonnes propriétés asymptotiques.",
       "sections": [
         {
@@ -231,7 +231,7 @@
       }
     },
     {
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "intro": "Quelle précision peut-on espérer au mieux ? La borne de Cramér–Rao (BCR) donne la plus petite variance possible pour un estimateur sans biais. Elle sert d'étalon : un estimateur qui l'atteint est dit efficace, et l'on ne peut pas faire mieux sans biais.",
       "sections": [
         {
@@ -286,7 +286,7 @@
       }
     },
     {
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "intro": "En estimation bayésienne, le paramètre θ est lui-même une variable aléatoire, de loi a priori connue. Les observations mettent à jour cette loi : la loi a posteriori résume tout ce que l'on sait de θ après les mesures. L'estimateur dépend alors du coût choisi.",
       "sections": [
         {
@@ -350,7 +350,7 @@
       }
     },
     {
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "intro": "Une estimation ponctuelle ne dit rien de sa précision. Un intervalle de confiance donne une plage de valeurs plausibles avec un niveau garanti, et la théorie de la détection décide entre deux hypothèses en contrôlant le risque de fausse alarme. Les deux reposent sur les mêmes lois d'échantillonnage.",
       "sections": [
         {
@@ -408,7 +408,7 @@
   "questions": [
     {
       "id": "inf-regression-1",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La droite des moindres carrés ordinaires Ŷ = β0 + β1X (avec constante) passe toujours par :",
@@ -426,7 +426,7 @@
     },
     {
       "id": "inf-regression-2",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : le modèle Y = β0 + β1X + β2X² est un modèle de régression linéaire.",
@@ -442,7 +442,7 @@
     },
     {
       "id": "inf-regression-3",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Données : x = (1, 2, 3, 4, 5) et y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). Régression Ŷ = β0 + β1X par les moindres carrés ordinaires.",
@@ -488,7 +488,7 @@
     },
     {
       "id": "inf-regression-4",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Modèle Ŷ = β0 + β1·√A + β2·e^{−3B}. Cochez les affirmations exactes.",
@@ -510,7 +510,7 @@
     },
     {
       "id": "inf-regression-5",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Modèle sans constante Ŷ = β·X. Données : x = (1, 2, 3), y = (2 ; 3,9 ; 6,2).",
@@ -549,7 +549,7 @@
     },
     {
       "id": "inf-regression-6",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "multiple-answer",
       "difficulty": 3,
       "text": "On veut estimer θ1 et θ2 dans Ŷ = θ1·log(A³ + 2) + θ2·e^{−B} par les moindres carrés ordinaires. Cochez les affirmations exactes.",
@@ -571,7 +571,7 @@
     },
     {
       "id": "inf-regression-7",
-      "conceptId": "inf-regression",
+      "chapterId": "inf-regression",
       "type": "numeric",
       "difficulty": 2,
       "text": "La droite de régression de la température (°C) en fonction de l'altitude h (km) est T̂ = 20 − 6,5·h. Prédiction de la température à 1700 m (°C) ?",
@@ -586,7 +586,7 @@
     },
     {
       "id": "inf-estimateurs-1",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "single-choice",
       "difficulty": 1,
       "text": "L'erreur quadratique moyenne d'un estimateur vaut :",
@@ -604,7 +604,7 @@
     },
     {
       "id": "inf-estimateurs-2",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "numeric",
       "difficulty": 2,
       "text": "Échantillon : 2, 4, 4, 5, 7, 8. Variance empirique sans biais S² ?",
@@ -619,7 +619,7 @@
     },
     {
       "id": "inf-estimateurs-3",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "multi-part",
       "difficulty": 2,
       "text": "On estime σ² par σ̂² = (1/N)·Σ(x_n − x̄)² sur N = 10 observations i.i.d. de variance σ² = 4.",
@@ -650,7 +650,7 @@
     },
     {
       "id": "inf-estimateurs-4",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "multi-part",
       "difficulty": 3,
       "text": "x_n = A + w_n, w_n i.i.d. N(0, 1), N = 10. On compare Â1 = x̄, Â2 = (x1 + x2)/2 et Â3 = 0,9·x̄.",
@@ -697,7 +697,7 @@
     },
     {
       "id": "inf-estimateurs-5",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -719,7 +719,7 @@
     },
     {
       "id": "inf-estimateurs-6",
-      "conceptId": "inf-estimateurs",
+      "chapterId": "inf-estimateurs",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : pour un échantillon i.i.d. de variance σ², la variance de la moyenne empirique vaut σ²/N.",
@@ -735,7 +735,7 @@
     },
     {
       "id": "inf-mv-1",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "single-choice",
       "difficulty": 1,
       "text": "L'estimateur du maximum de vraisemblance de la moyenne μ d'un échantillon N(μ, σ²), σ connu, est :",
@@ -753,7 +753,7 @@
     },
     {
       "id": "inf-mv-2",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "numeric",
       "difficulty": 2,
       "text": "Durées (en s) supposées exponentielles f(x) = λe^{−λx} : 0,4 ; 1,3 ; 0,9 ; 2,2 ; 0,6. EMV de λ (en s⁻¹) ?",
@@ -768,7 +768,7 @@
     },
     {
       "id": "inf-mv-3",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "numeric",
       "difficulty": 2,
       "text": "Sur 120 paquets transmis, 37 sont erronés (essais de Bernoulli indépendants). EMV de la probabilité d'erreur p ?",
@@ -783,7 +783,7 @@
     },
     {
       "id": "inf-mv-4",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Loi uniforme U[0, θ], échantillon : 1,2 ; 3,7 ; 2,9 ; 0,4 ; 3,1.",
@@ -822,7 +822,7 @@
     },
     {
       "id": "inf-mv-5",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Bruit gaussien centré de variance σ² inconnue ; observations : 1,0 ; −2,0 ; 0,5 ; 1,5 ; −1,0.",
@@ -860,7 +860,7 @@
     },
     {
       "id": "inf-mv-6",
-      "conceptId": "inf-mv",
+      "chapterId": "inf-mv",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "La log-vraisemblance d'un échantillon i.i.d. :",
@@ -882,7 +882,7 @@
     },
     {
       "id": "inf-crb-1",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La borne de Cramér–Rao est :",
@@ -900,7 +900,7 @@
     },
     {
       "id": "inf-crb-2",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "numeric",
       "difficulty": 2,
       "text": "x_n = A + w_n, w_n i.i.d. N(0, σ²) avec σ² = 4 et N = 25. Borne de Cramér–Rao pour A ?",
@@ -915,7 +915,7 @@
     },
     {
       "id": "inf-crb-3",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Vrai ou faux : dans le modèle x_n = A + w_n (bruit blanc gaussien), la moyenne empirique est un estimateur efficace de A.",
@@ -931,7 +931,7 @@
     },
     {
       "id": "inf-crb-4",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Loi exponentielle f(x; λ) = λe^{−λx}, x ≥ 0, λ = 2, N = 50 observations i.i.d.",
@@ -979,7 +979,7 @@
     },
     {
       "id": "inf-crb-5",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Amplitude d'une sinusoïde de fréquence connue : x_n = A·cos(2πf0n) + w_n, bruit blanc gaussien de variance σ² = 1. On admet BCR(A) ≈ 2σ²/N.",
@@ -1008,7 +1008,7 @@
     },
     {
       "id": "inf-crb-6",
-      "conceptId": "inf-crb",
+      "chapterId": "inf-crb",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "inf-bayes-1",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "single-choice",
       "difficulty": 1,
       "text": "L'estimateur bayésien qui minimise le risque pour un coût quadratique est :",
@@ -1048,7 +1048,7 @@
     },
     {
       "id": "inf-bayes-2",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "single-choice",
       "difficulty": 2,
       "text": "La loi a posteriori f(θ|x) est proportionnelle à :",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "inf-bayes-3",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "multi-part",
       "difficulty": 2,
       "text": "θ ~ N(μ0 = 10, σ0² = 4) ; x_n = θ + w_n avec w_n i.i.d. N(0, σ² = 9) ; N = 9 mesures de moyenne x̄ = 12.",
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "inf-bayes-4",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "multi-part",
       "difficulty": 3,
       "text": "λ ~ Gamma(α = 2, β = 1) (densité ∝ λ^{α−1}e^{−βλ}) et, conditionnellement à λ, x_1…x_5 i.i.d. Exp(λ). On observe Σx_k = 4.",
@@ -1151,7 +1151,7 @@
     },
     {
       "id": "inf-bayes-5",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Estimateur linéaire optimal : x = θ + w, avec E[θ] = 0, Var(θ) = 4, w de moyenne nulle et de variance 1, indépendant de θ. On observe x = 2,5.",
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "inf-bayes-6",
-      "conceptId": "inf-bayes",
+      "chapterId": "inf-bayes",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes sur l'estimateur MAP.",
@@ -1212,7 +1212,7 @@
     },
     {
       "id": "inf-ic-1",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Un intervalle de confiance à 95 % pour μ signifie que :",
@@ -1230,7 +1230,7 @@
     },
     {
       "id": "inf-ic-2",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "numeric",
       "difficulty": 2,
       "text": "σ = 2 connu, N = 25 mesures, x̄ = 10,4. Borne supérieure de l'intervalle de confiance à 95 % (z = 1,96) ?",
@@ -1245,7 +1245,7 @@
     },
     {
       "id": "inf-ic-3",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "numeric",
       "difficulty": 2,
       "text": "Combien de mesures faut-il pour une demi-largeur au plus 0,5 à 95 %, avec σ = 2 ?",
@@ -1260,7 +1260,7 @@
     },
     {
       "id": "inf-ic-4",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "multi-part",
       "difficulty": 3,
       "text": "N = 10 mesures, x̄ = 52,3, écart-type empirique S = 4,1 (variance inconnue). On donne t_{9 ; 0,975} = 2,262.",
@@ -1299,7 +1299,7 @@
     },
     {
       "id": "inf-ic-5",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Détection : H0 : x_n = w_n contre H1 : x_n = A + w_n, avec A = 1, w_n i.i.d. N(0, 1), N = 4. Test x̄ > γ, Pfa visée = 1 %.",
@@ -1337,7 +1337,7 @@
     },
     {
       "id": "inf-ic-6",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Le test de Neyman–Pearson :",
@@ -1359,7 +1359,7 @@
     },
     {
       "id": "inf-ic-7",
-      "conceptId": "inf-ic",
+      "chapterId": "inf-ic",
       "type": "single-choice",
       "difficulty": 1,
       "text": "À N fixé, passer d'un niveau de confiance de 95 % à 99 % :",
@@ -1392,7 +1392,7 @@
             {
               "id": "x-inf-1-e1a",
               "points": 1.25,
-              "conceptId": "inf-regression",
+              "chapterId": "inf-regression",
               "question": {
                 "type": "numeric",
                 "text": "Calculer la pente β̂1.",
@@ -1406,7 +1406,7 @@
             {
               "id": "x-inf-1-e1b",
               "points": 1.25,
-              "conceptId": "inf-regression",
+              "chapterId": "inf-regression",
               "question": {
                 "type": "numeric",
                 "text": "Calculer l'ordonnée à l'origine β̂0.",
@@ -1420,7 +1420,7 @@
             {
               "id": "x-inf-1-e1c",
               "points": 1.25,
-              "conceptId": "inf-regression",
+              "chapterId": "inf-regression",
               "question": {
                 "type": "numeric",
                 "text": "Prédire Y pour X = 7.",
@@ -1434,7 +1434,7 @@
             {
               "id": "x-inf-1-e1d",
               "points": 1.25,
-              "conceptId": "inf-regression",
+              "chapterId": "inf-regression",
               "question": {
                 "type": "multiple-answer",
                 "text": "On envisage un second modèle Ỹ = γ0 + γ1·log(X + 2). Cochez les affirmations exactes.",
@@ -1461,7 +1461,7 @@
             {
               "id": "x-inf-1-e2a",
               "points": 1.5,
-              "conceptId": "inf-mv",
+              "chapterId": "inf-mv",
               "question": {
                 "type": "numeric",
                 "text": "Valeur de l'estimateur du maximum de vraisemblance de A.",
@@ -1475,7 +1475,7 @@
             {
               "id": "x-inf-1-e2b",
               "points": 1.5,
-              "conceptId": "inf-crb",
+              "chapterId": "inf-crb",
               "question": {
                 "type": "numeric",
                 "text": "Borne de Cramér–Rao pour A.",
@@ -1489,7 +1489,7 @@
             {
               "id": "x-inf-1-e2c",
               "points": 2,
-              "conceptId": "inf-crb",
+              "chapterId": "inf-crb",
               "question": {
                 "type": "multiple-answer",
                 "text": "Cochez les affirmations exactes.",
@@ -1510,7 +1510,7 @@
             {
               "id": "x-inf-1-e2d",
               "points": 2,
-              "conceptId": "inf-crb",
+              "chapterId": "inf-crb",
               "question": {
                 "type": "numeric",
                 "text": "Nombre minimal d'observations pour que l'écart-type de Â soit au plus 0,2.",
@@ -1530,7 +1530,7 @@
             {
               "id": "x-inf-1-e3a",
               "points": 1,
-              "conceptId": "inf-bayes",
+              "chapterId": "inf-bayes",
               "question": {
                 "type": "numeric",
                 "text": "La loi a posteriori est une loi Gamma(a, b). Que vaut a ?",
@@ -1544,7 +1544,7 @@
             {
               "id": "x-inf-1-e3b",
               "points": 1,
-              "conceptId": "inf-bayes",
+              "chapterId": "inf-bayes",
               "question": {
                 "type": "numeric",
                 "text": "Que vaut b ?",
@@ -1558,7 +1558,7 @@
             {
               "id": "x-inf-1-e3c",
               "points": 2,
-              "conceptId": "inf-bayes",
+              "chapterId": "inf-bayes",
               "question": {
                 "type": "numeric",
                 "text": "Estimateur bayésien de λ pour un coût quadratique (MMSE).",
@@ -1572,7 +1572,7 @@
             {
               "id": "x-inf-1-e3d",
               "points": 2,
-              "conceptId": "inf-bayes",
+              "chapterId": "inf-bayes",
               "question": {
                 "type": "numeric",
                 "text": "Estimateur du maximum a posteriori (MAP).",
@@ -1586,7 +1586,7 @@
             {
               "id": "x-inf-1-e3e",
               "points": 1,
-              "conceptId": "inf-mv",
+              "chapterId": "inf-mv",
               "question": {
                 "type": "numeric",
                 "text": "Estimateur du maximum de vraisemblance de λ (sans a priori).",
@@ -1600,7 +1600,7 @@
             {
               "id": "x-inf-1-e3f",
               "points": 1,
-              "conceptId": "inf-bayes",
+              "chapterId": "inf-bayes",
               "question": {
                 "type": "single-choice",
                 "text": "Quand N devient grand (avec Σx/N fixé), les trois estimateurs :",

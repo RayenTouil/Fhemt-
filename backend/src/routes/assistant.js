@@ -1,20 +1,20 @@
 // L'assistant de la plateforme (agent avec outils et mémoire, voir ai/AssistantService.js).
 //
-// GET    /api/assistant/conversation?courseId=&conceptId=  -> { messages } (le fil de ce contexte)
-// POST   /api/assistant/message  { message, place, courseId?, conceptId?, questionId? }
+// GET    /api/assistant/conversation?courseId=&chapterId=  -> { messages } (le fil de ce contexte)
+// POST   /api/assistant/message  { message, place, courseId?, chapterId?, questionId? }
 //                                 -> { id, reply, actions, sources, toolsUsed }
 // POST   /api/assistant/stream   (même corps) -> le déroulé EN DIRECT, une ligne JSON par événement
 //                                 (application/x-ndjson) : { type: 'status' | 'delta' | 'reset' |
 //                                 'done' | 'error', … } ; 'done' porte la même réponse que /message
-// POST   /api/assistant/feedback { messageId, rating: 'up'|'down'|null, courseId?, conceptId? }
-// DELETE /api/assistant/conversation?courseId=&conceptId=  -> { deleted } (effacer son fil)
+// POST   /api/assistant/feedback { messageId, rating: 'up'|'down'|null, courseId?, chapterId? }
+// DELETE /api/assistant/conversation?courseId=&chapterId=  -> { deleted } (effacer son fil)
 // GET    /api/assistant/student-questions?courseId=        -> questions des étudiants, anonymes (enseignant)
 import { Router } from 'express';
 
 export function assistantRoutes({ assistant, requireUser }) {
   const router = Router();
   router.use(requireUser);
-  const ctx = (q) => ({ courseId: q.courseId || undefined, conceptId: q.conceptId || undefined });
+  const ctx = (q) => ({ courseId: q.courseId || undefined, chapterId: q.chapterId || undefined });
 
   router.get('/conversation', async (req, res) => {
     res.json(await assistant.conversation(req.user, ctx(req.query)));

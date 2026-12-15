@@ -2,10 +2,10 @@
 
 export type MasteryStatus = 'mastered' | 'in-progress' | 'weak' | 'not-assessed';
 export type PathStepKind = 'prerequisite' | 'diagnostic' | 'practice';
-/** { conceptId: niveau de 0 à 100 } ; un concept absent n'a jamais été évalué. */
+/** { chapterId: niveau de 0 à 100 } ; un chapitre absent n'a jamais été évalué. */
 export type Levels = Record<string, number>;
 
-export interface RuleConcept {
+export interface RuleChapter {
   id: string;
   title: string;
   short: string;
@@ -28,26 +28,26 @@ export declare function nextLevel(
 export declare function statusOf(level: number | null | undefined): MasteryStatus;
 
 export declare function buildDashboard(
-  concepts: RuleConcept[],
+  chapters: RuleChapter[],
   levels: Levels,
 ): {
-  concepts: (RuleConcept & { level: number | null; status: MasteryStatus })[];
+  chapters: (RuleChapter & { level: number | null; status: MasteryStatus })[];
   overall: number;
   counts: { mastered: number; inProgress: number; weak: number; notAssessed: number };
   thresholds: { mastered: number; inProgress: number };
 };
 
 export declare function buildPath(
-  concepts: Pick<RuleConcept, 'id' | 'title' | 'prerequisites'>[],
+  chapters: Pick<RuleChapter, 'id' | 'title' | 'prerequisites'>[],
   levels: Levels,
-): { conceptId: string; title: string; level: number | null; reason: string; kind: PathStepKind }[];
+): { chapterId: string; title: string; level: number | null; reason: string; kind: PathStepKind }[];
 
 export declare function buildHeatmap<S extends { id: string; name: string; levels: Levels }>(
-  concepts: Pick<RuleConcept, 'id' | 'title' | 'short'>[],
+  chapters: Pick<RuleChapter, 'id' | 'title' | 'short'>[],
   students: S[],
 ): {
-  concepts: { id: string; title: string; short: string }[];
+  chapters: { id: string; title: string; short: string }[];
   students: S[];
   averages: Record<string, number | null>;
-  blockingConcept: { id: string; title: string; average: number } | null;
+  blockingChapter: { id: string; title: string; average: number } | null;
 };

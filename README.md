@@ -112,7 +112,7 @@ Mot de passe de tous ces comptes : **`fhemt-demo`**.
 <td><img src="assets/screenshots/path.webp" width="640" height="400" loading="lazy" alt="Parcours de Youssef : trois étapes, chacune avec sa raison, en commençant par un prérequis faible"><br><sub>Mon parcours : chaque étape a sa raison</sub></td>
 </tr>
 <tr>
-<td><img src="assets/screenshots/concept-map.webp" width="640" height="400" loading="lazy" alt="Carte des concepts : les chapitres et leurs prérequis, colorés selon la maîtrise, Nyquist sélectionné"><br><sub>La carte des chapitres et de leurs prérequis</sub></td>
+<td><img src="assets/screenshots/concept-map.webp" width="640" height="400" loading="lazy" alt="Carte des chapitres : les chapitres et leurs prérequis, colorés selon la maîtrise, Nyquist sélectionné"><br><sub>La carte des chapitres et de leurs prérequis</sub></td>
 <td><img src="assets/screenshots/exam.webp" width="640" height="400" loading="lazy" alt="Couverture de l'examen blanc de Transmission numérique : 1 h 30, 20 points, 22 questions"><br><sub>Un examen blanc</sub></td>
 </tr>
 <tr>

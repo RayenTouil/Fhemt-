@@ -3,7 +3,7 @@ import { Injectable, signal } from '@angular/core';
 const STORAGE_KEY = 'fhemt.course';
 
 // Le cours sur lequel l'utilisateur travaille en ce moment. Les pages « Ma maîtrise »,
-// « Mon parcours », « Carte des concepts » et « Ma classe » montrent CE cours ; on en
+// « Mon parcours », « Carte des chapitres » et « Ma classe » montrent CE cours ; on en
 // change avec le sélecteur (shared/course-switcher) ou depuis le catalogue.
 @Injectable({ providedIn: 'root' })
 export class CourseContext {

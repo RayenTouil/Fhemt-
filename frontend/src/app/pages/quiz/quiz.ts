@@ -49,11 +49,11 @@ export function isComplete(q: PublicPart & { parts?: PublicPart[] }, r: QuizAnsw
 export class Quiz {
   private readonly api = inject(ApiService);
 
-  // Vient de l'URL /quiz/:conceptId (withComponentInputBinding dans app.config.ts)
-  readonly conceptId = input.required<string>();
+  // Vient de l'URL /quiz/:chapterId (withComponentInputBinding dans app.config.ts)
+  readonly chapterId = input.required<string>();
 
   readonly quiz = rxResource({
-    params: () => this.conceptId(),
+    params: () => this.chapterId(),
     stream: ({ params }) => this.api.quiz(params),
   });
   readonly ai = rxResource({ stream: () => this.api.aiStatus() });
@@ -91,7 +91,7 @@ export class Quiz {
 
   constructor() {
     effect(() => {
-      this.conceptId();
+      this.chapterId();
       untracked(() => this.resetProgress());
     });
     // L'assistant sait quel exercice est affiché : il aide sur CELUI-CI, sans en donner la

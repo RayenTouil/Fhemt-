@@ -16,7 +16,7 @@ import { Skeleton } from '../../shared/skeleton/skeleton';
 import { StatusBadge } from '../../shared/status-badge/status-badge';
 
 // Tableau de bord de l'étudiant : maîtrise globale, compteurs, prochaine étape et
-// la maîtrise de chaque concept.
+// la maîtrise de chaque chapitre.
 @Component({
   selector: 'app-dashboard',
   imports: [

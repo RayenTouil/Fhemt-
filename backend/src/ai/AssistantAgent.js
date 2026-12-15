@@ -51,7 +51,7 @@ export class AssistantAgent {
     this.interaction = new AssistantInteraction();
   }
 
-  // input : { user, place, course, concept, lesson, focus, history, message, services }
+  // input : { user, place, course, chapter, lesson, focus, history, message, services }
   async respond(input, { onEvent = () => {} } = {}) {
     // Essayé puis retiré : ne proposer la calculatrice qu'aux questions avec des nombres. Mesuré :
     // la question hors cours tombait de 8/10 à 3/10 (changer la liste d'outils change le
@@ -63,7 +63,7 @@ export class AssistantAgent {
       user: input.user,
       place: input.place,
       course: input.course,
-      concept: input.concept,
+      chapter: input.chapter,
       services: input.services,
       knowledge: this.knowledge,
       actions: [],
@@ -146,8 +146,8 @@ export class AssistantAgent {
     if (!this.knowledge || !input.course) return null;
     onEvent({ type: 'status', text: STATUS.search_course });
     try {
-      const own = input.concept ? await this.knowledge.chapter(input.concept) : [];
-      const options = { k: RETRIEVE_K - (own.length ? 2 : 0), exclude: input.concept ? [input.concept.id] : [] };
+      const own = input.chapter ? await this.knowledge.chapter(input.chapter) : [];
+      const options = { k: RETRIEVE_K - (own.length ? 2 : 0), exclude: input.chapter ? [input.chapter.id] : [] };
       let others = await this.knowledge.search(input.course.id, input.message, options);
       const followUp = !others.length && followUpQuery(input);
       if (followUp) others = await this.knowledge.search(input.course.id, followUp, options);
@@ -227,20 +227,20 @@ export class AssistantAgent {
   async #inferActions(reply, used, ctx) {
     const suggest = this.tools.find((t) => t.name === 'suggest_action');
     if (!suggest || !ctx.course) return;
-    let conceptId = used[0]?.conceptId;
-    if (!conceptId) {
-      const chapters = await ctx.services.repositories.concepts.findByCourse(ctx.course.id);
-      conceptId = chapters
+    let chapterId = used[0]?.chapterId;
+    if (!chapterId) {
+      const chapters = await ctx.services.repositories.chapters.findByCourse(ctx.course.id);
+      chapterId = chapters
         .map((c) => ({ c, at: chapterPosition(reply, c.title) }))
         .filter((x) => x.at >= 0)
         .sort((a, b) => a.at - b.at)[0]?.c.id;
     }
-    if (!conceptId) return;
-    const practising = ctx.place === 'quiz' && conceptId === ctx.concept?.id;
+    if (!chapterId) return;
+    const practising = ctx.place === 'quiz' && chapterId === ctx.chapter?.id;
     const kinds = ctx.user.role !== 'student' ? ['edit_lesson', 'open_lesson'] : practising ? ['open_lesson'] : ['start_quiz', 'open_lesson'];
     for (const kind of kinds) {
       try {
-        const res = await suggest.run({ kind, conceptId }, ctx);
+        const res = await suggest.run({ kind, chapterId }, ctx);
         if (res.ok) return;
       } catch {
         /* pas le droit : on essaie l'action suivante */
@@ -261,7 +261,7 @@ function bestSection(focus, sources) {
   const { question, publicView } = focus;
   const words = new Set(tokens([publicView.text, ...(publicView.choices ?? []), ...(publicView.items ?? [])].join(' ')));
   return sources
-    .filter((s) => s.conceptId === question.conceptId && s.anchor !== 'intro')
+    .filter((s) => s.chapterId === question.chapterId && s.anchor !== 'intro')
     .map((s) => ({ s, shared: tokens(`${s.heading} ${s.text}`).filter((w) => words.has(w)).length }))
     .sort((a, b) => b.shared - a.shared)[0]?.s;
 }
@@ -341,7 +341,7 @@ function attribute(reply, sources) {
 // Ce que le site reçoit d'une source : de quoi afficher « [1] Chapitre › Section » et ouvrir
 // la leçon à la bonne section (pas le texte entier).
 function publicSource(s) {
-  return { n: s.n, conceptId: s.conceptId, chapter: s.chapter, heading: s.heading, route: ['/lessons', s.conceptId], fragment: s.anchor };
+  return { n: s.n, chapterId: s.chapterId, chapter: s.chapter, heading: s.heading, route: ['/lessons', s.chapterId], fragment: s.anchor };
 }
 
 // Retire les phrases qui citent un outil par son nom technique (ex. « … avec suggest_action. »).

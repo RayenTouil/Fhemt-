@@ -8,7 +8,7 @@ import { checkPack, checkUnique, composeSeed, describePack } from '../src/conten
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const packsDir = path.join(root, 'backend', 'data', 'packs');
 const seedDir = path.join(root, 'backend', 'data', 'seed');
-const CONTENT = ['courses', 'concepts', 'lessons', 'questions', 'exams', 'enrollments'];
+const CONTENT = ['courses', 'chapters', 'lessons', 'questions', 'exams', 'enrollments'];
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const files = fs.existsSync(packsDir) ? fs.readdirSync(packsDir).filter((f) => f.endsWith('.json')).sort() : [];

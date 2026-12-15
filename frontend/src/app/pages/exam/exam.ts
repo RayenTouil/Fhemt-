@@ -111,11 +111,11 @@ export class ExamPage {
 
   readonly titles = computed(
     () =>
-      new Map((this.data.hasValue() ? this.data.value().concepts : []).map((c) => [c.id, c.title])),
+      new Map((this.data.hasValue() ? this.data.value().chapters : []).map((c) => [c.id, c.title])),
   );
   readonly graded = computed(() => new Map((this.result()?.items ?? []).map((i) => [i.id, i])));
   readonly chapters = computed(() =>
-    Object.entries(this.result()?.concepts ?? {})
+    Object.entries(this.result()?.chapters ?? {})
       .map(([id, { earned, points }]) => ({
         id,
         title: this.titles().get(id) ?? id,

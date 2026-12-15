@@ -37,8 +37,8 @@ function checkNumbers(node, label, problems) {
   if (node?.type === 'multi-part') (node.parts ?? []).forEach((p, i) => checkNumbers(p, `${label}, partie ${i + 1}`, problems));
 }
 
-function hasCycle(concepts) {
-  const byId = new Map(concepts.map((c) => [c.id, c]));
+function hasCycle(chapters) {
+  const byId = new Map(chapters.map((c) => [c.id, c]));
   const state = new Map(); // 1 = en cours, 2 = fini
   const visit = (id) => {
     if (state.get(id) === 1) return true;
@@ -48,7 +48,7 @@ function hasCycle(concepts) {
     state.set(id, 2);
     return cyclic;
   };
-  return concepts.some((c) => visit(c.id));
+  return chapters.some((c) => visit(c.id));
 }
 
 /** @returns {string[]} les problèmes d'un pack (vide : le pack est prêt) */
@@ -56,19 +56,19 @@ export function checkPack(pack, name = 'pack') {
   const problems = [];
   const course = pack?.course;
   if (!course?.id || !course.code || !course.title || !course.ownerId) return [`${name} : course.id, code, title et ownerId obligatoires.`];
-  const concepts = pack.concepts ?? [];
-  const conceptIds = concepts.map((c) => c.id);
-  if (!concepts.length) problems.push(`${name} : aucun chapitre.`);
-  if (new Set(conceptIds).size !== conceptIds.length) problems.push(`${name} : identifiants de chapitres en double.`);
-  for (const c of concepts) {
+  const chapters = pack.chapters ?? [];
+  const chapterIds = chapters.map((c) => c.id);
+  if (!chapters.length) problems.push(`${name} : aucun chapitre.`);
+  if (new Set(chapterIds).size !== chapterIds.length) problems.push(`${name} : identifiants de chapitres en double.`);
+  for (const c of chapters) {
     if (!c.title || !c.short || !c.summary) problems.push(`${name}, chapitre ${c.id} : title, short et summary obligatoires.`);
-    for (const p of c.prerequisites ?? []) if (!conceptIds.includes(p)) problems.push(`${name}, chapitre ${c.id} : prérequis inconnu ${p}.`);
+    for (const p of c.prerequisites ?? []) if (!chapterIds.includes(p)) problems.push(`${name}, chapitre ${c.id} : prérequis inconnu ${p}.`);
   }
-  if (hasCycle(concepts)) problems.push(`${name} : les prérequis forment une boucle.`);
+  if (hasCycle(chapters)) problems.push(`${name} : les prérequis forment une boucle.`);
 
   // Leçons : une par chapitre, complète.
-  for (const id of conceptIds) {
-    const lesson = (pack.lessons ?? []).find((l) => l.conceptId === id);
+  for (const id of chapterIds) {
+    const lesson = (pack.lessons ?? []).find((l) => l.chapterId === id);
     if (!lesson) {
       problems.push(`${name}, chapitre ${id} : leçon manquante.`);
       continue;
@@ -87,12 +87,12 @@ export function checkPack(pack, name = 'pack') {
     const where = `${name}, question ${q.id}`;
     if (!q.id || questionIds.has(q.id)) problems.push(`${where} : identifiant manquant ou en double.`);
     questionIds.add(q.id);
-    const { errors } = validateQuestion(q, conceptIds);
+    const { errors } = validateQuestion(q, chapterIds);
     for (const [field, msg] of Object.entries(errors)) problems.push(`${where} : ${field} : ${msg}`);
     checkNumbers(q, where, problems);
   }
-  for (const id of conceptIds) {
-    const mine = (pack.questions ?? []).filter((q) => q.conceptId === id);
+  for (const id of chapterIds) {
+    const mine = (pack.questions ?? []).filter((q) => q.chapterId === id);
     if (mine.length < MIN_QUESTIONS_PER_CHAPTER) problems.push(`${name}, chapitre ${id} : ${mine.length} exercices (au moins ${MIN_QUESTIONS_PER_CHAPTER}).`);
     if (!mine.some((q) => q.difficulty === 3)) problems.push(`${name}, chapitre ${id} : aucun exercice « niveau examen » (difficulté 3).`);
   }
@@ -100,7 +100,7 @@ export function checkPack(pack, name = 'pack') {
   // Examens blancs : barème de 20 points, items valides, réponses recalculées.
   if (!pack.exams?.length) problems.push(`${name} : au moins un examen blanc.`);
   for (const exam of pack.exams ?? []) {
-    for (const p of validateExam({ ...exam, courseId: course.id }, conceptIds)) problems.push(`${name}, examen ${exam.id} : ${p}`);
+    for (const p of validateExam({ ...exam, courseId: course.id }, chapterIds)) problems.push(`${name}, examen ${exam.id} : ${p}`);
     for (const s of exam.sections ?? []) for (const it of s.items ?? []) checkNumbers(it.question, `${name}, examen ${exam.id}, item ${it.id}`, problems);
   }
   return problems;
@@ -116,12 +116,12 @@ export function checkUnique(packs, base) {
     if (seen.has(key) && seen.get(key) !== owner) problems.push(`${kind} ${id} : utilisé par ${seen.get(key)} et ${owner}.`);
     seen.set(key, owner);
   };
-  for (const c of base.concepts) if (!packCourses.has(c.courseId)) claim('chapitre', c.id, 'la démo');
-  for (const q of base.questions) if (!base.concepts.some((c) => c.id === q.conceptId && packCourses.has(c.courseId))) claim('question', q.id, 'la démo');
+  for (const c of base.chapters) if (!packCourses.has(c.courseId)) claim('chapitre', c.id, 'la démo');
+  for (const q of base.questions) if (!base.chapters.some((c) => c.id === q.chapterId && packCourses.has(c.courseId))) claim('question', q.id, 'la démo');
   for (const p of packs) {
     claim('cours', p.course.id, p.course.code);
     claim('code', p.course.code.toUpperCase(), p.course.code);
-    for (const c of p.concepts) claim('chapitre', c.id, p.course.code);
+    for (const c of p.chapters) claim('chapitre', c.id, p.course.code);
     for (const q of p.questions) claim('question', q.id, p.course.code);
     for (const x of p.exams ?? []) claim('examen', x.id, p.course.code);
   }
@@ -130,14 +130,14 @@ export function checkUnique(packs, base) {
 
 // La forme ENREGISTRÉE d'une question : la valeur validée (les champs inconnus comme
 // « calcul » disparaissent), avec son identifiant et son auteur.
-function storedQuestion(q, conceptIds, ownerId) {
-  const { value } = validateQuestion(q, conceptIds);
+function storedQuestion(q, chapterIds, ownerId) {
+  const { value } = validateQuestion(q, chapterIds);
   return { id: q.id, ...value, createdBy: ownerId };
 }
 
-function storedExamQuestion(q, conceptId) {
-  const { value } = validateQuestion({ ...q, conceptId, difficulty: EXAM_DIFFICULTY }, [conceptId]);
-  const { conceptId: _c, difficulty: _d, hints: _h, ...rest } = value; // eslint-disable-line no-unused-vars
+function storedExamQuestion(q, chapterId) {
+  const { value } = validateQuestion({ ...q, chapterId, difficulty: EXAM_DIFFICULTY }, [chapterId]);
+  const { chapterId: _c, difficulty: _d, hints: _h, ...rest } = value; // eslint-disable-line no-unused-vars
   return rest;
 }
 
@@ -147,26 +147,26 @@ function storedExamQuestion(q, conceptId) {
  */
 export function composeSeed(base, packs) {
   const courseIds = new Set(packs.map((p) => p.course.id));
-  const conceptIds = new Set(packs.flatMap((p) => p.concepts.map((c) => c.id)));
+  const chapterIds = new Set(packs.flatMap((p) => p.chapters.map((c) => c.id)));
   const out = {
     ...base,
     courses: base.courses.filter((c) => !courseIds.has(c.id)),
-    concepts: base.concepts.filter((c) => !courseIds.has(c.courseId)),
-    lessons: base.lessons.filter((l) => !conceptIds.has(l.conceptId)),
-    questions: base.questions.filter((q) => !conceptIds.has(q.conceptId)),
+    chapters: base.chapters.filter((c) => !courseIds.has(c.courseId)),
+    lessons: base.lessons.filter((l) => !chapterIds.has(l.chapterId)),
+    questions: base.questions.filter((q) => !chapterIds.has(q.chapterId)),
     exams: (base.exams ?? []).filter((x) => !courseIds.has(x.courseId)),
     enrollments: base.enrollments.filter((e) => !courseIds.has(e.courseId)),
   };
   for (const pack of packs) {
     const { course } = pack;
-    const ids = pack.concepts.map((c) => c.id);
+    const ids = pack.chapters.map((c) => c.id);
     out.courses.push({ id: course.id, code: course.code, title: course.title, description: course.description, ownerId: course.ownerId, published: course.published ?? true, createdAt: course.createdAt });
-    for (const c of pack.concepts) {
-      out.concepts.push({ id: c.id, title: c.title, short: c.short, prerequisites: c.prerequisites ?? [], summary: c.summary, courseId: course.id });
+    for (const c of pack.chapters) {
+      out.chapters.push({ id: c.id, title: c.title, short: c.short, prerequisites: c.prerequisites ?? [], summary: c.summary, courseId: course.id });
     }
     for (const id of ids) {
-      const l = pack.lessons.find((x) => x.conceptId === id);
-      out.lessons.push({ conceptId: id, intro: l.intro, sections: l.sections, formulas: l.formulas, example: l.example, updatedBy: course.ownerId, updatedAt: course.createdAt });
+      const l = pack.lessons.find((x) => x.chapterId === id);
+      out.lessons.push({ chapterId: id, intro: l.intro, sections: l.sections, formulas: l.formulas, example: l.example, updatedBy: course.ownerId, updatedAt: course.createdAt });
     }
     for (const q of pack.questions) out.questions.push(storedQuestion(q, ids, course.ownerId));
     for (const x of pack.exams ?? []) {
@@ -181,7 +181,7 @@ export function composeSeed(base, packs) {
         sections: x.sections.map((s) => ({
           title: s.title,
           context: s.context ?? '',
-          items: s.items.map((it) => ({ id: it.id, points: it.points, conceptId: it.conceptId, question: storedExamQuestion(it.question, it.conceptId) })),
+          items: s.items.map((it) => ({ id: it.id, points: it.points, chapterId: it.chapterId, question: storedExamQuestion(it.question, it.chapterId) })),
         })),
       });
     }
@@ -194,5 +194,5 @@ export function composeSeed(base, packs) {
 export function describePack(pack) {
   const byLevel = [1, 2, 3].map((d) => pack.questions.filter((q) => q.difficulty === d).length);
   const items = (pack.exams ?? []).reduce((n, x) => n + x.sections.reduce((m, s) => m + s.items.length, 0), 0);
-  return `${pack.course.code} · ${pack.concepts.length} chapitres, ${pack.lessons.length} leçons, ${pack.questions.length} exercices (difficulté 1/2/3 : ${byLevel.join('/')}), ${pack.exams?.length ?? 0} examen(s) blanc(s), ${items} items d'examen`;
+  return `${pack.course.code} · ${pack.chapters.length} chapitres, ${pack.lessons.length} leçons, ${pack.questions.length} exercices (difficulté 1/2/3 : ${byLevel.join('/')}), ${pack.exams?.length ?? 0} examen(s) blanc(s), ${items} items d'examen`;
 }

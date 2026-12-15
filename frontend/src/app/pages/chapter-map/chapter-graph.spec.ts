@@ -1,9 +1,9 @@
-// Tests de la carte des concepts au clavier (roving tabindex, flèches, Entrée).
+// Tests de la carte des chapitres au clavier (roving tabindex, flèches, Entrée).
 import { TestBed } from '@angular/core/testing';
-import { ConceptMastery } from '../../core/models';
-import { ConceptGraph } from './concept-graph';
+import { ChapterMastery } from '../../core/models';
+import { ChapterGraph } from './chapter-graph';
 
-const concept = (id: string, prerequisites: string[], level: number | null): ConceptMastery => ({
+const chapter = (id: string, prerequisites: string[], level: number | null): ChapterMastery => ({
   id,
   title: id,
   short: id,
@@ -13,14 +13,14 @@ const concept = (id: string, prerequisites: string[], level: number | null): Con
   status: level === null ? 'not-assessed' : level >= 70 ? 'mastered' : 'weak',
 });
 
-describe('ConceptGraph', () => {
+describe('ChapterGraph', () => {
   function setup() {
-    const fixture = TestBed.createComponent(ConceptGraph);
+    const fixture = TestBed.createComponent(ChapterGraph);
     // Positions réelles : signals en haut, sampling et modulation sur la rangée en dessous.
-    fixture.componentRef.setInput('concepts', [
-      concept('signals', [], 90),
-      concept('sampling', ['signals'], 20),
-      concept('modulation', ['signals'], null),
+    fixture.componentRef.setInput('chapters', [
+      chapter('signals', [], 90),
+      chapter('sampling', ['signals'], 20),
+      chapter('modulation', ['signals'], null),
     ]);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
@@ -32,7 +32,7 @@ describe('ConceptGraph', () => {
     return { fixture, el, node, press };
   }
 
-  it('un seul concept est atteignable par Tab, et il annonce son niveau et ses prérequis', () => {
+  it('un seul chapitre est atteignable par Tab, et il annonce son niveau et ses prérequis', () => {
     const { el, node } = setup();
     expect(el.querySelectorAll('.node[tabindex="0"]').length).toBe(1);
     expect(node('signals').getAttribute('tabindex')).toBe('0');
@@ -42,7 +42,7 @@ describe('ConceptGraph', () => {
     expect(el.querySelector('svg')?.getAttribute('role')).toBe('group'); // plus de role="img"
   });
 
-  it('les flèches déplacent le concept actif, Entrée le sélectionne', () => {
+  it('les flèches déplacent le chapitre actif, Entrée le sélectionne', () => {
     const { fixture, node, press } = setup();
     let selected = '';
     fixture.componentInstance.selectedChange.subscribe((id) => (selected = id));

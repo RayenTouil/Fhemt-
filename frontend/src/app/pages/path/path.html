@@ -21,13 +21,13 @@
     } @else if (path.value().steps.length === 0) {
       <app-empty-state
         heading="Tout est maîtrisé 🎉"
-        message="Plus aucun concept faible. Reviens avant l'examen pour rester au point."
+        message="Plus aucun chapitre faible. Reviens avant l'examen pour rester au point."
       >
         <a class="btn btn--primary" routerLink="/dashboard">Ma maîtrise</a>
       </app-empty-state>
     } @else {
       <ol class="path">
-        @for (step of path.value().steps; track step.conceptId; let i = $index) {
+        @for (step of path.value().steps; track step.chapterId; let i = $index) {
           <li class="card path__step">
             <span class="path__num" aria-hidden="true">{{ i + 1 }}</span>
             <div class="path__body">
@@ -37,7 +37,7 @@
             </div>
             <a
               class="btn btn--primary"
-              [routerLink]="['/quiz', step.conceptId]"
+              [routerLink]="['/quiz', step.chapterId]"
               [attr.aria-label]="actionLabel(step.level) + ' : ' + step.title"
             >
               {{ actionLabel(step.level) }}
@@ -46,8 +46,8 @@
         }
       </ol>
       <p class="muted center small">
-        Règle du MVP : un concept est maîtrisé à partir de {{ mastered }}&nbsp;% ; un prérequis
-        faible est toujours proposé avant le concept qui en dépend.
+        Règle du MVP : un chapitre est maîtrisé à partir de {{ mastered }}&nbsp;% ; un prérequis
+        faible est toujours proposé avant le chapitre qui en dépend.
       </p>
     }
   </div>

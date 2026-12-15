@@ -56,28 +56,28 @@ Les variables peuvent être mises dans `backend/.env` (voir `.env.example`), lu 
 | POST | `/api/courses` | enseignant | `{ title, code, description, published }` → 201 |
 | GET / PUT | `/api/courses/:id` | voir / propriétaire | le cours et ses chapitres / le modifier |
 | POST | `/api/courses/:id/enroll` | connecté | s'inscrire (cours publié) |
-| POST | `/api/courses/:id/concepts` | propriétaire | ajouter un chapitre `{ title, short, summary, prerequisites }` |
-| PUT | `/api/concepts/:id` | propriétaire | modifier un chapitre (prérequis sans boucle) |
-| GET / PUT | `/api/concepts/:id/lesson` | voir / propriétaire | la leçon `{ intro, sections, formulas, example }` |
+| POST | `/api/courses/:id/chapters` | propriétaire | ajouter un chapitre `{ title, short, summary, prerequisites }` |
+| PUT | `/api/chapters/:id` | propriétaire | modifier un chapitre (prérequis sans boucle) |
+| GET / PUT | `/api/chapters/:id/lesson` | voir / propriétaire | la leçon `{ intro, sections, formulas, example }` |
 | GET | `/api/mastery/me?courseId=` | inscrit | niveau et statut par chapitre, niveau global, compteurs |
 | GET | `/api/path/me?courseId=` | inscrit | les prochaines étapes avec leur raison |
-| GET | `/api/quiz/:conceptId` | inscrit | les exercices du chapitre, **sans** les réponses |
+| GET | `/api/quiz/:chapterId` | inscrit | les exercices du chapitre, **sans** les réponses |
 | POST | `/api/quiz/answer` | inscrit | `{ questionId, response }` → score (0 à 1), bonne réponse, corrigé, maîtrise |
 | PATCH | `/api/users/me` | connecté | `{ name?, preferences? }` → le profil (jamais l'e-mail ni le rôle) |
 | POST | `/api/contact` | tout le monde | `{ name, email, subject, message }` → 201 |
 | GET | `/api/teacher/heatmap?courseId=` | propriétaire | inscrits × chapitres, moyennes, chapitre bloquant |
-| GET | `/api/teacher/questions?conceptId=` | propriétaire | les exercices **avec** les réponses |
+| GET | `/api/teacher/questions?chapterId=` | propriétaire | les exercices **avec** les réponses |
 | POST / PUT | `/api/teacher/questions[/:id]` | propriétaire | créer / modifier un exercice (5 types, voir `shared/question-types.js`) |
 | GET | `/api/ai/status` | connecté | `{ enabled, search }` (`search` : `semantic` ou `lexical`) |
-| POST | `/api/ai/tutor` | inscrit | `{ conceptId, message, history? }` → `{ reply }` |
+| POST | `/api/ai/tutor` | inscrit | `{ chapterId, message, history? }` → `{ reply }` |
 | POST | `/api/ai/explain` | inscrit | `{ questionId, response }` → `{ reply, score }` |
 | POST | `/api/ai/feedback` | inscrit | `{ courseId }` → `{ summary, priorities }` |
 | POST | `/api/ai/insights` | propriétaire | `{ courseId }` → `{ summary, actions }` |
-| POST | `/api/ai/generate` | propriétaire | `{ conceptId, type, difficulty, count }` → `{ drafts, rejected }` (réponses numériques recalculées : `verified`, `checks`) |
-| POST | `/api/assistant/message` | connecté | `{ message, place, courseId?, conceptId?, questionId? }` → `{ id, reply, actions, sources, toolsUsed }` |
+| POST | `/api/ai/generate` | propriétaire | `{ chapterId, type, difficulty, count }` → `{ drafts, rejected }` (réponses numériques recalculées : `verified`, `checks`) |
+| POST | `/api/assistant/message` | connecté | `{ message, place, courseId?, chapterId?, questionId? }` → `{ id, reply, actions, sources, toolsUsed }` |
 | POST | `/api/assistant/stream` | connecté | même corps, réponse en direct (`application/x-ndjson`) : `status`, `delta`, puis `done` |
-| POST | `/api/assistant/feedback` | connecté | `{ messageId, rating, courseId?, conceptId? }` : 👍 / 👎 sur une réponse |
-| GET / DELETE | `/api/assistant/conversation?courseId=&conceptId=` | connecté | lire / effacer son fil de conversation |
+| POST | `/api/assistant/feedback` | connecté | `{ messageId, rating, courseId?, chapterId? }` : 👍 / 👎 sur une réponse |
+| GET / DELETE | `/api/assistant/conversation?courseId=&chapterId=` | connecté | lire / effacer son fil de conversation |
 | GET | `/api/assistant/student-questions?courseId=` | propriétaire | questions des étudiants et 👎 par chapitre, anonymes |
 | GET | `/api/exams?courseId=` | inscrit ou propriétaire | les examens blancs du cours : durée, points, items, tentatives et meilleure note |
 | GET | `/api/exams/:id` | inscrit ou propriétaire | le sujet **sans** réponses, indices ni corrigés, et les tentatives |

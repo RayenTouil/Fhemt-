@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "ent-esprit",
       "title": "L'esprit entrepreneurial et la démarche lean",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "intro": "Un ingénieur sait résoudre des problèmes ; un entrepreneur transforme une solution en valeur pour des clients qui acceptent de payer. Entreprendre n'est pas un titre, c'est une manière de travailler : partir d'un problème réel, formuler ce que l'on croit, le tester vite et à faible coût, et décider sur des preuves plutôt que sur des convictions.",
       "sections": [
         {
@@ -114,7 +114,7 @@
       }
     },
     {
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "intro": "Le Business Model Canvas décrit sur une page comment une entreprise crée, délivre et capture de la valeur. Il oblige à expliciter pour qui l'on travaille, ce qu'on leur apporte, comment on les atteint, qui paie, et ce que cela coûte. On le remplit au crayon : c'est un ensemble d'hypothèses à tester, pas un document figé.",
       "sections": [
         {
@@ -164,7 +164,7 @@
       }
     },
     {
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "intro": "L'étude de marché répond à trois questions : combien de clients potentiels, lesquels viser d'abord, et contre qui. Un investisseur se méfie d'un « marché énorme » sans point d'entrée précis ; il veut voir un marché total crédible, un segment accessible et un objectif réaliste, justifiés par des chiffres sourcés et un travail de terrain.",
       "sections": [
         {
@@ -219,7 +219,7 @@
       }
     },
     {
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "intro": "Le plan financier traduit le projet en chiffres : de quoi a-t-on besoin pour démarrer, comment le finance-t-on, et l'activité dégage-t-elle un bénéfice ? Chaque chiffre repose sur une hypothèse explicite (prix, volumes, délais de paiement, salaires) que le jury pourra contester : on les écrit noir sur blanc.",
       "sections": [
         {
@@ -274,7 +274,7 @@
       }
     },
     {
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "intro": "Être bénéficiaire sur le papier ne suffit pas : à partir de quel chiffre d'affaires l'entreprise couvre-t-elle ses charges, à quelle date de l'année, avec quelle marge de manœuvre si les ventes déçoivent, et le projet crée-t-il de la valeur pour ceux qui le financent ? Ce chapitre fournit les outils pour le dire et pour tester la solidité des hypothèses.",
       "sections": [
         {
@@ -334,7 +334,7 @@
       }
     },
     {
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "intro": "Un projet se finance par étapes, et chaque étape a ses financeurs : les fondateurs et leurs proches, les programmes d'accompagnement, les business angels, puis le capital-risque ou les banques. Les investisseurs en capital deviennent associés : il faut savoir ce que l'on cède. Et rien ne se lève sans un pitch clair et une défense solide devant un jury.",
       "sections": [
         {
@@ -386,7 +386,7 @@
   "questions": [
     {
       "id": "ent-esp-1",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Pour un ingénieur-entrepreneur, le bon point de départ d'un projet est :",
@@ -404,7 +404,7 @@
     },
     {
       "id": "ent-esp-2",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Démarche lean startup : cochez les affirmations exactes.",
@@ -426,7 +426,7 @@
     },
     {
       "id": "ent-esp-3",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Laquelle de ces hypothèses de marché est réellement testable ?",
@@ -444,7 +444,7 @@
     },
     {
       "id": "ent-esp-4",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "ordering",
       "difficulty": 2,
       "text": "Remettez dans l'ordre les étapes de validation d'un projet.",
@@ -463,7 +463,7 @@
     },
     {
       "id": "ent-esp-5",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "single-choice",
       "difficulty": 3,
       "text": "Pour valider la demande de capteurs d'irrigation, une équipe interroge 200 étudiants de son école : 80 % déclarent qu'ils « achèteraient sûrement » le produit. Que vaut ce résultat ?",
@@ -481,7 +481,7 @@
     },
     {
       "id": "ent-esp-6",
-      "conceptId": "ent-esprit",
+      "chapterId": "ent-esprit",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : dans la démarche lean, pivoter signifie abandonner le projet.",
@@ -497,7 +497,7 @@
     },
     {
       "id": "ent-bmc-1",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Combien de blocs compte le Business Model Canvas ?",
@@ -515,7 +515,7 @@
     },
     {
       "id": "ent-bmc-2",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Lesquels sont des blocs du Business Model Canvas ?",
@@ -537,7 +537,7 @@
     },
     {
       "id": "ent-bmc-3",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Dans le canevas d'une startup de capteurs d'irrigation, l'opérateur qui fournit la connectivité LoRaWAN est :",
@@ -555,7 +555,7 @@
     },
     {
       "id": "ent-bmc-4",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "single-choice",
       "difficulty": 2,
       "text": "La première version du canevas promet « 50 % d'eau économisée, garantis », sans essai réalisé. Que faire ?",
@@ -573,7 +573,7 @@
     },
     {
       "id": "ent-bmc-5",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Abonnement à 30 DT par mois, taux de marge brute 80 %, taux de résiliation mensuel 2 %, coût d'acquisition d'un client (CAC) 300 DT.",
@@ -618,7 +618,7 @@
     },
     {
       "id": "ent-bmc-6",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une startup prévoit de vendre 250 capteurs à 200 DT et d'avoir en moyenne 80 abonnés à 25 DT par mois sur l'année. Part des revenus récurrents dans le chiffre d'affaires (%) ?",
@@ -633,7 +633,7 @@
     },
     {
       "id": "ent-bmc-7",
-      "conceptId": "ent-bmc",
+      "chapterId": "ent-bmc",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : dans un modèle freemium, la version de base est gratuite et une partie des utilisateurs paie une version avancée.",
@@ -649,7 +649,7 @@
     },
     {
       "id": "ent-mar-1",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le marché objectif (SOM) est :",
@@ -667,7 +667,7 @@
     },
     {
       "id": "ent-mar-2",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Une région compte 25 000 exploitations irriguées, qui dépenseraient chacune 240 DT par an pour un service de pilotage de l'irrigation ; 30 % sont accessibles avec l'offre et les canaux de la startup, qui vise 4 % de ce marché accessible à 3 ans.",
@@ -712,7 +712,7 @@
     },
     {
       "id": "ent-mar-3",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Concurrence et positionnement : cochez les affirmations exactes.",
@@ -734,7 +734,7 @@
     },
     {
       "id": "ent-mar-4",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Une enquête auprès de 300 maraîchers tirés au hasard montre que 90 d'entre eux se déclarent prêts à payer 30 DT par mois pour un service de pilotage de l'irrigation.",
@@ -773,7 +773,7 @@
     },
     {
       "id": "ent-mar-5",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Une estimation ascendante (bottom-up) du marché part :",
@@ -791,7 +791,7 @@
     },
     {
       "id": "ent-mar-6",
-      "conceptId": "ent-marche",
+      "chapterId": "ent-marche",
       "type": "numeric",
       "difficulty": 2,
       "text": "Deux commerciaux font chacun 15 visites par semaine pendant 40 semaines, avec un taux de conversion de 10 %. Combien de nouveaux clients par an ?",
@@ -806,7 +806,7 @@
     },
     {
       "id": "ent-prev-1",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Pourquoi prévoir une trésorerie de démarrage dans le besoin de départ ?",
@@ -824,7 +824,7 @@
     },
     {
       "id": "ent-prev-2",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "numeric",
       "difficulty": 2,
       "text": "Investissements 26 000 DT, stock initial 4 000 DT, charges mensuelles 5 500 DT, clients payés à 60 jours (deux mois sans encaissement). Besoin de démarrage (DT) ?",
@@ -839,7 +839,7 @@
     },
     {
       "id": "ent-prev-3",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Bilan d'ouverture : capital apporté par 5 associés à 4 000 DT chacun ; emprunt bancaire 15 000 DT ; crédit fournisseur 2 000 DT ; immobilisations 24 000 DT ; stock initial 5 000 DT ; le reste est en banque.",
@@ -884,7 +884,7 @@
     },
     {
       "id": "ent-prev-4",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Prévisions de l'an 1 : 300 capteurs vendus 200 DT (coût variable 80 DT par capteur) ; 60 abonnements actifs en moyenne à 25 DT par mois (coût de connectivité 4 DT par abonnement et par mois) ; charges fixes décaissées 38 000 DT ; dotations aux amortissements 6 000 DT ; intérêts 1 200 DT ; impôt sur les sociétés 15 %.",
@@ -929,7 +929,7 @@
     },
     {
       "id": "ent-prev-5",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes sur le prévisionnel.",
@@ -951,7 +951,7 @@
     },
     {
       "id": "ent-prev-6",
-      "conceptId": "ent-previsionnel",
+      "chapterId": "ent-previsionnel",
       "type": "numeric",
       "difficulty": 2,
       "text": "Trésorerie de départ 15 000 DT ; charges de 6 000 DT par mois ; les clients paient à 60 jours, si bien que rien n'est encaissé pendant les deux premiers mois. Trésorerie à la fin du deuxième mois (DT) ?",
@@ -966,7 +966,7 @@
     },
     {
       "id": "ent-rent-1",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le seuil de rentabilité est :",
@@ -984,7 +984,7 @@
     },
     {
       "id": "ent-rent-2",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Chiffre d'affaires prévu 150 000 DT ; charges variables 60 000 DT ; charges fixes (amortissements et intérêts compris) 81 000 DT. Ventes régulières sur l'année.",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "ent-rent-3",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Analyse de sensibilité : 600 unités vendues par an à 120 DT, coût variable 45 DT par unité, charges fixes 36 000 DT.",
@@ -1076,7 +1076,7 @@
     },
     {
       "id": "ent-rent-4",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Projet de création : investissement et BFR initial 40 000 DT en an 0 (dont 3 000 DT de BFR). CAF prévues : 12 000, 20 000 et 26 000 DT pour les années 1 à 3 ; le BFR augmente de 6 000, 2 000 puis 1 000 DT. CMPC : 14 %.",
@@ -1124,7 +1124,7 @@
     },
     {
       "id": "ent-rent-5",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une startup est financée à 50 % par capitaux propres, dont le coût exigé est de 20 %, et à 50 % par un emprunt à 8 % ; impôt 15 %. Coût moyen pondéré du capital (%) ?",
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "ent-rent-6",
-      "conceptId": "ent-rentabilite",
+      "chapterId": "ent-rentabilite",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -1161,7 +1161,7 @@
     },
     {
       "id": "ent-fin-1",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La valorisation post-money est égale à :",
@@ -1179,7 +1179,7 @@
     },
     {
       "id": "ent-fin-2",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Un business angel investit 75 000 DT sur une valorisation pré-money de 300 000 DT.",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "ent-fin-3",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Les fondateurs détiennent 100 % du capital. Amorçage : un business angel apporte 100 000 DT sur 400 000 DT pré-money. Série A : un fonds apporte 500 000 DT sur 1 500 000 DT pré-money.",
@@ -1245,7 +1245,7 @@
     },
     {
       "id": "ent-fin-4",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une startup dispose de 90 000 DT en banque et consomme en net 7 500 DT par mois. Runway (mois) ?",
@@ -1260,7 +1260,7 @@
     },
     {
       "id": "ent-fin-5",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "ordering",
       "difficulty": 2,
       "text": "Remettez dans l'ordre les temps d'un pitch de projet.",
@@ -1279,7 +1279,7 @@
     },
     {
       "id": "ent-fin-6",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Sources de financement : cochez les affirmations exactes.",
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "ent-fin-7",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "single-choice",
       "difficulty": 3,
       "text": "Un membre du jury objecte : « Votre point mort, à onze mois, n'est-il pas trop tardif ? » Quelle réponse est la meilleure ?",
@@ -1319,7 +1319,7 @@
     },
     {
       "id": "ent-fin-8",
-      "conceptId": "ent-financement",
+      "chapterId": "ent-financement",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : une bonne diapositive de pitch porte une idée principale, avec des mots-clés et un visuel plutôt que des paragraphes.",
@@ -1350,7 +1350,7 @@
             {
               "id": "x-ent-1-a1",
               "points": 1,
-              "conceptId": "ent-bmc",
+              "chapterId": "ent-bmc",
               "question": {
                 "type": "single-choice",
                 "text": "Dans le Business Model Canvas d'Irrigo, l'opérateur qui fournit la connectivité LoRaWAN est :",
@@ -1367,7 +1367,7 @@
             {
               "id": "x-ent-1-a2",
               "points": 1,
-              "conceptId": "ent-esprit",
+              "chapterId": "ent-esprit",
               "question": {
                 "type": "single-choice",
                 "text": "Quelle hypothèse Irrigo peut-elle réellement tester avant sa création ?",
@@ -1384,7 +1384,7 @@
             {
               "id": "x-ent-1-a3",
               "points": 1,
-              "conceptId": "ent-marche",
+              "chapterId": "ent-marche",
               "question": {
                 "type": "single-choice",
                 "text": "Les serres en goutte-à-goutte du Sahel, joignables via les coopératives avec lesquelles Irrigo a des contacts, constituent :",
@@ -1401,7 +1401,7 @@
             {
               "id": "x-ent-1-a4",
               "points": 1,
-              "conceptId": "ent-financement",
+              "chapterId": "ent-financement",
               "question": {
                 "type": "multiple-answer",
                 "text": "Financement d'Irrigo : cochez les affirmations exactes.",
@@ -1422,7 +1422,7 @@
             {
               "id": "x-ent-1-a5",
               "points": 1,
-              "conceptId": "ent-financement",
+              "chapterId": "ent-financement",
               "question": {
                 "type": "single-choice",
                 "text": "Le jury demande : « Et si vos clients refusent votre prix ? » La meilleure réponse est :",
@@ -1445,7 +1445,7 @@
             {
               "id": "x-ent-1-b1",
               "points": 1,
-              "conceptId": "ent-previsionnel",
+              "chapterId": "ent-previsionnel",
               "question": {
                 "type": "numeric",
                 "text": "Total des actifs non courants du bilan d'ouverture (DT).",
@@ -1459,7 +1459,7 @@
             {
               "id": "x-ent-1-b2",
               "points": 1.5,
-              "conceptId": "ent-previsionnel",
+              "chapterId": "ent-previsionnel",
               "question": {
                 "type": "numeric",
                 "text": "Fonds de roulement d'ouverture (DT).",
@@ -1473,7 +1473,7 @@
             {
               "id": "x-ent-1-b3",
               "points": 1,
-              "conceptId": "ent-previsionnel",
+              "chapterId": "ent-previsionnel",
               "question": {
                 "type": "numeric",
                 "text": "Besoin en fonds de roulement d'ouverture (DT).",
@@ -1487,7 +1487,7 @@
             {
               "id": "x-ent-1-b4",
               "points": 2,
-              "conceptId": "ent-previsionnel",
+              "chapterId": "ent-previsionnel",
               "question": {
                 "type": "numeric",
                 "text": "Résultat net prévisionnel de l'an 1 (DT).",
@@ -1501,7 +1501,7 @@
             {
               "id": "x-ent-1-b5",
               "points": 1.5,
-              "conceptId": "ent-previsionnel",
+              "chapterId": "ent-previsionnel",
               "question": {
                 "type": "numeric",
                 "text": "Capacité d'autofinancement de l'an 1 (DT).",
@@ -1515,7 +1515,7 @@
             {
               "id": "x-ent-1-b6",
               "points": 1,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Taux de marge sur coût variable de l'an 1 (%).",
@@ -1535,7 +1535,7 @@
             {
               "id": "x-ent-1-c1",
               "points": 1.5,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Seuil de rentabilité de l'an 1 (DT).",
@@ -1549,7 +1549,7 @@
             {
               "id": "x-ent-1-c2",
               "points": 1,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Point mort de l'an 1 (mois).",
@@ -1563,7 +1563,7 @@
             {
               "id": "x-ent-1-c3",
               "points": 1,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Marge de sécurité de l'an 1 (%).",
@@ -1577,7 +1577,7 @@
             {
               "id": "x-ent-1-c4",
               "points": 1.5,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "VAN du projet sur 3 ans au CMPC (DT).",
@@ -1591,7 +1591,7 @@
             {
               "id": "x-ent-1-c5",
               "points": 1,
-              "conceptId": "ent-financement",
+              "chapterId": "ent-financement",
               "question": {
                 "type": "numeric",
                 "text": "Part du capital que détiendrait le business angel (%).",
@@ -1605,7 +1605,7 @@
             {
               "id": "x-ent-1-c6",
               "points": 1,
-              "conceptId": "ent-rentabilite",
+              "chapterId": "ent-rentabilite",
               "question": {
                 "type": "single-choice",
                 "text": "Quelle synthèse présenter au jury ?",

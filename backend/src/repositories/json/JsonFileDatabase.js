@@ -18,7 +18,7 @@ import { mergeNewSeed } from '../../../../shared/seed-merge.js';
 export const COLLECTIONS = [
   'courses',
   'enrollments',
-  'concepts',
+  'chapters',
   'lessons',
   'questions',
   'users',
@@ -30,6 +30,27 @@ export const COLLECTIONS = [
   'exams',
   'examAttempts',
 ];
+// Les « concepts » s'appellent « chapters » depuis le MVP (décision D6) : une base créée avant
+// garde les anciennes clés (concepts, conceptId, conceptIds…). On les renomme partout, avant
+// toute autre mise à niveau. Renvoie true si quelque chose a changé.
+export function renameLegacyKeys(node) {
+  let changed = false;
+  if (Array.isArray(node)) {
+    for (const item of node) changed = renameLegacyKeys(item) || changed;
+  } else if (node && typeof node === 'object') {
+    for (const key of Object.keys(node)) {
+      changed = renameLegacyKeys(node[key]) || changed;
+      const renamed = key.replace(/concept/g, 'chapter').replace(/Concept/g, 'Chapter');
+      if (renamed !== key && !(renamed in node)) {
+        node[renamed] = node[key];
+        delete node[key];
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}
+
 // Collections créées vides, sans fichier seed (données produites par l'utilisation).
 const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts'];
 
@@ -64,6 +85,7 @@ export class JsonFileDatabase {
     } catch {
       throw new Error(`${this.#file} n'est pas un JSON valide. Corrige-le ou lance « npm run reset ».`);
     }
+    const renamed = renameLegacyKeys(this.#data);
     // Une base créée par une version plus ancienne n'a pas toutes les collections
     // (« messages », « credentials »…) : on les ajoute sans toucher au reste.
     const seed = await this.#loadSeed();
@@ -73,7 +95,7 @@ export class JsonFileDatabase {
     // ajouté lui aussi ; ce qui existe déjà n'est jamais modifié (shared/seed-merge.js).
     const added = mergeNewSeed(this.#data, seed);
     const migrated = this.#migrate(this.#data);
-    if (missing.length || Object.keys(added).length || migrated) await this.#persist();
+    if (renamed || missing.length || Object.keys(added).length || migrated) await this.#persist();
     return { created: false, migrated: missing, added };
   }
 

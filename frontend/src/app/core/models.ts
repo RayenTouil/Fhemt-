@@ -69,8 +69,8 @@ export interface CourseInput {
   published: boolean;
 }
 
-// Un chapitre du cours (« concept »), avec ses prérequis dans le même cours.
-export interface Concept {
+// Un chapitre du cours (« chapter »), avec ses prérequis dans le même cours.
+export interface Chapter {
   id: string;
   courseId: string;
   title: string;
@@ -81,7 +81,7 @@ export interface Concept {
   hasLesson?: boolean;
 }
 
-export interface ConceptInput {
+export interface ChapterInput {
   title: string;
   short: string;
   summary: string;
@@ -91,7 +91,7 @@ export interface ConceptInput {
 // GET /api/courses/:id
 export interface CourseDetail {
   course: Course & { ownerName: string };
-  concepts: Concept[];
+  chapters: Chapter[];
   enrolled: boolean;
   canStudy: boolean;
   canEdit: boolean;
@@ -107,9 +107,9 @@ export interface Lesson {
   example: { statement: string; steps: string[]; result: string } | null;
 }
 
-// GET /api/concepts/:id/lesson
+// GET /api/chapters/:id/lesson
 export interface LessonResponse {
-  concept: Concept;
+  chapter: Chapter;
   course: CourseRef;
   lesson: (Lesson & { updatedAt?: string }) | null;
   canEdit: boolean;
@@ -137,7 +137,7 @@ export interface QuestionFields {
 
 // Une question telle que l'enseignant la crée ou la modifie (avec la réponse).
 export interface QuestionInput extends QuestionFields {
-  conceptId: string;
+  chapterId: string;
   difficulty: Difficulty;
   hints: string[];
   explanation: string;
@@ -186,7 +186,7 @@ export interface AnswerKey {
 
 export type MasteryStatus = 'mastered' | 'in-progress' | 'weak' | 'not-assessed';
 
-export interface ConceptMastery {
+export interface ChapterMastery {
   id: string;
   title: string;
   short: string;
@@ -198,14 +198,14 @@ export interface ConceptMastery {
 
 export interface MasteryResponse {
   course: CourseRef;
-  concepts: ConceptMastery[];
+  chapters: ChapterMastery[];
   overall: number;
   counts: { mastered: number; inProgress: number; weak: number; notAssessed: number };
   thresholds: { mastered: number; inProgress: number };
 }
 
 export interface PathStep {
-  conceptId: string;
+  chapterId: string;
   title: string;
   level: number | null;
   reason: string;
@@ -213,7 +213,7 @@ export interface PathStep {
 }
 
 export interface QuizResponse {
-  concept: Concept;
+  chapter: Chapter;
   course: CourseRef;
   questions: QuizQuestion[];
   level: number | null;
@@ -230,10 +230,10 @@ export interface AnswerResponse {
 
 export interface Heatmap {
   course: CourseRef;
-  concepts: { id: string; title: string; short: string }[];
+  chapters: { id: string; title: string; short: string }[];
   students: { id: string; name: string; levels: Record<string, number> }[];
   averages: Record<string, number | null>; // null = personne n'a encore été évalué
-  blockingConcept: { id: string; title: string; average: number } | null;
+  blockingChapter: { id: string; title: string; average: number } | null;
 }
 
 // ---- IA ---------------------------------------------------------------------------
@@ -251,7 +251,7 @@ export type AssistantPlace =
 export interface AssistantContext {
   place: AssistantPlace;
   courseId?: string;
-  conceptId?: string;
+  chapterId?: string;
   questionId?: string;
 }
 
@@ -259,7 +259,7 @@ export interface AssistantContext {
 // bonne section (route + fragment).
 export interface AssistantSource {
   n: number;
-  conceptId: string;
+  chapterId: string;
   chapter: string;
   heading: string;
   route: string[];
@@ -326,7 +326,7 @@ export interface ExamQuestion extends PublicPart {
 export interface ExamItem {
   id: string;
   points: number;
-  conceptId: string;
+  chapterId: string;
   question: ExamQuestion;
 }
 export interface ExamSection {
@@ -359,13 +359,13 @@ export interface ExamAttemptSummary {
 export interface ExamResponse {
   exam: PublicExam;
   course: CourseRef;
-  concepts: { id: string; title: string }[];
+  chapters: { id: string; title: string }[];
   attempts: ExamAttemptSummary[];
 }
 // POST /api/exams/:id/submit : la copie corrigée.
 export interface GradedExamItem {
   id: string;
-  conceptId: string;
+  chapterId: string;
   points: number;
   earned: number;
   score: number;
@@ -383,7 +383,7 @@ export interface ExamResult {
   total: number;
   mention: string;
   sections: { title: string; earned: number; points: number }[];
-  concepts: Record<string, { earned: number; points: number }>;
+  chapters: Record<string, { earned: number; points: number }>;
   items: GradedExamItem[];
   mastery: Record<string, { before: number | null; after: number }>;
 }
@@ -394,18 +394,18 @@ export interface StudentQuestions {
   perChapter: Record<string, number>;
   // Réponses de l'assistant notées 👎 par les étudiants, par chapitre.
   unhelpful?: Record<string, number>;
-  questions: { conceptId: string | null; chapter: string; question: string; at: string }[];
+  questions: { chapterId: string | null; chapter: string; question: string; at: string }[];
 }
 export interface AiFeedback {
   summary: string;
-  priorities: { conceptId: string; title: string; advice: string }[];
+  priorities: { chapterId: string; title: string; advice: string }[];
 }
 export interface AiInsights {
   summary: string;
-  actions: { conceptId: string; title: string; action: string }[];
+  actions: { chapterId: string; title: string; action: string }[];
 }
 export interface GenerateRequest {
-  conceptId: string;
+  chapterId: string;
   type: QuestionType;
   difficulty: Difficulty;
   count: number;

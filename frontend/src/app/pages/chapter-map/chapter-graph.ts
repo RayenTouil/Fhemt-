@@ -8,20 +8,20 @@ import {
   output,
 } from '@angular/core';
 import { labelOf, levelText } from '../../core/levels';
-import { ConceptMastery } from '../../core/models';
+import { ChapterMastery } from '../../core/models';
 import { StatusBadge } from '../../shared/status-badge/status-badge';
 
-// Le graphe de la carte des concepts (SVG), séparé de la page : toute la logique du dessin
+// Le graphe de la carte des chapitres (SVG), séparé de la page : toute la logique du dessin
 // et du clavier est au même endroit, et la page ne garde que le panneau de détail.
 //
 // Accessibilité au clavier (« roving tabindex », comme dans un menu ou une grille) :
-//  - Tab entre dans le graphe sur UN seul concept (les autres ont tabindex="-1") ;
-//  - les flèches passent au concept le plus proche dans cette direction ;
-//  - Début / Fin vont au premier / dernier concept ; Entrée ou Espace sélectionne.
-// Chaque concept annonce son titre, son niveau, son statut et ses prérequis.
+//  - Tab entre dans le graphe sur UN seul chapitre (les autres ont tabindex="-1") ;
+//  - les flèches passent au chapitre le plus proche dans cette direction ;
+//  - Début / Fin vont au premier / dernier chapitre ; Entrée ou Espace sélectionne.
+// Chaque chapitre annonce son titre, son niveau, son statut et ses prérequis.
 // Sur petit écran, une liste de boutons s'ajoute sous le graphe (le dessin y devient minuscule).
 
-// Positions des 8 concepts placées à la main dans le SVG (viewBox 640 x 430).
+// Positions des 8 chapitres placées à la main dans le SVG (viewBox 640 x 430).
 const POSITIONS: Record<string, { x: number; y: number }> = {
   signals: { x: 320, y: 55 },
   sampling: { x: 190, y: 160 },
@@ -33,7 +33,7 @@ const POSITIONS: Record<string, { x: number; y: number }> = {
   capacity: { x: 370, y: 370 },
 };
 
-export interface GraphNode extends ConceptMastery {
+export interface GraphNode extends ChapterMastery {
   x: number;
   y: number;
 }
@@ -43,26 +43,26 @@ interface Edge {
 }
 
 @Component({
-  selector: 'app-concept-graph',
+  selector: 'app-chapter-graph',
   imports: [StatusBadge],
-  templateUrl: './concept-graph.html',
+  templateUrl: './chapter-graph.html',
 })
-export class ConceptGraph {
+export class ChapterGraph {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly concepts = input.required<ConceptMastery[]>();
+  readonly chapters = input.required<ChapterMastery[]>();
   readonly selectedId = input<string | null>(null);
   readonly fiche = input(false);
   readonly selectedChange = output<string>();
 
   // Les nœuds dans l'ordre de lecture (de haut en bas, puis de gauche à droite).
   readonly nodes = computed<GraphNode[]>(() =>
-    this.concepts()
+    this.chapters()
       .map((c) => ({ ...c, ...(POSITIONS[c.id] ?? { x: 320, y: 215 }) }))
       .sort((a, b) => a.y - b.y || a.x - b.x),
   );
 
-  // Une flèche de chaque prérequis vers le concept qui en a besoin.
+  // Une flèche de chaque prérequis vers le chapitre qui en a besoin.
   readonly edges = computed<Edge[]>(() => {
     const byId = new Map(this.nodes().map((n) => [n.id, n]));
     const edges: Edge[] = [];
@@ -75,10 +75,10 @@ export class ConceptGraph {
     return edges;
   });
 
-  // Le seul concept atteignable par Tab : le concept sélectionné, sinon le premier.
+  // Le seul chapitre atteignable par Tab : le chapitre sélectionné, sinon le premier.
   readonly activeId = linkedSignal(() => this.selectedId() ?? this.nodes()[0]?.id ?? null);
 
-  // Ce que lit le lecteur d'écran pour un concept.
+  // Ce que lit le lecteur d'écran pour un chapitre.
   label(n: GraphNode): string {
     const status = n.level === null ? '' : `, ${labelOf(n.status).toLowerCase()}`;
     const titles = new Map(this.nodes().map((x) => [x.id, x.title]));
@@ -129,8 +129,8 @@ export class ConceptGraph {
     this.host.nativeElement.querySelector<SVGGElement>(`[data-id="${target.id}"]`)?.focus();
   }
 
-  // Le concept voisin dans une direction (dx, dy) :
-  //  - ↑ / ↓ : la rangée juste au-dessus ou en dessous, puis le concept le moins décalé ;
+  // Le chapitre voisin dans une direction (dx, dy) :
+  //  - ↑ / ↓ : la rangée juste au-dessus ou en dessous, puis le chapitre le moins décalé ;
   //  - ← / → : le plus proche sur la même rangée, sinon le plus proche en diagonale.
   private nearest(from: GraphNode, dx: number, dy: number): GraphNode | undefined {
     const candidates = this.nodes()
@@ -153,7 +153,7 @@ export class ConceptGraph {
     return pool.sort((a, b) => a.along + 2 * a.across - (b.along + 2 * b.across))[0].n;
   }
 
-  // Version fiche : un cercle tracé à la main (au stylo rouge) autour du concept sélectionné.
+  // Version fiche : un cercle tracé à la main (au stylo rouge) autour du chapitre sélectionné.
   penCircle(n: GraphNode): string {
     const { x, y } = n;
     return (

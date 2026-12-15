@@ -13,8 +13,8 @@ import {
   AssistantRating,
   AssistantReply,
   AuthSession,
-  Concept,
-  ConceptInput,
+  Chapter,
+  ChapterInput,
   ContactInput,
   Course,
   CourseDetail,
@@ -106,29 +106,29 @@ export class ApiService {
     );
   }
 
-  createConcept(courseId: string, concept: ConceptInput) {
-    return this.http.post<{ concept: Concept }>(
-      `${API_URL}/courses/${encodeURIComponent(courseId)}/concepts`,
-      concept,
+  createChapter(courseId: string, chapter: ChapterInput) {
+    return this.http.post<{ chapter: Chapter }>(
+      `${API_URL}/courses/${encodeURIComponent(courseId)}/chapters`,
+      chapter,
     );
   }
 
-  updateConcept(conceptId: string, concept: ConceptInput) {
-    return this.http.put<{ concept: Concept }>(
-      `${API_URL}/concepts/${encodeURIComponent(conceptId)}`,
-      concept,
+  updateChapter(chapterId: string, chapter: ChapterInput) {
+    return this.http.put<{ chapter: Chapter }>(
+      `${API_URL}/chapters/${encodeURIComponent(chapterId)}`,
+      chapter,
     );
   }
 
-  lesson(conceptId: string) {
+  lesson(chapterId: string) {
     return this.http.get<LessonResponse>(
-      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+      `${API_URL}/chapters/${encodeURIComponent(chapterId)}/lesson`,
     );
   }
 
-  saveLesson(conceptId: string, lesson: Lesson) {
+  saveLesson(chapterId: string, lesson: Lesson) {
     return this.http.put<{ lesson: Lesson }>(
-      `${API_URL}/concepts/${encodeURIComponent(conceptId)}/lesson`,
+      `${API_URL}/chapters/${encodeURIComponent(chapterId)}/lesson`,
       lesson,
     );
   }
@@ -142,8 +142,8 @@ export class ApiService {
     return this.http.get<{ steps: PathStep[] }>(`${API_URL}/path/me`, { params: { courseId } });
   }
 
-  quiz(conceptId: string) {
-    return this.http.get<QuizResponse>(`${API_URL}/quiz/${encodeURIComponent(conceptId)}`);
+  quiz(chapterId: string) {
+    return this.http.get<QuizResponse>(`${API_URL}/quiz/${encodeURIComponent(chapterId)}`);
   }
 
   answer(questionId: string, response: QuizAnswer) {
@@ -165,9 +165,9 @@ export class ApiService {
     return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`, { params: { courseId } });
   }
 
-  teacherQuestions(conceptId: string) {
+  teacherQuestions(chapterId: string) {
     return this.http.get<{ questions: TeacherQuestion[] }>(`${API_URL}/teacher/questions`, {
-      params: { conceptId },
+      params: { chapterId },
     });
   }
 
@@ -304,7 +304,7 @@ export class ApiService {
 
 // Le fil de conversation est désigné par le chapitre, sinon par le cours.
 function contextParams(context: AssistantContext): Record<string, string> {
-  if (context.conceptId) return { conceptId: context.conceptId };
+  if (context.chapterId) return { chapterId: context.chapterId };
   return context.courseId ? { courseId: context.courseId } : {};
 }
 

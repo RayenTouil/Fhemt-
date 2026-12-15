@@ -1,13 +1,13 @@
 // Les cours, leurs chapitres et leurs leçons : catalogue, inscription, et outils de
 // l'enseignant pour construire son cours. Les droits sont vérifiés par CourseAccessPolicy.
 import { createsCycle } from '../../../shared/access-rules.js';
-import { hasErrors, validateConcept, validateCourse, validateLesson } from '../../../shared/validation.js';
+import { hasErrors, validateChapter, validateCourse, validateLesson } from '../../../shared/validation.js';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../domain/errors.js';
 
 export class CourseService {
-  constructor({ courses, concepts, lessons, questions, enrollments, users, access }) {
+  constructor({ courses, chapters, lessons, questions, enrollments, users, access }) {
     this.courses = courses;
-    this.concepts = concepts;
+    this.chapters = chapters;
     this.lessons = lessons;
     this.questions = questions;
     this.enrollments = enrollments;
@@ -16,10 +16,10 @@ export class CourseService {
   }
 
   // Le chapitre et son cours, ou 404.
-  async conceptWithCourse(conceptId) {
-    const concept = await this.concepts.findById(conceptId);
-    if (!concept) throw new NotFoundError('Chapitre introuvable.');
-    return { concept, course: await this.courses.findById(concept.courseId) };
+  async chapterWithCourse(chapterId) {
+    const chapter = await this.chapters.findById(chapterId);
+    if (!chapter) throw new NotFoundError('Chapitre introuvable.');
+    return { chapter, course: await this.courses.findById(chapter.courseId) };
   }
 
   // ---- Catalogue et inscription ------------------------------------------------
@@ -28,7 +28,7 @@ export class CourseService {
     const visible = all.filter((c) => this.access.canSee(user, c));
     return Promise.all(
       visible.map(async (c) => {
-        const [owner, chapters] = await Promise.all([this.users.findById(c.ownerId), this.concepts.findByCourse(c.id)]);
+        const [owner, chapters] = await Promise.all([this.users.findById(c.ownerId), this.chapters.findByCourse(c.id)]);
         return {
           ...c,
           ownerName: owner?.name ?? 'Enseignant',
@@ -43,17 +43,17 @@ export class CourseService {
   async detail(user, courseId) {
     const course = await this.courses.findById(courseId);
     this.access.assertSee(user, course);
-    const chapters = await this.concepts.findByCourse(course.id);
+    const chapters = await this.chapters.findByCourse(course.id);
     const ids = chapters.map((c) => c.id);
     const [counts, withLesson, owner, canStudy] = await Promise.all([
-      this.questions.countByConcept(ids),
-      this.lessons.conceptIdsWithLesson(ids),
+      this.questions.countByChapter(ids),
+      this.lessons.chapterIdsWithLesson(ids),
       this.users.findById(course.ownerId),
       this.access.canStudy(user, course),
     ]);
     return {
       course: { ...course, ownerName: owner?.name ?? 'Enseignant' },
-      concepts: chapters.map((c) => ({ ...c, questionCount: counts[c.id] ?? 0, hasLesson: withLesson.includes(c.id) })),
+      chapters: chapters.map((c) => ({ ...c, questionCount: counts[c.id] ?? 0, hasLesson: withLesson.includes(c.id) })),
       enrolled: await this.enrollments.isEnrolled(user.id, course.id),
       canStudy,
       canEdit: this.access.isEditor(user, course),
@@ -90,46 +90,46 @@ export class CourseService {
   }
 
   // ---- Espace enseignant : chapitres ---------------------------------------------
-  async createConcept(user, courseId, input) {
+  async createChapter(user, courseId, input) {
     const course = await this.courses.findById(courseId);
     this.access.assertEdit(user, course);
-    const siblings = await this.concepts.findByCourse(course.id);
-    const { value, errors } = validateConcept(input, siblings.map((c) => c.id));
+    const siblings = await this.chapters.findByCourse(course.id);
+    const { value, errors } = validateChapter(input, siblings.map((c) => c.id));
     if (hasErrors(errors)) throw new ValidationError(errors);
-    return this.concepts.create({ ...value, courseId: course.id });
+    return this.chapters.create({ ...value, courseId: course.id });
   }
 
-  async updateConcept(user, conceptId, input) {
-    const { concept, course } = await this.conceptWithCourse(conceptId);
+  async updateChapter(user, chapterId, input) {
+    const { chapter, course } = await this.chapterWithCourse(chapterId);
     this.access.assertEdit(user, course);
-    const siblings = await this.concepts.findByCourse(course.id);
-    const others = siblings.filter((c) => c.id !== concept.id);
-    const { value, errors } = validateConcept(input, others.map((c) => c.id));
-    if (!errors.prerequisites && createsCycle(concept.id, value.prerequisites, others)) {
+    const siblings = await this.chapters.findByCourse(course.id);
+    const others = siblings.filter((c) => c.id !== chapter.id);
+    const { value, errors } = validateChapter(input, others.map((c) => c.id));
+    if (!errors.prerequisites && createsCycle(chapter.id, value.prerequisites, others)) {
       errors.prerequisites = 'Ces prérequis créeraient une boucle (A demande B qui demande A).';
     }
     if (hasErrors(errors)) throw new ValidationError(errors);
-    return this.concepts.update(concept.id, value);
+    return this.chapters.update(chapter.id, value);
   }
 
   // ---- Leçons --------------------------------------------------------------------
-  async lesson(user, conceptId) {
-    const { concept, course } = await this.conceptWithCourse(conceptId);
+  async lesson(user, chapterId) {
+    const { chapter, course } = await this.chapterWithCourse(chapterId);
     this.access.assertSee(user, course);
     return {
-      concept,
+      chapter,
       course: { id: course.id, title: course.title, code: course.code },
-      lesson: await this.lessons.findByConcept(concept.id),
+      lesson: await this.lessons.findByChapter(chapter.id),
       canEdit: this.access.isEditor(user, course),
       canStudy: await this.access.canStudy(user, course),
     };
   }
 
-  async saveLesson(user, conceptId, input) {
-    const { concept, course } = await this.conceptWithCourse(conceptId);
+  async saveLesson(user, chapterId, input) {
+    const { chapter, course } = await this.chapterWithCourse(chapterId);
     this.access.assertEdit(user, course);
     const { value, errors } = validateLesson(input);
     if (hasErrors(errors)) throw new ValidationError(errors);
-    return this.lessons.save(concept.id, { ...value, updatedBy: user.id });
+    return this.lessons.save(chapter.id, { ...value, updatedBy: user.id });
   }
 }

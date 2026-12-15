@@ -23,14 +23,14 @@ export class Tool {
   spec() {
     return { name: this.name, description: this.description, parameters: this.parameters };
   }
-  /** @abstract  ctx : { user, course, concept, actions, services } */
+  /** @abstract  ctx : { user, course, chapter, actions, services } */
   // eslint-disable-next-line no-unused-vars
   async run(args, ctx) {
     throw new Error(`${this.constructor.name}.run() n'est pas implémentée.`);
   }
 }
 
-const conceptParam = { conceptId: { type: 'string', description: 'id du chapitre (voir list_chapters)' } };
+const chapterParam = { chapterId: { type: 'string', description: 'id du chapitre (voir list_chapters)' } };
 
 // Le cours visé : celui de l'outil, sinon le cours courant de la conversation.
 async function courseOf(args, ctx) {
@@ -52,8 +52,8 @@ export class ListChaptersTool extends Tool {
   }
   async run(args, ctx) {
     const course = await courseOf(args, ctx);
-    const { concepts } = await ctx.services.course.detail(ctx.user, course.id);
-    return concepts.map((c) => ({ id: c.id, title: c.title, prerequisites: c.prerequisites, hasLesson: c.hasLesson, exercises: c.questionCount }));
+    const { chapters } = await ctx.services.course.detail(ctx.user, course.id);
+    return chapters.map((c) => ({ id: c.id, title: c.title, prerequisites: c.prerequisites, hasLesson: c.hasLesson, exercises: c.questionCount }));
   }
 }
 
@@ -67,7 +67,7 @@ export class GetMyProgressTool extends Tool {
   async run(args, ctx) {
     const course = await courseOf(args, ctx);
     const d = await ctx.services.learning.dashboard(ctx.user, course.id);
-    return { overall: d.overall, masteredFrom: d.thresholds.mastered, chapters: d.concepts.map((c) => ({ id: c.id, title: c.title, level: c.level, status: c.status })) };
+    return { overall: d.overall, masteredFrom: d.thresholds.mastered, chapters: d.chapters.map((c) => ({ id: c.id, title: c.title, level: c.level, status: c.status })) };
   }
 }
 
@@ -89,12 +89,12 @@ export class GetLessonTool extends Tool {
     super({
       name: 'get_lesson',
       description: "Lit la leçon d'un chapitre (sections, formules, exemple résolu) pour répondre à partir du cours.",
-      parameters: { type: 'object', properties: conceptParam, required: ['conceptId'] },
+      parameters: { type: 'object', properties: chapterParam, required: ['chapterId'] },
     });
   }
   async run(args, ctx) {
-    const { concept, lesson } = await ctx.services.course.lesson(ctx.user, String(args.conceptId ?? ''));
-    return chapterText(concept, lesson);
+    const { chapter, lesson } = await ctx.services.course.lesson(ctx.user, String(args.chapterId ?? ''));
+    return chapterText(chapter, lesson);
   }
 }
 
@@ -109,16 +109,16 @@ export class GetClassOverviewTool extends Tool {
   async run(args, ctx) {
     const course = await courseOf(args, ctx);
     const heat = await ctx.services.teacher.heatmap(ctx.user, course.id);
-    const anonymous = buildHeatmap(heat.concepts, heat.students.map((s, i) => ({ id: `e${i + 1}`, name: `Étudiant ${i + 1}`, levels: s.levels })));
+    const anonymous = buildHeatmap(heat.chapters, heat.students.map((s, i) => ({ id: `e${i + 1}`, name: `Étudiant ${i + 1}`, levels: s.levels })));
     return {
       students: anonymous.students.length,
-      chapters: heat.concepts.map((c) => ({
+      chapters: heat.chapters.map((c) => ({
         id: c.id,
         title: c.title,
         average: anonymous.averages[c.id],
         below30: anonymous.students.filter((s) => (s.levels[c.id] ?? 100) < 30).length,
       })),
-      blocking: anonymous.blockingConcept,
+      blocking: anonymous.blockingChapter,
     };
   }
 }
@@ -186,12 +186,12 @@ export class CalculateTool extends Tool {
 
 // Le seul outil « d'action » : il n'agit pas, il PROPOSE un bouton à l'utilisateur.
 const ACTIONS = {
-  open_lesson: { label: (c) => `Lire la leçon « ${c.title} »`, route: (c) => ['/lessons', c.id], needsConcept: true },
-  start_quiz: { label: (c) => `S’entraîner sur « ${c.title} »`, route: (c) => ['/quiz', c.id], needsConcept: true, study: true },
+  open_lesson: { label: (c) => `Lire la leçon « ${c.title} »`, route: (c) => ['/lessons', c.id], needsChapter: true },
+  start_quiz: { label: (c) => `S’entraîner sur « ${c.title} »`, route: (c) => ['/quiz', c.id], needsChapter: true, study: true },
   open_path: { label: () => 'Voir mon parcours', route: () => ['/path'], study: true },
   open_dashboard: { label: () => 'Voir ma maîtrise', route: () => ['/dashboard'], study: true },
   open_class: { label: () => 'Voir la carte de chaleur', route: () => ['/teacher'], edit: true },
-  edit_lesson: { label: (c) => `Modifier la leçon « ${c.title} »`, route: (c) => ['/teacher/lessons', c.id], needsConcept: true, edit: true },
+  edit_lesson: { label: (c) => `Modifier la leçon « ${c.title} »`, route: (c) => ['/teacher/lessons', c.id], needsChapter: true, edit: true },
   edit_exercises: { label: () => 'Ouvrir l’éditeur d’exercices', route: () => ['/teacher/questions'], edit: true },
 };
 
@@ -200,11 +200,11 @@ export class SuggestActionTool extends Tool {
     super({
       name: 'suggest_action',
       description:
-        "Propose à l'utilisateur un bouton pour ouvrir une page : open_lesson, start_quiz (avec conceptId), open_path, " +
-        'open_dashboard ; pour un enseignant : open_class, edit_lesson (avec conceptId), edit_exercises.',
+        "Propose à l'utilisateur un bouton pour ouvrir une page : open_lesson, start_quiz (avec chapterId), open_path, " +
+        'open_dashboard ; pour un enseignant : open_class, edit_lesson (avec chapterId), edit_exercises.',
       parameters: {
         type: 'object',
-        properties: { kind: { type: 'string', enum: Object.keys(ACTIONS) }, ...conceptParam },
+        properties: { kind: { type: 'string', enum: Object.keys(ACTIONS) }, ...chapterParam },
         required: ['kind'],
       },
     });
@@ -212,10 +212,10 @@ export class SuggestActionTool extends Tool {
   async run(args, ctx) {
     const action = ACTIONS[args.kind];
     if (!action) return { ok: false, error: 'Action inconnue.' };
-    let concept = null;
+    let chapter = null;
     let course = ctx.course;
-    if (action.needsConcept) {
-      ({ concept, course } = await ctx.services.course.conceptWithCourse(String(args.conceptId ?? '')));
+    if (action.needsChapter) {
+      ({ chapter, course } = await ctx.services.course.chapterWithCourse(String(args.chapterId ?? '')));
     }
     if (!course && (action.study || action.edit)) return { ok: false, error: 'Aucun cours choisi.' };
     // Le bouton n'est proposé que si l'utilisateur a vraiment le droit d'ouvrir la page.
@@ -224,7 +224,7 @@ export class SuggestActionTool extends Tool {
       if (action.edit && !ctx.services.access.isEditor(ctx.user, course)) return { ok: false, error: 'Réservé à l’enseignant du cours.' };
       if (action.study && !(await ctx.services.access.canStudy(ctx.user, course))) return { ok: false, error: 'Inscription au cours nécessaire.' };
     }
-    const proposed = { kind: args.kind, label: action.label(concept), route: action.route(concept), courseId: course?.id ?? null };
+    const proposed = { kind: args.kind, label: action.label(chapter), route: action.route(chapter), courseId: course?.id ?? null };
     if (!ctx.actions.some((a) => a.label === proposed.label)) ctx.actions.push(proposed);
     return { ok: true, shown: proposed.label };
   }

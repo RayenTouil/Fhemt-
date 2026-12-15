@@ -30,7 +30,7 @@ export function roleLabel(role: Role): string {
   return { student: 'étudiant', teacher: 'enseignant', admin: 'admin' }[role];
 }
 
-// Le texte du bouton qui ouvre le quiz d'un concept : on ne « s'entraîne » que sur un concept
+// Le texte du bouton qui ouvre le quiz d'un chapitre : on ne « s'entraîne » que sur un chapitre
 // déjà évalué ; sinon on commence par le quiz de diagnostic.
 export function actionLabel(level: number | null | undefined): string {
   return level === null || level === undefined ? 'Faire le quiz' : 'M’entraîner';

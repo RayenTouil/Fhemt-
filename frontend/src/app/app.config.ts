@@ -19,7 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      // Un paramètre de route (:conceptId) arrive comme input du composant.
+      // Un paramètre de route (:chapterId) arrive comme input du composant.
       withComponentInputBinding(),
       // Navigation fluide : on revient en haut de la nouvelle page (ou à la position d'avant
       // avec le bouton Retour), et les liens vers une ancre (#comment) font défiler jusqu'à elle.

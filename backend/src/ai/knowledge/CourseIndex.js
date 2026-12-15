@@ -36,22 +36,22 @@ export class KnowledgeIndex {
   }
   /** @returns {Promise<Passage[]>} les passages d'un chapitre, dans l'ordre de la leçon */
   // eslint-disable-next-line no-unused-vars
-  chapter(concept) {
+  chapter(chapter) {
     return Promise.reject(new Error(`${this.constructor.name}.chapter() n'est pas implémentée.`));
   }
 }
 
 /**
- * @typedef {{ id: string, courseId: string, conceptId: string, chapter: string, heading: string,
+ * @typedef {{ id: string, courseId: string, chapterId: string, chapter: string, heading: string,
  *   anchor: string, text: string, score?: number }} Passage
  */
 
 // ---- Découpage d'une leçon en passages ----------------------------------------------------
-export function passagesOf(concept, lesson) {
-  const base = { courseId: concept.courseId, conceptId: concept.id, chapter: concept.title };
-  const make = (anchor, heading, text) => ({ ...base, id: `${concept.id}#${anchor}`, anchor, heading, text: text.trim() });
-  if (!lesson) return [make('resume', 'Résumé du chapitre', concept.summary ?? '')].filter((p) => p.text);
-  const out = [make('intro', 'Introduction', `${concept.summary ?? ''} ${lesson.intro ?? ''}`)];
+export function passagesOf(chapter, lesson) {
+  const base = { courseId: chapter.courseId, chapterId: chapter.id, chapter: chapter.title };
+  const make = (anchor, heading, text) => ({ ...base, id: `${chapter.id}#${anchor}`, anchor, heading, text: text.trim() });
+  if (!lesson) return [make('resume', 'Résumé du chapitre', chapter.summary ?? '')].filter((p) => p.text);
+  const out = [make('intro', 'Introduction', `${chapter.summary ?? ''} ${lesson.intro ?? ''}`)];
   lesson.sections.forEach((s, i) => out.push(make(`s-${i + 1}`, s.heading, s.body)));
   if (lesson.formulas?.length) {
     out.push(make('formules', 'Formules clés', lesson.formulas.map((f) => `${f.label} : ${f.expression}${f.note ? ` (${f.note})` : ''}`).join('\n')));
@@ -124,7 +124,7 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
   #building = new Map();
 
   /**
-   * @param {{ concepts, lessons }} repositories
+   * @param {{ chapters, lessons }} repositories
    * @param {import('./Embedder.js').Embedder | null} embedder
    * @param {{ minLexical?: number, minSemantic?: number }} thresholds en dessous, un passage
    *   n'est PAS pertinent (c'est ce qui permet de dire « ce n'est pas dans le cours »).
@@ -132,9 +132,9 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
    *   d'une question du cours a BM25 ≥ 3,6 et similarité ≥ 0,60 ; une question hors cours
    *   (capitale, football, pizza, algorithmique) au plus 2,8 et 0,48.
    */
-  constructor({ concepts, lessons }, embedder = null, { minLexical = 3.2, minSemantic = 0.55 } = {}) {
+  constructor({ chapters, lessons }, embedder = null, { minLexical = 3.2, minSemantic = 0.55 } = {}) {
     super();
-    Object.assign(this, { concepts, lessons, embedder, minLexical, minSemantic });
+    Object.assign(this, { chapters, lessons, embedder, minLexical, minSemantic });
   }
 
   // Construit l'index de chaque cours (au démarrage, en arrière-plan) : le premier étudiant
@@ -149,14 +149,14 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
     return [...this.#courses.values()].some((e) => e.vectors);
   }
 
-  async chapter(concept) {
-    const entry = await this.#entry(concept.courseId);
-    return entry.passages.filter((p) => p.conceptId === concept.id);
+  async chapter(chapter) {
+    const entry = await this.#entry(chapter.courseId);
+    return entry.passages.filter((p) => p.chapterId === chapter.id);
   }
 
   async search(courseId, query, { k = 4, exclude = [] } = {}) {
     const entry = await this.#entry(courseId);
-    const keep = entry.passages.map((p) => !exclude.includes(p.conceptId));
+    const keep = entry.passages.map((p) => !exclude.includes(p.chapterId));
     if (!keep.some(Boolean) || !String(query ?? '').trim()) return [];
 
     const lexical = entry.bm25.scores(tokens(query));
@@ -197,9 +197,9 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
   // L'index du cours, reconstruit si une leçon ou un chapitre a changé. Deux recherches
   // simultanées sur un index périmé ne le reconstruisent qu'une fois.
   async #entry(courseId) {
-    const concepts = await this.concepts.findByCourse(courseId);
-    const lessons = await Promise.all(concepts.map((c) => this.lessons.findByConcept(c.id)));
-    const signature = concepts.map((c, i) => `${c.id}:${c.title}:${c.summary?.length ?? 0}:${lessons[i]?.updatedAt ?? '-'}`).join('|');
+    const chapters = await this.chapters.findByCourse(courseId);
+    const lessons = await Promise.all(chapters.map((c) => this.lessons.findByChapter(c.id)));
+    const signature = chapters.map((c, i) => `${c.id}:${c.title}:${c.summary?.length ?? 0}:${lessons[i]?.updatedAt ?? '-'}`).join('|');
     const current = this.#courses.get(courseId);
     // À jour, sauf si les embeddings manquaient (Ollama lancé après le serveur) : nouvel essai
     // au plus une fois par minute.
@@ -209,7 +209,7 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
     if (!this.#building.has(key)) {
       this.#building.set(
         key,
-        this.#build(concepts, lessons, signature).finally(() => this.#building.delete(key)),
+        this.#build(chapters, lessons, signature).finally(() => this.#building.delete(key)),
       );
     }
     const entry = await this.#building.get(key);
@@ -217,8 +217,8 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
     return entry;
   }
 
-  async #build(concepts, lessons, signature) {
-    const passages = concepts.flatMap((c, i) => passagesOf(c, lessons[i]));
+  async #build(chapters, lessons, signature) {
+    const passages = chapters.flatMap((c, i) => passagesOf(c, lessons[i]));
     // Le titre du chapitre et de la section font partie du texte indexé.
     const indexed = passages.map((p) => `${p.chapter}. ${p.heading}. ${p.text}`);
     const bm25 = new Bm25(indexed.map(tokens));

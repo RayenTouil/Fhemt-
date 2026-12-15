@@ -2,11 +2,11 @@
 // (inscrit au cours, enseignant du cours) sont vérifiés par le service.
 //
 // GET  /api/ai/status     -> { enabled } : le site cache les boutons IA si elle n'est pas configurée
-// POST /api/ai/tutor      -> { conceptId, message, history? }  -> { reply }
+// POST /api/ai/tutor      -> { chapterId, message, history? }  -> { reply }
 // POST /api/ai/explain    -> { questionId, response }          -> { reply, score }
 // POST /api/ai/feedback   -> { courseId }                      -> { summary, priorities }
 // POST /api/ai/insights   -> { courseId }  (enseignant)        -> { summary, actions }
-// POST /api/ai/generate   -> { conceptId, type, difficulty, count } (enseignant) -> { drafts, rejected }
+// POST /api/ai/generate   -> { chapterId, type, difficulty, count } (enseignant) -> { drafts, rejected }
 import { Router } from 'express';
 
 export function aiRoutes({ ai, requireUser }) {

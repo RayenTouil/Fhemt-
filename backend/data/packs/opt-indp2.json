@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "opt-fibre",
       "title": "Guidage dans la fibre optique",
@@ -67,7 +67,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "intro": "Une fibre optique guide la lumière dans un cœur de silice d'indice n1, entouré d'une gaine d'indice n2 légèrement plus faible. Ce faible écart d'indice suffit à piéger la lumière sur des milliers de kilomètres. Ce chapitre explique comment, et combien de « chemins » (modes) la lumière peut emprunter.",
       "sections": [
         {
@@ -126,7 +126,7 @@
       }
     },
     {
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "intro": "Même dans une silice ultra-pure, la lumière s'affaiblit en se propageant. L'atténuation, exprimée en dB/km, fixe la distance entre l'émetteur et le récepteur (ou entre deux amplificateurs). Le bilan de liaison vérifie qu'il reste assez de puissance au récepteur, avec une marge.",
       "sections": [
         {
@@ -176,7 +176,7 @@
       }
     },
     {
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "intro": "Une impulsion lumineuse s'élargit en se propageant : ses différentes composantes n'arrivent pas en même temps. Si l'élargissement devient comparable à la durée d'un bit, les impulsions voisines se chevauchent (interférence entre symboles) et le récepteur se trompe. La dispersion limite donc le produit débit × distance.",
       "sections": [
         {
@@ -230,7 +230,7 @@
       }
     },
     {
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "intro": "Les sources des communications optiques sont des composants à semi-conducteur : diodes électroluminescentes (DEL) pour les liaisons courtes et bon marché, lasers pour le haut débit et la longue distance. Les deux émettent par recombinaison électron–trou ; le laser ajoute une cavité et l'émission stimulée.",
       "sections": [
         {
@@ -299,7 +299,7 @@
       }
     },
     {
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "intro": "Le photodétecteur convertit la puissance optique reçue en courant électrique. Il doit être sensible à la longueur d'onde utilisée, rapide et peu bruyant. Deux familles : la photodiode PIN, simple et rapide, et la photodiode à avalanche (APD), qui amplifie le courant à l'intérieur même du composant.",
       "sections": [
         {
@@ -358,7 +358,7 @@
       }
     },
     {
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "intro": "La qualité d'une réception optique se mesure par le rapport signal à bruit (SNR) du photocourant, qui fixe la probabilité d'erreur. Deux bruits dominent : le bruit de grenaille, lié à la nature corpusculaire du courant, et le bruit thermique de la résistance de charge. Le choix entre PIN et APD en découle.",
       "sections": [
         {
@@ -416,7 +416,7 @@
   "questions": [
     {
       "id": "opt-fibre-1",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans une fibre optique à saut d'indice, la lumière est guidée grâce :",
@@ -434,7 +434,7 @@
     },
     {
       "id": "opt-fibre-2",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "numeric",
       "difficulty": 2,
       "text": "Indice du cœur n1 = 1,48, indice de la gaine n2 = 1,46. Ouverture numérique de la fibre ?",
@@ -449,7 +449,7 @@
     },
     {
       "id": "opt-fibre-3",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "numeric",
       "difficulty": 2,
       "text": "Même fibre (NA ≈ 0,2425), lumière injectée depuis l'air : demi-angle d'acceptance en degrés ?",
@@ -464,7 +464,7 @@
     },
     {
       "id": "opt-fibre-4",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "numeric",
       "difficulty": 2,
       "text": "Angle critique (en degrés, mesuré par rapport à la normale) à l'interface cœur (1,48)–gaine (1,46) ?",
@@ -479,7 +479,7 @@
     },
     {
       "id": "opt-fibre-5",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Fibre de rayon de cœur a = 4,1 µm et d'ouverture numérique NA = 0,12.",
@@ -518,7 +518,7 @@
     },
     {
       "id": "opt-fibre-6",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Fibre multimode à saut d'indice : rayon de cœur 25 µm, n1 = 1,48, n2 = 1,46, λ = 850 nm.",
@@ -547,7 +547,7 @@
     },
     {
       "id": "opt-fibre-7",
-      "conceptId": "opt-fibre",
+      "chapterId": "opt-fibre",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : une fibre n'est monomode qu'au-delà de sa longueur d'onde de coupure (V < 2,405).",
@@ -563,7 +563,7 @@
     },
     {
       "id": "opt-att-1",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans quelle fenêtre la silice présente-t-elle son atténuation minimale ?",
@@ -581,7 +581,7 @@
     },
     {
       "id": "opt-att-2",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "numeric",
       "difficulty": 2,
       "text": "On injecte 1 mW dans 40 km de fibre à 0,25 dB/km. Puissance reçue (en µW) ?",
@@ -596,7 +596,7 @@
     },
     {
       "id": "opt-att-3",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "numeric",
       "difficulty": 2,
       "text": "Combien de milliwatts représente une puissance de −3 dBm ?",
@@ -611,7 +611,7 @@
     },
     {
       "id": "opt-att-4",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Bilan de liaison : émetteur 0 dBm, sensibilité −34 dBm, fibre à 0,22 dB/km, 2 connecteurs de 0,5 dB, une épissure de 0,1 dB tous les 4 km, marge 3 dB.",
@@ -648,7 +648,7 @@
     },
     {
       "id": "opt-att-5",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Quels phénomènes contribuent à l'atténuation d'une fibre ?",
@@ -670,7 +670,7 @@
     },
     {
       "id": "opt-att-6",
-      "conceptId": "opt-attenuation",
+      "chapterId": "opt-attenuation",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Une fibre présente une atténuation de 2,5 dB/km à 850 nm, due uniquement à la diffusion Rayleigh.",
@@ -699,7 +699,7 @@
     },
     {
       "id": "opt-disp-1",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La dispersion intermodale existe :",
@@ -717,7 +717,7 @@
     },
     {
       "id": "opt-disp-2",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "numeric",
       "difficulty": 2,
       "text": "Fibre monomode, D = 17 ps/(nm·km), L = 80 km, largeur spectrale de la source Δλ = 0,1 nm. Élargissement des impulsions (ps) ?",
@@ -732,7 +732,7 @@
     },
     {
       "id": "opt-disp-3",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Fibre multimode, n1 = 1,48, Δ = 1 %, longueur 1 km.",
@@ -769,7 +769,7 @@
     },
     {
       "id": "opt-disp-4",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Liaison NRZ sur fibre monomode à 1550 nm : D = 17 ps/(nm·km), Δλ = 0,1 nm. Critère : B·D·L·Δλ ≤ 1/4.",
@@ -808,7 +808,7 @@
     },
     {
       "id": "opt-disp-5",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes sur la dispersion.",
@@ -830,7 +830,7 @@
     },
     {
       "id": "opt-disp-6",
-      "conceptId": "opt-dispersion",
+      "chapterId": "opt-dispersion",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Une fibre multimode a un produit bande × longueur de 20 MHz·km. Bande disponible sur 5 km ?",
@@ -848,7 +848,7 @@
     },
     {
       "id": "opt-src-1",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Pourquoi fabrique-t-on les DEL et les lasers dans des matériaux à gap direct ?",
@@ -866,7 +866,7 @@
     },
     {
       "id": "opt-src-2",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "numeric",
       "difficulty": 2,
       "text": "Énergie (en eV) d'un photon à 1550 nm ? (h = 6,626·10^-34 J·s, c = 3·10^8 m/s, q = 1,602·10^-19 C)",
@@ -881,7 +881,7 @@
     },
     {
       "id": "opt-src-3",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "numeric",
       "difficulty": 2,
       "text": "Longueur d'onde d'émission (en nm) d'une DEL en GaAs, de gap 1,424 eV ?",
@@ -896,7 +896,7 @@
     },
     {
       "id": "opt-src-4",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Laser Fabry-Pérot InGaAsP : λ = 1310 nm, longueur de cavité L = 250 µm, indice n = 3,5, faces clivées, pertes internes α_i = 20 cm⁻¹, bande de gain de 30 nm.",
@@ -942,7 +942,7 @@
     },
     {
       "id": "opt-src-5",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un laser a un courant de seuil de 15 mA à 25 °C, une température caractéristique T0 = 50 K et un rendement de pente de 0,25 W/A (supposé constant). Il est piloté à I = 50 mA.",
@@ -980,7 +980,7 @@
     },
     {
       "id": "opt-src-6",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "DEL et laser : cochez les affirmations exactes.",
@@ -1002,7 +1002,7 @@
     },
     {
       "id": "opt-src-7",
-      "conceptId": "opt-sources",
+      "chapterId": "opt-sources",
       "type": "numeric",
       "difficulty": 2,
       "text": "DEL bleue en GaN à 450 nm : rendement interne 50 %, rendement d'extraction 10 %, courant 20 mA. Puissance optique émise (mW) ?",
@@ -1017,7 +1017,7 @@
     },
     {
       "id": "opt-det-1",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La longueur d'onde de coupure d'un photodétecteur vaut :",
@@ -1035,7 +1035,7 @@
     },
     {
       "id": "opt-det-2",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "numeric",
       "difficulty": 2,
       "text": "Photodiode InGaAs d'efficacité quantique 0,8 à 1550 nm. Sensibilité (A/W) ?",
@@ -1050,7 +1050,7 @@
     },
     {
       "id": "opt-det-3",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "numeric",
       "difficulty": 2,
       "text": "Photodiode d'efficacité quantique 0,85 éclairée par 50 µW à 1310 nm. Photocourant (µA) ?",
@@ -1065,7 +1065,7 @@
     },
     {
       "id": "opt-det-4",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Photodiode PIN en GaAs, longueur d'onde de coupure 870 nm, efficacité quantique 0,75 à 850 nm, puissance reçue 0,5 mW.",
@@ -1104,7 +1104,7 @@
     },
     {
       "id": "opt-det-5",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Photodiode de capacité de jonction C_j = 1 pF ; seule la constante RC limite la bande.",
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "opt-det-6",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "PIN et APD : cochez les affirmations exactes.",
@@ -1165,7 +1165,7 @@
     },
     {
       "id": "opt-det-7",
-      "conceptId": "opt-detecteurs",
+      "chapterId": "opt-detecteurs",
       "type": "numeric",
       "difficulty": 2,
       "text": "Facteur de bruit en excès F(M) d'une APD avec k = 0,3 et M = 15 ?",
@@ -1180,7 +1180,7 @@
     },
     {
       "id": "opt-bruit-1",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le bruit thermique d'un récepteur optique :",
@@ -1198,7 +1198,7 @@
     },
     {
       "id": "opt-bruit-2",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "numeric",
       "difficulty": 2,
       "text": "Courant efficace de bruit thermique (en nA) : T = 300 K, B = 2,5 GHz, R_L = 50 Ω. (k_B = 1,381·10^-23 J/K)",
@@ -1213,7 +1213,7 @@
     },
     {
       "id": "opt-bruit-3",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "numeric",
       "difficulty": 2,
       "text": "Courant efficace de bruit de grenaille (en nA) pour un photocourant de 10 µA et une bande de 1 GHz ?",
@@ -1228,7 +1228,7 @@
     },
     {
       "id": "opt-bruit-4",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "multi-part",
       "difficulty": 3,
       "text": "APD InGaAs à 1550 nm : η = 0,85, M = 15, k = 0,3, puissance reçue 0,5 µW, R_L = 50 Ω, B = 2,5 GHz, T = 300 K. On néglige le courant d'obscurité.",
@@ -1274,7 +1274,7 @@
     },
     {
       "id": "opt-bruit-5",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Un récepteur PIN est limité par le bruit thermique. Que peut-on faire pour améliorer son SNR ?",
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "opt-bruit-6",
-      "conceptId": "opt-bruit",
+      "chapterId": "opt-bruit",
       "type": "numeric",
       "difficulty": 3,
       "text": "APD à 1550 nm : M = 20, η = 0,7, bruit équivalent en courant de 0,1 nA ramené à la sortie de la photodiode. Puissance optique minimale détectable (SNR = 1), en pW ?",
@@ -1326,7 +1326,7 @@
             {
               "id": "x-opt-1-c1",
               "points": 1,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "multiple-answer",
                 "text": "Quels facteurs déterminent la stabilité spectrale d'un laser à semi-conducteur ?",
@@ -1347,7 +1347,7 @@
             {
               "id": "x-opt-1-c2",
               "points": 1,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "multiple-answer",
                 "text": "Au-dessus du seuil, par rapport au fonctionnement sous le seuil :",
@@ -1368,7 +1368,7 @@
             {
               "id": "x-opt-1-c3",
               "points": 1,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "single-choice",
                 "text": "Dans une double hétérostructure, la couche active de petit gap entourée de matériaux de grand gap :",
@@ -1385,7 +1385,7 @@
             {
               "id": "x-opt-1-c4",
               "points": 1,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "multiple-answer",
                 "text": "Comparaison d'un laser et d'une DEL :",
@@ -1406,7 +1406,7 @@
             {
               "id": "x-opt-1-c5",
               "points": 1,
-              "conceptId": "opt-detecteurs",
+              "chapterId": "opt-detecteurs",
               "question": {
                 "type": "multiple-answer",
                 "text": "Bande passante d'un photodétecteur :",
@@ -1433,7 +1433,7 @@
             {
               "id": "x-opt-1-e1a",
               "points": 1.5,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "numeric",
                 "text": "Espacement entre modes longitudinaux (nm).",
@@ -1447,7 +1447,7 @@
             {
               "id": "x-opt-1-e1b",
               "points": 1,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "numeric",
                 "text": "Nombre de modes longitudinaux dans la bande de gain (partie entière).",
@@ -1461,7 +1461,7 @@
             {
               "id": "x-opt-1-e1c",
               "points": 1.5,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "numeric",
                 "text": "Gain modal au seuil g_th (cm⁻¹).",
@@ -1475,7 +1475,7 @@
             {
               "id": "x-opt-1-e1d",
               "points": 1.5,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "numeric",
                 "text": "Courant de seuil à 60 °C (mA), avec I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
@@ -1489,7 +1489,7 @@
             {
               "id": "x-opt-1-e1e",
               "points": 1.5,
-              "conceptId": "opt-sources",
+              "chapterId": "opt-sources",
               "question": {
                 "type": "numeric",
                 "text": "Puissance émise à 20 °C quand le laser fonctionne à 150 % de son courant de seuil (mW).",
@@ -1509,7 +1509,7 @@
             {
               "id": "x-opt-1-e2a",
               "points": 1,
-              "conceptId": "opt-detecteurs",
+              "chapterId": "opt-detecteurs",
               "question": {
                 "type": "numeric",
                 "text": "Sensibilité de la photodiode (A/W).",
@@ -1523,7 +1523,7 @@
             {
               "id": "x-opt-1-e2b",
               "points": 1,
-              "conceptId": "opt-detecteurs",
+              "chapterId": "opt-detecteurs",
               "question": {
                 "type": "numeric",
                 "text": "Photocourant après multiplication par avalanche (µA).",
@@ -1537,7 +1537,7 @@
             {
               "id": "x-opt-1-e2c",
               "points": 1.5,
-              "conceptId": "opt-bruit",
+              "chapterId": "opt-bruit",
               "question": {
                 "type": "numeric",
                 "text": "Courant efficace de bruit thermique (µA).",
@@ -1551,7 +1551,7 @@
             {
               "id": "x-opt-1-e2d",
               "points": 1,
-              "conceptId": "opt-detecteurs",
+              "chapterId": "opt-detecteurs",
               "question": {
                 "type": "numeric",
                 "text": "Facteur de bruit en excès F(M).",
@@ -1565,7 +1565,7 @@
             {
               "id": "x-opt-1-e2e",
               "points": 2,
-              "conceptId": "opt-bruit",
+              "chapterId": "opt-bruit",
               "question": {
                 "type": "numeric",
                 "text": "SNR en sortie de l'APD (dB), bruit d'avalanche et bruit thermique compris.",
@@ -1579,7 +1579,7 @@
             {
               "id": "x-opt-1-e2f",
               "points": 1.5,
-              "conceptId": "opt-bruit",
+              "chapterId": "opt-bruit",
               "question": {
                 "type": "numeric",
                 "text": "SNR d'une photodiode PIN de mêmes caractéristiques, sans gain (dB).",

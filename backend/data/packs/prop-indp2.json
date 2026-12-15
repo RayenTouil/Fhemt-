@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "prop-bilan",
       "title": "Chaîne radio, bruit et bilan de liaison",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "intro": "Concevoir une liaison radio, c'est vérifier qu'à la distance visée, la puissance reçue dépasse assez le bruit du récepteur pour atteindre la qualité voulue. Le bilan de liaison additionne en décibels tout ce qui se passe entre l'émetteur et le démodulateur : puissance, gains d'antennes, affaiblissement de propagation, bruit et marges.",
       "sections": [
         {
@@ -124,7 +124,7 @@
       }
     },
     {
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "intro": "Entre l'espace libre et la réalité, deux effets à grande échelle s'ajoutent : un affaiblissement moyen qui croît plus vite que d², et des variations lentes dues aux obstacles (bâtiments, relief) qui masquent l'émetteur. Le masquage se traite statistiquement, par une marge choisie pour garantir un taux de couverture.",
       "sections": [
         {
@@ -168,7 +168,7 @@
       }
     },
     {
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "intro": "En milieu urbain, le signal arrive par de nombreux trajets (réflexions, diffractions, diffusions) qui s'additionnent avec des phases quasi aléatoires. Selon que ces contributions s'ajoutent ou s'annulent, la puissance reçue varie de plusieurs dizaines de dB sur une demi-longueur d'onde : ce sont les évanouissements multitrajets, le défi central des communications mobiles.",
       "sections": [
         {
@@ -231,7 +231,7 @@
       }
     },
     {
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "intro": "Les trajets n'arrivent pas en même temps : leurs retards s'étalent sur quelques dizaines de nanosecondes à l'intérieur d'un bâtiment, et jusqu'à des dizaines de microsecondes en zone montagneuse. Si cet étalement n'est pas négligeable devant la durée d'un symbole, les symboles se mélangent et le canal filtre le signal : il devient sélectif en fréquence.",
       "sections": [
         {
@@ -280,7 +280,7 @@
       }
     },
     {
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "intro": "Quand le mobile se déplace, chaque trajet subit un décalage de fréquence Doppler qui dépend de son angle d'arrivée. Le signal reçu n'est plus une raie mais un spectre étalé, et le canal varie dans le temps : on passe d'un évanouissement à l'autre en quelques millisecondes à vitesse urbaine.",
       "sections": [
         {
@@ -324,7 +324,7 @@
       }
     },
     {
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "intro": "Il est peu probable que plusieurs versions indépendantes d'un même signal soient en évanouissement profond au même instant. La diversité exploite cette idée : on reçoit le signal par plusieurs branches (antennes, fréquences, instants) et on les combine. Le gain est spectaculaire : avec L branches indépendantes, la probabilité d'erreur décroît en 1/γ̄^L.",
       "sections": [
         {
@@ -387,7 +387,7 @@
   "questions": [
     {
       "id": "prop-bilan-1",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La densité spectrale de bruit thermique à T0 = 290 K vaut :",
@@ -405,7 +405,7 @@
     },
     {
       "id": "prop-bilan-2",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "numeric",
       "difficulty": 2,
       "text": "Puissance de bruit (dBm) d'un récepteur de bande 1 MHz et de facteur de bruit 6 dB ?",
@@ -420,7 +420,7 @@
     },
     {
       "id": "prop-bilan-3",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "numeric",
       "difficulty": 2,
       "text": "Affaiblissement en espace libre (dB) à 1 GHz sur 1 km ?",
@@ -435,7 +435,7 @@
     },
     {
       "id": "prop-bilan-4",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Émetteur 30 dBm, gain d'antenne d'émission 12 dBi, de réception 0 dBi, f = 1,8 GHz, d = 2 km en espace libre, B = 200 kHz, NF = 8 dB.",
@@ -481,7 +481,7 @@
     },
     {
       "id": "prop-bilan-5",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "numeric",
       "difficulty": 2,
       "text": "Sensibilité (dBm) d'un récepteur de bande 5 MHz, facteur de bruit 7 dB, qui exige un SNR de 10 dB ?",
@@ -496,7 +496,7 @@
     },
     {
       "id": "prop-bilan-6",
-      "conceptId": "prop-bilan",
+      "chapterId": "prop-bilan",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : en espace libre, doubler la distance ajoute 6 dB d'affaiblissement.",
@@ -512,7 +512,7 @@
     },
     {
       "id": "prop-masq-1",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le masquage (shadowing) est modélisé par une loi :",
@@ -530,7 +530,7 @@
     },
     {
       "id": "prop-masq-2",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "numeric",
       "difficulty": 2,
       "text": "Modèle log-distance : L(d0 = 100 m) = 80 dB, exposant n = 3,5. Affaiblissement moyen à 2 km (dB) ?",
@@ -545,7 +545,7 @@
     },
     {
       "id": "prop-masq-3",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "multi-part",
       "difficulty": 3,
       "text": "En bordure de cellule, la puissance moyenne reçue vaut −95 dBm ; la sensibilité est de −100 dBm ; le masquage a un écart-type σ = 8 dB.",
@@ -583,7 +583,7 @@
     },
     {
       "id": "prop-masq-4",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Affaiblissement et masquage : cochez les affirmations exactes.",
@@ -605,7 +605,7 @@
     },
     {
       "id": "prop-masq-5",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "numeric",
       "difficulty": 2,
       "text": "Marge de masquage (dB) pour 95 % de couverture en bordure de cellule, avec σ = 6 dB ?",
@@ -620,7 +620,7 @@
     },
     {
       "id": "prop-masq-6",
-      "conceptId": "prop-masquage",
+      "chapterId": "prop-masquage",
       "type": "numeric",
       "difficulty": 3,
       "text": "Bilan maximal admissible 140 dB, affaiblissement moyen L(d) = 128 + 35·log10(d en km), marge de masquage 10 dB. Rayon de cellule (km) ?",
@@ -635,7 +635,7 @@
     },
     {
       "id": "prop-fading-1",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "single-choice",
       "difficulty": 1,
       "text": "En évanouissement de Rayleigh, le SNR instantané suit une loi :",
@@ -653,7 +653,7 @@
     },
     {
       "id": "prop-fading-2",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "numeric",
       "difficulty": 2,
       "text": "Canal de Rayleigh de SNR moyen 20 dB : probabilité que le SNR passe sous 10 dB ?",
@@ -668,7 +668,7 @@
     },
     {
       "id": "prop-fading-3",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "numeric",
       "difficulty": 2,
       "text": "Taux d'erreur moyen d'une DPSK sur canal de Rayleigh de SNR moyen 20 dB (ex. 4,95e-3) ?",
@@ -683,7 +683,7 @@
     },
     {
       "id": "prop-fading-4",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Comparaison filaire/sans fil en DPSK : P_b(γ) = (1/2)e^{−γ} sans évanouissement, et P̄b ≈ 1/(2γ̄) sur canal de Rayleigh (γ̄ ≫ 1). Objectif : Pb = 10^-6.",
@@ -721,7 +721,7 @@
     },
     {
       "id": "prop-fading-5",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "multi-part",
       "difficulty": 3,
       "text": "BPSK cohérente, SNR moyen 10 dB.",
@@ -758,7 +758,7 @@
     },
     {
       "id": "prop-fading-6",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Canal de Rice : cochez les affirmations exactes.",
@@ -780,7 +780,7 @@
     },
     {
       "id": "prop-fading-7",
-      "conceptId": "prop-fading",
+      "chapterId": "prop-fading",
       "type": "numeric",
       "difficulty": 2,
       "text": "Marge d'évanouissement (dB) nécessaire sur un canal de Rayleigh pour une probabilité de coupure de 1 % ?",
@@ -795,7 +795,7 @@
     },
     {
       "id": "prop-sel-1",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Un canal est non sélectif en fréquence (plat) si :",
@@ -813,7 +813,7 @@
     },
     {
       "id": "prop-sel-2",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "numeric",
       "difficulty": 2,
       "text": "Profil de puissance des retards uniforme sur [0, 1 µs]. Étalement efficace des retards στ (µs) ?",
@@ -828,7 +828,7 @@
     },
     {
       "id": "prop-sel-3",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "numeric",
       "difficulty": 2,
       "text": "Avec στ ≈ 0,2887 µs et Bc ≈ 1/(5στ), bande de cohérence (kHz) ?",
@@ -843,7 +843,7 @@
     },
     {
       "id": "prop-sel-4",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Étalement des retards : 50 ns en intérieur, 30 µs en extérieur montagneux. On néglige l'IES si Ts ≥ 10·στ.",
@@ -882,7 +882,7 @@
     },
     {
       "id": "prop-sel-5",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Liaison avion–avion : un trajet direct et un trajet réfléchi par le sol, retardé de τ = 10 µs.",
@@ -923,7 +923,7 @@
     },
     {
       "id": "prop-sel-6",
-      "conceptId": "prop-selectivite",
+      "chapterId": "prop-selectivite",
       "type": "numeric",
       "difficulty": 2,
       "text": "OFDM : bande totale 20 MHz, bande de cohérence 200 kHz. On veut un espacement entre sous-porteuses au plus Bc/10. Nombre minimal de sous-porteuses ?",
@@ -938,7 +938,7 @@
     },
     {
       "id": "prop-dop-1",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le décalage Doppler maximal vaut :",
@@ -956,7 +956,7 @@
     },
     {
       "id": "prop-dop-2",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "numeric",
       "difficulty": 2,
       "text": "Doppler maximal (Hz) pour un mobile à 54 km/h avec une porteuse à 1 GHz ?",
@@ -971,7 +971,7 @@
     },
     {
       "id": "prop-dop-3",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "numeric",
       "difficulty": 2,
       "text": "Temps de cohérence (ms) pour fD = 50 Hz, avec Tc ≈ 9/(16π·fD) ?",
@@ -986,7 +986,7 @@
     },
     {
       "id": "prop-dop-4",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Mobile à 120 km/h, porteuse à 2,6 GHz, transmission à 1 Msymb/s. On prend Tc ≈ 9/(16π·fD).",
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "prop-dop-5",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "prop-dop-6",
-      "conceptId": "prop-doppler",
+      "chapterId": "prop-doppler",
       "type": "numeric",
       "difficulty": 3,
       "text": "Temps de cohérence minimal (ms) d'un système à 1,8 GHz pour des mobiles roulant jusqu'à 72 km/h, avec Tc ≈ 9/(16π·fD) ?",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "prop-div-1",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Avec la corrélation ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)², quel est l'espacement minimal de deux antennes pour des signaux décorrélés ?",
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "prop-div-2",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "numeric",
       "difficulty": 2,
       "text": "Espacement minimal (cm) de deux antennes de diversité à 1 GHz ?",
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "prop-div-3",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Deux branches de Rayleigh indépendantes de SNR moyen γ̄ = 10 dB chacune, combinaison par sélection, seuil γth = 0 dB, modulation DPSK.",
@@ -1149,7 +1149,7 @@
     },
     {
       "id": "prop-div-4",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Combinaison par rapport maximal (MRC) de deux branches de Rayleigh indépendantes de SNR moyen 10 dB, seuil 0 dB.",
@@ -1188,7 +1188,7 @@
     },
     {
       "id": "prop-div-5",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Diversité : cochez les affirmations exactes.",
@@ -1210,7 +1210,7 @@
     },
     {
       "id": "prop-div-6",
-      "conceptId": "prop-diversite",
+      "chapterId": "prop-diversite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Sélection entre deux branches indépendantes NON identiques : γ̄1 = 10 et γ̄2 = 20 (linéaires), seuil γth = 1.",
@@ -1262,7 +1262,7 @@
             {
               "id": "x-prop-1-a1",
               "points": 1.5,
-              "conceptId": "prop-doppler",
+              "chapterId": "prop-doppler",
               "question": {
                 "type": "numeric",
                 "text": "Décalage Doppler maximal fD (Hz).",
@@ -1276,7 +1276,7 @@
             {
               "id": "x-prop-1-a2",
               "points": 1.5,
-              "conceptId": "prop-doppler",
+              "chapterId": "prop-doppler",
               "question": {
                 "type": "numeric",
                 "text": "Durée minimale du temps de cohérence Tc (ms).",
@@ -1290,7 +1290,7 @@
             {
               "id": "x-prop-1-a3",
               "points": 1,
-              "conceptId": "prop-doppler",
+              "chapterId": "prop-doppler",
               "question": {
                 "type": "single-choice",
                 "text": "Les évanouissements sont-ils lents ?",
@@ -1306,7 +1306,7 @@
             {
               "id": "x-prop-1-a4",
               "points": 1.5,
-              "conceptId": "prop-selectivite",
+              "chapterId": "prop-selectivite",
               "question": {
                 "type": "numeric",
                 "text": "Étalement efficace des retards στ (µs).",
@@ -1320,7 +1320,7 @@
             {
               "id": "x-prop-1-a5",
               "points": 1.5,
-              "conceptId": "prop-selectivite",
+              "chapterId": "prop-selectivite",
               "question": {
                 "type": "numeric",
                 "text": "Bande de cohérence Bc (kHz).",
@@ -1334,7 +1334,7 @@
             {
               "id": "x-prop-1-a6",
               "points": 1,
-              "conceptId": "prop-selectivite",
+              "chapterId": "prop-selectivite",
               "question": {
                 "type": "single-choice",
                 "text": "Le canal est-il sélectif en fréquence pour ce signal ?",
@@ -1356,7 +1356,7 @@
             {
               "id": "x-prop-1-b1",
               "points": 1.5,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "numeric",
                 "text": "Espacement minimal des deux antennes pour des évanouissements décorrélés (cm).",
@@ -1370,7 +1370,7 @@
             {
               "id": "x-prop-1-b2",
               "points": 1,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "ordering",
                 "text": "Remettez dans l'ordre les blocs de la chaîne de réception descendante.",
@@ -1387,7 +1387,7 @@
             {
               "id": "x-prop-1-b3",
               "points": 2,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "numeric",
                 "text": "Avec γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, probabilité de coupure P_out(γth).",
@@ -1401,7 +1401,7 @@
             {
               "id": "x-prop-1-b4",
               "points": 2,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "numeric",
                 "text": "SNR moyen en sortie de sélection pour γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, en multiple de γ̄.",
@@ -1415,7 +1415,7 @@
             {
               "id": "x-prop-1-b5",
               "points": 1.5,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "numeric",
                 "text": "SNR moyen en sortie si γ̄1 = γ̄2 = γ̄, en multiple de γ̄.",
@@ -1429,7 +1429,7 @@
             {
               "id": "x-prop-1-b6",
               "points": 1.5,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "numeric",
                 "text": "Taux d'erreur moyen DPSK avec sélection si γ̄1 = γ̄2 = γ̄ = 15 dB (ex. 9,1e-4).",
@@ -1443,7 +1443,7 @@
             {
               "id": "x-prop-1-b7",
               "points": 1.5,
-              "conceptId": "prop-fading",
+              "chapterId": "prop-fading",
               "question": {
                 "type": "numeric",
                 "text": "Taux d'erreur moyen DPSK avec une seule antenne au même γ̄ = 15 dB.",
@@ -1457,7 +1457,7 @@
             {
               "id": "x-prop-1-b8",
               "points": 1,
-              "conceptId": "prop-diversite",
+              "chapterId": "prop-diversite",
               "question": {
                 "type": "single-choice",
                 "text": "Conclusion sur l'apport de la diversité :",

@@ -1,7 +1,7 @@
 [
   {
     "id": "q-signals-1",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "text": "La bande passante d'un signal, c'est…",
     "choices": [
       "la plage de fréquences qu'il occupe",
@@ -17,7 +17,7 @@
   },
   {
     "id": "q-signals-2",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "text": "Un signal périodique de période T = 2 ms a une fréquence fondamentale de…",
     "choices": [
       "2 Hz",
@@ -33,7 +33,7 @@
   },
   {
     "id": "q-signals-3",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "text": "Quel outil montre le contenu fréquentiel d'un signal ?",
     "choices": [
       "La convolution",
@@ -49,7 +49,7 @@
   },
   {
     "id": "q-sampling-1",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "text": "L'échantillonnage transforme un signal…",
     "choices": [
       "d'amplitude analogique en amplitude numérique",
@@ -65,7 +65,7 @@
   },
   {
     "id": "q-sampling-2",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "text": "Échantillonner un signal à la fréquence fe rend son spectre…",
     "choices": [
       "nul au-delà de fe",
@@ -81,7 +81,7 @@
   },
   {
     "id": "q-sampling-3",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "text": "Un signal de voix téléphonique échantillonné à 8 kHz produit…",
     "choices": [
       "8 échantillons par seconde",
@@ -97,7 +97,7 @@
   },
   {
     "id": "q-nyquist-1",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "text": "Un signal limité à une bande B Hz peut être reconstruit exactement s'il est échantillonné au moins à…",
     "choices": [
       "B / 2",
@@ -113,7 +113,7 @@
   },
   {
     "id": "q-nyquist-2",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "text": "Échantillonner en dessous de la fréquence de Nyquist provoque…",
     "choices": [
       "du bruit de quantification",
@@ -129,7 +129,7 @@
   },
   {
     "id": "q-nyquist-3",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "text": "Une sinusoïde de 10 kHz échantillonnée à 15 kHz apparaît après reconstruction comme une sinusoïde à…",
     "choices": [
       "10 kHz",
@@ -145,7 +145,7 @@
   },
   {
     "id": "q-quantization-1",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "text": "La quantification introduit…",
     "choices": [
       "un retard réversible",
@@ -161,7 +161,7 @@
   },
   {
     "id": "q-quantization-2",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "text": "Un quantificateur uniforme sur 8 bits par échantillon possède…",
     "choices": [
       "8 niveaux",
@@ -177,7 +177,7 @@
   },
   {
     "id": "q-quantization-3",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "text": "Ajouter un bit par échantillon à un quantificateur uniforme améliore le rapport signal sur bruit de quantification d'environ…",
     "choices": [
       "1 dB",
@@ -193,7 +193,7 @@
   },
   {
     "id": "q-linecodes-1",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "text": "Le rôle du codage en ligne est de…",
     "choices": [
       "compresser les données",
@@ -209,7 +209,7 @@
   },
   {
     "id": "q-linecodes-2",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "text": "En NRZ-L (un bit par symbole) à 1 Mbit/s, la rapidité de modulation vaut…",
     "choices": [
       "0,5 Mbaud",
@@ -225,7 +225,7 @@
   },
   {
     "id": "q-linecodes-3",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "text": "Le codage Manchester garantit…",
     "choices": [
       "aucune composante continue et une transition au milieu de chaque bit",
@@ -241,7 +241,7 @@
   },
   {
     "id": "q-modulation-1",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "text": "En PSK, l'information est portée par… de la porteuse.",
     "choices": [
       "l'amplitude",
@@ -257,7 +257,7 @@
   },
   {
     "id": "q-modulation-2",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "text": "Combien de bits par symbole transporte une 16-QAM ?",
     "choices": [
       "2",
@@ -273,7 +273,7 @@
   },
   {
     "id": "q-modulation-3",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "text": "Par rapport à la BPSK à la même rapidité de modulation, la QPSK…",
     "choices": [
       "divise le débit par deux",
@@ -289,7 +289,7 @@
   },
   {
     "id": "q-noise-1",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "text": "Le sigle AWGN signifie…",
     "choices": [
       "Average Wideband Gain Noise",
@@ -305,7 +305,7 @@
   },
   {
     "id": "q-noise-2",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "text": "Le taux d'erreur binaire (TEB) est…",
     "choices": [
       "le nombre de bits envoyés par seconde",
@@ -321,7 +321,7 @@
   },
   {
     "id": "q-noise-3",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "text": "Augmenter Eb/N0 (énergie par bit sur densité de bruit)…",
     "choices": [
       "augmente le TEB",
@@ -337,7 +337,7 @@
   },
   {
     "id": "q-capacity-1",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "text": "La capacité de Shannon d'un canal à bande limitée avec bruit blanc gaussien est…",
     "choices": [
       "C = B · log2(1 + S/N)",
@@ -353,7 +353,7 @@
   },
   {
     "id": "q-capacity-2",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "text": "À rapport signal sur bruit constant, doubler la bande passante B…",
     "choices": [
       "double la capacité",
@@ -369,7 +369,7 @@
   },
   {
     "id": "q-capacity-3",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "text": "Transmettre à un débit supérieur à la capacité du canal signifie que…",
     "choices": [
       "les erreurs peuvent quand même devenir aussi rares qu'on veut avec un bon codage",
@@ -385,7 +385,7 @@
   },
   {
     "id": "q-signals-4",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "type": "numeric",
     "difficulty": 1,
     "text": "Un signal sinusoïdal a une période de 0,25 ms. Quelle est sa fréquence ?",
@@ -400,7 +400,7 @@
   },
   {
     "id": "q-signals-5",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "type": "multiple-answer",
     "difficulty": 2,
     "text": "Parmi ces affirmations sur le spectre, lesquelles sont vraies ?",
@@ -422,7 +422,7 @@
   },
   {
     "id": "q-signals-6",
-    "conceptId": "signals",
+    "chapterId": "signals",
     "type": "multi-part",
     "difficulty": 3,
     "text": "On considère x(t) = 3cos(2π·1000t) + cos(2π·3000t) (tensions en volts, sur 1 Ω).",
@@ -462,7 +462,7 @@
   },
   {
     "id": "q-sampling-4",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "type": "numeric",
     "difficulty": 1,
     "text": "Un CAN prend un échantillon toutes les 125 µs. Quelle est la fréquence d'échantillonnage ?",
@@ -475,7 +475,7 @@
   },
   {
     "id": "q-sampling-5",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "type": "ordering",
     "difficulty": 2,
     "text": "Remets dans l'ordre les étapes de la numérisation d'un signal analogique.",
@@ -493,7 +493,7 @@
   },
   {
     "id": "q-sampling-6",
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "type": "single-choice",
     "difficulty": 2,
     "text": "Après un échantillonnage idéal à la fréquence fe, le spectre du signal échantillonné est…",
@@ -510,7 +510,7 @@
   },
   {
     "id": "q-nyquist-4",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "type": "numeric",
     "difficulty": 1,
     "text": "Un signal a une bande B = 4 kHz. Quelle est la fréquence d'échantillonnage minimale ?",
@@ -523,7 +523,7 @@
   },
   {
     "id": "q-nyquist-5",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "type": "numeric",
     "difficulty": 3,
     "text": "Une sinusoïde de 7 kHz est échantillonnée à 10 kHz, sans filtre anti-repliement. À quelle fréquence apparaît-elle après reconstruction (entre 0 et fe/2) ?",
@@ -538,7 +538,7 @@
   },
   {
     "id": "q-nyquist-6",
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "type": "multi-part",
     "difficulty": 3,
     "text": "Un signal audio de bande 20 kHz est échantillonné à 44,1 kHz, quantifié sur 16 bits, en stéréo (2 voies).",
@@ -577,7 +577,7 @@
   },
   {
     "id": "q-quantization-4",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "type": "numeric",
     "difficulty": 1,
     "text": "Combien de niveaux de quantification offre un codage sur 10 bits ?",
@@ -590,7 +590,7 @@
   },
   {
     "id": "q-quantization-5",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "type": "numeric",
     "difficulty": 2,
     "text": "Quel est le RSB de quantification (sinusoïde pleine échelle) d'un CAN 12 bits ?",
@@ -605,7 +605,7 @@
   },
   {
     "id": "q-quantization-6",
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "type": "multi-part",
     "difficulty": 3,
     "text": "Voie téléphonique MIC : bande 3,4 kHz, échantillonnage à 8 kHz, quantification uniforme sur 8 bits d'un signal compris entre −1 V et +1 V.",
@@ -640,7 +640,7 @@
   },
   {
     "id": "q-linecodes-4",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "type": "single-choice",
     "difficulty": 1,
     "text": "Avec le code Manchester, chaque bit contient…",
@@ -657,7 +657,7 @@
   },
   {
     "id": "q-linecodes-5",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "type": "numeric",
     "difficulty": 2,
     "text": "Un lien transmet 10 Mbit/s en code Manchester. Quelle est la rapidité de modulation ?",
@@ -672,7 +672,7 @@
   },
   {
     "id": "q-linecodes-6",
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "type": "multiple-answer",
     "difficulty": 2,
     "text": "Quels sont les avantages du code Manchester par rapport au NRZ ?",
@@ -693,7 +693,7 @@
   },
   {
     "id": "q-modulation-4",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "type": "numeric",
     "difficulty": 1,
     "text": "Combien de bits porte chaque symbole d'une 16-QAM ?",
@@ -706,7 +706,7 @@
   },
   {
     "id": "q-modulation-5",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "type": "numeric",
     "difficulty": 2,
     "text": "Une liaison transmet 12 Mbit/s en 64-QAM. Quelle est sa rapidité de modulation ?",
@@ -719,7 +719,7 @@
   },
   {
     "id": "q-modulation-6",
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "type": "multi-part",
     "difficulty": 3,
     "text": "Une liaison 8-PSK fonctionne à 2400 bauds, avec un filtrage de Nyquist en cosinus surélevé de facteur α = 0,25.",
@@ -754,7 +754,7 @@
   },
   {
     "id": "q-noise-4",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "type": "numeric",
     "difficulty": 1,
     "text": "Un rapport de puissances S/N = 1000 vaut combien de décibels ?",
@@ -767,7 +767,7 @@
   },
   {
     "id": "q-noise-5",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "type": "numeric",
     "difficulty": 2,
     "text": "Puissance reçue 2 mW, puissance de bruit 0,5 µW. Quel est le RSB ?",
@@ -782,7 +782,7 @@
   },
   {
     "id": "q-noise-6",
-    "conceptId": "noise",
+    "chapterId": "noise",
     "type": "single-choice",
     "difficulty": 2,
     "text": "Pour garder le même TEB en passant de la BPSK à la 16-QAM, il faut…",
@@ -799,7 +799,7 @@
   },
   {
     "id": "q-capacity-4",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "type": "numeric",
     "difficulty": 1,
     "text": "Canal de bande B = 3 kHz et S/N = 1023 (linéaire). Capacité de Shannon ?",
@@ -812,7 +812,7 @@
   },
   {
     "id": "q-capacity-5",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "type": "numeric",
     "difficulty": 2,
     "text": "Canal de bande 1 MHz avec un RSB de 20 dB. Quelle est sa capacité ?",
@@ -827,7 +827,7 @@
   },
   {
     "id": "q-capacity-6",
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "type": "multi-part",
     "difficulty": 3,
     "text": "On veut transmettre 1 Mbit/s sans erreur dans une bande de 250 kHz.",
@@ -862,7 +862,7 @@
   },
   {
     "id": "q-osi-1",
-    "conceptId": "osi",
+    "chapterId": "osi",
     "type": "single-choice",
     "difficulty": 1,
     "text": "À quelle couche du modèle OSI se trouve le routage des paquets IP ?",
@@ -879,7 +879,7 @@
   },
   {
     "id": "q-osi-2",
-    "conceptId": "osi",
+    "chapterId": "osi",
     "type": "ordering",
     "difficulty": 2,
     "text": "Remets dans l'ordre l'encapsulation d'une requête HTTP envoyée sur Ethernet.",
@@ -896,7 +896,7 @@
   },
   {
     "id": "q-ipv4-1",
-    "conceptId": "ipv4",
+    "chapterId": "ipv4",
     "type": "numeric",
     "difficulty": 1,
     "text": "Combien de machines peut-on adresser dans un réseau /26 ?",
@@ -909,7 +909,7 @@
   },
   {
     "id": "q-ipv4-2",
-    "conceptId": "ipv4",
+    "chapterId": "ipv4",
     "type": "multi-part",
     "difficulty": 3,
     "text": "On découpe le réseau 192.168.10.0/24 en sous-réseaux d'au moins 50 machines chacun.",
@@ -946,7 +946,7 @@
     "id": "de-intro-1",
     "type": "single-choice",
     "text": "Dans un projet de données, quelle phase de CRISP-DM consomme en général le plus d'effort ?",
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "difficulty": 1,
     "hints": [
       "Les données réelles sont rarement propres."
@@ -965,7 +965,7 @@
     "id": "de-intro-2",
     "type": "ordering",
     "text": "Remettez dans l'ordre les six phases de la méthodologie CRISP-DM.",
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "difficulty": 2,
     "hints": [
       "On commence par l'objectif, pas par les données."
@@ -985,7 +985,7 @@
     "id": "de-intro-3",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes sur les rôles.",
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "difficulty": 2,
     "hints": [
       "Qui garantit des données fiables en amont ?"
@@ -1008,7 +1008,7 @@
     "id": "de-intro-4",
     "type": "multiple-answer",
     "text": "Parmi ces propositions, lesquelles sont des « V » des données massives ?",
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "difficulty": 2,
     "hints": [
       "La validation croisée est une technique de modélisation."
@@ -1031,7 +1031,7 @@
     "id": "de-intro-5",
     "type": "single-choice",
     "text": "Un modèle de prédiction du churn atteint 95 % de précision, mais seuls 3 % des clients résilient. Lors de la phase d'évaluation, que faut-il conclure ?",
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "difficulty": 3,
     "hints": [
       "Classes déséquilibrées."
@@ -1050,7 +1050,7 @@
     "id": "de-types-1",
     "type": "single-choice",
     "text": "Le niveau de satisfaction d'un client (faible, moyen, élevé) est une variable :",
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "difficulty": 1,
     "hints": [
       "Les modalités sont-elles ordonnées ?"
@@ -1069,7 +1069,7 @@
     "id": "de-types-2",
     "type": "multiple-answer",
     "text": "Cochez les associations exactes.",
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "difficulty": 2,
     "hints": [
       "La moyenne de deux codes postaux a-t-elle un sens ?"
@@ -1092,7 +1092,7 @@
     "id": "de-types-3",
     "type": "single-choice",
     "text": "Des journaux d'application au format JSON, dont les champs varient selon le type d'événement, sont des données :",
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "difficulty": 2,
     "hints": [
       "Structure auto-décrite, mais pas de schéma fixe."
@@ -1111,7 +1111,7 @@
     "id": "de-types-4",
     "type": "multi-part",
     "text": "Un DataFrame de 2 400 lignes contient une colonne 'debit' dont 120 valeurs sont manquantes, et une colonne 'satisfaction' notée de 1 à 5 étoiles.",
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "difficulty": 3,
     "hints": [
       "isna() renvoie des booléens ; leur moyenne est une proportion."
@@ -1154,7 +1154,7 @@
     "id": "de-types-5",
     "type": "single-choice",
     "text": "Vrai ou faux : des images de caméras de surveillance sont des données non structurées.",
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "difficulty": 1,
     "hints": [
       "Y a-t-il des colonnes ?"
@@ -1171,7 +1171,7 @@
     "id": "de-eda-1",
     "type": "single-choice",
     "text": "Quelle statistique est la plus robuste aux valeurs aberrantes ?",
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "difficulty": 1,
     "hints": [
       "Remplacez la plus grande valeur par 1000 : qui bouge ?"
@@ -1190,7 +1190,7 @@
     "id": "de-eda-2",
     "type": "multi-part",
     "text": "Durées de session (minutes) : 12, 15, 15, 18, 20, 22, 25, 90.",
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "difficulty": 2,
     "hints": [
       "8 valeurs : la médiane est la moyenne des 4e et 5e."
@@ -1225,7 +1225,7 @@
     "id": "de-eda-3",
     "type": "multi-part",
     "text": "Même série : 12, 15, 15, 18, 20, 22, 25, 90. Quartiles calculés comme Pandas (interpolation linéaire, position (n − 1)·p).",
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "difficulty": 3,
     "hints": [
       "Q3 : position 7 × 0,75 = 5,25 (en comptant à partir de 0)."
@@ -1269,7 +1269,7 @@
     "id": "de-eda-4",
     "type": "multiple-answer",
     "text": "Quelles sont des dimensions de la qualité des données ?",
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "difficulty": 2,
     "hints": [
       "La vélocité caractérise un flux, pas sa qualité."
@@ -1292,7 +1292,7 @@
     "id": "de-eda-5",
     "type": "single-choice",
     "text": "Que donne df.describe() pour une colonne numérique ?",
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "difficulty": 2,
     "hints": [
       "Le résumé statistique classique."
@@ -1311,7 +1311,7 @@
     "id": "de-net-1",
     "type": "single-choice",
     "text": "Des données sont manquantes « complètement au hasard » (MCAR) quand :",
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "difficulty": 1,
     "hints": [
       "Comme une panne aléatoire."
@@ -1330,7 +1330,7 @@
     "id": "de-net-2",
     "type": "multi-part",
     "text": "Colonne x : 10, NaN, 14, NaN, 16. On impute les valeurs manquantes par la moyenne des valeurs observées (variances empiriques avec ddof = 1).",
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "difficulty": 3,
     "hints": [
       "Les valeurs imputées n'ajoutent aucun écart à la moyenne."
@@ -1375,7 +1375,7 @@
     "id": "de-net-3",
     "type": "single-choice",
     "text": "Une colonne de revenus contient des valeurs manquantes et quelques revenus extrêmes. Quelle imputation simple choisir ?",
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "difficulty": 2,
     "hints": [
       "Robustesse aux valeurs extrêmes."
@@ -1394,7 +1394,7 @@
     "id": "de-net-4",
     "type": "multiple-answer",
     "text": "Cochez les instructions Pandas correctes.",
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "difficulty": 2,
     "hints": [
       "isna() teste, il ne remplace rien."
@@ -1417,7 +1417,7 @@
     "id": "de-net-5",
     "type": "numeric",
     "text": "Un fichier de 10 000 lignes contient 300 lignes en double (copies exactes d'autres lignes). Combien de lignes reste-t-il après drop_duplicates() ?",
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "difficulty": 2,
     "hints": [
       "La première occurrence est gardée."
@@ -1432,7 +1432,7 @@
     "id": "de-tr-1",
     "type": "single-choice",
     "text": "pd.merge(A, B, on='id', how='left') garde :",
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "difficulty": 1,
     "hints": [
       "La table de gauche est A."
@@ -1451,7 +1451,7 @@
     "id": "de-tr-2",
     "type": "multi-part",
     "text": "A contient les clients 1, 2, 3, 4 (une ligne chacun) ; B contient des contrats pour les clients 3, 4, 5 (une ligne chacun). Jointures sur l'identifiant client.",
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "difficulty": 3,
     "hints": [
       "Une clé dupliquée duplique les lignes correspondantes."
@@ -1493,7 +1493,7 @@
     "id": "de-tr-3",
     "type": "multi-part",
     "text": "Mise à l'échelle d'une valeur x = 70.",
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "difficulty": 2,
     "hints": [
       "x' = (x − min)/(max − min) ; z = (x − μ)/σ."
@@ -1521,7 +1521,7 @@
     "id": "de-tr-4",
     "type": "numeric",
     "text": "Une colonne 'ville' prend 5 valeurs distinctes. Combien de colonnes crée pd.get_dummies(df, columns=['ville'], drop_first=True) ?",
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "difficulty": 2,
     "hints": [
       "drop_first retire une modalité de référence."
@@ -1536,7 +1536,7 @@
     "id": "de-tr-5",
     "type": "multiple-answer",
     "text": "Standardisation avant un modèle : cochez les affirmations exactes.",
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "difficulty": 3,
     "hints": [
       "Le jeu de test simule des données jamais vues."
@@ -1559,7 +1559,7 @@
     "id": "de-pip-1",
     "type": "single-choice",
     "text": "Dans un pipeline ELT :",
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "difficulty": 1,
     "hints": [
       "L'ordre des lettres."
@@ -1578,7 +1578,7 @@
     "id": "de-pip-2",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "difficulty": 2,
     "hints": [
       "Un CSV n'est que du texte."
@@ -1601,7 +1601,7 @@
     "id": "de-pip-3",
     "type": "single-choice",
     "text": "Pour détecter en quelques secondes une fraude ou une panne de réseau, on choisit un traitement :",
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "difficulty": 2,
     "hints": [
       "Délai acceptable."
@@ -1620,7 +1620,7 @@
     "id": "de-pip-4",
     "type": "multi-part",
     "text": "Un réseau émet 2 000 événements par seconde de 1 ko (1 000 octets) chacun.",
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "difficulty": 3,
     "hints": [
       "86 400 secondes par jour."
@@ -1658,7 +1658,7 @@
     "id": "de-pip-5",
     "type": "single-choice",
     "text": "Vrai ou faux : en ETL, les données sont transformées avant d'être chargées dans l'entrepôt.",
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "difficulty": 1,
     "hints": [
       "Extract, Transform, Load."
@@ -1675,7 +1675,7 @@
     "id": "ent-esp-1",
     "type": "single-choice",
     "text": "Pour un ingénieur-entrepreneur, le bon point de départ d'un projet est :",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 1,
     "hints": [
       "Qui paiera, et pourquoi ?"
@@ -1694,7 +1694,7 @@
     "id": "ent-esp-2",
     "type": "multiple-answer",
     "text": "Démarche lean startup : cochez les affirmations exactes.",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 2,
     "hints": [
       "Tester tôt et à faible coût."
@@ -1717,7 +1717,7 @@
     "id": "ent-esp-3",
     "type": "single-choice",
     "text": "Laquelle de ces hypothèses de marché est réellement testable ?",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 2,
     "hints": [
       "Un critère chiffré, une échéance, un engagement réel."
@@ -1736,7 +1736,7 @@
     "id": "ent-esp-4",
     "type": "ordering",
     "text": "Remettez dans l'ordre les étapes de validation d'un projet.",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 2,
     "hints": [
       "Les entretiens précèdent la solution."
@@ -1756,7 +1756,7 @@
     "id": "ent-esp-5",
     "type": "single-choice",
     "text": "Pour valider la demande de capteurs d'irrigation, une équipe interroge 200 étudiants de son école : 80 % déclarent qu'ils « achèteraient sûrement » le produit. Que vaut ce résultat ?",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 3,
     "hints": [
       "Qui achètera vraiment des capteurs pour serres ?"
@@ -1775,7 +1775,7 @@
     "id": "ent-esp-6",
     "type": "single-choice",
     "text": "Vrai ou faux : dans la démarche lean, pivoter signifie abandonner le projet.",
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "difficulty": 1,
     "hints": [
       "Que garde-t-on lors d'un pivot ?"
@@ -1792,7 +1792,7 @@
     "id": "ent-bmc-1",
     "type": "single-choice",
     "text": "Combien de blocs compte le Business Model Canvas ?",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 1,
     "hints": [
       "Cinq côté client, quatre côté production."
@@ -1811,7 +1811,7 @@
     "id": "ent-bmc-2",
     "type": "multiple-answer",
     "text": "Lesquels sont des blocs du Business Model Canvas ?",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 2,
     "hints": [
       "Le canevas décrit la création de valeur, pas l'organisation interne."
@@ -1834,7 +1834,7 @@
     "id": "ent-bmc-3",
     "type": "single-choice",
     "text": "Dans le canevas d'une startup de capteurs d'irrigation, l'opérateur qui fournit la connectivité LoRaWAN est :",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 2,
     "hints": [
       "Paie-t-il pour la proposition de valeur, ou fournit-il une ressource ?"
@@ -1853,7 +1853,7 @@
     "id": "ent-bmc-4",
     "type": "single-choice",
     "text": "La première version du canevas promet « 50 % d'eau économisée, garantis », sans essai réalisé. Que faire ?",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 2,
     "hints": [
       "Un jury demandera la preuve."
@@ -1872,7 +1872,7 @@
     "id": "ent-bmc-5",
     "type": "multi-part",
     "text": "Abonnement à 30 DT par mois, taux de marge brute 80 %, taux de résiliation mensuel 2 %, coût d'acquisition d'un client (CAC) 300 DT.",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 3,
     "hints": [
       "Durée de vie = 1/churn ; LTV = ARPU × marge × durée de vie."
@@ -1914,7 +1914,7 @@
     "id": "ent-bmc-6",
     "type": "numeric",
     "text": "Une startup prévoit de vendre 250 capteurs à 200 DT et d'avoir en moyenne 80 abonnés à 25 DT par mois sur l'année. Part des revenus récurrents dans le chiffre d'affaires (%) ?",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 2,
     "hints": [
       "Abonnements : 80 × 25 × 12."
@@ -1929,7 +1929,7 @@
     "id": "ent-bmc-7",
     "type": "single-choice",
     "text": "Vrai ou faux : dans un modèle freemium, la version de base est gratuite et une partie des utilisateurs paie une version avancée.",
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "difficulty": 1,
     "hints": [
       "Free + premium."
@@ -1946,7 +1946,7 @@
     "id": "ent-mar-1",
     "type": "single-choice",
     "text": "Le marché objectif (SOM) est :",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 1,
     "hints": [
       "TAM ⊃ SAM ⊃ SOM."
@@ -1965,7 +1965,7 @@
     "id": "ent-mar-2",
     "type": "multi-part",
     "text": "Une région compte 25 000 exploitations irriguées, qui dépenseraient chacune 240 DT par an pour un service de pilotage de l'irrigation ; 30 % sont accessibles avec l'offre et les canaux de la startup, qui vise 4 % de ce marché accessible à 3 ans.",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 2,
     "hints": [
       "Appliquez les filtres successivement."
@@ -2007,7 +2007,7 @@
     "id": "ent-mar-3",
     "type": "multiple-answer",
     "text": "Concurrence et positionnement : cochez les affirmations exactes.",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 2,
     "hints": [
       "Pourquoi personne ne serait-il sur ce marché ?"
@@ -2030,7 +2030,7 @@
     "id": "ent-mar-4",
     "type": "multi-part",
     "text": "Une enquête auprès de 300 maraîchers tirés au hasard montre que 90 d'entre eux se déclarent prêts à payer 30 DT par mois pour un service de pilotage de l'irrigation.",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 3,
     "hints": [
       "1,96·√(p(1 − p)/n)."
@@ -2068,7 +2068,7 @@
     "id": "ent-mar-5",
     "type": "single-choice",
     "text": "Une estimation ascendante (bottom-up) du marché part :",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 2,
     "hints": [
       "Du terrain vers le total."
@@ -2087,7 +2087,7 @@
     "id": "ent-mar-6",
     "type": "numeric",
     "text": "Deux commerciaux font chacun 15 visites par semaine pendant 40 semaines, avec un taux de conversion de 10 %. Combien de nouveaux clients par an ?",
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "difficulty": 2,
     "hints": [
       "Visites totales × taux de conversion."
@@ -2102,7 +2102,7 @@
     "id": "ent-prev-1",
     "type": "single-choice",
     "text": "Pourquoi prévoir une trésorerie de démarrage dans le besoin de départ ?",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 1,
     "hints": [
       "Clients payés à 60 jours."
@@ -2121,7 +2121,7 @@
     "id": "ent-prev-2",
     "type": "numeric",
     "text": "Investissements 26 000 DT, stock initial 4 000 DT, charges mensuelles 5 500 DT, clients payés à 60 jours (deux mois sans encaissement). Besoin de démarrage (DT) ?",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 2,
     "hints": [
       "Investissements + stock + trésorerie de démarrage."
@@ -2136,7 +2136,7 @@
     "id": "ent-prev-3",
     "type": "multi-part",
     "text": "Bilan d'ouverture : capital apporté par 5 associés à 4 000 DT chacun ; emprunt bancaire 15 000 DT ; crédit fournisseur 2 000 DT ; immobilisations 24 000 DT ; stock initial 5 000 DT ; le reste est en banque.",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 3,
     "hints": [
       "Trésorerie = FR − BFR : vérifiez."
@@ -2178,7 +2178,7 @@
     "id": "ent-prev-4",
     "type": "multi-part",
     "text": "Prévisions de l'an 1 : 300 capteurs vendus 200 DT (coût variable 80 DT par capteur) ; 60 abonnements actifs en moyenne à 25 DT par mois (coût de connectivité 4 DT par abonnement et par mois) ; charges fixes décaissées 38 000 DT ; dotations aux amortissements 6 000 DT ; intérêts 1 200 DT ; impôt sur les sociétés 15 %.",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 3,
     "hints": [
       "Charges variables : 300 × 80 + 60 × 12 × 4."
@@ -2220,7 +2220,7 @@
     "id": "ent-prev-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes sur le prévisionnel.",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 2,
     "hints": [
       "Pensez aux délais de paiement des clients."
@@ -2243,7 +2243,7 @@
     "id": "ent-prev-6",
     "type": "numeric",
     "text": "Trésorerie de départ 15 000 DT ; charges de 6 000 DT par mois ; les clients paient à 60 jours, si bien que rien n'est encaissé pendant les deux premiers mois. Trésorerie à la fin du deuxième mois (DT) ?",
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "difficulty": 2,
     "hints": [
       "Deux mois de charges sans recette."
@@ -2258,7 +2258,7 @@
     "id": "ent-rent-1",
     "type": "single-choice",
     "text": "Le seuil de rentabilité est :",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 1,
     "hints": [
       "Ni bénéfice, ni perte."
@@ -2277,7 +2277,7 @@
     "id": "ent-rent-2",
     "type": "multi-part",
     "text": "Chiffre d'affaires prévu 150 000 DT ; charges variables 60 000 DT ; charges fixes (amortissements et intérêts compris) 81 000 DT. Ventes régulières sur l'année.",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 2,
     "hints": [
       "SR = charges fixes/taux de MCV."
@@ -2319,7 +2319,7 @@
     "id": "ent-rent-3",
     "type": "multi-part",
     "text": "Analyse de sensibilité : 600 unités vendues par an à 120 DT, coût variable 45 DT par unité, charges fixes 36 000 DT.",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 3,
     "hints": [
       "Prix réduit : 108 DT."
@@ -2364,7 +2364,7 @@
     "id": "ent-rent-4",
     "type": "multi-part",
     "text": "Projet de création : investissement et BFR initial 40 000 DT en an 0 (dont 3 000 DT de BFR). CAF prévues : 12 000, 20 000 et 26 000 DT pour les années 1 à 3 ; le BFR augmente de 6 000, 2 000 puis 1 000 DT. CMPC : 14 %.",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 3,
     "hints": [
       "Flux = CAF − ΔBFR.",
@@ -2410,7 +2410,7 @@
     "id": "ent-rent-5",
     "type": "numeric",
     "text": "Une startup est financée à 50 % par capitaux propres, dont le coût exigé est de 20 %, et à 50 % par un emprunt à 8 % ; impôt 15 %. Coût moyen pondéré du capital (%) ?",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 2,
     "hints": [
       "La dette coûte k_d(1 − τ)."
@@ -2425,7 +2425,7 @@
     "id": "ent-rent-6",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "difficulty": 2,
     "hints": [
       "Que demandent des associés qui prennent un gros risque ?"
@@ -2448,7 +2448,7 @@
     "id": "ent-fin-1",
     "type": "single-choice",
     "text": "La valorisation post-money est égale à :",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 1,
     "hints": [
       "Après l'entrée de l'argent."
@@ -2467,7 +2467,7 @@
     "id": "ent-fin-2",
     "type": "multi-part",
     "text": "Un business angel investit 75 000 DT sur une valorisation pré-money de 300 000 DT.",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 2,
     "hints": [
       "Part = montant/post-money."
@@ -2495,7 +2495,7 @@
     "id": "ent-fin-3",
     "type": "multi-part",
     "text": "Les fondateurs détiennent 100 % du capital. Amorçage : un business angel apporte 100 000 DT sur 400 000 DT pré-money. Série A : un fonds apporte 500 000 DT sur 1 500 000 DT pré-money.",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 3,
     "hints": [
       "À chaque tour, chaque part est multipliée par (1 − part cédée)."
@@ -2530,7 +2530,7 @@
     "id": "ent-fin-4",
     "type": "numeric",
     "text": "Une startup dispose de 90 000 DT en banque et consomme en net 7 500 DT par mois. Runway (mois) ?",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 2,
     "hints": [
       "Trésorerie/consommation mensuelle nette."
@@ -2545,7 +2545,7 @@
     "id": "ent-fin-5",
     "type": "ordering",
     "text": "Remettez dans l'ordre les temps d'un pitch de projet.",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 2,
     "hints": [
       "On commence par capter l'attention, on finit par ce qu'il faut retenir."
@@ -2565,7 +2565,7 @@
     "id": "ent-fin-6",
     "type": "multiple-answer",
     "text": "Sources de financement : cochez les affirmations exactes.",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 2,
     "hints": [
       "Subvention et prêt sont deux choses différentes."
@@ -2588,7 +2588,7 @@
     "id": "ent-fin-7",
     "type": "single-choice",
     "text": "Un membre du jury objecte : « Votre point mort, à onze mois, n'est-il pas trop tardif ? » Quelle réponse est la meilleure ?",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 3,
     "hints": [
       "Un jury teste la lucidité de l'équipe."
@@ -2607,7 +2607,7 @@
     "id": "ent-fin-8",
     "type": "single-choice",
     "text": "Vrai ou faux : une bonne diapositive de pitch porte une idée principale, avec des mots-clés et un visuel plutôt que des paragraphes.",
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "difficulty": 1,
     "hints": [
       "Le public écoute ou lit, rarement les deux."
@@ -2624,7 +2624,7 @@
     "id": "fin-bilan-1",
     "type": "single-choice",
     "text": "Dans le bilan d'un opérateur, la licence d'exploitation télécom est :",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 1,
     "hints": [
       "Elle sert durablement à l'activité et n'a pas de substance physique."
@@ -2643,7 +2643,7 @@
     "id": "fin-bilan-2",
     "type": "multiple-answer",
     "text": "Classement au bilan : cochez les affirmations exactes.",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 2,
     "hints": [
       "Le critère : destination et échéance d'un an."
@@ -2666,7 +2666,7 @@
     "id": "fin-bilan-3",
     "type": "multi-part",
     "text": "Éléments du bilan (DT) : licence 60 000 ; équipements réseau 90 000 ; matériel de transport 25 000 ; titres de participation 20 000 ; stocks 40 000 ; créances clients 35 000 ; liquidités 30 000 ; capital 200 000 ; réserves 15 000 ; emprunt à long terme 50 000 ; fournisseurs d'exploitation 25 000.",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 3,
     "hints": [
       "Résultat = Actif − (capitaux propres hors résultat + passifs)."
@@ -2708,7 +2708,7 @@
     "id": "fin-bilan-4",
     "type": "numeric",
     "text": "Une entreprise a un actif total de 500 000 DT et des dettes (passifs courants et non courants) de 320 000 DT. Situation nette comptable (DT) ?",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 2,
     "hints": [
       "SNC = Actif − Dettes."
@@ -2723,7 +2723,7 @@
     "id": "fin-bilan-5",
     "type": "single-choice",
     "text": "Vrai ou faux : le résultat de l'exercice figure au passif du bilan, parmi les capitaux propres.",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 1,
     "hints": [
       "À qui revient le bénéfice ?"
@@ -2740,7 +2740,7 @@
     "id": "fin-bilan-6",
     "type": "numeric",
     "text": "Un associé apporte son commerce : actifs apportés (hors fonds commercial) 400 000 DT, dettes reprises par la société 150 000 DT, valeur d'apport convenue 300 000 DT. Valeur du fonds commercial (DT) ?",
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "difficulty": 3,
     "hints": [
       "Valeur d'apport = actif net apporté + fonds commercial."
@@ -2755,7 +2755,7 @@
     "id": "fin-res-1",
     "type": "single-choice",
     "text": "Une dotation aux amortissements est :",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 1,
     "hints": [
       "Y a-t-il une sortie d'argent ?"
@@ -2774,7 +2774,7 @@
     "id": "fin-res-2",
     "type": "multi-part",
     "text": "Chiffre d'affaires 800 000 DT ; achats consommés 300 000 ; charges de personnel 200 000 ; autres charges d'exploitation 80 000 ; dotations aux amortissements 60 000 ; charges financières 20 000 ; produits financiers 5 000 ; impôt sur les bénéfices 30 %.",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 2,
     "hints": [
       "CAF = RN + dotations."
@@ -2816,7 +2816,7 @@
     "id": "fin-res-3",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 2,
     "hints": [
       "Une machine est une immobilisation."
@@ -2839,7 +2839,7 @@
     "id": "fin-res-4",
     "type": "multi-part",
     "text": "Matériel acquis 100 000 DT, durée d'utilisation 5 ans, valeur résiduelle nulle.",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 3,
     "hints": [
       "Dégressif : le taux s'applique à la VNC restante."
@@ -2881,7 +2881,7 @@
     "id": "fin-res-5",
     "type": "multi-part",
     "text": "Produit vendu 25 DT HT, coût variable 14,700 DT par unité ; charges fixes décaissées 42 000 DT/an ; machine de 28 000 DT amortie linéairement sur 5 ans.",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 3,
     "hints": [
       "Charges fixes totales = 42 000 + 5 600."
@@ -2919,7 +2919,7 @@
     "id": "fin-res-6",
     "type": "single-choice",
     "text": "Le chiffre d'affaires apparaît :",
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "difficulty": 1,
     "hints": [
       "C'est un flux de l'exercice."
@@ -2938,7 +2938,7 @@
     "id": "fin-eq-1",
     "type": "single-choice",
     "text": "Le fonds de roulement est égal à :",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 1,
     "hints": [
       "Capitaux permanents = CP + passifs non courants."
@@ -2957,7 +2957,7 @@
     "id": "fin-eq-2",
     "type": "multi-part",
     "text": "Capitaux propres 250 000 ; dettes à long terme 150 000 ; actifs non courants 320 000 ; stocks 60 000 ; créances clients 90 000 ; fournisseurs 60 000 ; liquidités 15 000 ; concours bancaires 25 000 (DT).",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 2,
     "hints": [
       "TN = FR − BFR = liquidités − concours bancaires."
@@ -3002,7 +3002,7 @@
     "id": "fin-eq-3",
     "type": "numeric",
     "text": "Capitaux propres 250 000 DT, total du passif 485 000 DT. Ratio d'autonomie financière (entre 0 et 1) ?",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 2,
     "hints": [
       "CP/total passif."
@@ -3017,7 +3017,7 @@
     "id": "fin-eq-4",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 2,
     "hints": [
       "Le BFR concerne le cycle d'exploitation."
@@ -3040,7 +3040,7 @@
     "id": "fin-eq-5",
     "type": "multi-part",
     "text": "Chiffre d'affaires annuel HT 720 000 DT, achats annuels HT 480 000 DT ; créances clients 90 000 ; stocks 60 000 ; dettes fournisseurs 60 000 (DT). Année de 360 jours.",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 3,
     "hints": [
       "Délai = encours/flux annuel × 360."
@@ -3085,7 +3085,7 @@
     "id": "fin-eq-6",
     "type": "single-choice",
     "text": "Vrai ou faux : la trésorerie nette est égale au fonds de roulement moins le besoin en fonds de roulement.",
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "difficulty": 1,
     "hints": [
       "C'est l'équation fondamentale de l'équilibre financier."
@@ -3102,7 +3102,7 @@
     "id": "fin-rent-1",
     "type": "single-choice",
     "text": "La rentabilité financière rapporte le résultat net :",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 1,
     "hints": [
       "C'est la rentabilité pour les actionnaires."
@@ -3121,7 +3121,7 @@
     "id": "fin-rent-2",
     "type": "multi-part",
     "text": "Actif économique 1 000 000 DT, résultat d'exploitation 150 000 DT, impôt 30 %, financement : 600 000 de capitaux propres et 400 000 de dettes à 8 %.",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 2,
     "hints": [
       "Rf = Re + (Re − i(1 − τ))·D/CP."
@@ -3159,7 +3159,7 @@
     "id": "fin-rent-3",
     "type": "multi-part",
     "text": "Rendement d'une action selon la conjoncture : récession (probabilité 0,25) −5 % ; normale (0,5) +10 % ; expansion (0,25) +25 %.",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 3,
     "hints": [
       "σ² = Σ p_s (R_s − E)²."
@@ -3187,7 +3187,7 @@
     "id": "fin-rent-4",
     "type": "multi-part",
     "text": "Portefeuille de deux titres : E1 = 8 %, σ1 = 10 % ; E2 = 14 %, σ2 = 20 % ; corrélation ρ = 0,2 ; poids w1 = 0,6 et w2 = 0,4.",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 3,
     "hints": [
       "σ² = w1²σ1² + w2²σ2² + 2w1w2ρσ1σ2."
@@ -3222,7 +3222,7 @@
     "id": "fin-rent-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 2,
     "hints": [
       "L'endettement amplifie aussi les mauvaises années."
@@ -3245,7 +3245,7 @@
     "id": "fin-rent-6",
     "type": "single-choice",
     "text": "Vrai ou faux : si la rentabilité économique est inférieure au coût de la dette après impôt, s'endetter davantage diminue la rentabilité financière.",
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "difficulty": 1,
     "hints": [
       "Signe de (Re − i(1 − τ))."
@@ -3262,7 +3262,7 @@
     "id": "fin-inv-1",
     "type": "single-choice",
     "text": "Un projet d'investissement est acceptable selon le critère de la VAN si :",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 1,
     "hints": [
       "Créer de la valeur, en dinars d'aujourd'hui."
@@ -3281,7 +3281,7 @@
     "id": "fin-inv-2",
     "type": "numeric",
     "text": "Investissement de 100 000 DT, cash-flows de 30 000 DT par an pendant 5 ans, taux d'actualisation 10 %. VAN (DT) ?",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 2,
     "hints": [
       "Annuité actualisée : CF·(1 − 1,1^−5)/0,1."
@@ -3296,7 +3296,7 @@
     "id": "fin-inv-3",
     "type": "multi-part",
     "text": "Machine de 30 000 DT amortie linéairement sur 5 ans (valeur résiduelle nulle) ; 6 000 unités/an vendues 20 DT HT, coût variable 12 DT/unité ; charges fixes décaissées 36 000 DT/an ; impôt 30 % ; taux d'actualisation 10 %.",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 3,
     "hints": [
       "CF = (R − D − Amort)(1 − τ) + Amort.",
@@ -3339,7 +3339,7 @@
     "id": "fin-inv-4",
     "type": "multi-part",
     "text": "Deux projets exclusifs : A (investissement 100 000 DT, VAN 25 000 DT) et B (investissement 300 000 DT, VAN 45 000 DT).",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 3,
     "hints": [
       "IP = 1 + VAN/I0."
@@ -3377,7 +3377,7 @@
     "id": "fin-inv-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 2,
     "hints": [
       "Que se passe-t-il après la récupération ?"
@@ -3400,7 +3400,7 @@
     "id": "fin-inv-6",
     "type": "numeric",
     "text": "Valeur actuelle (DT) de 50 000 DT reçus dans 3 ans, au taux de 8 % ?",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 2,
     "hints": [
       "VA = C/(1 + i)^n."
@@ -3415,7 +3415,7 @@
     "id": "fin-inv-7",
     "type": "numeric",
     "text": "Délai de récupération simple (années) d'un investissement de 30 000 DT qui rapporte 10 200 DT par an ?",
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "difficulty": 2,
     "hints": [
       "Flux constants : I0/CF."
@@ -3430,7 +3430,7 @@
     "id": "fin-fin-1",
     "type": "single-choice",
     "text": "Le coût de la dette après impôt vaut :",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 1,
     "hints": [
       "Les intérêts sont déductibles."
@@ -3449,7 +3449,7 @@
     "id": "fin-fin-2",
     "type": "numeric",
     "text": "Emprunt de 100 000 DT à 8 % sur 5 ans, remboursé par annuités constantes. Montant de l'annuité (DT) ?",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 2,
     "hints": [
       "a = C·i/(1 − (1 + i)^−n)."
@@ -3464,7 +3464,7 @@
     "id": "fin-fin-3",
     "type": "multi-part",
     "text": "Même emprunt (100 000 DT, 8 %, 5 ans, annuités constantes de 25 045,65 DT) : première ligne du tableau d'amortissement.",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 3,
     "hints": [
       "Intérêts = capital restant dû × taux."
@@ -3499,7 +3499,7 @@
     "id": "fin-fin-4",
     "type": "numeric",
     "text": "Capitaux propres 60 % (coût 12 %), dettes 40 % (coût avant impôt 8 %), impôt 30 %. Coût moyen pondéré du capital (%) ?",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 2,
     "hints": [
       "CMPC = k_e·E/V + k_d(1 − τ)·D/V."
@@ -3514,7 +3514,7 @@
     "id": "fin-fin-5",
     "type": "multi-part",
     "text": "Taux sans risque 4 %, rendement espéré du marché 10 %, bêta de l'action 1,2. L'entreprise est financée à 70 % par capitaux propres et 30 % par dettes à 7 % ; impôt 30 %.",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 3,
     "hints": [
       "k_e = r_f + β(E(R_m) − r_f)."
@@ -3542,7 +3542,7 @@
     "id": "fin-fin-6",
     "type": "multiple-answer",
     "text": "Modes de financement : cochez les affirmations exactes.",
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "difficulty": 2,
     "hints": [
       "Le crédit-bail donne lieu à des loyers."
@@ -3565,7 +3565,7 @@
     "id": "inf-regression-1",
     "type": "single-choice",
     "text": "La droite des moindres carrés ordinaires Ŷ = β0 + β1X (avec constante) passe toujours par :",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 1,
     "hints": [
       "Écrivez β̂0 en fonction de β̂1."
@@ -3584,7 +3584,7 @@
     "id": "inf-regression-2",
     "type": "single-choice",
     "text": "Vrai ou faux : le modèle Y = β0 + β1X + β2X² est un modèle de régression linéaire.",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 1,
     "hints": [
       "Linéaire par rapport à quoi ?"
@@ -3601,7 +3601,7 @@
     "id": "inf-regression-3",
     "type": "multi-part",
     "text": "Données : x = (1, 2, 3, 4, 5) et y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). Régression Ŷ = β0 + β1X par les moindres carrés ordinaires.",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 2,
     "hints": [
       "β̂1 = Sxy/Sxx avec x̄ = 3.",
@@ -3644,7 +3644,7 @@
     "id": "inf-regression-4",
     "type": "multiple-answer",
     "text": "Modèle Ŷ = β0 + β1·√A + β2·e^{−3B}. Cochez les affirmations exactes.",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 2,
     "hints": [
       "Combien de variables explicatives ? Comment interviennent les β ?"
@@ -3667,7 +3667,7 @@
     "id": "inf-regression-5",
     "type": "multi-part",
     "text": "Modèle sans constante Ŷ = β·X. Données : x = (1, 2, 3), y = (2 ; 3,9 ; 6,2).",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 3,
     "hints": [
       "Minimisez Σ(y − βx)² : β̂ = Σxy/Σx²."
@@ -3705,7 +3705,7 @@
     "id": "inf-regression-6",
     "type": "multiple-answer",
     "text": "On veut estimer θ1 et θ2 dans Ŷ = θ1·log(A³ + 2) + θ2·e^{−B} par les moindres carrés ordinaires. Cochez les affirmations exactes.",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 3,
     "hints": [
       "Le modèle est-il linéaire en θ1, θ2 ?"
@@ -3728,7 +3728,7 @@
     "id": "inf-regression-7",
     "type": "numeric",
     "text": "La droite de régression de la température (°C) en fonction de l'altitude h (km) est T̂ = 20 − 6,5·h. Prédiction de la température à 1700 m (°C) ?",
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "difficulty": 2,
     "hints": [
       "Attention aux unités : h en km."
@@ -3743,7 +3743,7 @@
     "id": "inf-estimateurs-1",
     "type": "single-choice",
     "text": "L'erreur quadratique moyenne d'un estimateur vaut :",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 1,
     "hints": [
       "Développez E[(θ̂ − E[θ̂] + E[θ̂] − θ)²]."
@@ -3762,7 +3762,7 @@
     "id": "inf-estimateurs-2",
     "type": "numeric",
     "text": "Échantillon : 2, 4, 4, 5, 7, 8. Variance empirique sans biais S² ?",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 2,
     "hints": [
       "Divisez par N − 1."
@@ -3777,7 +3777,7 @@
     "id": "inf-estimateurs-3",
     "type": "multi-part",
     "text": "On estime σ² par σ̂² = (1/N)·Σ(x_n − x̄)² sur N = 10 observations i.i.d. de variance σ² = 4.",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 2,
     "hints": [
       "E[σ̂²] = (N − 1)σ²/N."
@@ -3808,7 +3808,7 @@
     "id": "inf-estimateurs-4",
     "type": "multi-part",
     "text": "x_n = A + w_n, w_n i.i.d. N(0, 1), N = 10. On compare Â1 = x̄, Â2 = (x1 + x2)/2 et Â3 = 0,9·x̄.",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 3,
     "hints": [
       "EQM = variance + biais², et Var(x̄) = 1/10."
@@ -3853,7 +3853,7 @@
     "id": "inf-estimateurs-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 2,
     "hints": [
       "Que vaut E[(1/N)Σ(x − x̄)²] ?"
@@ -3876,7 +3876,7 @@
     "id": "inf-estimateurs-6",
     "type": "single-choice",
     "text": "Vrai ou faux : pour un échantillon i.i.d. de variance σ², la variance de la moyenne empirique vaut σ²/N.",
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "difficulty": 1,
     "hints": [
       "Variance d'une somme de variables indépendantes."
@@ -3893,7 +3893,7 @@
     "id": "inf-mv-1",
     "type": "single-choice",
     "text": "L'estimateur du maximum de vraisemblance de la moyenne μ d'un échantillon N(μ, σ²), σ connu, est :",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 1,
     "hints": [
       "Annulez la dérivée de Σ(x_n − μ)²."
@@ -3912,7 +3912,7 @@
     "id": "inf-mv-2",
     "type": "numeric",
     "text": "Durées (en s) supposées exponentielles f(x) = λe^{−λx} : 0,4 ; 1,3 ; 0,9 ; 2,2 ; 0,6. EMV de λ (en s⁻¹) ?",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 2,
     "hints": [
       "ln L = N·ln λ − λΣx_n."
@@ -3927,7 +3927,7 @@
     "id": "inf-mv-3",
     "type": "numeric",
     "text": "Sur 120 paquets transmis, 37 sont erronés (essais de Bernoulli indépendants). EMV de la probabilité d'erreur p ?",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 2,
     "hints": [
       "L(p) = p^k(1 − p)^{N−k}."
@@ -3942,7 +3942,7 @@
     "id": "inf-mv-4",
     "type": "multi-part",
     "text": "Loi uniforme U[0, θ], échantillon : 1,2 ; 3,7 ; 2,9 ; 0,4 ; 3,1.",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 3,
     "hints": [
       "L(θ) est nulle si θ < max(x_n)."
@@ -3980,7 +3980,7 @@
     "id": "inf-mv-5",
     "type": "multi-part",
     "text": "Bruit gaussien centré de variance σ² inconnue ; observations : 1,0 ; −2,0 ; 0,5 ; 1,5 ; −1,0.",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 3,
     "hints": [
       "Moyenne connue (nulle) : σ̂² = (1/N)Σx_n².",
@@ -4016,7 +4016,7 @@
     "id": "inf-mv-6",
     "type": "multiple-answer",
     "text": "La log-vraisemblance d'un échantillon i.i.d. :",
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "difficulty": 2,
     "hints": [
       "Le logarithme est strictement croissant."
@@ -4039,7 +4039,7 @@
     "id": "inf-crb-1",
     "type": "single-choice",
     "text": "La borne de Cramér–Rao est :",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 1,
     "hints": [
       "Elle dit ce que l'on ne peut pas faire mieux."
@@ -4058,7 +4058,7 @@
     "id": "inf-crb-2",
     "type": "numeric",
     "text": "x_n = A + w_n, w_n i.i.d. N(0, σ²) avec σ² = 4 et N = 25. Borne de Cramér–Rao pour A ?",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 2,
     "hints": [
       "I(A) = N/σ²."
@@ -4073,7 +4073,7 @@
     "id": "inf-crb-3",
     "type": "single-choice",
     "text": "Vrai ou faux : dans le modèle x_n = A + w_n (bruit blanc gaussien), la moyenne empirique est un estimateur efficace de A.",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 2,
     "hints": [
       "Le score se met-il sous la forme I(A)(g(x) − A) ?"
@@ -4090,7 +4090,7 @@
     "id": "inf-crb-4",
     "type": "multi-part",
     "text": "Loi exponentielle f(x; λ) = λe^{−λx}, x ≥ 0, λ = 2, N = 50 observations i.i.d.",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 3,
     "hints": [
       "ln f = ln λ − λx.",
@@ -4136,7 +4136,7 @@
     "id": "inf-crb-5",
     "type": "multi-part",
     "text": "Amplitude d'une sinusoïde de fréquence connue : x_n = A·cos(2πf0n) + w_n, bruit blanc gaussien de variance σ² = 1. On admet BCR(A) ≈ 2σ²/N.",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 3,
     "hints": [
       "Σcos²(2πf0n) ≈ N/2."
@@ -4164,7 +4164,7 @@
     "id": "inf-crb-6",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "difficulty": 2,
     "hints": [
       "I(θ) est additive pour des observations indépendantes."
@@ -4187,7 +4187,7 @@
     "id": "inf-bayes-1",
     "type": "single-choice",
     "text": "L'estimateur bayésien qui minimise le risque pour un coût quadratique est :",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 1,
     "hints": [
       "Minimisez E[(θ − θ̂)²|x] en θ̂."
@@ -4206,7 +4206,7 @@
     "id": "inf-bayes-2",
     "type": "single-choice",
     "text": "La loi a posteriori f(θ|x) est proportionnelle à :",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 2,
     "hints": [
       "Formule de Bayes."
@@ -4225,7 +4225,7 @@
     "id": "inf-bayes-3",
     "type": "multi-part",
     "text": "θ ~ N(μ0 = 10, σ0² = 4) ; x_n = θ + w_n avec w_n i.i.d. N(0, σ² = 9) ; N = 9 mesures de moyenne x̄ = 12.",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 2,
     "hints": [
       "μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²)."
@@ -4260,7 +4260,7 @@
     "id": "inf-bayes-4",
     "type": "multi-part",
     "text": "λ ~ Gamma(α = 2, β = 1) (densité ∝ λ^{α−1}e^{−βλ}) et, conditionnellement à λ, x_1…x_5 i.i.d. Exp(λ). On observe Σx_k = 4.",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 3,
     "hints": [
       "Postérieure ∝ λ^N e^{−λΣx} · λ^{α−1}e^{−βλ}.",
@@ -4306,7 +4306,7 @@
     "id": "inf-bayes-5",
     "type": "multi-part",
     "text": "Estimateur linéaire optimal : x = θ + w, avec E[θ] = 0, Var(θ) = 4, w de moyenne nulle et de variance 1, indépendant de θ. On observe x = 2,5.",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 3,
     "hints": [
       "Cov(θ, x) = Var(θ) ; Var(x) = Var(θ) + Var(w)."
@@ -4344,7 +4344,7 @@
     "id": "inf-bayes-6",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes sur l'estimateur MAP.",
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "difficulty": 2,
     "hints": [
       "argmax de f(x|θ)f(θ)."
@@ -4367,7 +4367,7 @@
     "id": "inf-ic-1",
     "type": "single-choice",
     "text": "Un intervalle de confiance à 95 % pour μ signifie que :",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 1,
     "hints": [
       "En statistique fréquentiste, μ n'est pas aléatoire."
@@ -4386,7 +4386,7 @@
     "id": "inf-ic-2",
     "type": "numeric",
     "text": "σ = 2 connu, N = 25 mesures, x̄ = 10,4. Borne supérieure de l'intervalle de confiance à 95 % (z = 1,96) ?",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 2,
     "hints": [
       "x̄ + z·σ/√N."
@@ -4401,7 +4401,7 @@
     "id": "inf-ic-3",
     "type": "numeric",
     "text": "Combien de mesures faut-il pour une demi-largeur au plus 0,5 à 95 %, avec σ = 2 ?",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 2,
     "hints": [
       "N ≥ (zσ/e)², arrondi à l'entier supérieur."
@@ -4416,7 +4416,7 @@
     "id": "inf-ic-4",
     "type": "multi-part",
     "text": "N = 10 mesures, x̄ = 52,3, écart-type empirique S = 4,1 (variance inconnue). On donne t_{9 ; 0,975} = 2,262.",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 3,
     "hints": [
       "x̄ ± t·S/√N."
@@ -4454,7 +4454,7 @@
     "id": "inf-ic-5",
     "type": "multi-part",
     "text": "Détection : H0 : x_n = w_n contre H1 : x_n = A + w_n, avec A = 1, w_n i.i.d. N(0, 1), N = 4. Test x̄ > γ, Pfa visée = 1 %.",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 3,
     "hints": [
       "Sous H0, x̄ ~ N(0, σ²/N).",
@@ -4490,7 +4490,7 @@
     "id": "inf-ic-6",
     "type": "multiple-answer",
     "text": "Le test de Neyman–Pearson :",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 2,
     "hints": [
       "Pas d'a priori sur les hypothèses."
@@ -4513,7 +4513,7 @@
     "id": "inf-ic-7",
     "type": "single-choice",
     "text": "À N fixé, passer d'un niveau de confiance de 95 % à 99 % :",
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "difficulty": 1,
     "hints": [
       "z = 1,96 contre z = 2,576."
@@ -4532,7 +4532,7 @@
     "id": "opt-fibre-1",
     "type": "single-choice",
     "text": "Dans une fibre optique à saut d'indice, la lumière est guidée grâce :",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 1,
     "hints": [
       "Que se passe-t-il au-delà de l'angle critique ?"
@@ -4551,7 +4551,7 @@
     "id": "opt-fibre-2",
     "type": "numeric",
     "text": "Indice du cœur n1 = 1,48, indice de la gaine n2 = 1,46. Ouverture numérique de la fibre ?",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 2,
     "hints": [
       "NA = √(n1² − n2²)."
@@ -4566,7 +4566,7 @@
     "id": "opt-fibre-3",
     "type": "numeric",
     "text": "Même fibre (NA ≈ 0,2425), lumière injectée depuis l'air : demi-angle d'acceptance en degrés ?",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 2,
     "hints": [
       "sin θa = NA."
@@ -4581,7 +4581,7 @@
     "id": "opt-fibre-4",
     "type": "numeric",
     "text": "Angle critique (en degrés, mesuré par rapport à la normale) à l'interface cœur (1,48)–gaine (1,46) ?",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 2,
     "hints": [
       "θc = arcsin(n2/n1)."
@@ -4596,7 +4596,7 @@
     "id": "opt-fibre-5",
     "type": "multi-part",
     "text": "Fibre de rayon de cœur a = 4,1 µm et d'ouverture numérique NA = 0,12.",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 3,
     "hints": [
       "V = (2πa/λ)·NA ; monomode si V < 2,405."
@@ -4634,7 +4634,7 @@
     "id": "opt-fibre-6",
     "type": "multi-part",
     "text": "Fibre multimode à saut d'indice : rayon de cœur 25 µm, n1 = 1,48, n2 = 1,46, λ = 850 nm.",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 3,
     "hints": [
       "M ≈ V²/2 pour une fibre à saut d'indice."
@@ -4662,7 +4662,7 @@
     "id": "opt-fibre-7",
     "type": "single-choice",
     "text": "Vrai ou faux : une fibre n'est monomode qu'au-delà de sa longueur d'onde de coupure (V < 2,405).",
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "difficulty": 1,
     "hints": [
       "V diminue quand λ augmente."
@@ -4679,7 +4679,7 @@
     "id": "opt-att-1",
     "type": "single-choice",
     "text": "Dans quelle fenêtre la silice présente-t-elle son atténuation minimale ?",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 1,
     "hints": [
       "Rayleigh décroît en 1/λ⁴, l'absorption infrarouge augmente au-delà de 1,6 µm."
@@ -4698,7 +4698,7 @@
     "id": "opt-att-2",
     "type": "numeric",
     "text": "On injecte 1 mW dans 40 km de fibre à 0,25 dB/km. Puissance reçue (en µW) ?",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 2,
     "hints": [
       "Perte totale en dB, puis retour en linéaire."
@@ -4713,7 +4713,7 @@
     "id": "opt-att-3",
     "type": "numeric",
     "text": "Combien de milliwatts représente une puissance de −3 dBm ?",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 2,
     "hints": [
       "P = 10^(dBm/10) mW."
@@ -4728,7 +4728,7 @@
     "id": "opt-att-4",
     "type": "multi-part",
     "text": "Bilan de liaison : émetteur 0 dBm, sensibilité −34 dBm, fibre à 0,22 dB/km, 2 connecteurs de 0,5 dB, une épissure de 0,1 dB tous les 4 km, marge 3 dB.",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 3,
     "hints": [
       "Les épissures ajoutent 0,1/4 dB par km."
@@ -4763,7 +4763,7 @@
     "id": "opt-att-5",
     "type": "multiple-answer",
     "text": "Quels phénomènes contribuent à l'atténuation d'une fibre ?",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 2,
     "hints": [
       "La dispersion déforme les impulsions sans retirer de puissance."
@@ -4786,7 +4786,7 @@
     "id": "opt-att-6",
     "type": "multi-part",
     "text": "Une fibre présente une atténuation de 2,5 dB/km à 850 nm, due uniquement à la diffusion Rayleigh.",
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "difficulty": 3,
     "hints": [
       "α ∝ 1/λ⁴."
@@ -4814,7 +4814,7 @@
     "id": "opt-disp-1",
     "type": "single-choice",
     "text": "La dispersion intermodale existe :",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 1,
     "hints": [
       "Il faut plusieurs modes pour avoir des temps de parcours différents."
@@ -4833,7 +4833,7 @@
     "id": "opt-disp-2",
     "type": "numeric",
     "text": "Fibre monomode, D = 17 ps/(nm·km), L = 80 km, largeur spectrale de la source Δλ = 0,1 nm. Élargissement des impulsions (ps) ?",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 2,
     "hints": [
       "Δτ = D·L·Δλ."
@@ -4848,7 +4848,7 @@
     "id": "opt-disp-3",
     "type": "multi-part",
     "text": "Fibre multimode, n1 = 1,48, Δ = 1 %, longueur 1 km.",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 3,
     "hints": [
       "Saut : L·n1·Δ/c ; gradient : L·n1·Δ²/(8c)."
@@ -4883,7 +4883,7 @@
     "id": "opt-disp-4",
     "type": "multi-part",
     "text": "Liaison NRZ sur fibre monomode à 1550 nm : D = 17 ps/(nm·km), Δλ = 0,1 nm. Critère : B·D·L·Δλ ≤ 1/4.",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 3,
     "hints": [
       "L = 0,25/(B·D·Δλ)."
@@ -4921,7 +4921,7 @@
     "id": "opt-disp-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes sur la dispersion.",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 2,
     "hints": [
       "Dispersion et atténuation sont deux phénomènes distincts."
@@ -4944,7 +4944,7 @@
     "id": "opt-disp-6",
     "type": "single-choice",
     "text": "Une fibre multimode a un produit bande × longueur de 20 MHz·km. Bande disponible sur 5 km ?",
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "difficulty": 2,
     "hints": [
       "La bande varie en raison inverse de la longueur."
@@ -4963,7 +4963,7 @@
     "id": "opt-src-1",
     "type": "single-choice",
     "text": "Pourquoi fabrique-t-on les DEL et les lasers dans des matériaux à gap direct ?",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 1,
     "hints": [
       "Conservation de la quantité de mouvement."
@@ -4982,7 +4982,7 @@
     "id": "opt-src-2",
     "type": "numeric",
     "text": "Énergie (en eV) d'un photon à 1550 nm ? (h = 6,626·10^-34 J·s, c = 3·10^8 m/s, q = 1,602·10^-19 C)",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 2,
     "hints": [
       "E = hc/λ, ou 1,24/λ(µm)."
@@ -4997,7 +4997,7 @@
     "id": "opt-src-3",
     "type": "numeric",
     "text": "Longueur d'onde d'émission (en nm) d'une DEL en GaAs, de gap 1,424 eV ?",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 2,
     "hints": [
       "λ(nm) ≈ 1239,84/E(eV)."
@@ -5012,7 +5012,7 @@
     "id": "opt-src-4",
     "type": "multi-part",
     "text": "Laser Fabry-Pérot InGaAsP : λ = 1310 nm, longueur de cavité L = 250 µm, indice n = 3,5, faces clivées, pertes internes α_i = 20 cm⁻¹, bande de gain de 30 nm.",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 3,
     "hints": [
       "Δλ = λ²/(2nL).",
@@ -5055,7 +5055,7 @@
     "id": "opt-src-5",
     "type": "multi-part",
     "text": "Un laser a un courant de seuil de 15 mA à 25 °C, une température caractéristique T0 = 50 K et un rendement de pente de 0,25 W/A (supposé constant). Il est piloté à I = 50 mA.",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 3,
     "hints": [
       "I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
@@ -5091,7 +5091,7 @@
     "id": "opt-src-6",
     "type": "multiple-answer",
     "text": "DEL et laser : cochez les affirmations exactes.",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 2,
     "hints": [
       "Longueur de cohérence ≈ λ²/Δλ."
@@ -5114,7 +5114,7 @@
     "id": "opt-src-7",
     "type": "numeric",
     "text": "DEL bleue en GaN à 450 nm : rendement interne 50 %, rendement d'extraction 10 %, courant 20 mA. Puissance optique émise (mW) ?",
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "difficulty": 2,
     "hints": [
       "P = η_int·η_ext·(hc/λ)·(I/q) ; hc/(qλ) en volts = E(eV)."
@@ -5129,7 +5129,7 @@
     "id": "opt-det-1",
     "type": "single-choice",
     "text": "La longueur d'onde de coupure d'un photodétecteur vaut :",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 1,
     "hints": [
       "Le photon doit apporter au moins l'énergie du gap."
@@ -5148,7 +5148,7 @@
     "id": "opt-det-2",
     "type": "numeric",
     "text": "Photodiode InGaAs d'efficacité quantique 0,8 à 1550 nm. Sensibilité (A/W) ?",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 2,
     "hints": [
       "R ≈ η·λ(µm)/1,24."
@@ -5163,7 +5163,7 @@
     "id": "opt-det-3",
     "type": "numeric",
     "text": "Photodiode d'efficacité quantique 0,85 éclairée par 50 µW à 1310 nm. Photocourant (µA) ?",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 2,
     "hints": [
       "I = R·P."
@@ -5178,7 +5178,7 @@
     "id": "opt-det-4",
     "type": "multi-part",
     "text": "Photodiode PIN en GaAs, longueur d'onde de coupure 870 nm, efficacité quantique 0,75 à 850 nm, puissance reçue 0,5 mW.",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 3,
     "hints": [
       "Comparez λ à λc."
@@ -5216,7 +5216,7 @@
     "id": "opt-det-5",
     "type": "multi-part",
     "text": "Photodiode de capacité de jonction C_j = 1 pF ; seule la constante RC limite la bande.",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 3,
     "hints": [
       "f = 1/(2πR_LC_j)."
@@ -5254,7 +5254,7 @@
     "id": "opt-det-6",
     "type": "multiple-answer",
     "text": "PIN et APD : cochez les affirmations exactes.",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 2,
     "hints": [
       "L'avalanche demande un champ électrique intense."
@@ -5277,7 +5277,7 @@
     "id": "opt-det-7",
     "type": "numeric",
     "text": "Facteur de bruit en excès F(M) d'une APD avec k = 0,3 et M = 15 ?",
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "difficulty": 2,
     "hints": [
       "F(M) = kM + (1 − k)(2 − 1/M)."
@@ -5292,7 +5292,7 @@
     "id": "opt-bruit-1",
     "type": "single-choice",
     "text": "Le bruit thermique d'un récepteur optique :",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 1,
     "hints": [
       "Il vient de la résistance de charge."
@@ -5311,7 +5311,7 @@
     "id": "opt-bruit-2",
     "type": "numeric",
     "text": "Courant efficace de bruit thermique (en nA) : T = 300 K, B = 2,5 GHz, R_L = 50 Ω. (k_B = 1,381·10^-23 J/K)",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 2,
     "hints": [
       "i_th = √(4k_BTB/R_L)."
@@ -5326,7 +5326,7 @@
     "id": "opt-bruit-3",
     "type": "numeric",
     "text": "Courant efficace de bruit de grenaille (en nA) pour un photocourant de 10 µA et une bande de 1 GHz ?",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 2,
     "hints": [
       "i_s = √(2qIB)."
@@ -5341,7 +5341,7 @@
     "id": "opt-bruit-4",
     "type": "multi-part",
     "text": "APD InGaAs à 1550 nm : η = 0,85, M = 15, k = 0,3, puissance reçue 0,5 µW, R_L = 50 Ω, B = 2,5 GHz, T = 300 K. On néglige le courant d'obscurité.",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 3,
     "hints": [
       "SNR = (M I_ph)²/(2qI_phM²F·B + 4k_BTB/R_L).",
@@ -5384,7 +5384,7 @@
     "id": "opt-bruit-5",
     "type": "multiple-answer",
     "text": "Un récepteur PIN est limité par le bruit thermique. Que peut-on faire pour améliorer son SNR ?",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 2,
     "hints": [
       "σ_T² = 4k_BTB/R_L."
@@ -5407,7 +5407,7 @@
     "id": "opt-bruit-6",
     "type": "numeric",
     "text": "APD à 1550 nm : M = 20, η = 0,7, bruit équivalent en courant de 0,1 nA ramené à la sortie de la photodiode. Puissance optique minimale détectable (SNR = 1), en pW ?",
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "difficulty": 3,
     "hints": [
       "P_min = i_bruit/(M·R)."
@@ -5422,7 +5422,7 @@
     "id": "prop-bilan-1",
     "type": "single-choice",
     "text": "La densité spectrale de bruit thermique à T0 = 290 K vaut :",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 1,
     "hints": [
       "kT0 avec k = 1,38·10^-23 J/K."
@@ -5441,7 +5441,7 @@
     "id": "prop-bilan-2",
     "type": "numeric",
     "text": "Puissance de bruit (dBm) d'un récepteur de bande 1 MHz et de facteur de bruit 6 dB ?",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 2,
     "hints": [
       "N = −174 + 10log10(B) + NF."
@@ -5456,7 +5456,7 @@
     "id": "prop-bilan-3",
     "type": "numeric",
     "text": "Affaiblissement en espace libre (dB) à 1 GHz sur 1 km ?",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 2,
     "hints": [
       "20log10(4πd/λ), λ = 0,3 m."
@@ -5471,7 +5471,7 @@
     "id": "prop-bilan-4",
     "type": "multi-part",
     "text": "Émetteur 30 dBm, gain d'antenne d'émission 12 dBi, de réception 0 dBi, f = 1,8 GHz, d = 2 km en espace libre, B = 200 kHz, NF = 8 dB.",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 3,
     "hints": [
       "λ = c/f ≈ 0,167 m.",
@@ -5514,7 +5514,7 @@
     "id": "prop-bilan-5",
     "type": "numeric",
     "text": "Sensibilité (dBm) d'un récepteur de bande 5 MHz, facteur de bruit 7 dB, qui exige un SNR de 10 dB ?",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 2,
     "hints": [
       "S = −174 + 10log10(B) + NF + SNR_min."
@@ -5529,7 +5529,7 @@
     "id": "prop-bilan-6",
     "type": "single-choice",
     "text": "Vrai ou faux : en espace libre, doubler la distance ajoute 6 dB d'affaiblissement.",
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "difficulty": 1,
     "hints": [
       "L ∝ d²."
@@ -5546,7 +5546,7 @@
     "id": "prop-masq-1",
     "type": "single-choice",
     "text": "Le masquage (shadowing) est modélisé par une loi :",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 1,
     "hints": [
       "Produit de nombreuses atténuations indépendantes."
@@ -5565,7 +5565,7 @@
     "id": "prop-masq-2",
     "type": "numeric",
     "text": "Modèle log-distance : L(d0 = 100 m) = 80 dB, exposant n = 3,5. Affaiblissement moyen à 2 km (dB) ?",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 2,
     "hints": [
       "L(d) = L(d0) + 10n·log10(d/d0)."
@@ -5580,7 +5580,7 @@
     "id": "prop-masq-3",
     "type": "multi-part",
     "text": "En bordure de cellule, la puissance moyenne reçue vaut −95 dBm ; la sensibilité est de −100 dBm ; le masquage a un écart-type σ = 8 dB.",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 3,
     "hints": [
       "P(Pr > S) = Q((S − P̄)/σ).",
@@ -5616,7 +5616,7 @@
     "id": "prop-masq-4",
     "type": "multiple-answer",
     "text": "Affaiblissement et masquage : cochez les affirmations exactes.",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 2,
     "hints": [
       "Quel phénomène varie sur une demi-longueur d'onde ?"
@@ -5639,7 +5639,7 @@
     "id": "prop-masq-5",
     "type": "numeric",
     "text": "Marge de masquage (dB) pour 95 % de couverture en bordure de cellule, avec σ = 6 dB ?",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 2,
     "hints": [
       "M = σ·Q⁻¹(0,05)."
@@ -5654,7 +5654,7 @@
     "id": "prop-masq-6",
     "type": "numeric",
     "text": "Bilan maximal admissible 140 dB, affaiblissement moyen L(d) = 128 + 35·log10(d en km), marge de masquage 10 dB. Rayon de cellule (km) ?",
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "difficulty": 3,
     "hints": [
       "128 + 35·log10(d) = 140 − 10."
@@ -5669,7 +5669,7 @@
     "id": "prop-fading-1",
     "type": "single-choice",
     "text": "En évanouissement de Rayleigh, le SNR instantané suit une loi :",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 1,
     "hints": [
       "C'est l'enveloppe qui suit la loi de Rayleigh."
@@ -5688,7 +5688,7 @@
     "id": "prop-fading-2",
     "type": "numeric",
     "text": "Canal de Rayleigh de SNR moyen 20 dB : probabilité que le SNR passe sous 10 dB ?",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 2,
     "hints": [
       "P_out = 1 − e^{−γth/γ̄}, en linéaire."
@@ -5703,7 +5703,7 @@
     "id": "prop-fading-3",
     "type": "numeric",
     "text": "Taux d'erreur moyen d'une DPSK sur canal de Rayleigh de SNR moyen 20 dB (ex. 4,95e-3) ?",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 2,
     "hints": [
       "P̄b = 1/(2(γ̄ + 1))."
@@ -5718,7 +5718,7 @@
     "id": "prop-fading-4",
     "type": "multi-part",
     "text": "Comparaison filaire/sans fil en DPSK : P_b(γ) = (1/2)e^{−γ} sans évanouissement, et P̄b ≈ 1/(2γ̄) sur canal de Rayleigh (γ̄ ≫ 1). Objectif : Pb = 10^-6.",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 3,
     "hints": [
       "Rayleigh : γ̄ = 1/(2Pb).",
@@ -5754,7 +5754,7 @@
     "id": "prop-fading-5",
     "type": "multi-part",
     "text": "BPSK cohérente, SNR moyen 10 dB.",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 3,
     "hints": [
       "γ̄ = 10 en linéaire."
@@ -5789,7 +5789,7 @@
     "id": "prop-fading-6",
     "type": "multiple-answer",
     "text": "Canal de Rice : cochez les affirmations exactes.",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 2,
     "hints": [
       "Rice = trajet dominant + diffus."
@@ -5812,7 +5812,7 @@
     "id": "prop-fading-7",
     "type": "numeric",
     "text": "Marge d'évanouissement (dB) nécessaire sur un canal de Rayleigh pour une probabilité de coupure de 1 % ?",
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "difficulty": 2,
     "hints": [
       "1 − e^{−γth/γ̄} = 0,01."
@@ -5827,7 +5827,7 @@
     "id": "prop-sel-1",
     "type": "single-choice",
     "text": "Un canal est non sélectif en fréquence (plat) si :",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 1,
     "hints": [
       "Tout le spectre du signal doit évanouir « en bloc »."
@@ -5846,7 +5846,7 @@
     "id": "prop-sel-2",
     "type": "numeric",
     "text": "Profil de puissance des retards uniforme sur [0, 1 µs]. Étalement efficace des retards στ (µs) ?",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 2,
     "hints": [
       "Variance d'une loi uniforme sur [0, a] : a²/12."
@@ -5861,7 +5861,7 @@
     "id": "prop-sel-3",
     "type": "numeric",
     "text": "Avec στ ≈ 0,2887 µs et Bc ≈ 1/(5στ), bande de cohérence (kHz) ?",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 2,
     "hints": [
       "1/(5 × 0,2887·10^-6)."
@@ -5876,7 +5876,7 @@
     "id": "prop-sel-4",
     "type": "multi-part",
     "text": "Étalement des retards : 50 ns en intérieur, 30 µs en extérieur montagneux. On néglige l'IES si Ts ≥ 10·στ.",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 3,
     "hints": [
       "Ts ≥ 10στ donne Rs ≤ 1/(10στ)."
@@ -5914,7 +5914,7 @@
     "id": "prop-sel-5",
     "type": "multi-part",
     "text": "Liaison avion–avion : un trajet direct et un trajet réfléchi par le sol, retardé de τ = 10 µs.",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 3,
     "hints": [
       "Comparez Bs à 1/τ."
@@ -5955,7 +5955,7 @@
     "id": "prop-sel-6",
     "type": "numeric",
     "text": "OFDM : bande totale 20 MHz, bande de cohérence 200 kHz. On veut un espacement entre sous-porteuses au plus Bc/10. Nombre minimal de sous-porteuses ?",
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "difficulty": 2,
     "hints": [
       "Espacement ≤ 20 kHz."
@@ -5970,7 +5970,7 @@
     "id": "prop-dop-1",
     "type": "single-choice",
     "text": "Le décalage Doppler maximal vaut :",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 1,
     "hints": [
       "Vérifiez l'homogénéité : des hertz."
@@ -5989,7 +5989,7 @@
     "id": "prop-dop-2",
     "type": "numeric",
     "text": "Doppler maximal (Hz) pour un mobile à 54 km/h avec une porteuse à 1 GHz ?",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 2,
     "hints": [
       "54 km/h = 15 m/s."
@@ -6004,7 +6004,7 @@
     "id": "prop-dop-3",
     "type": "numeric",
     "text": "Temps de cohérence (ms) pour fD = 50 Hz, avec Tc ≈ 9/(16π·fD) ?",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 2,
     "hints": [
       "9/(16π × 50)."
@@ -6019,7 +6019,7 @@
     "id": "prop-dop-4",
     "type": "multi-part",
     "text": "Mobile à 120 km/h, porteuse à 2,6 GHz, transmission à 1 Msymb/s. On prend Tc ≈ 9/(16π·fD).",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 3,
     "hints": [
       "v = 33,3 m/s."
@@ -6064,7 +6064,7 @@
     "id": "prop-dop-5",
     "type": "multiple-answer",
     "text": "Cochez les affirmations exactes.",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 2,
     "hints": [
       "Dualités : retards ↔ bande de cohérence, Doppler ↔ temps de cohérence."
@@ -6087,7 +6087,7 @@
     "id": "prop-dop-6",
     "type": "numeric",
     "text": "Temps de cohérence minimal (ms) d'un système à 1,8 GHz pour des mobiles roulant jusqu'à 72 km/h, avec Tc ≈ 9/(16π·fD) ?",
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "difficulty": 3,
     "hints": [
       "Le minimum de Tc correspond au maximum de fD."
@@ -6102,7 +6102,7 @@
     "id": "prop-div-1",
     "type": "single-choice",
     "text": "Avec la corrélation ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)², quel est l'espacement minimal de deux antennes pour des signaux décorrélés ?",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 1,
     "hints": [
       "Premier zéro de sin(x)/x."
@@ -6121,7 +6121,7 @@
     "id": "prop-div-2",
     "type": "numeric",
     "text": "Espacement minimal (cm) de deux antennes de diversité à 1 GHz ?",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 2,
     "hints": [
       "λ/2 avec λ = 30 cm."
@@ -6136,7 +6136,7 @@
     "id": "prop-div-3",
     "type": "multi-part",
     "text": "Deux branches de Rayleigh indépendantes de SNR moyen γ̄ = 10 dB chacune, combinaison par sélection, seuil γth = 0 dB, modulation DPSK.",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 3,
     "hints": [
       "F_SC = (1 − e^{−γ/γ̄})².",
@@ -6179,7 +6179,7 @@
     "id": "prop-div-4",
     "type": "multi-part",
     "text": "Combinaison par rapport maximal (MRC) de deux branches de Rayleigh indépendantes de SNR moyen 10 dB, seuil 0 dB.",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 3,
     "hints": [
       "γ_MRC = γ1 + γ2 suit une loi de Gamma d'ordre 2."
@@ -6217,7 +6217,7 @@
     "id": "prop-div-5",
     "type": "multiple-answer",
     "text": "Diversité : cochez les affirmations exactes.",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 2,
     "hints": [
       "Quelle combinaison additionne les SNR ?"
@@ -6240,7 +6240,7 @@
     "id": "prop-div-6",
     "type": "multi-part",
     "text": "Sélection entre deux branches indépendantes NON identiques : γ̄1 = 10 et γ̄2 = 20 (linéaires), seuil γth = 1.",
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "difficulty": 3,
     "hints": [
       "F_SC(γ) = (1 − e^{−γ/γ̄1})(1 − e^{−γ/γ̄2})."
@@ -6275,7 +6275,7 @@
     "id": "rc-concept-1",
     "type": "single-choice",
     "text": "Dans un réseau cellulaire, le modèle hexagonal :",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 1,
     "hints": [
       "Pourquoi pas des cercles ?"
@@ -6294,7 +6294,7 @@
     "id": "rc-concept-2",
     "type": "multiple-answer",
     "text": "Quelles tailles de motif N sont possibles sur une grille hexagonale ?",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 2,
     "hints": [
       "N = i² + ij + j² avec i, j entiers."
@@ -6317,7 +6317,7 @@
     "id": "rc-concept-3",
     "type": "numeric",
     "text": "Motif N = 7 et rayon de cellule R = 2 km : quelle est la distance de réutilisation D (en km) ?",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 2,
     "hints": [
       "D = R·√(3N)."
@@ -6332,7 +6332,7 @@
     "id": "rc-concept-4",
     "type": "multi-part",
     "text": "Affaiblissement en d^−4 (γ = 4), interférence des cellules co-canal du premier anneau, objectif C/I ≥ 18 dB.",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 3,
     "hints": [
       "C/I ≈ (√(3N))^γ/i0 avec i0 = 6 (omni) ou 2 (tri-sectorisé)."
@@ -6378,7 +6378,7 @@
     "id": "rc-concept-5",
     "type": "multiple-answer",
     "text": "Une BTS équipée d'antennes directives (sectorisation) permet :",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 2,
     "hints": [
       "Pensez à l'interférence reçue et au gain d'antenne."
@@ -6400,7 +6400,7 @@
     "id": "rc-concept-6",
     "type": "multi-part",
     "text": "Un opérateur GSM 900 dispose de 25 MHz par sens, en porteuses de 200 kHz, dont une sert de bande de garde. Motif N = 4.",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 3,
     "hints": [
       "Chaque porteuse GSM porte 8 timeslots."
@@ -6435,7 +6435,7 @@
     "id": "rc-concept-7",
     "type": "single-choice",
     "text": "Vrai ou faux : réduire la taille des cellules augmente la capacité par km², au prix de plus de sites et de handovers.",
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "difficulty": 1,
     "hints": [
       "Combien de cellules faut-il pour couvrir la même surface quand R diminue ?"
@@ -6452,7 +6452,7 @@
     "id": "rc-trafic-1",
     "type": "single-choice",
     "text": "Un abonné téléphone en moyenne 3 minutes pendant l'heure chargée. Son trafic vaut :",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 1,
     "hints": [
       "Fraction de l'heure pendant laquelle il occupe un circuit."
@@ -6471,7 +6471,7 @@
     "id": "rc-trafic-2",
     "type": "numeric",
     "text": "Un trafic de 10 Erl est offert à 15 circuits (appels bloqués perdus). Probabilité de blocage (ex. 0,036) ?",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 2,
     "hints": [
       "Formule d'Erlang B, ou sa récurrence B(n) = A·B(n−1)/(n + A·B(n−1))."
@@ -6486,7 +6486,7 @@
     "id": "rc-trafic-3",
     "type": "numeric",
     "text": "Trafic maximal (en Erl) que peuvent écouler 14 canaux de trafic avec un GoS de 2 % ?",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 2,
     "hints": [
       "Table d'Erlang B, ligne N = 14, colonne 2 %."
@@ -6501,7 +6501,7 @@
     "id": "rc-trafic-4",
     "type": "multi-part",
     "text": "Une cellule GSM a 3 porteuses, dont 2 timeslots réservés à la signalisation, soit 22 canaux de trafic. GoS = 2 %, trafic par abonné = 25 mErl.",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 3,
     "hints": [
       "Trafic écoulé = A·(1 − B)."
@@ -6536,7 +6536,7 @@
     "id": "rc-trafic-5",
     "type": "multi-part",
     "text": "On compare une cellule omnidirectionnelle de 30 canaux et la même cellule découpée en 3 secteurs de 10 canaux, avec un GoS de 2 %.",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 3,
     "hints": [
       "Le rendement d'un faisceau croît avec sa taille."
@@ -6571,7 +6571,7 @@
     "id": "rc-trafic-6",
     "type": "single-choice",
     "text": "Vrai ou faux : à GoS égal, deux cellules de 10 canaux écoulent autant de trafic qu'une cellule de 20 canaux.",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 2,
     "hints": [
       "Comparez erlanga(20 ; 2 %) et 2 × erlanga(10 ; 2 %)."
@@ -6588,7 +6588,7 @@
     "id": "rc-trafic-7",
     "type": "numeric",
     "text": "Combien de circuits faut-il au minimum pour écouler 20 Erl avec au plus 1 % de blocage ?",
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "difficulty": 3,
     "hints": [
       "Cherchez le plus petit N tel que B(20, N) ≤ 0,01."
@@ -6603,7 +6603,7 @@
     "id": "rc-gsm-1",
     "type": "single-choice",
     "text": "Quelle entité stocke de façon permanente le profil de l'abonné et le MSC/VLR où il se trouve ?",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 1,
     "hints": [
       "H comme « Home »."
@@ -6622,7 +6622,7 @@
     "id": "rc-gsm-2",
     "type": "multiple-answer",
     "text": "Identités du GSM : cochez les définitions exactes.",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 2,
     "hints": [
       "Le numéro composé est le MSISDN."
@@ -6645,7 +6645,7 @@
     "id": "rc-gsm-3",
     "type": "numeric",
     "text": "Une trame TDMA GSM dure 120/26 ms et contient 8 intervalles de temps. Durée d'un timeslot (µs) ?",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 2,
     "hints": [
       "Divisez la durée de la trame par 8."
@@ -6660,7 +6660,7 @@
     "id": "rc-gsm-4",
     "type": "multi-part",
     "text": "Interface radio GSM 900 : F_UL = 890 + 0,2·n MHz, écart duplex de 45 MHz, débit brut 270,833 kbit/s par porteuse, avance en temps sur 6 bits (0 à 63), un pas valant une durée de bit.",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 3,
     "hints": [
       "L'avance compense l'aller-retour : distance = c·63·Tb/2."
@@ -6695,7 +6695,7 @@
     "id": "rc-gsm-5",
     "type": "ordering",
     "text": "Appel vers un mobile GSM : remettez les étapes dans l'ordre.",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 3,
     "hints": [
       "Le GMSC ne sait pas où est le mobile : qui le sait ?"
@@ -6715,7 +6715,7 @@
     "id": "rc-gsm-6",
     "type": "multiple-answer",
     "text": "Authentification et chiffrement GSM : cochez les affirmations exactes.",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 2,
     "hints": [
       "Le secret partagé est dans la SIM et l'AuC."
@@ -6738,7 +6738,7 @@
     "id": "rc-gsm-7",
     "type": "single-choice",
     "text": "Quelles entités le GPRS ajoute-t-il au réseau GSM ?",
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "difficulty": 2,
     "hints": [
       "Un cœur de réseau paquet."
@@ -6757,7 +6757,7 @@
     "id": "rc-mobilite-1",
     "type": "single-choice",
     "text": "Le handover intercellulaire désigne :",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 1,
     "hints": [
       "En veille, on parle de resélection."
@@ -6776,7 +6776,7 @@
     "id": "rc-mobilite-2",
     "type": "multiple-answer",
     "text": "La mise à jour de localisation périodique :",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 2,
     "hints": [
       "Elle a lieu même si le mobile ne bouge pas."
@@ -6798,7 +6798,7 @@
     "id": "rc-mobilite-3",
     "type": "single-choice",
     "text": "Un mobile en veille passe d'une cellule dépendant de MSC/VLR1 à une cellule dépendant de MSC/VLR2. Son profil :",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 2,
     "hints": [
       "Qui doit savoir où joindre le mobile pour un appel entrant ?"
@@ -6817,7 +6817,7 @@
     "id": "rc-mobilite-4",
     "type": "multi-part",
     "text": "Une zone de localisation regroupe 20 cellules ; chaque cellule voit 300 appels entrants par heure chargée vers des mobiles qu'elle sert.",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 3,
     "hints": [
       "Un appel entrant est annoncé dans TOUTES les cellules de la zone."
@@ -6855,7 +6855,7 @@
     "id": "rc-mobilite-5",
     "type": "multi-part",
     "text": "Critère de handover avec hystérésis : la voisine doit dépasser la cellule serveuse de H = 4 dB. Niveau reçu de la serveuse : −95 dBm ; de la voisine : −92 dBm.",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 3,
     "hints": [
       "Il faut P_voisine > P_serveuse + H."
@@ -6895,7 +6895,7 @@
     "id": "rc-mobilite-6",
     "type": "multiple-answer",
     "text": "Types de handover : cochez les affirmations exactes.",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 2,
     "hints": [
       "En GSM, le mobile ne parle qu'à une BTS à la fois."
@@ -6918,7 +6918,7 @@
     "id": "rc-mobilite-7",
     "type": "single-choice",
     "text": "La sélection/resélection de cellule permet au mobile en veille :",
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "difficulty": 1,
     "hints": [
       "En veille, c'est le mobile qui choisit sa cellule."
@@ -6937,7 +6937,7 @@
     "id": "rc-umts-1",
     "type": "single-choice",
     "text": "La technique d'accès utilisée en UMTS FDD est :",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 1,
     "hints": [
       "Tous les utilisateurs émettent en même temps sur la même fréquence."
@@ -6956,7 +6956,7 @@
     "id": "rc-umts-2",
     "type": "multiple-answer",
     "text": "UMTS FDD en Europe : cochez les affirmations exactes.",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 2,
     "hints": [
       "La voie montante est la bande la plus basse."
@@ -6979,7 +6979,7 @@
     "id": "rc-umts-3",
     "type": "numeric",
     "text": "Gain de traitement (en dB) d'un service vocal AMR à 12,2 kbit/s en W-CDMA (3,84 Mcps) ?",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 2,
     "hints": [
       "G = W/R."
@@ -6994,7 +6994,7 @@
     "id": "rc-umts-4",
     "type": "multi-part",
     "text": "W-CDMA, W = 3,84 Mcps. Voix à R = 12,2 kbit/s, Eb/I0 requis = 5 dB, facteur d'interférence des autres cellules f = 0,65, activité vocale ν = 0,5. On admet N ≈ 1 + (W/R)/(Eb/I0) · 1/((1 + f)ν).",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 3,
     "hints": [
       "Débit symbole = W/SF.",
@@ -7037,7 +7037,7 @@
     "id": "rc-umts-5",
     "type": "multiple-answer",
     "text": "Classes de qualité de service UMTS : cochez les descriptions exactes.",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 2,
     "hints": [
       "Le courriel n'a pas d'exigence de délai."
@@ -7060,7 +7060,7 @@
     "id": "rc-umts-6",
     "type": "single-choice",
     "text": "L'UMTS R99 offre un débit maximal de :",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 2,
     "hints": [
       "HSDPA et HSPA+ viendront ensuite."
@@ -7079,7 +7079,7 @@
     "id": "rc-umts-7",
     "type": "single-choice",
     "text": "Le soft handover est possible en UMTS parce que :",
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "difficulty": 3,
     "hints": [
       "En GSM, changer de cellule impose de changer de fréquence."
@@ -7098,7 +7098,7 @@
     "id": "rc-lte5g-1",
     "type": "single-choice",
     "text": "Dans le cœur LTE (EPC), l'entité qui gère la signalisation de mobilité et l'authentification, avec le HSS, est :",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 1,
     "hints": [
       "Mobility Management Entity."
@@ -7117,7 +7117,7 @@
     "id": "rc-lte5g-2",
     "type": "multiple-answer",
     "text": "Passage d'un réseau GSM/GPRS à un réseau LTE-A : cochez les correspondances exactes.",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 2,
     "hints": [
       "Le successeur du HLR est une base d'abonnés."
@@ -7140,7 +7140,7 @@
     "id": "rc-lte5g-3",
     "type": "numeric",
     "text": "Combien de sous-porteuses utiles compte une porteuse LTE de 20 MHz (100 blocs de ressources) ?",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 2,
     "hints": [
       "Un bloc de ressources = 12 sous-porteuses."
@@ -7155,7 +7155,7 @@
     "id": "rc-lte5g-4",
     "type": "multi-part",
     "text": "Débit crête LTE : 20 MHz (100 RB), 14 symboles OFDM par ms (préfixe cyclique normal), 64-QAM, MIMO 4×4.",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 3,
     "hints": [
       "Débit = sous-porteuses × symboles/s × bits par symbole × flux."
@@ -7197,7 +7197,7 @@
     "id": "rc-lte5g-5",
     "type": "multiple-answer",
     "text": "Parmi les objectifs des systèmes 5G, cochez ceux qui sont exacts.",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 2,
     "hints": [
       "La 5G est tout IP."
@@ -7220,7 +7220,7 @@
     "id": "rc-lte5g-6",
     "type": "multi-part",
     "text": "Numérologies 5G NR : espacement Δf = 15·2^μ kHz, créneau (slot) de 14 symboles d'une durée de 1/2^μ ms.",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 3,
     "hints": [
       "Tu = 1/Δf."
@@ -7265,7 +7265,7 @@
     "id": "rc-lte5g-7",
     "type": "single-choice",
     "text": "Vrai ou faux : en LTE, la voix est transportée en mode circuit par un MSC.",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 2,
     "hints": [
       "Le cœur EPC n'a pas de domaine circuit."
@@ -7282,7 +7282,7 @@
     "id": "rc-lte5g-8",
     "type": "single-choice",
     "text": "Quelle technique d'accès le LTE utilise-t-il en voie montante ?",
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "difficulty": 1,
     "hints": [
       "Le terminal fonctionne sur batterie."
@@ -7301,7 +7301,7 @@
     "id": "tn-chaine-1",
     "type": "single-choice",
     "text": "Une MDA-16 est transmise à la rapidité R = 10 kbauds. Quel est le débit binaire ?",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 1,
     "hints": [
       "Combien de bits porte un symbole d'un alphabet de 16 valeurs ?"
@@ -7320,7 +7320,7 @@
     "id": "tn-chaine-2",
     "type": "single-choice",
     "text": "Vrai ou faux : à rapidité de modulation égale, passer d'une MDA-2 à une MDA-16 multiplie le débit binaire par 8.",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 1,
     "hints": [
       "Comparez log2(16) et log2(2)."
@@ -7337,7 +7337,7 @@
     "id": "tn-chaine-3",
     "type": "numeric",
     "text": "On veut transmettre Db = 9,6 Mbit/s en MDA-M sur un canal dont la bande utile est B = 1,6 MHz, avec un filtrage de Nyquist idéal (B = R/2). Quel est le plus petit ordre M (puissance de 2) qui convient ?",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 2,
     "hints": [
       "Calculez d'abord la rapidité maximale permise par la bande.",
@@ -7353,7 +7353,7 @@
     "id": "tn-chaine-4",
     "type": "multi-part",
     "text": "Une liaison transmet une MDA-4 à R = 500 kbauds. La puissance reçue utile vaut P = 1 µW et la DSP du bruit N0 = 2·10^-14 W/Hz.",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 2,
     "hints": [
       "P = Eb·Db."
@@ -7388,7 +7388,7 @@
     "id": "tn-chaine-5",
     "type": "multi-part",
     "text": "Un système transmet Db = 20 Mbit/s dans une bande B = 5 MHz avec Eb/N0 = 10 dB.",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 3,
     "hints": [
       "S/N = (Eb/N0)·(Db/B), en rapports linéaires.",
@@ -7434,7 +7434,7 @@
     "id": "tn-chaine-6",
     "type": "multi-part",
     "text": "MDA-8 : a_n ∈ {±1, ±3, ±5, ±7}·A, symboles équiprobables, impulsion rectangulaire d'amplitude 1 et de durée T (signal sur 1 Ω).",
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "difficulty": 3,
     "hints": [
       "Les niveaux ±1, ±3, ±5, ±7 sont équiprobables : moyennez leurs carrés.",
@@ -7470,7 +7470,7 @@
     "id": "tn-codes-1",
     "type": "single-choice",
     "text": "Quel code en ligne n'a JAMAIS de composante continue, quelle que soit la suite de bits ?",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 1,
     "hints": [
       "Regardez la valeur moyenne de chaque impulsion."
@@ -7489,7 +7489,7 @@
     "id": "tn-codes-2",
     "type": "multiple-answer",
     "text": "Code RZ unipolaire : a_n ∈ {0, A} équiprobables, impulsion rectangulaire de durée T/2. Cochez les affirmations exactes.",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 2,
     "hints": [
       "m_a = A/2 ≠ 0 : il y a des raies là où H(k/T) ≠ 0.",
@@ -7513,7 +7513,7 @@
     "id": "tn-codes-3",
     "type": "multi-part",
     "text": "Code NRZ bipolaire, a_n ∈ {−A, +A} équiprobables avec A = 2 V, rapidité 1 Mbaud, impulsion rectangulaire d'amplitude 1 et de durée T.",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 2,
     "hints": [
       "Γ(f) = A²T·sinc²(fT) avec sinc(x) = sin(πx)/(πx)."
@@ -7548,7 +7548,7 @@
     "id": "tn-codes-4",
     "type": "single-choice",
     "text": "À débit égal, la largeur du lobe principal de la DSP du code Manchester comparée à celle du NRZ bipolaire est :",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 2,
     "hints": [
       "Où est le premier zéro de sinc²(fT/2)·sin²(πfT/2) ?"
@@ -7567,7 +7567,7 @@
     "id": "tn-codes-5",
     "type": "multi-part",
     "text": "Code bipolaire AMI (NRZ, A = 1 V) sur une liaison E1 à Db = 2,048 Mbit/s, bits indépendants équiprobables.",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 3,
     "hints": [
       "Γ(f) = A²T·sinc²(fT)·sin²(πfT).",
@@ -7616,7 +7616,7 @@
     "id": "tn-codes-6",
     "type": "multi-part",
     "text": "Symboles indépendants a_n ∈ {0, 1, 2} (en volts) avec P(0) = 1/4, P(1) = 1/2, P(2) = 1/4, impulsion rectangulaire d'amplitude 1 et de durée T. Appliquez la formule de Bennett.",
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "difficulty": 3,
     "hints": [
       "σa² = E[a²] − m_a².",
@@ -7662,7 +7662,7 @@
     "id": "tn-nyquist-1",
     "type": "single-choice",
     "text": "Vrai ou faux : pour éviter l'IES, il suffit que le filtre d'émission vérifie le critère de Nyquist.",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 1,
     "hints": [
       "Le signal échantillonné dépend de toute la chaîne."
@@ -7679,7 +7679,7 @@
     "id": "tn-nyquist-2",
     "type": "numeric",
     "text": "Un canal téléphonique offre une bande de 2,4 kHz. Avec un filtrage global en cosinus surélevé α = 0,2 et une MDA-8, quel débit binaire maximal (bit/s) peut-on atteindre sans IES ?",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 2,
     "hints": [
       "R = 2B/(1 + α)."
@@ -7694,7 +7694,7 @@
     "id": "tn-nyquist-3",
     "type": "multiple-answer",
     "text": "Filtre global en cosinus surélevé de facteur α. Cochez les affirmations exactes.",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 2,
     "hints": [
       "Comment décroît r(t) pour α = 0 ? pour α > 0 ?"
@@ -7717,7 +7717,7 @@
     "id": "tn-nyquist-4",
     "type": "single-choice",
     "text": "Sur un diagramme de l'œil, l'ouverture verticale à l'instant d'échantillonnage optimal mesure :",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 2,
     "hints": [
       "Distinguez ouverture verticale et horizontale."
@@ -7736,7 +7736,7 @@
     "id": "tn-nyquist-5",
     "type": "multi-part",
     "text": "On veut transmettre Db = 2 Mbit/s en MDA-M sur un canal de bande 600 kHz avec un cosinus surélevé α = 0,25.",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 3,
     "hints": [
       "log2(M) ≥ Db/Rmax, arrondi à l'entier supérieur.",
@@ -7772,7 +7772,7 @@
     "id": "tn-nyquist-6",
     "type": "multi-part",
     "text": "Système duobinaire : symboles a_n ∈ {−1, +1} indépendants équiprobables, filtre global tel que r(0) = r(T) = 1 et r(kT) = 0 sinon (t0 = 0). L'échantillon vaut y_n = a_n + a_{n−1} (sans bruit).",
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "difficulty": 3,
     "hints": [
       "Listez les quatre couples (a_{n−1}, a_n)."
@@ -7807,7 +7807,7 @@
     "id": "tn-filtre-1",
     "type": "single-choice",
     "text": "Vrai ou faux : le filtre adapté élimine l'interférence entre symboles.",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 1,
     "hints": [
       "Quel critère le filtre adapté optimise-t-il ?"
@@ -7824,7 +7824,7 @@
     "id": "tn-filtre-2",
     "type": "single-choice",
     "text": "Vrai ou faux : le bruit à la sortie du filtre de réception est blanc.",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 2,
     "hints": [
       "Que devient la DSP N0/2 après un filtre G(f) ?"
@@ -7841,7 +7841,7 @@
     "id": "tn-filtre-3",
     "type": "numeric",
     "text": "Impulsion reçue h(t) = A·sin(πt/T) sur [0, T] (nulle ailleurs), avec A = 2 mV et T = 10 µs, bruit blanc de DSP N0/2 avec N0 = 4·10^-12 W/Hz. Quel est le RSB maximal à l'instant de décision, en dB ?",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 2,
     "hints": [
       "∫_0^T sin²(πt/T)dt = T/2.",
@@ -7857,7 +7857,7 @@
     "id": "tn-filtre-4",
     "type": "multiple-answer",
     "text": "Filtre adapté g(t) = h(t0 − t) à une impulsion h(t) de durée T. Cochez les affirmations exactes.",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 2,
     "hints": [
       "g(t) = h(t0 − t) est nul pour t < 0 si…"
@@ -7880,7 +7880,7 @@
     "id": "tn-filtre-5",
     "type": "multi-part",
     "text": "Impulsion reçue h(t) = A sur [0, T[. Par erreur, le filtre de réception est g(t) = 1 sur [0, T/2[ seulement (mal adapté). Bruit blanc de DSP N0/2, Eh = A²T.",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 3,
     "hints": [
       "(h ∗ g)(t) est un trapèze : calculez sa valeur maximale.",
@@ -7920,7 +7920,7 @@
     "id": "tn-filtre-6",
     "type": "multi-part",
     "text": "Un système UMTS utilise un filtrage racine de cosinus surélevé (α = 0,35) à l'émission et à la réception, avec R = 3,84 Mbauds.",
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "difficulty": 3,
     "hints": [
       "Le filtre GLOBAL est un cosinus surélevé.",
@@ -7959,7 +7959,7 @@
     "id": "tn-erreur-1",
     "type": "single-choice",
     "text": "Avec un codage de Gray en MDA-M, deux niveaux voisins diffèrent de :",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 1,
     "hints": [
       "C'est la définition même du code de Gray."
@@ -7978,7 +7978,7 @@
     "id": "tn-erreur-2",
     "type": "numeric",
     "text": "MDA-2 antipodale avec filtre adapté et Eb/N0 = 8 dB. Probabilité d'erreur binaire (ex. 1,9e-4) ?",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 2,
     "hints": [
       "Pb = Q(√(2Eb/N0)) avec Eb/N0 en linéaire."
@@ -7993,7 +7993,7 @@
     "id": "tn-erreur-3",
     "type": "numeric",
     "text": "Quel rapport Eb/N0 (en dB) faut-il en MDA-2 antipodale pour obtenir Pb = 10^-6 ? (On donne Q⁻¹(10^-6) ≈ 4,753.)",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 2,
     "hints": [
       "√(2Eb/N0) = Q⁻¹(Pb)."
@@ -8008,7 +8008,7 @@
     "id": "tn-erreur-4",
     "type": "single-choice",
     "text": "Vrai ou faux : en signalisation unipolaire (tout ou rien) à énergie MOYENNE par bit égale, on perd 3 dB par rapport à la signalisation antipodale.",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 2,
     "hints": [
       "Comparez les distances entre niveaux à énergie moyenne égale."
@@ -8025,7 +8025,7 @@
     "id": "tn-erreur-5",
     "type": "multi-part",
     "text": "Décision binaire : z = a + n avec a ∈ {−1, +1} V, P(a = +1) = 0,9 et n gaussien centré d'écart-type σ = 0,4 V. On décide +1 si z > S.",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 3,
     "hints": [
       "S = (σ²/(2A))·ln(p0/p1).",
@@ -8061,7 +8061,7 @@
     "id": "tn-erreur-6",
     "type": "multi-part",
     "text": "MDA-8 avec codage de Gray et Eb/N0 = 14 dB.",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 3,
     "hints": [
       "Ps = 2(1 − 1/M)·Q(√(6·log2(M)·Eb/((M² − 1)N0))).",
@@ -8104,7 +8104,7 @@
     "id": "tn-erreur-7",
     "type": "multi-part",
     "text": "Bruit de Laplace de densité f(n) = (1/(2b))·e^{−|n|/b} avec b = 0,25 ; symboles a ∈ {−1, +1} équiprobables, seuil 0.",
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "difficulty": 3,
     "hints": [
       "P(n < −1) = ∫_{−∞}^{−1} f(n)dn.",
@@ -8150,7 +8150,7 @@
     "id": "tn-porteuse-1",
     "type": "single-choice",
     "text": "En MDP-4 (QPSK) avec codage de Gray, comparée à la MDP-2 au même Eb/N0, la probabilité d'erreur binaire est :",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 1,
     "hints": [
       "Une MDP-4 est faite de deux MDP-2 sur des voies en quadrature."
@@ -8169,7 +8169,7 @@
     "id": "tn-porteuse-2",
     "type": "multiple-answer",
     "text": "Modulations sur porteuse : cochez les affirmations exactes.",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 2,
     "hints": [
       "Sur porteuse, le spectre est translaté autour de ±f0."
@@ -8192,7 +8192,7 @@
     "id": "tn-porteuse-3",
     "type": "numeric",
     "text": "MDP-8 avec Es/N0 = 16 dB. Probabilité d'erreur symbole approchée (ex. 6,4e-4) ?",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 2,
     "hints": [
       "Ps ≈ 2Q(√(2Es/N0)·sin(π/M))."
@@ -8207,7 +8207,7 @@
     "id": "tn-porteuse-4",
     "type": "numeric",
     "text": "Quelle bande (en MHz) occupe sur porteuse une MAQ-64 à Db = 30 Mbit/s avec un filtrage en cosinus surélevé α = 0,2 ?",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 2,
     "hints": [
       "R = Db/log2(M), puis B = (1 + α)R sur porteuse."
@@ -8222,7 +8222,7 @@
     "id": "tn-porteuse-5",
     "type": "multi-part",
     "text": "MAQ-64 carrée (niveaux ±1, ±3, ±5, ±7 par voie), codage de Gray, bruit gaussien de DSP N0/2 par voie.",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 3,
     "hints": [
       "Grille 8×8 : 4 coins, 24 points de bord, 36 points intérieurs.",
@@ -8265,7 +8265,7 @@
     "id": "tn-porteuse-6",
     "type": "multi-part",
     "text": "MDP-2 démodulée avec une erreur de phase φ de l'oscillateur local : la variable de décision vaut √Eb·cos φ + n, d'où Pb = Q(√(2Eb/N0)·cos φ). On prend Eb/N0 = 9,6 dB.",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 3,
     "hints": [
       "L'amplitude utile est multipliée par cos φ : l'énergie par cos² φ."
@@ -8300,7 +8300,7 @@
     "id": "tn-porteuse-7",
     "type": "single-choice",
     "text": "À Eb/N0 égal et forte valeur de Eb/N0, quel est approximativement l'écart de performance entre une MAQ-16 carrée et une MDP-16 ?",
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "difficulty": 3,
     "hints": [
       "Comparez les coefficients κ : 0,8 pour la MAQ-16, 8·sin²(π/16) pour la MDP-16."

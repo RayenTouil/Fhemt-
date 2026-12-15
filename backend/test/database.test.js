@@ -23,7 +23,7 @@ test('une ancienne base est complétée sans perdre ses données', async () => {
   const file = tmpFile('old');
   try {
     const { repos } = await openDb(file, {
-      concepts: [],
+      chapters: [],
       questions: [],
       users: [{ id: 'u-old', email: 'old@fhemt.tn', name: 'Ancien', role: 'student' }],
       mastery: [],
@@ -33,6 +33,26 @@ test('une ancienne base est complétée sans perdre ses données', async () => {
     assert.deepEqual(await repos.messages.findAll(), []); // nouvelle collection ajoutée
     await repos.messages.create({ name: 'Test', email: 't@t.tn', subject: 'Autre', message: 'Bonjour à tous' });
     assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).messages.length, 1); // et enregistrée
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
+});
+
+test('une base d’avant le renommage (concepts, conceptId) passe à chapters sans rien perdre', async () => {
+  const file = tmpFile('concepts');
+  try {
+    const { repos } = await openDb(file, {
+      courses: [{ id: 'c-comnum', code: 'COM-NUM', title: 'Communications numériques', ownerId: 'u-teacher', published: true }],
+      concepts: [{ id: 'signals', courseId: 'c-comnum', title: 'Titre modifié par l’enseignant', prerequisites: [] }],
+      questions: [{ id: 'q-perso', conceptId: 'signals', type: 'single-choice', text: 'Ma question ?', choices: ['a', 'b'], correctIndex: 0 }],
+      mastery: [{ userId: 'u-amira', conceptId: 'signals', level: 60 }],
+    });
+    assert.equal((await repos.chapters.findById('signals')).title, 'Titre modifié par l’enseignant'); // pas écrasé par le seed
+    assert.equal((await repos.questions.findById('q-perso')).chapterId, 'signals');
+    assert.ok((await repos.questions.findByChapter('signals')).some((q) => q.id === 'q-perso'));
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(saved.concepts, undefined);
+    assert.ok(saved.mastery.some((m) => m.chapterId === 'signals' && m.level === 60 && !('conceptId' in m)));
   } finally {
     fs.rmSync(file, { force: true });
   }

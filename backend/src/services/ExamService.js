@@ -16,8 +16,8 @@ import {
 import { NotFoundError } from '../domain/errors.js';
 
 export class ExamService {
-  constructor({ courses, concepts, exams, examAttempts, mastery, access }) {
-    Object.assign(this, { courses, concepts, exams, examAttempts, mastery, access });
+  constructor({ courses, chapters, exams, examAttempts, mastery, access }) {
+    Object.assign(this, { courses, chapters, exams, examAttempts, mastery, access });
   }
 
   // GET /api/exams?courseId= : les examens d'un cours, avec mes résultats.
@@ -60,11 +60,11 @@ export class ExamService {
   // (pour le bilan par chapitre) et mes copies passées.
   async get(user, examId) {
     const { exam, course } = await this.#examFor(user, examId);
-    const [attempts, chapters] = await Promise.all([this.examAttempts.findByUserAndExam(user.id, exam.id), this.concepts.findByCourse(course.id)]);
+    const [attempts, chapters] = await Promise.all([this.examAttempts.findByUserAndExam(user.id, exam.id), this.chapters.findByCourse(course.id)]);
     return {
       exam: publicExam(exam),
       course: { id: course.id, title: course.title, code: course.code },
-      concepts: chapters.map((c) => ({ id: c.id, title: c.title })),
+      chapters: chapters.map((c) => ({ id: c.id, title: c.title })),
       attempts: attempts.map(({ id, score, total, mention, submittedAt, minutes, late }) => ({ id, score, total, mention, submittedAt, minutes, late })),
     };
   }
@@ -84,10 +84,10 @@ export class ExamService {
     // part des points obtenus, au poids d'un exercice « niveau examen ».
     const mastery = {};
     if (user.role === 'student' && (await this.access.canStudy(user, course))) {
-      for (const [conceptId, { earned, points }] of Object.entries(result.concepts)) {
+      for (const [chapterId, { earned, points }] of Object.entries(result.chapters)) {
         if (!points) continue;
-        const { before, after } = await this.mastery.update(user.id, conceptId, (current) => nextLevel(current, earned / points, EXAM_DIFFICULTY));
-        mastery[conceptId] = { before: before ?? null, after };
+        const { before, after } = await this.mastery.update(user.id, chapterId, (current) => nextLevel(current, earned / points, EXAM_DIFFICULTY));
+        mastery[chapterId] = { before: before ?? null, after };
       }
     }
 
@@ -103,7 +103,7 @@ export class ExamService {
       total: result.total,
       mention: result.mention,
       sections: result.sections,
-      concepts: result.concepts,
+      chapters: result.chapters,
     });
     return { attemptId: attempt.id, submittedAt: attempt.submittedAt, minutes, late, mastery, ...result };
   }

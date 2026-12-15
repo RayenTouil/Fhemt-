@@ -1,11 +1,11 @@
 <p id="graph-help" class="visually-hidden">
-  Graphe des concepts. Une flèche va d'un concept à voir avant vers celui qui en dépend. Utilise les
-  flèches du clavier pour passer d'un concept à l'autre, et Entrée pour le sélectionner.
+  Graphe des chapitres. Une flèche va d'un chapitre à voir avant vers celui qui en dépend. Utilise
+  les flèches du clavier pour passer d'un chapitre à l'autre, et Entrée pour le sélectionner.
 </p>
 <svg
   viewBox="0 0 640 430"
   role="group"
-  aria-label="Carte des concepts colorée selon ta maîtrise"
+  aria-label="Carte des chapitres colorée selon ta maîtrise"
   aria-describedby="graph-help"
 >
   <defs>
@@ -50,7 +50,7 @@
       (keydown)="onKeydown($event, n)"
       (focus)="activeId.set(n.id)"
     >
-      <!-- anneau de focus, visible seulement quand le concept a le focus du clavier -->
+      <!-- anneau de focus, visible seulement quand le chapitre a le focus du clavier -->
       <circle class="node__ring" [attr.cx]="n.x" [attr.cy]="n.y" r="36" />
       @if (fiche() && selectedId() === n.id) {
         <path class="pen-circle" [attr.d]="penCircle(n)" pathLength="1" />
@@ -67,7 +67,7 @@
 </svg>
 
 <!-- Sur petit écran : la même information sous forme de liste de boutons -->
-<ul class="graph-list" aria-label="Concepts (liste)">
+<ul class="graph-list" aria-label="Chapters (liste)">
   @for (n of nodes(); track n.id) {
     <li>
       <button

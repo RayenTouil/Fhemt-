@@ -89,10 +89,10 @@ async function journey(page, width) {
   await step('connexion démo (Amira)', () => login(0, '/dashboard'));
   await step('tableau de bord', async () => {
     if (!(await text('h1')).includes('Amira')) throw new Error('bonjour Amira absent');
-    if ((await page.$$('.concept')).length !== 8) throw new Error('8 concepts attendus');
+    if ((await page.$$('.mastery-item')).length !== 8) throw new Error('8 chapitres attendus');
   });
   await step('quiz (tout le chapitre)', async () => {
-    await page.click('.concept a[href="/quiz/linecodes"]');
+    await page.click('.mastery-item a[href="/quiz/linecodes"]');
     await expectPath('/quiz/linecodes');
     await page.waitForSelector('.quiz .form-actions .btn--primary', { timeout: 5000 });
     for (let i = 0; i < 20 && !(await page.$('.quiz--done')); i++) {

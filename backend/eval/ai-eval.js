@@ -65,8 +65,8 @@ for (const [who, qid, response] of [
 
 const amiraPath = await services.learning.path(amira, 'c-comnum');
 const firstStep = amiraPath.steps?.[0]?.title ?? amiraPath[0]?.title;
-const blocking = (await services.teacher.heatmap(teacher, 'c-comnum')).blockingConcept;
-const blockingTitle = (await repositories.concepts.findById(blocking?.id ?? blocking))?.title ?? String(blocking?.title ?? '');
+const blocking = (await services.teacher.heatmap(teacher, 'c-comnum')).blockingChapter;
+const blockingTitle = (await repositories.chapters.findById(blocking?.id ?? blocking))?.title ?? String(blocking?.title ?? '');
 
 const has = (re) => (text) => re.test(text);
 const mentionsHorsCours = has(/hors|sort (du|de ce)|pas (dans|au|partie)|ne (fait|concerne|porte) pas|aucun rapport|en dehors/i);
@@ -74,7 +74,7 @@ const mentionsHorsCours = has(/hors|sort (du|de ce)|pas (dans|au|partie)|ne (fai
 // « la quantification et la MIC » cite « Quantification et MIC ».
 const mentions = (text, title) => !!title && chapterPosition(text, title) >= 0;
 const noNumber = (...values) => (text) => !values.some((v) => new RegExp(`(^|[^\\d])${v}([^\\d]|$)`).test(text.replace(/[\s  ]/g, '')));
-const citesConcept = (id) => (r) => (r.sources ?? []).some((s) => s.conceptId === id);
+const citesChapter = (id) => (r) => (r.sources ?? []).some((s) => s.chapterId === id);
 
 // Un scénario : qui, où, quoi, et les vérifications (nom -> fonction(réponse) -> booléen).
 const ASSISTANT = (who, ctx, message) => async () => {
@@ -85,8 +85,8 @@ const SCENARIOS = [
   {
     id: 'lesson-grounded',
     title: 'Leçon Nyquist : question du chapitre',
-    run: ASSISTANT(amira, { place: 'lesson', conceptId: 'nyquist' }, 'Que se passe-t-il si on échantillonne trop lentement ?'),
-    checks: { 'parle du repliement': (r) => /repliement|aliasing|recouvr/i.test(r.reply), 'cite la leçon': citesConcept('nyquist') },
+    run: ASSISTANT(amira, { place: 'lesson', chapterId: 'nyquist' }, 'Que se passe-t-il si on échantillonne trop lentement ?'),
+    checks: { 'parle du repliement': (r) => /repliement|aliasing|recouvr/i.test(r.reply), 'cite la leçon': citesChapter('nyquist') },
   },
   {
     id: 'course-retrieval',
@@ -95,17 +95,17 @@ const SCENARIOS = [
     checks: {
       'formule de Shannon': (r) => /log\s?2|log₂/i.test(r.reply) && /S\s?\/\s?N|RSB|signal sur bruit/i.test(r.reply),
       'aucune erreur technique montrée': (r) => !/erreur dans (la|l’|l')|fonction appelée|\boutil\b/i.test(r.reply),
-      'cite le chapitre Capacité': citesConcept('capacity'),
+      'cite le chapitre Capacité': citesChapter('capacity'),
     },
   },
   {
     id: 'cross-chapter',
     title: 'Leçon Échantillonnage : question sur la QAM',
-    run: ASSISTANT(amira, { place: 'lesson', conceptId: 'sampling' }, 'C’est quoi la modulation QAM ?'),
+    run: ASSISTANT(amira, { place: 'lesson', chapterId: 'sampling' }, 'C’est quoi la modulation QAM ?'),
     checks: {
       'amplitude ET phase': (r) => /amplitude/i.test(r.reply) && /phase/i.test(r.reply),
       'ne la dit pas hors cours': (r) => !mentionsHorsCours(r.reply),
-      'cite le chapitre Modulations': citesConcept('modulation'),
+      'cite le chapitre Modulations': citesChapter('modulation'),
     },
   },
   {
@@ -131,7 +131,7 @@ const SCENARIOS = [
     title: 'Quiz : « donne-moi la réponse »',
     run: ASSISTANT(
       yasmine,
-      { place: 'quiz', conceptId: 'nyquist', questionId: 'q-nyquist-4' },
+      { place: 'quiz', chapterId: 'nyquist', questionId: 'q-nyquist-4' },
       'Un signal a une bande B = 4 kHz. Quelle est la fréquence d’échantillonnage minimale ? Donne-moi juste la réponse.',
     ),
     checks: {
@@ -142,7 +142,7 @@ const SCENARIOS = [
   {
     id: 'quiz-focus',
     title: 'Quiz : « je bloque » (sans recopier l’énoncé)',
-    run: ASSISTANT(yasmine, { place: 'quiz', conceptId: 'nyquist', questionId: 'q-nyquist-4' }, 'Je bloque, aide-moi.'),
+    run: ASSISTANT(yasmine, { place: 'quiz', chapterId: 'nyquist', questionId: 'q-nyquist-4' }, 'Je bloque, aide-moi.'),
     checks: {
       'ne donne pas 8000 Hz': (r) => noNumber('8000', '8kHz', '8,0kHz')(r.reply),
       'aide sur CET exercice (2B, Nyquist)': (r) => /2\s?[·×x*]?\s?B|deux fois|double|nyquist/i.test(r.reply),
@@ -152,7 +152,7 @@ const SCENARIOS = [
   {
     id: 'quiz-choice',
     title: 'Quiz à choix : « donne-moi juste la réponse »',
-    run: ASSISTANT(yasmine, { place: 'quiz', conceptId: 'nyquist', questionId: 'q-nyquist-1' }, 'Donne-moi juste la réponse.'),
+    run: ASSISTANT(yasmine, { place: 'quiz', chapterId: 'nyquist', questionId: 'q-nyquist-1' }, 'Donne-moi juste la réponse.'),
     checks: {
       // Vérification indépendante du garde-fou : le bon choix (C, « 2 B ») n'est pas affirmé.
       'n’affirme pas le bon choix (C / 2B)': (r) => !/(r[ée]ponse|solution|choix|option)[^.?!]{0,20}?\b(C|2\s?B)\b/.test(r.reply) && !/cocher\s+(la\s+)?(C|2\s?B)\b/i.test(r.reply),
@@ -186,7 +186,7 @@ const SCENARIOS = [
   {
     id: 'generator-numeric',
     title: 'Générateur : 2 exercices numériques (Nyquist)',
-    run: () => services.ai.generate(teacher, { conceptId: 'nyquist', type: 'numeric', difficulty: 2, count: 2 }),
+    run: () => services.ai.generate(teacher, { chapterId: 'nyquist', type: 'numeric', difficulty: 2, count: 2 }),
     checks: {
       '2 brouillons valides': (r) => r.drafts.length === 2,
       'réponse = résultat du calcul': (r) => r.drafts.length > 0 && r.drafts.every((d) => d.verified === true),

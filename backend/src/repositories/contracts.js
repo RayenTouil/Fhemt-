@@ -49,8 +49,8 @@ export class EnrollmentRepository extends AbstractRepository {
   enroll(userId, courseId) { return this.notImplemented('enroll'); }
 }
 
-// Un « concept » est un chapitre d'un cours ; ses prérequis sont des chapitres du même cours.
-export class ConceptRepository extends AbstractRepository {
+// Un « chapter » est un chapitre d'un cours ; ses prérequis sont des chapitres du même cours.
+export class ChapterRepository extends AbstractRepository {
   /** @returns {Promise<object[]>} les chapitres d'un cours, dans l'ordre */
   findByCourse(courseId) { return this.notImplemented('findByCourse'); }
   /** @returns {Promise<object|null>} */
@@ -63,20 +63,20 @@ export class ConceptRepository extends AbstractRepository {
 
 export class LessonRepository extends AbstractRepository {
   /** @returns {Promise<object|null>} la leçon d'un chapitre */
-  findByConcept(conceptId) { return this.notImplemented('findByConcept'); }
+  findByChapter(chapterId) { return this.notImplemented('findByChapter'); }
   /** @returns {Promise<string[]>} les chapitres qui ont une leçon, parmi ceux demandés */
-  conceptIdsWithLesson(conceptIds) { return this.notImplemented('conceptIdsWithLesson'); }
+  chapterIdsWithLesson(chapterIds) { return this.notImplemented('chapterIdsWithLesson'); }
   /** @returns {Promise<object>} crée ou remplace la leçon */
-  save(conceptId, lesson) { return this.notImplemented('save'); }
+  save(chapterId, lesson) { return this.notImplemented('save'); }
 }
 
 export class QuestionRepository extends AbstractRepository {
   /** @returns {Promise<object|null>} */
   findById(id) { return this.notImplemented('findById'); }
   /** @returns {Promise<object[]>} */
-  findByConcept(conceptId) { return this.notImplemented('findByConcept'); }
-  /** @returns {Promise<Record<string, number>>} { conceptId: nombre de questions } */
-  countByConcept(conceptIds) { return this.notImplemented('countByConcept'); }
+  findByChapter(chapterId) { return this.notImplemented('findByChapter'); }
+  /** @returns {Promise<Record<string, number>>} { chapterId: nombre de questions } */
+  countByChapter(chapterIds) { return this.notImplemented('countByChapter'); }
   /** @returns {Promise<object>} la question créée */
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object|null>} la question modifiée, null si elle n'existe pas */
@@ -106,7 +106,7 @@ export class CredentialRepository extends AbstractRepository {
 }
 
 export class MasteryRepository extends AbstractRepository {
-  /** @returns {Promise<Record<string, number>>} { conceptId: niveau } */
+  /** @returns {Promise<Record<string, number>>} { chapterId: niveau } */
   levelsForUser(userId) { return this.notImplemented('levelsForUser'); }
   /** @returns {Promise<Map<string, Record<string, number>>>} en UNE requête (pas une par étudiant) */
   levelsForUsers(userIds) { return this.notImplemented('levelsForUsers'); }
@@ -116,7 +116,7 @@ export class MasteryRepository extends AbstractRepository {
    * @param {(current: number|undefined) => number} computeNext
    * @returns {Promise<{ before: number|undefined, after: number }>}
    */
-  update(userId, conceptId, computeNext) { return this.notImplemented('update'); }
+  update(userId, chapterId, computeNext) { return this.notImplemented('update'); }
 }
 
 export class AnswerRepository extends AbstractRepository {
@@ -126,11 +126,11 @@ export class AnswerRepository extends AbstractRepository {
    * Les réponses les plus récentes sur ces chapitres (d'un étudiant, ou de tous si userId est null).
    * @returns {Promise<object[]>} de la plus récente à la plus ancienne
    */
-  findRecent({ userId = null, conceptIds, limit = 50 }) { return this.notImplemented('findRecent'); }
+  findRecent({ userId = null, chapterIds, limit = 50 }) { return this.notImplemented('findRecent'); }
 }
 
 // La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,
-// ou le cours en général). { userId, threadKey, courseId, conceptId, messages: [{ id, role, content, at, … }] }
+// ou le cours en général). { userId, threadKey, courseId, chapterId, messages: [{ id, role, content, at, … }] }
 export class ConversationRepository extends AbstractRepository {
   /** @returns {Promise<object|null>} */
   find(userId, threadKey) { return this.notImplemented('find'); }
@@ -138,7 +138,7 @@ export class ConversationRepository extends AbstractRepository {
    * Ajoute des messages au fil (le crée au besoin) et ne garde que les `keep` derniers.
    * @returns {Promise<object>} la conversation à jour
    */
-  append(userId, threadKey, { courseId, conceptId }, messages, keep) { return this.notImplemented('append'); }
+  append(userId, threadKey, { courseId, chapterId }, messages, keep) { return this.notImplemented('append'); }
   /** @returns {Promise<boolean>} vrai si un fil a été supprimé */
   remove(userId, threadKey) { return this.notImplemented('remove'); }
   /** @returns {Promise<object[]>} toutes les conversations d'un cours */
@@ -159,7 +159,7 @@ export class ExamRepository extends AbstractRepository {
 }
 
 // Les copies rendues : { id, userId, examId, courseId, startedAt, submittedAt, minutes, late,
-// responses, score, total, sections, concepts, items }.
+// responses, score, total, sections, chapters, items }.
 export class ExamAttemptRepository extends AbstractRepository {
   /** @returns {Promise<object>} la copie enregistrée */
   record(attempt) { return this.notImplemented('record'); }

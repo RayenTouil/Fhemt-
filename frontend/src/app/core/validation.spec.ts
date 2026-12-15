@@ -36,7 +36,7 @@ describe('validation', () => {
   });
 
   it('question : 2 à 4 choix différents et une bonne réponse parmi eux', () => {
-    const base = { conceptId: 'a', text: 'Une question assez longue ?', explanation: 'Parce que.' };
+    const base = { chapterId: 'a', text: 'Une question assez longue ?', explanation: 'Parce que.' };
     expect(
       validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 1 }, ['a']).errors,
     ).toEqual({});
@@ -45,6 +45,6 @@ describe('validation', () => {
     ]).errors;
     expect(bad['choices']).toBe('Deux choix sont identiques.');
     expect(bad['correctIndex']).toBeTruthy();
-    expect(bad['conceptId']).toBeTruthy();
+    expect(bad['chapterId']).toBeTruthy();
   });
 });

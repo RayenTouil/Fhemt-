@@ -1,7 +1,7 @@
 // L'ASSISTANT de la plateforme : l'agent (AssistantAgent) + sa mémoire (une conversation par
 // utilisateur et par fil) + les droits et le quota.
 //
-// Fils de conversation : un par CHAPITRE (« k:<conceptId> »), un par cours pour les pages
+// Fils de conversation : un par CHAPITRE (« k:<chapterId> »), un par cours pour les pages
 // générales (« c:<courseId> »), et un fil « général » hors cours. L'étudiant retrouve sa
 // conversation en revenant sur le chapitre ; il peut l'effacer, et noter chaque réponse.
 //
@@ -24,28 +24,28 @@ export class AssistantService {
 
   // Le contexte demandé par la page : un chapitre, un cours, ou rien. Vérifie que
   // l'utilisateur peut voir ce cours.
-  async #context(user, { courseId, conceptId, questionId } = {}) {
+  async #context(user, { courseId, chapterId, questionId } = {}) {
     if (questionId) {
       const question = await this.services.repositories.questions.findById(String(questionId));
-      if (!question || (conceptId && question.conceptId !== String(conceptId))) throw new NotFoundError('Exercice inconnu.');
-      const { concept, course } = await this.courseService.conceptWithCourse(question.conceptId);
+      if (!question || (chapterId && question.chapterId !== String(chapterId))) throw new NotFoundError('Exercice inconnu.');
+      const { chapter, course } = await this.courseService.chapterWithCourse(question.chapterId);
       this.access.assertSee(user, course);
       // Comme la page du quiz : réservé aux inscrits (et à l'enseignant du cours). L'assistant
       // ne doit pas montrer un énoncé que l'utilisateur ne peut pas ouvrir lui-même.
       if (!this.access.isEditor(user, course)) await this.access.assertStudy(user, course);
-      return { course, concept, threadKey: `k:${concept.id}`, focus: await this.#focus(user, course, question) };
+      return { course, chapter, threadKey: `k:${chapter.id}`, focus: await this.#focus(user, course, question) };
     }
-    if (conceptId) {
-      const { concept, course } = await this.courseService.conceptWithCourse(String(conceptId));
+    if (chapterId) {
+      const { chapter, course } = await this.courseService.chapterWithCourse(String(chapterId));
       this.access.assertSee(user, course);
-      return { course, concept, threadKey: `k:${concept.id}` };
+      return { course, chapter, threadKey: `k:${chapter.id}` };
     }
     if (courseId) {
       const course = await this.services.repositories.courses.findById(String(courseId));
       this.access.assertSee(user, course);
-      return { course, concept: null, threadKey: `c:${course.id}` };
+      return { course, chapter: null, threadKey: `c:${course.id}` };
     }
-    return { course: null, concept: null, threadKey: 'general' };
+    return { course: null, chapter: null, threadKey: 'general' };
   }
 
   // L'exercice affiché : ce que l'assistant peut en savoir. La solution n'est jointe que si
@@ -55,7 +55,7 @@ export class AssistantService {
     const editor = this.access.isEditor(user, course);
     const attempt = editor
       ? null
-      : (await this.services.repositories.answers.findRecent({ userId: user.id, conceptIds: [question.conceptId], limit: 500 })).find(
+      : (await this.services.repositories.answers.findRecent({ userId: user.id, chapterIds: [question.chapterId], limit: 500 })).find(
           (a) => a.questionId === question.id,
         );
     const reveal = editor || !!attempt;
@@ -90,13 +90,13 @@ export class AssistantService {
   async message(user, body = {}, { onEvent } = {}) {
     const { value, errors } = validateTutorMessage({ message: body.message });
     if (hasErrors(errors)) throw new ValidationError(errors);
-    const { course, concept, threadKey, focus } = await this.#context(user, body);
+    const { course, chapter, threadKey, focus } = await this.#context(user, body);
     const wait = this.limiter.hit(`ai|${user.id}`);
     if (wait) throw new TooManyRequestsError(wait);
 
     const previous = await this.conversations.find(user.id, threadKey);
     const history = (previous?.messages ?? []).slice(-HISTORY_SENT).map(({ role, content }) => ({ role, content }));
-    const lesson = concept ? await this.lessons.findByConcept(concept.id) : null;
+    const lesson = chapter ? await this.lessons.findByChapter(chapter.id) : null;
     const place = PLACES.includes(body.place) ? body.place : 'other';
 
     const { reply, actions, sources, toolsUsed, failed, guard } = await this.agent.respond(
@@ -104,7 +104,7 @@ export class AssistantService {
         user,
         place,
         course,
-        concept,
+        chapter,
         lesson,
         focus,
         history,
@@ -119,7 +119,7 @@ export class AssistantService {
     const conv = await this.conversations.append(
       user.id,
       threadKey,
-      { courseId: course?.id ?? null, conceptId: concept?.id ?? null },
+      { courseId: course?.id ?? null, chapterId: chapter?.id ?? null },
       [
         { role: 'user', content: value.message },
         { role: 'assistant', content: reply, actions, sources },
@@ -145,11 +145,11 @@ export class AssistantService {
   async studentQuestions(user, courseId, { limit = 30 } = {}) {
     const course = await this.services.repositories.courses.findById(String(courseId ?? ''));
     this.access.assertEdit(user, course);
-    const [convs, concepts] = await Promise.all([
+    const [convs, chapters] = await Promise.all([
       this.conversations.findByCourse(course.id),
-      this.services.repositories.concepts.findByCourse(course.id),
+      this.services.repositories.chapters.findByCourse(course.id),
     ]);
-    const titles = new Map(concepts.map((c) => [c.id, c.title]));
+    const titles = new Map(chapters.map((c) => [c.id, c.title]));
     const studentIds = new Set();
     for (const c of convs) {
       const u = await this.users.findById(c.userId);
@@ -158,14 +158,14 @@ export class AssistantService {
     const students = convs.filter((c) => studentIds.has(c.userId));
     const unhelpful = {};
     for (const c of students) {
-      const chapter = c.conceptId ? (titles.get(c.conceptId) ?? '') : 'Général';
+      const chapter = c.chapterId ? (titles.get(c.chapterId) ?? '') : 'Général';
       for (const m of c.messages) if (m.role === 'assistant' && m.rating === 'down') unhelpful[chapter] = (unhelpful[chapter] ?? 0) + 1;
     }
     const questions = students
       .flatMap((c) =>
         c.messages
           .filter((m) => m.role === 'user')
-          .map((m) => ({ conceptId: c.conceptId, chapter: c.conceptId ? (titles.get(c.conceptId) ?? '') : 'Général', question: m.content, at: m.at })),
+          .map((m) => ({ chapterId: c.chapterId, chapter: c.chapterId ? (titles.get(c.chapterId) ?? '') : 'Général', question: m.content, at: m.at })),
       )
       .sort((a, b) => String(b.at).localeCompare(String(a.at)));
     const perChapter = {};

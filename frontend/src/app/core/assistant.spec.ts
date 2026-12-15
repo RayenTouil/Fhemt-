@@ -6,11 +6,11 @@ describe('contexte de l’assistant', () => {
   it('une leçon ou un quiz : le fil du chapitre', () => {
     expect(contextFromUrl('/lessons/nyquist', 'c-comnum')).toEqual({
       place: 'lesson',
-      conceptId: 'nyquist',
+      chapterId: 'nyquist',
     });
     expect(contextFromUrl('/quiz/sampling?x=1', null)).toEqual({
       place: 'quiz',
-      conceptId: 'sampling',
+      chapterId: 'sampling',
     });
   });
 
@@ -33,7 +33,7 @@ describe('contexte de l’assistant', () => {
     });
     expect(contextFromUrl('/teacher/lessons/ipv4', null)).toEqual({
       place: 'editor',
-      conceptId: 'ipv4',
+      chapterId: 'ipv4',
     });
     expect(contextFromUrl('/teacher/courses/new', 'c-comnum')).toEqual({
       place: 'editor',

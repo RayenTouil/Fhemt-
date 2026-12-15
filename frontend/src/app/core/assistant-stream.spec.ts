@@ -28,7 +28,7 @@ const done = {
   sources: [
     {
       n: 1,
-      conceptId: 'nyquist',
+      chapterId: 'nyquist',
       chapter: 'Critère de Nyquist et repliement',
       heading: 'Le critère',
       route: ['/lessons', 'nyquist'],
@@ -59,14 +59,14 @@ describe('assistant : réponse en direct', () => {
     const api = TestBed.inject(ApiService);
     const events = await firstValueFrom(
       api
-        .assistantStream({ place: 'lesson', conceptId: 'nyquist' }, 'Pourquoi 2B ?')
+        .assistantStream({ place: 'lesson', chapterId: 'nyquist' }, 'Pourquoi 2B ?')
         .pipe(toArray()),
     );
     expect(events.map((e: AssistantEvent) => e.type)).toEqual(['status', 'delta', 'delta', 'done']);
     const [, init] = fetchMock.mock.calls[0];
     expect(JSON.parse(init.body)).toEqual({
       place: 'lesson',
-      conceptId: 'nyquist',
+      chapterId: 'nyquist',
       message: 'Pourquoi 2B ?',
     });
   });

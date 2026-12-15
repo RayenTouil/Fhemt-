@@ -50,7 +50,7 @@ export const routes: Routes = [
     title: 'Cours · Fhemt ?',
   },
   {
-    path: 'lessons/:conceptId',
+    path: 'lessons/:chapterId',
     loadComponent: () => import('./pages/lesson/lesson').then((m) => m.LessonPage),
     canActivate: [authGuard],
     title: 'Leçon · Fhemt ?',
@@ -70,13 +70,13 @@ export const routes: Routes = [
     title: 'Mon parcours · Fhemt ?',
   },
   {
-    path: 'concepts',
-    loadComponent: () => import('./pages/concept-map/concept-map').then((m) => m.ConceptMap),
+    path: 'chapters',
+    loadComponent: () => import('./pages/chapter-map/chapter-map').then((m) => m.ChapterMap),
     canActivate: [authGuard],
-    title: 'Carte des concepts · Fhemt ?',
+    title: 'Carte des chapitres · Fhemt ?',
   },
   {
-    path: 'quiz/:conceptId',
+    path: 'quiz/:chapterId',
     loadComponent: () => import('./pages/quiz/quiz').then((m) => m.Quiz),
     canActivate: [authGuard],
     title: 'Quiz · Fhemt ?',
@@ -121,7 +121,7 @@ export const routes: Routes = [
     title: 'Modifier le cours · Fhemt ?',
   },
   {
-    path: 'teacher/lessons/:conceptId',
+    path: 'teacher/lessons/:chapterId',
     loadComponent: () => import('./pages/lesson-editor/lesson-editor').then((m) => m.LessonEditor),
     canActivate: [authGuard, teacherGuard],
     title: 'Modifier la leçon · Fhemt ?',

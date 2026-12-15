@@ -8,12 +8,12 @@
     @let d = data.value();
     <app-page-header
       [eyebrow]="d.course.code + ' · Leçon'"
-      [heading]="d.concept.title"
+      [heading]="d.chapter.title"
       subtitle="Sépare les paragraphes par une ligne vide. Cette leçon sert aussi de source au tuteur IA et au générateur d'exercices."
     >
       <div class="hero__actions">
         <a class="btn btn--ghost" [routerLink]="['/teacher/courses', d.course.id]">← Le cours</a>
-        <a class="btn btn--ghost" [routerLink]="['/lessons', d.concept.id]">Aperçu</a>
+        <a class="btn btn--ghost" [routerLink]="['/lessons', d.chapter.id]">Aperçu</a>
       </div>
     </app-page-header>
 

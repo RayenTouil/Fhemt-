@@ -4,13 +4,13 @@ import { Router, RouterLink } from '@angular/router';
 import { of } from 'rxjs';
 import { ApiService, errorMessage, fieldErrors } from '../../core/api';
 import { CourseContext } from '../../core/course-context';
-import { Concept, ConceptInput, CourseInput } from '../../core/models';
-import { hasErrors, validateConcept, validateCourse } from '../../core/validation';
+import { Chapter, ChapterInput, CourseInput } from '../../core/models';
+import { hasErrors, validateChapter, validateCourse } from '../../core/validation';
 import { ErrorState } from '../../shared/error-state/error-state';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { Skeleton } from '../../shared/skeleton/skeleton';
 
-const EMPTY_CONCEPT: ConceptInput = { title: '', short: '', summary: '', prerequisites: [] };
+const EMPTY_CHAPTER: ChapterInput = { title: '', short: '', summary: '', prerequisites: [] };
 
 // Espace enseignant : créer un cours (/teacher/courses/new) ou modifier un cours existant
 // (/teacher/courses/:courseId) : ses informations, puis ses chapitres et leurs prérequis.
@@ -33,7 +33,7 @@ export class CourseEditor {
     params: () => (this.isNew() ? undefined : this.courseId()),
     stream: ({ params }) => (params ? this.api.course(params) : of(null)),
   });
-  readonly concepts = computed<Concept[]>(() => this.detail.value()?.concepts ?? []);
+  readonly chapters = computed<Chapter[]>(() => this.detail.value()?.chapters ?? []);
 
   // ---- le cours ----
   readonly course = signal<CourseInput>({ title: '', code: '', description: '', published: false });
@@ -43,10 +43,10 @@ export class CourseEditor {
 
   // ---- le chapitre en cours d'édition (id null = nouveau chapitre) ----
   readonly editingId = signal<string | null>(null);
-  readonly concept = signal<ConceptInput>({ ...EMPTY_CONCEPT });
-  readonly conceptErrors = signal<Record<string, string>>({});
-  readonly savingConcept = signal(false);
-  readonly conceptStatus = signal('');
+  readonly chapter = signal<ChapterInput>({ ...EMPTY_CHAPTER });
+  readonly chapterErrors = signal<Record<string, string>>({});
+  readonly savingChapter = signal(false);
+  readonly chapterStatus = signal('');
 
   readonly error = signal('');
   readonly errorMessage = errorMessage;
@@ -64,8 +64,8 @@ export class CourseEditor {
   patchCourse(changes: Partial<CourseInput>) {
     this.course.update((c) => ({ ...c, ...changes }));
   }
-  patchConcept(changes: Partial<ConceptInput>) {
-    this.concept.update((c) => ({ ...c, ...changes }));
+  patchChapter(changes: Partial<ChapterInput>) {
+    this.chapter.update((c) => ({ ...c, ...changes }));
   }
 
   saveCourse() {
@@ -100,60 +100,60 @@ export class CourseEditor {
   }
 
   // Les prérequis possibles : les autres chapitres du cours.
-  otherConcepts(): Concept[] {
-    return this.concepts().filter((c) => c.id !== this.editingId());
+  otherChapters(): Chapter[] {
+    return this.chapters().filter((c) => c.id !== this.editingId());
   }
   togglePrerequisite(id: string) {
-    const set = new Set(this.concept().prerequisites);
+    const set = new Set(this.chapter().prerequisites);
     if (set.has(id)) set.delete(id);
     else set.add(id);
-    this.patchConcept({ prerequisites: [...set] });
+    this.patchChapter({ prerequisites: [...set] });
   }
 
-  editConcept(c: Concept) {
+  editChapter(c: Chapter) {
     this.editingId.set(c.id);
-    this.concept.set({
+    this.chapter.set({
       title: c.title,
       short: c.short,
       summary: c.summary,
       prerequisites: [...c.prerequisites],
     });
-    this.conceptErrors.set({});
-    this.conceptStatus.set('');
+    this.chapterErrors.set({});
+    this.chapterStatus.set('');
   }
-  newConcept() {
+  newChapter() {
     this.editingId.set(null);
-    this.concept.set({ ...EMPTY_CONCEPT });
-    this.conceptErrors.set({});
+    this.chapter.set({ ...EMPTY_CHAPTER });
+    this.chapterErrors.set({});
   }
 
-  saveConcept() {
-    this.conceptStatus.set('');
+  saveChapter() {
+    this.chapterStatus.set('');
     this.error.set('');
-    const { errors } = validateConcept(
-      this.concept(),
-      this.otherConcepts().map((c) => c.id),
+    const { errors } = validateChapter(
+      this.chapter(),
+      this.otherChapters().map((c) => c.id),
     );
-    this.conceptErrors.set(errors);
+    this.chapterErrors.set(errors);
     if (hasErrors(errors)) return;
-    this.savingConcept.set(true);
+    this.savingChapter.set(true);
     const id = this.editingId();
     const request = id
-      ? this.api.updateConcept(id, this.concept())
-      : this.api.createConcept(this.courseId()!, this.concept());
+      ? this.api.updateChapter(id, this.chapter())
+      : this.api.createChapter(this.courseId()!, this.chapter());
     request.subscribe({
-      next: ({ concept }) => {
-        this.savingConcept.set(false);
-        this.conceptStatus.set(
-          id ? `Chapitre « ${concept.title} » modifié.` : `Chapitre « ${concept.title} » ajouté.`,
+      next: ({ chapter }) => {
+        this.savingChapter.set(false);
+        this.chapterStatus.set(
+          id ? `Chapitre « ${chapter.title} » modifié.` : `Chapitre « ${chapter.title} » ajouté.`,
         );
-        this.newConcept();
+        this.newChapter();
         this.detail.reload();
       },
       error: (err) => {
-        this.savingConcept.set(false);
+        this.savingChapter.set(false);
         this.error.set(errorMessage(err));
-        this.conceptErrors.set(fieldErrors(err));
+        this.chapterErrors.set(fieldErrors(err));
       },
     });
   }

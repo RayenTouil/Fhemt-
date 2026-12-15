@@ -6,9 +6,9 @@ import { typeOf } from '../../../shared/question-types.js';
 import { BadRequestError, NotFoundError } from '../domain/errors.js';
 
 export class LearningService {
-  constructor({ courses, concepts, questions, mastery, answers, access, courseService }) {
+  constructor({ courses, chapters, questions, mastery, answers, access, courseService }) {
     this.courses = courses;
-    this.concepts = concepts;
+    this.chapters = chapters;
     this.questions = questions;
     this.mastery = mastery;
     this.answers = answers;
@@ -24,29 +24,29 @@ export class LearningService {
 
   async dashboard(user, courseId) {
     const course = await this.#studyableCourse(user, courseId);
-    const [concepts, levels] = await Promise.all([this.concepts.findByCourse(course.id), this.mastery.levelsForUser(user.id)]);
-    return { course: { id: course.id, title: course.title, code: course.code }, ...buildDashboard(concepts, levels) };
+    const [chapters, levels] = await Promise.all([this.chapters.findByCourse(course.id), this.mastery.levelsForUser(user.id)]);
+    return { course: { id: course.id, title: course.title, code: course.code }, ...buildDashboard(chapters, levels) };
   }
 
   async path(user, courseId) {
     const course = await this.#studyableCourse(user, courseId);
-    const [concepts, levels] = await Promise.all([this.concepts.findByCourse(course.id), this.mastery.levelsForUser(user.id)]);
-    return buildPath(concepts, levels);
+    const [chapters, levels] = await Promise.all([this.chapters.findByCourse(course.id), this.mastery.levelsForUser(user.id)]);
+    return buildPath(chapters, levels);
   }
 
-  async quiz(user, conceptId) {
-    const { concept, course } = await this.courseService.conceptWithCourse(conceptId);
+  async quiz(user, chapterId) {
+    const { chapter, course } = await this.courseService.chapterWithCourse(chapterId);
     await this.access.assertStudy(user, course);
-    const [questions, levels] = await Promise.all([this.questions.findByConcept(concept.id), this.mastery.levelsForUser(user.id)]);
+    const [questions, levels] = await Promise.all([this.questions.findByChapter(chapter.id), this.mastery.levelsForUser(user.id)]);
     return {
-      concept,
+      chapter,
       course: { id: course.id, title: course.title, code: course.code },
       // Du plus simple au plus difficile. Jamais de réponse ni de solution avant la réponse :
       // chaque type de question sait ce qu'il peut montrer (toPublic).
       questions: questions
         .sort((a, b) => (a.difficulty ?? 1) - (b.difficulty ?? 1))
         .map((q) => typeOf(q).toPublic({ difficulty: 1, hints: [], ...q })),
-      level: levels[concept.id] ?? null,
+      level: levels[chapter.id] ?? null,
     };
   }
 
@@ -55,7 +55,7 @@ export class LearningService {
   async answer(user, body = {}) {
     const question = await this.questions.findById(body.questionId);
     if (!question) throw new NotFoundError('Question inconnue.');
-    const { course } = await this.courseService.conceptWithCourse(question.conceptId);
+    const { course } = await this.courseService.chapterWithCourse(question.chapterId);
     await this.access.assertStudy(user, course);
 
     const type = typeOf(question);
@@ -66,13 +66,13 @@ export class LearningService {
     const { score, answer } = type.grade(question, response);
     const difficulty = question.difficulty ?? 1;
     // Lecture + écriture atomiques : deux réponses simultanées comptent bien toutes les deux.
-    const { before, after } = await this.mastery.update(user.id, question.conceptId, (current) =>
+    const { before, after } = await this.mastery.update(user.id, question.chapterId, (current) =>
       nextLevel(current, score, difficulty),
     );
     await this.answers.record({
       userId: user.id,
       questionId: question.id,
-      conceptId: question.conceptId,
+      chapterId: question.chapterId,
       response,
       score,
       isCorrect: score === 1,
