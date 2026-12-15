@@ -1,5 +1,5 @@
 // La configuration de l'application, lue au démarrage (main.ts) : le routeur et ses options,
-// HttpClient et son intercepteur, et le choix entre la vraie API et le mode démo.
+// HttpClient et son intercepteur.
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
   provideRouter,
@@ -11,8 +11,7 @@ import {
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 
 import { routes } from './app.routes';
-import { ApiService, DEMO_MODE, authInterceptor } from './core/api';
-import { DemoApi } from './core/demo-api';
+import { authInterceptor } from './core/api';
 import { DelayedPreloading } from './core/preloading';
 
 export const appConfig: ApplicationConfig = {
@@ -33,8 +32,5 @@ export const appConfig: ApplicationConfig = {
     ),
     // HttpClient + notre intercepteur qui ajoute le jeton de session (Authorization: Bearer).
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
-    // Injection de dépendances : les pages demandent ApiService ; en mode démo (pas d'URL
-    // de backend, par exemple sur GitHub Pages) Angular leur donne DemoApi à la place.
-    { provide: ApiService, useClass: DEMO_MODE ? DemoApi : ApiService },
   ],
 };

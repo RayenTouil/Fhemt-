@@ -1,8 +1,7 @@
 // Les règles de validation des formulaires sont écrites UNE fois, dans shared/validation.js
-// (à la racine du dépôt), et utilisées à trois endroits :
+// (à la racine du dépôt), et utilisées à deux endroits :
 //  - par le backend (la vraie autorité : il ne fait jamais confiance au navigateur) ;
-//  - par les formulaires (Validators d'Angular) pour prévenir pendant la saisie ;
-//  - par DemoApi (mode démo), qui joue le rôle du serveur et doit refuser les mêmes données.
+//  - par les formulaires (Validators d'Angular) pour prévenir pendant la saisie.
 // Avant, ce fichier était une copie de celle du backend : les deux pouvaient diverger.
 export {
   CONTACT_SUBJECTS,

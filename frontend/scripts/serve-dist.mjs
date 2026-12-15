@@ -1,7 +1,7 @@
 // npm run serve:dist : sert le site compilé (dist/fhemt/browser) sur http://localhost:4300
 //
-// À quoi ça sert ? À tester la VRAIE version de production (mode démo, comme sur fhemt.me)
-// sur ton ordinateur, par exemple pour mesurer le score Lighthouse. `ng serve` sert une version
+// À quoi ça sert ? À tester la version compilée et optimisée, comme sur fhemt.me, sur ton
+// ordinateur, par exemple pour mesurer le score Lighthouse. `ng serve` sert une version
 // de développement non optimisée : ses scores ne veulent rien dire.
 //
 // Le serveur imite GitHub Pages sur deux points :
@@ -9,7 +9,8 @@
 //   - une adresse inconnue (/dashboard, /quiz/…) renvoie index.html : Angular affiche la bonne page.
 // Aucune dépendance : seulement les modules intégrés à Node.
 //
-// Usage : npm run build puis npm run serve:dist   (PORT=5000 npm run serve:dist pour changer de port)
+// Usage : npm run build:local (le site appelle l'API locale, http://localhost:3000) puis
+//         npm run serve:dist   (PORT=5000 npm run serve:dist pour changer de port)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

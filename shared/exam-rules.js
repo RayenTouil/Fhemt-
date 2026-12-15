@@ -1,4 +1,4 @@
-// LES EXAMENS BLANCS, écrits une fois pour le backend et pour le mode démo.
+// LES EXAMENS BLANCS, règles pures utilisées par le backend (ExamService).
 //
 // Un examen reprend la forme des vrais examens de l'école : une durée, des documents
 // autorisés ou non, des parties (« Questions de compréhension de cours », « Exercice 1 »…)

@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ApiService, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
-import { DEMO_PASSWORD } from '../../core/demo-api';
 import { fieldError } from '../../core/forms';
 import { AuthSession } from '../../core/models';
 import { UiModeService } from '../../core/ui-mode';
@@ -15,6 +14,10 @@ type Mode = 'login' | 'register';
 
 // Connexion par e-mail et mot de passe, ou création d'un compte (toujours étudiant : le
 // serveur décide du rôle). Le serveur renvoie un jeton signé que l'application garde.
+
+// Mot de passe des comptes de démonstration créés par le seed (backend/data/seed).
+const DEMO_PASSWORD = 'fhemt-demo';
+
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, FormField, FieldControl],
@@ -42,7 +45,8 @@ export class Login {
   readonly serverErrors = signal<Record<string, string>>({});
   readonly fieldError = fieldError;
 
-  // Comptes de démonstration créés dans backend/data/seed/users.json (mot de passe : DEMO_PASSWORD)
+  // Comptes de démonstration créés par le seed (backend/data/seed/users.json), tous avec le
+  // même mot de passe : pratique pour essayer chaque rôle pendant une présentation.
   readonly demo = [
     { email: 'amira@fhemt.tn', name: 'Amira', hint: 'étudiante · à l’aise en échantillonnage' },
     { email: 'youssef@fhemt.tn', name: 'Youssef', hint: 'étudiant · prérequis fragiles' },

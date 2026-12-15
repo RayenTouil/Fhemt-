@@ -2,13 +2,16 @@
 //
 // Comment ça marche ? Le domaine fhemt.me (acheté chez Namecheap) pointe vers GitHub Pages,
 // et GitHub Pages sert le dépôt RayenTouil.github.io. Ce script :
-//   1. compile l'application Angular (mode démo, voir src/environments/environment.prod.ts) ;
+//   0. vérifie que l'API de production répond (sinon le site publié serait inutilisable) ;
+//   1. compile l'application Angular (adresse de l'API : src/environments/environment.prod.ts) ;
 //   2. clone RayenTouil.github.io dans un dossier temporaire ;
 //   3. remplace son contenu par le site compilé (+ CNAME, 404.html, .nojekyll) ;
 //   4. fait un commit et un push. GitHub Pages met le site à jour en une minute environ.
 //
 // Usage : npm run deploy            (depuis le dossier frontend)
 //         npm run deploy -- "texte" (ajoute un texte à la fin du message de commit)
+//
+// On ne publie qu'à la porte de validation d'une phase (voir docs/conception/README.md).
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,6 +25,21 @@ const frontendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const distDir = path.join(frontendDir, 'dist', 'fhemt', 'browser');
 const run = (cmd, cwd) => execSync(cmd, { cwd, stdio: 'inherit' });
 const read = (cmd, cwd) => execSync(cmd, { cwd, encoding: 'utf8' }).trim();
+
+console.log('0/4 Vérification de l’API de production…');
+const envFile = fs.readFileSync(
+  path.join(frontendDir, 'src/environments/environment.prod.ts'),
+  'utf8',
+);
+const apiUrl = envFile.match(/apiUrl:\s*'([^']+)'/)?.[1];
+try {
+  // Le service gratuit de Render peut dormir : on lui laisse une minute pour se réveiller.
+  const res = await fetch(`${apiUrl}/health`, { signal: AbortSignal.timeout(90_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+} catch (err) {
+  console.error(`L'API ${apiUrl} ne répond pas (${err.message}) : publication annulée.`);
+  process.exit(1);
+}
 
 console.log('1/4 Compilation du site…');
 run('npm run build', frontendDir);

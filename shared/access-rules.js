@@ -1,5 +1,5 @@
-// QUI peut faire QUOI sur un cours : les règles pures, partagées par le backend
-// (backend/src/services/CourseAccessPolicy.js) et par le mode démo du frontend.
+// QUI peut faire QUOI sur un cours : les règles pures, utilisées par le backend
+// (backend/src/services/CourseAccessPolicy.js).
 //
 //   voir    : le cours est publié, ou on en est l'éditeur
 //   étudier : (publié ET inscrit) ou éditeur

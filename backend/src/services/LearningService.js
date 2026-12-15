@@ -1,5 +1,5 @@
 // Le parcours de l'étudiant dans UN cours : tableau de bord, parcours personnalisé, quiz.
-// Les règles sont dans shared/ (partagées avec le mode démo) : ce service va chercher les
+// Les règles sont dans shared/ (fonctions pures) : ce service va chercher les
 // données, vérifie les droits (CourseAccessPolicy) et applique ces règles.
 import { buildDashboard, buildPath, nextLevel, statusOf } from '../../../shared/learning-rules.js';
 import { typeOf } from '../../../shared/question-types.js';

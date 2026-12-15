@@ -2,7 +2,7 @@
 //
 // Utilisée par :
 //  - le backend (backend/src/services/*), qui ne fait JAMAIS confiance au client ;
-//  - le frontend : les formulaires (pour prévenir pendant la saisie) et le mode démo.
+//  - le frontend : les formulaires (pour prévenir pendant la saisie).
 // Chaque fonction renvoie { value, errors } :
 //   - value  : les données nettoyées (espaces retirés), prêtes à être enregistrées ;
 //   - errors : { champ: 'message' } pour chaque champ refusé ({} si tout va bien).

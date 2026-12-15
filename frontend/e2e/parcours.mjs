@@ -1,13 +1,15 @@
 // npm run e2e : le parcours complet d'un utilisateur, joué automatiquement dans de vrais
 // navigateurs (Chrome, Edge et Firefox), en largeur téléphone (360 px) et ordinateur (1280 px).
 //
-// Parcours : accueil → connexion démo (Amira) → tableau de bord → quiz → profil → déconnexion
+// Parcours : accueil → connexion (Amira, compte du seed) → tableau de bord → quiz → profil → déconnexion
 //            → connexion enseignant → carte de chaleur → création d'une question.
 // Sur téléphone, la navigation passe par le menu burger, comme le ferait un utilisateur.
 //
 // Prérequis (une seule fois) :  npm i --no-save puppeteer-core
-// Puis :                         npm run build  →  npm run serve:dist  (dans un autre terminal)
-//                                npm run e2e
+// Puis, chacun dans son terminal :
+//   backend :  npm run reset && npm run dev   (données de démonstration remises à neuf)
+//   frontend : npm run build:local && npm run serve:dist
+//   frontend : npm run e2e
 // Le script utilise les navigateurs déjà installés sur l'ordinateur (rien à télécharger).
 // Un navigateur absent est signalé « non installé », sans faire échouer le parcours.
 // Variables utiles : BASE_URL (défaut http://localhost:4300), BROWSERS=chrome,edge,firefox,

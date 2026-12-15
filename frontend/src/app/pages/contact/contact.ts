@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ApiService, DEMO_MODE, errorMessage, fieldErrors } from '../../core/api';
+import { ApiService, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
 import { fieldError } from '../../core/forms';
 import { CONTACT_SUBJECTS, EMAIL_PATTERN, LIMITS } from '../../core/validation';
@@ -22,7 +22,6 @@ export class Contact {
 
   readonly subjects = CONTACT_SUBJECTS;
   readonly limits = LIMITS;
-  readonly demo = DEMO_MODE;
 
   // Pré-rempli avec le nom et l'e-mail de la personne connectée.
   readonly form = inject(NonNullableFormBuilder).group({
