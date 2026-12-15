@@ -6,7 +6,7 @@
 // Sur téléphone, la navigation passe par le menu burger, comme le ferait un utilisateur.
 //
 // Prérequis (une seule fois) :  npm i --no-save puppeteer-core
-// Puis :                         npm run build  →  npm run serve:dist  (dans un autre terminal)
+// Puis :                         npm run build:demo  →  npm run serve:dist  (dans un autre terminal)
 //                                npm run e2e
 // Le script utilise les navigateurs déjà installés sur l'ordinateur (rien à télécharger).
 // Un navigateur absent est signalé « non installé », sans faire échouer le parcours.

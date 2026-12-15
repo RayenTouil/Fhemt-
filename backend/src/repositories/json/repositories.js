@@ -16,10 +16,9 @@ import {
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
+import { newId, now } from '../common.js';
 
-// Un identifiant court et unique : préfixe + date + hasard (ex. « m-mi3k2x-4f1a »).
-export const newId = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-const now = () => new Date().toISOString();
+export { newId };
 const copy = (value) => (value == null ? null : structuredClone(value));
 
 export class JsonCourseRepository extends CourseRepository {
@@ -323,7 +322,6 @@ export class JsonMessageRepository extends MessageRepository {
   }
 }
 
-// Fabrique : toutes les implémentations JSON branchées sur la même base.
 export class JsonExamRepository extends ExamRepository {
   constructor(db) {
     super();
@@ -362,6 +360,7 @@ export class JsonExamAttemptRepository extends ExamAttemptRepository {
   }
 }
 
+// Fabrique : toutes les implémentations JSON branchées sur la même base.
 export function createJsonRepositories(db) {
   return {
     courses: new JsonCourseRepository(db),

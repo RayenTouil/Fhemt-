@@ -11,7 +11,8 @@
     "test": "node --test",
     "eval:ai": "node --env-file-if-exists=.env eval/ai-eval.js",
     "seed:build": "node scripts/build-seed.mjs",
-    "db:check": "node --env-file-if-exists=.env scripts/db-check.mjs"
+    "db:check": "node --env-file-if-exists=.env scripts/db-check.mjs",
+    "db:seed": "node --env-file-if-exists=.env scripts/db-seed.mjs"
   },
   "license": "MIT",
   "dependencies": {

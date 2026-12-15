@@ -4,8 +4,10 @@
 # 3. Mets cette adresse (+ /api) dans frontend/src/environments/environment.prod.ts,
 #    puis `npm run deploy` : fhemt.me utilisera le vrai backend au lieu du mode démo.
 # Attention : l'offre gratuite se met en veille après 15 min sans visite (la première requête
-# prend alors environ une minute) et son disque n'est pas persistant : data/db.json revient
-# aux données seed à chaque redémarrage.
+# prend alors environ une minute) et son disque n'est pas persistant : les données sont donc
+# dans MongoDB Atlas (MONGODB_URI), jamais sur le disque de Render.
+# Les variables marquées « sync: false » sont SECRÈTES : Render les demande à la création du
+# Blueprint (onglet Environment ensuite), elles ne sont jamais écrites dans ce fichier.
 # Le backend importe aussi ../shared (règles partagées avec le frontend) : on construit donc
 # depuis la racine du dépôt plutôt qu'avec rootDir: backend.
 # FHEMT_TOKEN_SECRET signe les jetons de session : Render en génère un, aléatoire et secret.
@@ -27,3 +29,15 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         value: https://fhemt.me
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: fhemt
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_TEACHER_EMAIL
+        sync: false
+      - key: SEED_TEACHER_PASSWORD
+        sync: false

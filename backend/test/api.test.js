@@ -505,3 +505,25 @@ test('une adresse inconnue sous /api renvoie une erreur JSON (404)', async () =>
   assert.equal(status, 404);
   assert.match(body.error, /Aucune route/);
 });
+
+describe('GET /api/health (test de santé, avec la base)', () => {
+  test('la base répond : 200', async () => {
+    const res = await call('GET', '/health');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(res.body.database, 'ok');
+  });
+
+  test('la base ne répond pas : 503 (l’hébergeur voit que le service est malade)', async () => {
+    const database = { ...container.database, ping: () => Promise.reject(new Error('panne')) };
+    const broken = createApp({ ...container, database }).listen(0);
+    await once(broken, 'listening');
+    try {
+      const res = await fetch(`http://127.0.0.1:${broken.address().port}/api/health`);
+      assert.equal(res.status, 503);
+      assert.deepEqual({ ...(await res.json()), time: undefined }, { ok: false, service: 'fhemt-backend', database: 'indisponible', time: undefined });
+    } finally {
+      broken.close();
+    }
+  });
+});
