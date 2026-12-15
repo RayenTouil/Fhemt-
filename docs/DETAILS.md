@@ -231,8 +231,8 @@ Après l'objectif 4, le MVP est devenu une plateforme complète (décembre 2026)
 **Activer l'IA (Groq) :**
 
 1. Crée une clé gratuite sur [console.groq.com/keys](https://console.groq.com/keys).
-2. Copie `backend/.env.example` en `backend/.env` et colle la clé après `GROQ_API_KEY=`. Le modèle par défaut est `llama-3.3-70b-versatile` (réglable avec `GROQ_MODEL`).
-3. Redémarre le backend : la console affiche `IA : groq (llama-3.3-70b-versatile)`, puis `Recherche dans les cours : 10 cours indexés (par les mots)`. Les boutons IA apparaissent.
+2. Copie `backend/.env.example` en `backend/.env` et colle la clé après `GROQ_API_KEY=`. Le modèle par défaut est `openai/gpt-oss-120b`, avec `qwen/qwen3.8-27b` en secours quand son quota gratuit est atteint (réglables avec `GROQ_MODEL` et `GROQ_FALLBACK_MODEL`).
+3. Redémarre le backend : la console affiche `IA : groq (openai/gpt-oss-120b)`, puis `Recherche dans les cours : 10 cours indexés (par les mots)`. Les boutons IA apparaissent.
 
 La question de l'étudiant et les passages du cours utiles sont envoyés à Groq pour produire la réponse ; la clé ne quitte jamais le serveur. Sans clé, tout fonctionne sauf les boutons IA, qui sont cachés. Quand le quota gratuit de Groq est atteint, l'assistant répond « L'assistant est très demandé, réessaie dans une minute ».
 
@@ -297,7 +297,7 @@ L'objectif 1 décrivait une architecture événementielle plus large. La prioris
 | **Cloudinary** (fichiers du cours) | ➖ les leçons sont écrites dans le site, pas déposées en PDF | si l'on accepte des PDF |
 | Cache **Redis** / événements **RabbitMQ** | ➖ pas nécessaires à cette échelle : la mémoire de l'assistant est dans la base et ses réponses arrivent en direct (streaming) | si l'IA ralentit les autres requêtes |
 | E-mails (prévu : **Mailjet**) | ✅ **Resend**, par son API HTTP (Render gratuit bloque le SMTP) : formulaire de contact | — |
-| Hébergement | ✅ GitHub Pages sur fhemt.me (mode démo, sans IA) | API hébergée sur Render ([`render.yaml`](../render.yaml)) |
+| Hébergement | ✅ site sur GitHub Pages (fhemt.me), API sur Render à Francfort (api.fhemt.me, [`render.yaml`](../render.yaml)) : [docs/DEPLOIEMENT.md](DEPLOIEMENT.md) | — |
 
 <details>
 <summary><strong>Voir l'architecture cible complète (objectif 1, telle qu'imaginée au départ)</strong></summary>

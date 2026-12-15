@@ -11,8 +11,9 @@ import {
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 
 import { routes } from './app.routes';
-import { ApiService, DEMO_MODE, authInterceptor } from './core/api';
-import { DemoApi } from './core/demo-api';
+import { authInterceptor } from './core/api';
+import { API_PROVIDER } from './core/api-provider';
+import { serverWakeInterceptor } from './core/server-wake';
 import { DelayedPreloading } from './core/preloading';
 
 export const appConfig: ApplicationConfig = {
@@ -31,10 +32,12 @@ export const appConfig: ApplicationConfig = {
       // les clics suivants sont instantanés (voir core/preloading.ts).
       withPreloading(DelayedPreloading),
     ),
-    // HttpClient + notre intercepteur qui ajoute le jeton de session (Authorization: Bearer).
-    provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
+    // HttpClient + nos intercepteurs : le jeton de session (Authorization: Bearer), et le
+    // message « le serveur se réveille » quand une requête est lente (core/server-wake.ts).
+    provideHttpClient(withFetch(), withInterceptors([authInterceptor, serverWakeInterceptor])),
     // Injection de dépendances : les pages demandent ApiService ; en mode démo (pas d'URL
-    // de backend, par exemple sur GitHub Pages) Angular leur donne DemoApi à la place.
-    { provide: ApiService, useClass: DEMO_MODE ? DemoApi : ApiService },
+    // de backend : développement, tests e2e) Angular leur donne DemoApi à la place. Le build
+    // de production utilise toujours la vraie API (voir core/api-provider.ts).
+    API_PROVIDER,
   ],
 };

@@ -118,10 +118,14 @@ export class GroqClient extends LlmClient {
     };
   }
 
-  constructor({ apiKey, model, baseUrl = 'https://api.groq.com/openai/v1', timeoutMs = 30_000, fetchImpl = fetch }) {
+  // fallbackModels : modèles essayés, dans l'ordre, quand le précédent répond 429. Sur l'offre
+  // gratuite de Groq, chaque modèle a son propre quota (requêtes par jour, jetons par minute) :
+  // un modèle de secours double la capacité.
+  constructor({ apiKey, model, fallbackModels = [], baseUrl = 'https://api.groq.com/openai/v1', timeoutMs = 30_000, fetchImpl = fetch }) {
     super();
     this.#apiKey = apiKey;
     this.model = model;
+    this.fallbackModels = fallbackModels.filter((m) => m && m !== model);
     this.baseUrl = baseUrl;
     this.timeoutMs = timeoutMs;
     this.fetch = fetchImpl;
@@ -166,17 +170,23 @@ export class GroqClient extends LlmClient {
   }
 
   async #post(body, { raw = false } = {}) {
+    const models = [this.model, ...this.fallbackModels];
     let res;
-    try {
-      res = await this.fetch(`${this.baseUrl}/chat/completions`, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${this.#apiKey}`, 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(this.timeoutMs),
-      });
-    } catch (err) {
-      const timeout = err?.name === 'TimeoutError';
-      throw new ServiceUnavailableError(timeout ? "L'IA met trop de temps à répondre. Réessaie." : "L'IA est injoignable.");
+    for (const [i, model] of models.entries()) {
+      try {
+        res = await this.fetch(`${this.baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${this.#apiKey}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ ...body, model }),
+          signal: AbortSignal.timeout(this.timeoutMs),
+        });
+      } catch (err) {
+        const timeout = err?.name === 'TimeoutError';
+        throw new ServiceUnavailableError(timeout ? "L'IA met trop de temps à répondre. Réessaie." : "L'IA est injoignable.");
+      }
+      // Quota du modèle atteint : le modèle de secours, s'il y en a un.
+      if (res.status !== 429 || i === models.length - 1) break;
+      await res.body?.cancel?.().catch(() => {});
     }
     // Trop de demandes chez Groq (limite du compte gratuit) : un message clair, pas une erreur 500.
     if (res.status === 429) throw new AiBusyError();
@@ -196,7 +206,7 @@ export class GroqClient extends LlmClient {
 // (AI_PROVIDER = groq | none ; par défaut groq s'il y a une clé, sinon aucun).
 export function createLlmClient(config) {
   if (config.aiProvider === 'groq' && config.groqApiKey) {
-    return new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel });
+    return new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel, fallbackModels: config.groqFallbackModels });
   }
   return new DisabledLlmClient();
 }

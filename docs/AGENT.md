@@ -11,8 +11,9 @@ Code : `backend/src/ai/` (agent, interactions, outils, recherche dans le cours, 
 ## 0. Ce qu'on a repris des assistants en production
 
 Chaque fonction de l'agent reprend un mécanisme qui a fait ses preuves dans une application
-réelle. Le modèle de langue est celui de **Groq** (`llama-3.3-70b-versatile` par défaut,
-réglable avec `GROQ_MODEL`). Les garde-fous ont été mis au point avec un modèle bien plus petit
+réelle. Le modèle de langue est celui de **Groq** (`openai/gpt-oss-120b` par défaut,
+`qwen/qwen3.8-27b` en secours quand son quota est atteint ; réglables avec `GROQ_MODEL` et
+`GROQ_FALLBACK_MODEL`). Les garde-fous ont été mis au point avec un modèle bien plus petit
 (3 milliards de paramètres, sur l'ordinateur de l'équipe) : ils restent actifs avec Groq.
 
 | Application | Ce qu'elle fait | Chez Fhemt ? |
@@ -497,3 +498,21 @@ Résultats de la mise au point (petit modèle `qwen2.5:3b` sur une RTX 2050 de 4
   qu'on lui a donnés.
 - La plateforme garantit le **calcul** d'un exercice généré, pas son **sens** : la relecture par
   l'enseignant reste obligatoire.
+
+### Le choix du modèle Groq (15 décembre 2026)
+
+Les mêmes 12 scénarios (26 vérifications), un passage chacun, avec les modèles que le compte
+Groq proposait ce jour-là (`llama-3.3-70b-versatile` n'en faisait plus partie) :
+
+| Modèle | Réussite | Temps médian | 95e centile | Remarque |
+|---|:---:|:---:|:---:|---|
+| **`openai/gpt-oss-120b`** | **25/26 (96 %)** | 1,0 s | 2,0 s | seul échec : cite « 2B » dans l'aide d'un QCM (la bonne réponse n'est pas affirmée) |
+| `qwen/qwen3.8-27b` | 21/26 (81 %) | 1,0 s | 2,4 s | formule de Shannon, QAM et pistes de quiz moins précises |
+| `openai/gpt-oss-20b` | — | — | — | réponses vides au test d'appel d'outils : écarté |
+
+D'où le réglage par défaut : **gpt-oss-120b**, et **qwen3.8-27b en secours**. Sur l'offre
+gratuite, chaque modèle a son propre quota (environ 100 requêtes par jour et 8 000 jetons par
+minute pour ce compte) : quand le premier répond 429, `GroqClient` passe au second, puis
+seulement affiche « L'assistant est très demandé, réessaie dans une minute ». L'évaluation, elle,
+attend une minute et rejoue le scénario, pour mesurer la qualité et non le débit du compte.
+Un seul passage par scénario : c'est une indication, pas une mesure fine.

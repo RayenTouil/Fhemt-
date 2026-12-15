@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ApiService, DEMO_MODE, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
-import { DEMO_PASSWORD } from '../../core/demo-api';
+import { DEMO_PASSWORD } from '../../core/demo-password';
 import { fieldError } from '../../core/forms';
 import { AuthSession } from '../../core/models';
 import { UiModeService } from '../../core/ui-mode';

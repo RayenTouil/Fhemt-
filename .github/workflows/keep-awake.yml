@@ -1,0 +1,34 @@
+# Garde l'API réveillée. L'offre gratuite de Render endort le serveur après 15 minutes sans
+# visite ; la visite suivante attend alors son redémarrage (jusqu'à une minute). Ce workflow
+# appelle GET /api/health toutes les 14 minutes, ce qui garde aussi la base vérifiée.
+#
+# À savoir :
+#  - GitHub ne garantit pas l'heure exacte d'un workflow planifié (souvent quelques minutes de
+#    retard) : le site affiche de toute façon « Le serveur se réveille… » si besoin ;
+#  - GitHub DÉSACTIVE un workflow planifié après 60 jours sans activité dans le dépôt : il se
+#    réactive dans l'onglet Actions (« Enable workflow ») ;
+#  - Render gratuit = 750 heures par mois, assez pour un seul service allumé en permanence.
+name: Garder l'API réveillée
+
+on:
+  schedule:
+    - cron: '*/14 * * * *'
+  workflow_dispatch: # lancement à la main depuis l'onglet Actions
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Appeler /api/health (jusqu'à 3 essais, le premier peut réveiller le serveur)
+        run: |
+          for i in 1 2 3; do
+            if curl --silent --show-error --fail --max-time 90 https://api.fhemt.me/api/health; then
+              echo; echo "API réveillée."; exit 0
+            fi
+            sleep 20
+          done
+          echo "L'API ne répond pas." >&2
+          exit 1

@@ -2053,6 +2053,13 @@ fieldset.field--invalid {
   border: 0;
   margin: 0;
 }
+/* « Le serveur se réveille… » (core/server-wake.ts), sous la barre de navigation. */
+.wake-banner {
+  max-width: var(--page-width);
+  margin: var(--space-3) auto 0;
+  width: calc(100% - 2 * var(--gutter));
+  text-align: center;
+}
 @media print {
   .assistant,
   .assistant__fab {

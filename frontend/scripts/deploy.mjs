@@ -2,7 +2,7 @@
 //
 // Comment ça marche ? Le domaine fhemt.me (acheté chez Namecheap) pointe vers GitHub Pages,
 // et GitHub Pages sert le dépôt RayenTouil.github.io. Ce script :
-//   1. compile l'application Angular (mode démo, voir src/environments/environment.prod.ts) ;
+//   1. compile l'application Angular (npm run build : la vraie API api.fhemt.me, la CSP) ;
 //   2. clone RayenTouil.github.io dans un dossier temporaire ;
 //   3. remplace son contenu par le site compilé, puis écrit UNE PAGE PAR ROUTE (voir plus bas),
 //      404.html, sitemap.xml, CNAME et .nojekyll ; vérifie que chaque route a son fichier ;

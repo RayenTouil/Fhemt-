@@ -35,16 +35,21 @@ npm run deploy     # compile et publie le site sur https://fhemt.me
 | `src/app/core/auth.ts`, `guards.ts`, `models.ts`, `levels.ts` | utilisateur connecté, guards, interfaces des données, seuils et libellés                                                                                           |
 | `src/styles.css`                                              | le design system : variables (couleurs, espacements, rayons, ombres), composants, animations                                                                       |
 | `src/ui-fiche.css`                                            | le second habillage, « fiche de révision »                                                                                                                         |
-| `src/environments/`                                           | `apiUrl` en développement (localhost) et en production (vide = mode démo)                                                                                          |
+| `src/environments/`                                           | `apiUrl` en développement (localhost), en production (`https://api.fhemt.me/api`) et en démo (vide = mode démo)                                                    |
 | `public/`                                                     | favicon (SVG et `.ico`), `og-image.png` (aperçu de partage), `robots.txt`, `demo/*.json` (copie de `backend/data/seed`)                                            |
 | `e2e/parcours.mjs`                                            | le parcours complet dans de vrais navigateurs                                                                                                                      |
 | `scripts/`                                                    | `deploy.mjs` (publication sur fhemt.me), `routes.mjs` (les pages du site), `make-images.mjs` (`npm run images`), `serve-dist.mjs` (serveur local du site compilé)  |
 
 ## Mode démo
 
-`environment.prod.ts` a un `apiUrl` vide : la compilation de production (celle publiée sur https://fhemt.me)
-injecte donc `DemoApi` à la place d'`ApiService`. Mêmes données, mêmes règles, progression gardée dans le
-`localStorage`. Pour brancher le site sur un backend hébergé, mets son adresse dans `apiUrl` (voir `../render.yaml`).
+Sans `apiUrl` (`environment.demo.ts`, `npm run build:demo`), le site injecte `DemoApi` à la place d'`ApiService` :
+mêmes données, mêmes règles, progression gardée dans le `localStorage`. Il sert au développement sans backend et au
+parcours e2e. Les fonctions qui demandent le serveur (messagerie, e-mails, IA) y répondent « Cette fonction nécessite
+le serveur ».
+
+La compilation de production (`npm run build`, publiée sur https://fhemt.me) parle à `https://api.fhemt.me/api` et
+ne contient **ni `DemoApi` ni `public/demo/`** : `angular.json` remplace `core/api-provider.ts` par
+`api-provider.prod.ts`. Mise en ligne de l'API : [`../docs/DEPLOIEMENT.md`](../docs/DEPLOIEMENT.md).
 
 Si tu modifies les fichiers de `backend/data/seed`, recopie-les dans `public/demo/` : le test `backend/test/seed-sync.test.js` échoue tant que les deux dossiers diffèrent.
 

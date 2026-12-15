@@ -1,25 +1,26 @@
-# Optionnel : héberger la vraie API Express gratuitement sur Render (https://render.com).
-# 1. Crée un compte Render avec GitHub, clique sur « New + » → « Blueprint », choisis ce dépôt.
-# 2. Render lit ce fichier et lance l'API sur https://fhemt-api.onrender.com
-# 3. Mets cette adresse (+ /api) dans frontend/src/environments/environment.prod.ts,
-#    puis `npm run deploy` : fhemt.me utilisera le vrai backend au lieu du mode démo.
-# Attention : l'offre gratuite se met en veille après 15 min sans visite (la première requête
-# prend alors environ une minute) et son disque n'est pas persistant : les données sont donc
-# dans MongoDB Atlas (MONGODB_URI), jamais sur le disque de Render.
-# Les variables marquées « sync: false » sont SECRÈTES : Render les demande à la création du
-# Blueprint (onglet Environment ensuite), elles ne sont jamais écrites dans ce fichier.
-# Le backend importe aussi ../shared (règles partagées avec le frontend) : on construit donc
-# depuis la racine du dépôt plutôt qu'avec rootDir: backend.
-# FHEMT_TOKEN_SECRET signe les jetons de session : Render en génère un, aléatoire et secret.
-# CORS_ORIGINS : seul le site publié peut appeler l'API depuis un navigateur.
+# L'API Express de Fhemt ? sur Render (https://render.com), offre gratuite, région Francfort.
+# Pas à pas (compte, Blueprint, variables, domaine api.fhemt.me) : docs/DEPLOIEMENT.md.
+#
+# - Render lit ce fichier (« New + » → « Blueprint ») et lance l'API ; health check : /api/health.
+# - Le disque de Render n'est pas persistant : toutes les données sont dans MongoDB Atlas.
+# - L'offre gratuite s'endort après 15 min sans visite (réveil : jusqu'à une minute) ; le
+#   workflow .github/workflows/keep-awake.yml l'appelle toutes les 14 minutes.
+# - Les variables « sync: false » sont SECRÈTES : Render les demande à la création du Blueprint
+#   (puis onglet Environment). Elles ne sont jamais écrites dans ce fichier ni dans git.
+# - FHEMT_TOKEN_SECRET (signe les jetons de session) : Render en génère un, aléatoire.
+# - CORS_ORIGINS : seul le site publié peut appeler l'API depuis un navigateur.
+# - Le backend importe ../shared (règles partagées avec le site) : on construit depuis la racine.
 services:
   - type: web
     name: fhemt-api
     runtime: node
     plan: free
+    region: frankfurt
     buildCommand: npm --prefix backend ci
     startCommand: npm --prefix backend start
     healthCheckPath: /api/health
+    domains:
+      - api.fhemt.me
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -44,7 +45,9 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-120b
+      - key: GROQ_FALLBACK_MODEL
+        value: qwen/qwen3.8-27b
       - key: SEED_ADMIN_EMAIL
         sync: false
       - key: SEED_ADMIN_PASSWORD

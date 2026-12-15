@@ -200,13 +200,26 @@ const results = [];
 for (const s of SCENARIOS.filter((x) => x.id.includes(ONLY))) {
   const row = { id: s.id, title: s.title, runs: [], checks: Object.fromEntries(Object.keys(s.checks).map((k) => [k, 0])) };
   for (let i = 0; i < RUNS; i++) {
-    const t0 = performance.now();
+    let t0;
     let out;
     let error = null;
-    try {
-      out = await s.run();
-    } catch (err) {
-      error = err.message;
+    // Groq « très demandé » (quota gratuit par minute) : on attend et on rejoue le scénario,
+    // pour mesurer la qualité des réponses et pas le débit du compte.
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      t0 = performance.now();
+      out = undefined;
+      error = null;
+      try {
+        out = await s.run();
+      } catch (err) {
+        error = err.message;
+        if (err.code === 'ai_busy' && attempt < 4) {
+          process.stdout.write('(quota Groq : pause d’une minute) ');
+          await new Promise((r) => setTimeout(r, 65_000));
+          continue;
+        }
+      }
+      break;
     }
     const ms = Math.round(performance.now() - t0);
     const passed = {};

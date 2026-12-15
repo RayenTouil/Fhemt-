@@ -386,7 +386,9 @@ function unwrap(err: unknown): ApiError {
 export function errorMessage(err: unknown): string {
   const e = unwrap(err);
   if (e.status === 0) {
-    return 'Le serveur est injoignable. Lance-le avec « npm run dev » dans le dossier backend.';
+    return environment.production
+      ? 'Le serveur est injoignable. Vérifie ta connexion, puis réessaie dans un instant.'
+      : 'Le serveur est injoignable. Lance-le avec « npm run dev » dans le dossier backend.';
   }
   return e.error?.error || 'Une erreur est survenue. Réessaie.';
 }

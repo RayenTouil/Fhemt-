@@ -34,6 +34,7 @@ import { typeOf } from '@fhemt/shared/question-types.js';
 import type { ExamSource } from '@fhemt/shared/exam-rules.js';
 import { mergeNewSeed } from '@fhemt/shared/seed-merge.js';
 import type { ExamHost, StoredAttempt } from './demo-exams';
+import { DEMO_PASSWORD } from './demo-password';
 import { ApiContract } from './api';
 import { AuthService } from './auth';
 import {
@@ -136,8 +137,8 @@ const SEEDED: SeededCollection[] = [
   'exams',
 ];
 
-// Le mot de passe des comptes de démonstration (le même que dans backend/data/seed).
-export const DEMO_PASSWORD = 'fhemt-demo';
+// Le mot de passe des comptes de démonstration : core/demo-password.ts.
+export { DEMO_PASSWORD };
 const BAD_CREDENTIALS = 'E-mail ou mot de passe incorrect.';
 const NOT_LOGGED_IN = "Connecte-toi d'abord.";
 // Les fonctions de la version de production (e-mails, messagerie…) ne sont pas recopiées
