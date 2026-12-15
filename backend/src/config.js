@@ -8,7 +8,7 @@ const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '
 const DEV_SECRET = 'fhemt-dev-secret-ne-pas-utiliser-en-production';
 
 const AI_PROVIDERS = ['groq', 'none'];
-// Modèles Groq par défaut (choisis avec npm run eval:ai, voir docs/AGENT.md § 13).
+// Modèles Groq par défaut (choisis avec npm run eval:ai, voir docs/annexes/AGENT.md § 13).
 export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 export const DEFAULT_GROQ_FALLBACK = 'qwen/qwen3.8-27b';
 

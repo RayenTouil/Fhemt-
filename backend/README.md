@@ -1,7 +1,7 @@
 # Fhemt ? · backend (Node.js + Express 5)
 
 L'API REST du MVP. Le produit et les pages sont décrits dans le [README principal](../README.md) ;
-l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+l'architecture (diagrammes UML, choix justifiés) dans [`docs/annexes/ARCHITECTURE.md`](../docs/annexes/ARCHITECTURE.md).
 
 ## Commandes
 
@@ -12,7 +12,7 @@ npm start          # pareil, sans redémarrage automatique
 npm test           # 148 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, examens, contenu, routes
 npm run seed:build # vérifie les cours de data/packs/ et régénère data/seed/ et ../frontend/public/demo/
 npm run reset      # reconstruit data/db.json à partir de data/seed
-npm run eval:ai    # évalue l'IA avec le VRAI modèle : 12 scénarios × 3 (voir docs/AGENT.md, § 13)
+npm run eval:ai    # évalue l'IA avec le VRAI modèle : 12 scénarios × 3 (voir docs/annexes/AGENT.md, § 13)
 ```
 
 `GET http://localhost:3000/api/health` indique si l'API tourne.

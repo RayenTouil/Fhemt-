@@ -1,7 +1,7 @@
 // LA POLITIQUE DE L'AGENT : les règles communes à toutes les interactions avec l'IA, écrites
 // UNE fois. Chaque interaction (Tutor, ExplainMistake…) compose son message système avec ces
 // blocs au lieu de les réécrire. Changer une règle ici la change partout.
-// Description complète et justification : docs/AGENT.md.
+// Description complète et justification : docs/annexes/AGENT.md.
 
 // Ton et forme : la plateforme parle français, à des étudiants de Sup'Com.
 export const STYLE =

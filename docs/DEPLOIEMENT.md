@@ -98,7 +98,7 @@ développement pour lire le lien « mot de passe oublié »).
 2. *API Keys → Create API Key*. Copie la clé (elle commence par `gsk_`).
 3. Dans `backend/.env` : `GROQ_API_KEY=` suivi de la clé. Elle ira aussi dans Render.
 4. Vérifie la qualité des réponses : `npm run eval:ai` dans `backend/` (scénarios et résultats :
-   [`docs/AGENT.md`](AGENT.md)). L'évaluation travaille sur une copie temporaire des données,
+   [`docs/annexes/AGENT.md`](annexes/AGENT.md)). L'évaluation travaille sur une copie temporaire des données,
    jamais sur Atlas.
 
 Les modèles par défaut sont dans `backend/src/config.js` ; `GROQ_MODEL` et

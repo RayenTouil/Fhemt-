@@ -7,7 +7,7 @@ import { AuthService } from './auth';
 import { CourseContext } from './course-context';
 import { AssistantContext, AssistantMessage, AssistantRating, AssistantReply } from './models';
 
-// Les suggestions de départ, selon la page (voir docs/AGENT.md, « Points d'entrée »).
+// Les suggestions de départ, selon la page (voir docs/annexes/AGENT.md, « Points d'entrée »).
 const STARTERS: Record<string, { student: string[]; teacher: string[] }> = {
   lesson: {
     student: [

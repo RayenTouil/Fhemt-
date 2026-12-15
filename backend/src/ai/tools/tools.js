@@ -2,7 +2,7 @@
 // JSON (que le modèle lit pour savoir quand et comment l'appeler), les rôles qui y ont droit,
 // et run() qui fait le travail.
 //
-// Règles de sécurité (voir docs/AGENT.md) :
+// Règles de sécurité (voir docs/annexes/AGENT.md) :
 //   1. un outil ne fait que LIRE ou PROPOSER : aucun outil ne modifie une donnée ;
 //   2. un outil passe par les mêmes services que l'API, donc par CourseAccessPolicy : l'agent ne
 //      voit jamais plus que l'utilisateur à qui il parle ;

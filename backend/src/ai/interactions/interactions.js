@@ -1,4 +1,4 @@
-// Les interactions de Fhemt ? avec l'IA, une classe chacune (voir Interaction.js et docs/AGENT.md).
+// Les interactions de Fhemt ? avec l'IA, une classe chacune (voir Interaction.js et docs/annexes/AGENT.md).
 import { MASTERED } from '../../../../shared/learning-rules.js';
 import { QUESTION_TYPES } from '../../../../shared/question-types.js';
 import { chapterText, Interaction } from './Interaction.js';

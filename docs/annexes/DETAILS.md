@@ -1,6 +1,6 @@
 # Fhemt ? en détail
 
-Ce document rassemble les détails techniques du projet. Pour une présentation rapide, lire d'abord le [README](../README.md).
+Ce document rassemble les détails techniques du projet. Pour une présentation rapide, lire d'abord le [README](../../README.md).
 
 **Sommaire**
 
@@ -32,12 +32,12 @@ Le périmètre du MVP vient de la priorisation des fonctionnalités de l'objecti
 | **Ma classe** | `/teacher` | Carte de chaleur étudiants × concepts, moyennes de la classe, concept bloquant | enseignant uniquement |
 
 **Les règles du MVP (faciles à expliquer, faciles à changer) :**
-- Maîtrise : bonne réponse **+20**, mauvaise réponse **−10**, niveau entre 0 et 100. Depuis la version finale, le gain est multiplié par le poids de la difficulté (×1, ×1,5, ×2) et une réponse en partie juste compte au prorata ([`shared/learning-rules.js`](../shared/learning-rules.js)).
+- Maîtrise : bonne réponse **+20**, mauvaise réponse **−10**, niveau entre 0 et 100. Depuis la version finale, le gain est multiplié par le poids de la difficulté (×1, ×1,5, ×2) et une réponse en partie juste compte au prorata ([`shared/learning-rules.js`](../../shared/learning-rules.js)).
 - Un concept est **maîtrisé à partir de 70 %**, *en cours* à partir de 30 %, *faible* en dessous.
-- Parcours : on suit l'ordre du cours ; un **prérequis faible passe toujours avant** le concept qui en dépend, et la raison le dit (même fichier, [`shared/learning-rules.js`](../shared/learning-rules.js)).
+- Parcours : on suit l'ordre du cours ; un **prérequis faible passe toujours avant** le concept qui en dépend, et la raison le dit (même fichier, [`shared/learning-rules.js`](../../shared/learning-rules.js)).
 - Droits d'accès : le backend identifie l'utilisateur par un **jeton signé** reçu à la connexion (`Authorization: Bearer …`) et vérifie le **rôle** (étudiant / enseignant / admin) sur les routes enseignant ; les guards Angular reproduisent ces vérifications pour la navigation.
 
-**Contenu du cours :** 8 concepts de Communications numériques (signaux, échantillonnage, Nyquist, quantification, codes en ligne, modulation, bruit/TEB, capacité) avec leurs prérequis et 24 QCM expliqués, dans [`backend/data/seed/`](../backend/data/seed/).
+**Contenu du cours :** 8 concepts de Communications numériques (signaux, échantillonnage, Nyquist, quantification, codes en ligne, modulation, bruit/TEB, capacité) avec leurs prérequis et 24 QCM expliqués, dans [`backend/data/seed/`](../../backend/data/seed/).
 
 ## 2. Le site finalisé (objectif 4)
 
@@ -47,7 +47,7 @@ Le prototype de l'objectif 3 devient une version quasi finale : toutes les pages
 
 ### Plan du site
 
-Le sujet de notre objectif 2 portait sur la découverte produit (personas, MVP, SWOT) : il ne contenait pas de plan du site. Le voici, tel qu'il est routé dans [`app.routes.ts`](../frontend/src/app/app.routes.ts). Les pages publiques sont aussi déclarées aux moteurs de recherche dans `sitemap.xml`, généré à la publication à partir de [`scripts/routes.mjs`](../frontend/scripts/routes.mjs).
+Le sujet de notre objectif 2 portait sur la découverte produit (personas, MVP, SWOT) : il ne contenait pas de plan du site. Le voici, tel qu'il est routé dans [`app.routes.ts`](../../frontend/src/app/app.routes.ts). Les pages publiques sont aussi déclarées aux moteurs de recherche dans `sitemap.xml`, généré à la publication à partir de [`scripts/routes.mjs`](../../frontend/scripts/routes.mjs).
 
 Le plan ci-dessous est celui de la version finale : 18 pages, plus le panneau « Assistant » présent sur toutes les pages une fois connecté (sauf pendant un examen blanc).
 
@@ -77,7 +77,7 @@ Le plan ci-dessous est celui de la version finale : 18 pages, plus le panneau «
 
 ### Composants réutilisables
 
-Les pages ne répètent plus de HTML : elles assemblent des composants du dossier [`frontend/src/app/shared/`](../frontend/src/app/shared/).
+Les pages ne répètent plus de HTML : elles assemblent des composants du dossier [`frontend/src/app/shared/`](../../frontend/src/app/shared/).
 
 | Composant | Rôle | Utilisé par |
 |---|---|---|
@@ -107,7 +107,7 @@ Les **cartes** et les **boutons** restent des classes CSS du design system (`.ca
 | `/hooks` | `src/app/core/` | services, guards, modèles, règles de validation. L'équivalent d'un hook React comme `useFetch` est **`rxResource`** d'Angular : chaque page l'utilise pour obtenir `value()`, `isLoading()`, `error()` et `reload()` |
 | `/assets` | `public/` | favicon, image de partage, `robots.txt`, données du mode démo |
 
-Le design reste celui de l'objectif 2 (bleu marine, rouge, or sur fond crème) : toutes les couleurs, rayons, ombres et espacements sont des variables CSS dans [`styles.css`](../frontend/src/styles.css), avec une échelle d'espacement de 4 px comme Material Design et Tailwind. Aucune page n'écrit de couleur en dur. Tout fonctionne aussi dans le second habillage, le **mode fiche de révision** ([`ui-fiche.css`](../frontend/src/ui-fiche.css)).
+Le design reste celui de l'objectif 2 (bleu marine, rouge, or sur fond crème) : toutes les couleurs, rayons, ombres et espacements sont des variables CSS dans [`styles.css`](../../frontend/src/styles.css), avec une échelle d'espacement de 4 px comme Material Design et Tailwind. Aucune page n'écrit de couleur en dur. Tout fonctionne aussi dans le second habillage, le **mode fiche de révision** ([`ui-fiche.css`](../../frontend/src/ui-fiche.css)).
 
 ### Données dynamiques : affichage, création, mise à jour
 
@@ -126,7 +126,7 @@ Le site est branché sur la **vraie API Express**. Chaque nouvelle fonctionnalit
 | **Rendre** sa copie d'examen blanc | `/exams/:examId` | `POST /api/exams/:id/submit` | connecté (inscrit) |
 | **Poser** une question à l'assistant (réponse en direct) | panneau « Assistant » | `POST /api/assistant/stream` | connecté, si l'IA est configurée |
 
-Les cinq dernières lignes ont été ajoutées par la version finale. La validation est faite deux fois : par le formulaire pendant la saisie (champs requis, format de l'e-mail, longueurs), puis par le serveur ([`shared/validation.js`](../shared/validation.js) et [`shared/question-types.js`](../shared/question-types.js)), qui renvoie `400 { error, fields }`. Le site affiche alors chaque message sous le bon champ. Les règles et les messages sont identiques côté serveur et en mode démo ([`core/validation.ts`](../frontend/src/app/core/validation.ts)).
+Les cinq dernières lignes ont été ajoutées par la version finale. La validation est faite deux fois : par le formulaire pendant la saisie (champs requis, format de l'e-mail, longueurs), puis par le serveur ([`shared/validation.js`](../../shared/validation.js) et [`shared/question-types.js`](../../shared/question-types.js)), qui renvoie `400 { error, fields }`. Le site affiche alors chaque message sous le bon champ. Les règles et les messages sont identiques côté serveur et en mode démo ([`core/validation.ts`](../../frontend/src/app/core/validation.ts)).
 
 ### UX/UI et accessibilité
 
@@ -180,7 +180,7 @@ Les points perdus avant venaient des contrastes et de l'absence de `robots.txt`.
 
 **Ce qui a été fait, et ce qui a été mesuré puis écarté :**
 - **Lazy loading :** 11 pages sur 12 sont des fichiers séparés de 1 à 12 kB. Les formulaires d'Angular (62 kB) ne se chargent que sur les pages qui en ont. Bundle initial : 365,7 kB (96,4 kB transférés) avant, 359,2 kB (96,6 kB transférés) après. Il contient surtout Angular lui-même (environ 300 kB) ; notre code n'y pèse que 27 kB, alors que le site est passé de 7 à 12 pages.
-- **Préchargement :** le code des autres pages est téléchargé 2 s après l'arrivée ([`core/preloading.ts`](../frontend/src/app/core/preloading.ts)), pour des clics instantanés. Le précharger tout de suite retardait l'affichage de l'accueil sur mobile (2,7 s au lieu de 0,6 s pour `/login`).
+- **Préchargement :** le code des autres pages est téléchargé 2 s après l'arrivée ([`core/preloading.ts`](../../frontend/src/app/core/preloading.ts)), pour des clics instantanés. Le précharger tout de suite retardait l'affichage de l'accueil sur mobile (2,7 s au lieu de 0,6 s pour `/login`).
 - **Stabilité de la mise en page :** la hauteur de `<main>` est réservée. Sans cela, le pied de page sautait à l'arrivée du code des pages (CLS 0,53, ramené à 0).
 - **`@defer` testé puis retiré :** sur le graphe des concepts, il ajoutait environ 10 kB au bundle initial (le code d'Angular qui gère les blocs différés) pour différer seulement 5,7 kB d'une page déjà chargée à la demande.
 - **Images :** le site n'a aucune image matricielle (choix de l'objectif 2 : « SVG plutôt qu'images »), et toutes les icônes sont en SVG dans le HTML. Le favicon d'Angular (15 Ko) est remplacé par un SVG de 0,5 Ko (+ une icône PNG pour l'écran d'accueil des iPhone). Les captures de ce README sont en WebP. Les polices du mode fiche se chargent seulement quand ce mode est choisi, avec `display=swap` et `preconnect`.
@@ -197,7 +197,7 @@ Chiffres de la version finale (15/12/2026) :
 
 - **50 tests Vitest :** `DemoApi` (connexion et inscription, cours, exercices de tous les types, examens blancs, refus 403, profil, contact, maîtrise), règles de validation, préférences d'affichage, composants partagés, `FormField`, menu burger, carte des concepts au clavier, coquille de l'application, service de l'assistant et lecture de sa réponse en direct.
 - **148 tests `node:test` :** règles, validation, sécurité (jetons falsifiés ou expirés, mots de passe, limite de tentatives), stockage (écritures simultanées, fichier corrompu), routes par de vraies requêtes HTTP, examens blancs, contenu des cours, assistant IA avec un modèle simulé (outils, droits, sources, garde-fou du quiz), ancienne base complétée sans perte, et un test qui vérifie que `backend/data/seed/` et `frontend/public/demo/` sont identiques (pour que le mode démo ne diverge jamais).
-- **Parcours complet automatisé** ([`frontend/e2e/parcours.mjs`](../frontend/e2e/parcours.mjs), `npm run e2e`) : accueil → connexion démo → tableau de bord → quiz d'un chapitre entier (tous types d'exercices) → profil → déconnexion → connexion enseignant → carte de chaleur → création d'un exercice. Sur téléphone, la navigation passe par le menu burger.
+- **Parcours complet automatisé** ([`frontend/e2e/parcours.mjs`](../../frontend/e2e/parcours.mjs), `npm run e2e`) : accueil → connexion démo → tableau de bord → quiz d'un chapitre entier (tous types d'exercices) → profil → déconnexion → connexion enseignant → carte de chaleur → création d'un exercice. Sur téléphone, la navigation passe par le menu burger.
 
 | Navigateur | Téléphone (360 px) | Ordinateur (1280 px) |
 |---|---|---|
@@ -214,13 +214,13 @@ Après l'objectif 4, le MVP est devenu une plateforme complète (décembre 2026)
 - **Plusieurs cours**, chacun créé et publié par son enseignant (`/teacher/courses/new`) ; les étudiants s'inscrivent depuis le catalogue (`/courses`).
 - **Des leçons** pour chaque chapitre (sections, formules clés, exemple résolu), écrites par l'enseignant (`/teacher/lessons/:id`) et lues par les étudiants (`/lessons/:id`).
 - **De vrais exercices**, de cinq types : choix unique, plusieurs réponses (score partiel), réponse numérique (avec tolérance et unité), remise en ordre, exercice en plusieurs étapes. Trois niveaux de difficulté, des indices à la demande et un corrigé détaillé ; la maîtrise tient compte de la difficulté.
-- **Un assistant sur toutes les pages** (bouton « Assistant ») : il sait où tu te trouves (leçon, quiz, tableau de bord, espace enseignant), lit tes données réelles avec des outils (progression, parcours, leçon, classe anonyme), propose des boutons vers les bonnes pages, et garde une conversation par chapitre (effaçable). Il ne modifie jamais rien. Spécification : [`docs/AGENT.md`](../docs/AGENT.md). Inspiré des assistants en production :
+- **Un assistant sur toutes les pages** (bouton « Assistant ») : il sait où tu te trouves (leçon, quiz, tableau de bord, espace enseignant), lit tes données réelles avec des outils (progression, parcours, leçon, classe anonyme), propose des boutons vers les bonnes pages, et garde une conversation par chapitre (effaçable). Il ne modifie jamais rien. Spécification : [`docs/annexes/AGENT.md`](../../docs/annexes/AGENT.md). Inspiré des assistants en production :
   - **il cite ses sources**, comme NotebookLM : il cherche dans toutes les leçons du cours (par les mots et par le sens), et chaque source ouvre la leçon à la bonne section ;
   - **il ne donne pas la réponse du quiz**, comme Khanmigo : il voit l'exercice affiché et guide pas à pas ; sa réponse est vérifiée dans le code avant d'être montrée ;
   - **il répond en direct**, comme ChatGPT : « Je cherche dans le cours… », puis le texte au fil de l'eau ;
   - **il calcule avec une vraie calculatrice**, et les réponses des exercices générés sont recalculées par la plateforme ;
   - **👍 / 👎** sur chaque réponse : les 👎 remontent, anonymes, à l'enseignant (« la leçon de ce chapitre gagnerait à être complétée »).
-- **Une IA évaluée** : `npm run eval:ai` (dans `backend`) joue 12 scénarios réalistes avec le vrai modèle, 3 fois chacun. Pendant la mise au point, avec un petit modèle de 3 milliards de paramètres (qwen2.5:3b) : **77/78 (99 %)** ; sur les vérifications qui existaient avant ces ajouts, **33/45 → 44/45**. Détail, et les idées essayées puis retirées parce qu'elles faisaient pire : [`docs/AGENT.md`](../docs/AGENT.md#13-évaluation-avec-le-vrai-modèle-npm-run-evalai).
+- **Une IA évaluée** : `npm run eval:ai` (dans `backend`) joue 12 scénarios réalistes avec le vrai modèle, 3 fois chacun. Pendant la mise au point, avec un petit modèle de 3 milliards de paramètres (qwen2.5:3b) : **77/78 (99 %)** ; sur les vérifications qui existaient avant ces ajouts, **33/45 → 44/45**. Détail, et les idées essayées puis retirées parce qu'elles faisaient pire : [`docs/annexes/AGENT.md`](../../docs/annexes/AGENT.md#13-évaluation-avec-le-vrai-modèle-npm-run-evalai).
 - **L'IA**, ancrée dans le cours (modèle de **Groq**, en ligne) : un tuteur par chapitre, l'explication d'une erreur après une réponse, un bilan personnalisé pour l'étudiant, une analyse de classe pour l'enseignant (sans les noms des étudiants), et un générateur d'exercices relus par l'enseignant avant publication.
 - **Les vrais cours d'INDP2** (Sup'Com, période 2) : Transmission numérique, Réseaux cellulaires, Inférence statistique, Communications optiques, Propagation multitrajets et diversité, Finance d'entreprise, Ingénierie des données, Culture entrepreneuriale. Pour chacun : 6 chapitres, une leçon par chapitre et 30 à 43 exercices au niveau de l'examen (301 en tout), écrits à partir des plans de cours et des sujets des années passées, sans en recopier le texte. Chaque réponse chiffrée porte son calcul (`"calcul": "npv(0.12; -40000; 15600; …)"`), que la plateforme refait avant de publier quoi que ce soit.
 - **Des examens blancs chronométrés** (un par cours) : sujet en parties sur 20 points, chronomètre avec alertes à 10 et 1 minute, brouillon sauvegardé et repris après un rechargement, envoi automatique à la fin du temps, note avec mention, points par partie, corrigé de chaque item, et la note de chaque chapitre qui fait avancer la maîtrise. Un exercice en plusieurs étapes est noté étape par étape. L'assistant est masqué pendant l'épreuve. Cela marche avec l'API comme en mode démo.
@@ -236,7 +236,7 @@ Après l'objectif 4, le MVP est devenu une plateforme complète (décembre 2026)
 
 La question de l'étudiant et les passages du cours utiles sont envoyés à Groq pour produire la réponse ; la clé ne quitte jamais le serveur. Sans clé, tout fonctionne sauf les boutons IA, qui sont cachés. Quand le quota gratuit de Groq est atteint, l'assistant répond « L'assistant est très demandé, réessaie dans une minute ».
 
-Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué dans [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape).
+Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué dans [`docs/annexes/ARCHITECTURE.md`](../../docs/annexes/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape).
 
 ## 4. Les routes de l'API
 
@@ -257,7 +257,7 @@ Le modèle (diagrammes de classes, types de questions, droits, IA) est expliqué
 | `/api/ai` | `GET /status`, `POST /tutor`, `POST /explain`, `POST /feedback`, `POST /insights`, `POST /generate` |
 | `/api/assistant` | `GET` / `DELETE /conversation`, `POST /message`, `POST /stream`, `POST /feedback`, `GET /student-questions` |
 
-Détails dans [`backend/README.md`](../backend/README.md).
+Détails dans [`backend/README.md`](../../backend/README.md).
 
 ## 5. Les droits d'accès
 
@@ -281,7 +281,7 @@ Ce schéma montre ce qui est **réellement construit** dans ce dépôt.
 
 **③ Le code et la mise en ligne.** Chaque push sur GitHub lance la CI (compilation, tests, démarrage de l'API). `npm run deploy` compile le site et le publie dans le dépôt `RayenTouil.github.io`, que GitHub Pages sert sur fhemt.me grâce au DNS de Namecheap.
 
-**④ L'assistant IA (version finale).** Le schéma ci-dessus date du MVP. Depuis, l'API contient aussi la couche IA : le panneau « Assistant » envoie la question à `POST /api/assistant/stream` ; l'agent cherche les passages utiles dans les leçons, appelle ses outils (qui passent par les mêmes services et les mêmes droits que le reste de l'API), demande la réponse au modèle de Groq et la renvoie en direct, avec ses sources. La conversation est enregistrée dans la base comme le reste des données. Sur fhemt.me, sans serveur, l'IA est désactivée et ses boutons sont cachés. Diagrammes : [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape) et [`docs/AGENT.md`](../docs/AGENT.md).
+**④ L'assistant IA (version finale).** Le schéma ci-dessus date du MVP. Depuis, l'API contient aussi la couche IA : le panneau « Assistant » envoie la question à `POST /api/assistant/stream` ; l'agent cherche les passages utiles dans les leçons, appelle ses outils (qui passent par les mêmes services et les mêmes droits que le reste de l'API), demande la réponse au modèle de Groq et la renvoie en direct, avec ses sources. La conversation est enregistrée dans la base comme le reste des données. Sur fhemt.me, sans serveur, l'IA est désactivée et ses boutons sont cachés. Diagrammes : [`docs/annexes/ARCHITECTURE.md`](../../docs/annexes/ARCHITECTURE.md#7-plateforme-multi-cours-exercices-et-ia-décembre-2026-2e-étape) et [`docs/annexes/AGENT.md`](../../docs/annexes/AGENT.md).
 
 ### Du MVP à l'architecture cible
 
@@ -297,7 +297,7 @@ L'objectif 1 décrivait une architecture événementielle plus large. La prioris
 | **Cloudinary** (fichiers du cours) | ➖ les leçons sont écrites dans le site, pas déposées en PDF | si l'on accepte des PDF |
 | Cache **Redis** / événements **RabbitMQ** | ➖ pas nécessaires à cette échelle : la mémoire de l'assistant est dans la base et ses réponses arrivent en direct (streaming) | si l'IA ralentit les autres requêtes |
 | E-mails (prévu : **Mailjet**) | ✅ **Resend**, par son API HTTP (Render gratuit bloque le SMTP) : formulaire de contact | — |
-| Hébergement | ✅ site sur GitHub Pages (fhemt.me), API sur Render à Francfort (api.fhemt.me, [`render.yaml`](../render.yaml)) : [docs/DEPLOIEMENT.md](DEPLOIEMENT.md) | — |
+| Hébergement | ✅ site sur GitHub Pages (fhemt.me), API sur Render à Francfort (api.fhemt.me, [`render.yaml`](../../render.yaml)) : [docs/DEPLOIEMENT.md](../DEPLOIEMENT.md) | — |
 
 <details>
 <summary><strong>Voir l'architecture cible complète (objectif 1, telle qu'imaginée au départ)</strong></summary>
@@ -318,23 +318,23 @@ Les actions rapides reçoivent une réponse tout de suite. Les tâches lentes (I
 
 ## 7. Les choix techniques
 
-- **Angular** (le framework vu en cours) : composants standalone, **signals** pour l'état des pages, **router** pour les 18 pages, chargées à la demande, avec des **guards**, `HttpClient` avec un **intercepteur** qui ajoute le jeton de session, la nouvelle syntaxe `@if` / `@for`, et l'**injection de dépendances** pour basculer entre la vraie API et le mode démo sans toucher aux pages. Pas de bibliothèque d'interface : un petit design system écrit à la main ([`frontend/src/styles.css`](../frontend/src/styles.css)) et une mise en page responsive (téléphone, tablette, ordinateur).
-- **Express 5** en couches : routes minces → services (cas d'utilisation) → contrats de repositories, assemblés dans une racine de composition (`container.js`). Les règles métier sont des fonctions pures dans `shared/`, utilisées à la fois par le backend et par le mode démo. Diagrammes UML et justification : [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+- **Angular** (le framework vu en cours) : composants standalone, **signals** pour l'état des pages, **router** pour les 18 pages, chargées à la demande, avec des **guards**, `HttpClient` avec un **intercepteur** qui ajoute le jeton de session, la nouvelle syntaxe `@if` / `@for`, et l'**injection de dépendances** pour basculer entre la vraie API et le mode démo sans toucher aux pages. Pas de bibliothèque d'interface : un petit design system écrit à la main ([`frontend/src/styles.css`](../../frontend/src/styles.css)) et une mise en page responsive (téléphone, tablette, ordinateur).
+- **Express 5** en couches : routes minces → services (cas d'utilisation) → contrats de repositories, assemblés dans une racine de composition (`container.js`). Les règles métier sont des fonctions pures dans `shared/`, utilisées à la fois par le backend et par le mode démo. Diagrammes UML et justification : [`docs/annexes/ARCHITECTURE.md`](../../docs/annexes/ARCHITECTURE.md).
 - **Un fichier JSON comme base de données** pour le MVP : aucune installation pour le correcteur. Les services ne dépendent que de contrats **asynchrones** (`repositories/contracts.js`) : passer à MongoDB, c'est écrire de nouvelles implémentations et changer `container.js`, sans toucher aux services ni aux routes.
 - **Connexion par e-mail et mot de passe** (empreintes scrypt, jetons signés HS256 valables 12 h, limite de tentatives), avec le rôle décidé côté serveur. La connexion Google via Firebase pourra remplacer `AuthService` sans toucher aux pages.
-- **L'assistant IA dans l'API Node.js** ([`backend/src/ai/`](../backend/src/ai/)), plutôt qu'un microservice Python séparé : un agent qui appelle des outils (lire la progression, chercher dans le cours, calculer, proposer un bouton), avec exactement les droits de l'utilisateur. La recherche dans le cours se fait par les mots (BM25) dans un index en mémoire, suffisant pour 10 cours ; une recherche par le sens (embeddings, Qdrant) serait une autre implémentation du même contrat. Le modèle est celui de **Groq**, en ligne : la question et les passages utiles du cours lui sont envoyés, la clé reste sur le serveur. Spécification complète : [`docs/AGENT.md`](../docs/AGENT.md).
+- **L'assistant IA dans l'API Node.js** ([`backend/src/ai/`](../../backend/src/ai/)), plutôt qu'un microservice Python séparé : un agent qui appelle des outils (lire la progression, chercher dans le cours, calculer, proposer un bouton), avec exactement les droits de l'utilisateur. La recherche dans le cours se fait par les mots (BM25) dans un index en mémoire, suffisant pour 10 cours ; une recherche par le sens (embeddings, Qdrant) serait une autre implémentation du même contrat. Le modèle est celui de **Groq**, en ligne : la question et les passages utiles du cours lui sont envoyés, la clé reste sur le serveur. Spécification complète : [`docs/annexes/AGENT.md`](../../docs/annexes/AGENT.md).
 
 ## 8. Le site en ligne : fhemt.me
 
-**https://fhemt.me** est la version publique, en **mode démo**. GitHub Pages n'héberge que des fichiers statiques, donc il n'y a pas de serveur Express derrière : la même logique (mêmes données, mêmes règles) tourne dans le navigateur ([`frontend/src/app/core/demo-api.ts`](../frontend/src/app/core/demo-api.ts)) et la progression de chaque visiteur reste sur son appareil. Un bandeau jaune le signale.
+**https://fhemt.me** est la version publique, en **mode démo**. GitHub Pages n'héberge que des fichiers statiques, donc il n'y a pas de serveur Express derrière : la même logique (mêmes données, mêmes règles) tourne dans le navigateur ([`frontend/src/app/core/demo-api.ts`](../../frontend/src/app/core/demo-api.ts)) et la progression de chaque visiteur reste sur son appareil. Un bandeau jaune le signale.
 
 Comment c'est relié :
 
 1. Le domaine **fhemt.me** est acheté chez **Namecheap** ; ses enregistrements DNS pointent vers les serveurs de GitHub Pages.
 2. GitHub Pages sert le dépôt **[RayenTouil.github.io](https://github.com/RayenTouil/RayenTouil.github.io)**, qui contient uniquement le site compilé et le fichier `CNAME`.
-3. `npm run deploy` (dans `frontend/`) compile le site et le publie dans ce dépôt ([`frontend/scripts/deploy.mjs`](../frontend/scripts/deploy.mjs)). Le site est à jour en une minute environ.
+3. `npm run deploy` (dans `frontend/`) compile le site et le publie dans ce dépôt ([`frontend/scripts/deploy.mjs`](../../frontend/scripts/deploy.mjs)). Le site est à jour en une minute environ.
 
-Pour brancher fhemt.me sur la vraie API, il suffit d'héberger le backend (fichier [`render.yaml`](../render.yaml) prêt pour Render, gratuit) et de mettre son adresse dans `frontend/src/environments/environment.prod.ts`.
+Pour brancher fhemt.me sur la vraie API, il suffit d'héberger le backend (fichier [`render.yaml`](../../render.yaml) prêt pour Render, gratuit) et de mettre son adresse dans `frontend/src/environments/environment.prod.ts`.
 
 ## 9. Toutes les commandes de test
 
@@ -350,7 +350,7 @@ Pour brancher fhemt.me sur la vraie API, il suffit d'héberger le backend (fichi
 | `npm run serve:dist` | `frontend/` | sert le site compilé sur http://localhost:4300 (pour Lighthouse et le parcours) |
 | `npm run e2e` | `frontend/` | le parcours complet dans Chrome, Edge et Firefox, à 360 et 1280 px (prérequis : `npm i --no-save puppeteer-core`, puis `build:demo` et `serve:dist` lancé) |
 
-À chaque push, GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) lance ESLint, Prettier, la compilation et les tests du frontend, puis les tests du backend, et vérifie que l'API démarre et répond : elle se connecte avec un compte de démonstration et lit le catalogue des cours avec le jeton reçu.
+À chaque push, GitHub Actions ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)) lance ESLint, Prettier, la compilation et les tests du frontend, puis les tests du backend, et vérifie que l'API démarre et répond : elle se connecte avec un compte de démonstration et lit le catalogue des cours avec le jeton reçu.
 
 ## 10. La structure complète du projet
 
@@ -395,8 +395,8 @@ Fhemt/
 │   ├── eval/ai-eval.js          évaluation de l'assistant avec le vrai modèle (npm run eval:ai)
 │   └── test/                    règles, validation, sécurité, stockage, routes, examens, assistant
 ├── shared/                      règles métier et validation, partagées par le backend et le mode démo
-├── docs/ARCHITECTURE.md         diagrammes UML (classes, domaine, séquences) et choix justifiés
-├── docs/AGENT.md                spécification de l'assistant IA (outils, règles, mémoire, évaluation)
+├── docs/annexes/ARCHITECTURE.md         diagrammes UML (classes, domaine, séquences) et choix justifiés
+├── docs/annexes/AGENT.md                spécification de l'assistant IA (outils, règles, mémoire, évaluation)
 ├── .github/workflows/ci.yml     intégration continue
 ├── render.yaml                  hébergement optionnel de l'API sur Render
 └── assets/                      images du README (captures en WebP)
