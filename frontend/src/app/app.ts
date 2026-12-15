@@ -5,7 +5,6 @@ import { filter, map, pairwise } from 'rxjs/operators';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { AssistantPanel } from './shared/assistant-panel/assistant-panel';
-import { DEMO_MODE } from './core/api';
 
 // La coquille de l'application : la barre de navigation en haut, la page courante au milieu
 // (<router-outlet> : le routeur y affiche la page de l'URL), le pied de page en bas, et le
@@ -17,13 +16,6 @@ import { DEMO_MODE } from './core/api';
     <!-- Lien d'évitement : la première touche Tab le fait apparaître ; Entrée saute la navigation -->
     <a class="skip-link" href="#contenu" (click)="skipToContent($event)">Aller au contenu</a>
     <app-navbar />
-    @if (demo) {
-      <aside class="demo-banner" aria-label="Mode démo">
-        <strong>Mode démo</strong> · ce site public n'a pas de serveur derrière lui : les données et
-        les règles s'exécutent dans ton navigateur et ta progression reste sur cet appareil. La
-        version complète, avec l'API Express, se lance en local (voir le README).
-      </aside>
-    }
     <main #main id="contenu" class="page" tabindex="-1">
       <router-outlet />
     </main>
@@ -36,7 +28,6 @@ import { DEMO_MODE } from './core/api';
   `,
 })
 export class App {
-  readonly demo = DEMO_MODE;
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {

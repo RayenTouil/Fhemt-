@@ -54,6 +54,9 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "local": {
+              "fileReplacements": []
             }
           },
           "defaultConfiguration": "production"

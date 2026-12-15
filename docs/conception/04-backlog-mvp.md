@@ -9,13 +9,13 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
 | MVP-FND-1 | En tant que développeur, je veux un seul nom, `Chapter`, pour un chapitre (D6) | plus aucun `concept`/`conceptId` dans le code, l'API, les seeds et l'interface (sauf la future V3) ; script de migration des données ; tous les tests verts ; **une seule branche, fusionnée avant tout autre travail** | ❌ |
-| MVP-FND-7 | En tant que développeur, je veux un seul backend (D4) | `demo-api.ts`, `demo-exams.ts`, `public/demo/`, le test de synchronisation et le bandeau « mode démo » supprimés ; tests frontend réécrits avec `HttpTestingController` ; fhemt.me inchangé (version déjà publiée) | ❌ |
+| MVP-FND-7 | En tant que développeur, je veux un seul backend (D4) | `demo-api.ts`, `demo-exams.ts`, `public/demo/`, le test de synchronisation et le bandeau « mode démo » supprimés ; tests frontend réécrits avec `HttpTestingController` ; fhemt.me inchangé (version déjà publiée) | ✅ |
 | MVP-FND-2 | En tant que développeur, je veux une base MongoDB en local et en ligne | `docker compose up mongo` démarre ; Atlas M0 créé (bases `fhemt-staging` et `fhemt`) ; `MONGODB_URI` dans `.env.example` ; index uniques de §3.1.1 créés ; `/api/health` indique la base | ❌ |
 | MVP-FND-8 | En tant qu'équipe, je veux une préproduction en ligne | Render déploie l'API et le site à chaque fusion dans `main` ; la page d'accueil gère le réveil du serveur | ❌ |
 | MVP-FND-3 | En tant que développeur, je veux la structure `modules/` et `features/` | dossiers créés, un module témoin migré (`users`), CI verte | ❌ |
 | MVP-FND-4 | En tant que développeur, je veux des données de démonstration dans Mongo | `npm run seed` charge cours, chapitres, leçons, questions, examens, comptes | ⚠️ (seed JSON existant) |
 | MVP-FND-5 | En tant qu'équipe, je veux geler les fonctions IA hors MVP | `AI_PROVIDER=none` par défaut, aucun bouton IA visible, tests verts | ⚠️ |
-| MVP-FND-6 | En tant qu'équipe, je veux un tableau de suivi | GitHub Projects avec toutes les histoires de ce fichier | ❌ |
+| MVP-FND-6 | En tant qu'équipe, je veux un tableau de suivi | GitHub Projects avec toutes les histoires de ce fichier | ⛔ bloqué : il faut la CLI `gh` ou un jeton GitHub |
 
 ## Épopée 1 : Authentification et rôles
 

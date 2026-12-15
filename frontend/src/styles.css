@@ -1557,16 +1557,6 @@ fieldset.field--invalid {
   color: var(--white);
 }
 
-/* ---- bandeau du mode démo ---------------------------------------------------------------- */
-.demo-banner {
-  background: var(--info-bg);
-  color: var(--info-text);
-  border-bottom: 1px solid var(--info-line);
-  padding: 0.55rem var(--gutter);
-  font-size: 0.88rem;
-  text-align: center;
-}
-
 /* ---- transition entre deux pages (withViewTransitions dans app.config.ts) ----------------
    Le navigateur fait un fondu rapide de l'ancienne page vers la nouvelle. */
 ::view-transition-old(root),

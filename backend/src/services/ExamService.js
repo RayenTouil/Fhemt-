@@ -1,7 +1,7 @@
 // LES EXAMENS BLANCS : lister ceux d'un cours, faire passer un examen (sans les réponses),
 // corriger la copie, l'enregistrer et faire évoluer la maîtrise de chaque chapitre.
 // Les règles (forme publique, correction, barème, mentions) sont dans shared/exam-rules.js,
-// partagées avec le mode démo. Ce service va chercher les données et vérifie les droits :
+// des fonctions pures. Ce service va chercher les données et vérifie les droits :
 // un examen se passe comme un quiz, si l'on est inscrit au cours (ou si l'on en est l'enseignant).
 import { nextLevel } from '../../../shared/learning-rules.js';
 import {

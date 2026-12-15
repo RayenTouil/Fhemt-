@@ -15,9 +15,6 @@
             Ton message « {{ form.controls.subject.value }} » est bien arrivé. On te répond à
             l'adresse {{ form.controls.email.value }}.
           </p>
-          @if (demo) {
-            <p class="small">Mode démo : le message est enregistré dans ton navigateur.</p>
-          }
           <button type="button" class="btn btn--small" (click)="writeAnother()">
             Écrire un autre message
           </button>

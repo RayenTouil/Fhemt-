@@ -87,7 +87,7 @@ Il utilise un modèle de langue installé sur l'ordinateur (**Ollama**) ou en li
 
 ### En ligne, sans rien installer : [fhemt.me](https://fhemt.me)
 
-C'est une **version de démonstration** : tout fonctionne directement dans le navigateur, **sauf l'assistant IA**, qui a besoin du serveur (voir [Lancer le projet](#lancer-le-projet-sur-son-ordinateur)).
+fhemt.me montre la version de l'objectif 4, qui tournait entièrement dans le navigateur (*mode démo*). Ce mode a été retiré du code au début du MVP ([décision D4](docs/conception/03-architecture-et-choix.md)) : à la validation du MVP, fhemt.me sera relié à la vraie API hébergée sur Render. En attendant, la version complète se lance sur son ordinateur (voir [Lancer le projet](#lancer-le-projet-sur-son-ordinateur)).
 
 Sur la page de connexion, il suffit de cliquer sur un compte de démonstration :
 
@@ -155,7 +155,7 @@ flowchart LR
 **Deux remarques :**
 
 - **La base de données** est un fichier JSON (`backend/data/db.json`), créé au premier démarrage : il n'y a rien à installer. Le code y accède par une couche séparée (les *repositories*) : passer à MongoDB ne changerait que cette couche.
-- **Sur fhemt.me**, il n'y a pas de serveur (GitHub Pages n'héberge que des fichiers). Les mêmes règles tournent alors dans le navigateur (**mode démo**), et la progression reste sur l'appareil.
+- **En ligne**, le site (GitHub Pages) appelle l'API hébergée sur Render, reliée à MongoDB Atlas (en cours de mise en place pendant le MVP, voir [la conception](docs/conception/README.md)).
 
 Pour aller plus loin : [l'architecture en détail](docs/DETAILS.md#6-larchitecture) et [les diagrammes UML](docs/ARCHITECTURE.md).
 
@@ -232,8 +232,8 @@ Au redémarrage de l'API, la console affiche `IA : ollama (…)` ou `IA : groq (
 | Commande | Dossier | Ce qu'elle vérifie |
 |---|---|---|
 | `npm test` | `backend/` | 148 tests : règles, sécurité, routes de l'API, examens, assistant IA (avec un modèle simulé) |
-| `npx ng test --watch=false` | `frontend/` | 50 tests : composants, services, mode démo |
-| `npm run e2e` | `frontend/` | un parcours complet joué dans de vrais navigateurs (Chrome, Edge), sur téléphone et sur ordinateur |
+| `npx ng test --watch=false` | `frontend/` | 38 tests : composants, services, client de l'API |
+| `npm run e2e` | `frontend/` | un parcours complet joué dans de vrais navigateurs (Chrome, Edge), sur téléphone et sur ordinateur, contre l'API locale |
 
 À chaque envoi de code sur GitHub, la **CI** (GitHub Actions) relance automatiquement les tests, la vérification du code et la compilation : le badge **CI** en haut de cette page est vert quand tout passe. Toutes les commandes : [docs/DETAILS.md](docs/DETAILS.md#9-toutes-les-commandes-de-test).
 
@@ -241,9 +241,9 @@ Au redémarrage de l'API, la console affiche `IA : ollama (…)` ou `IA : groq (
 
 ```
 Fhemt-/
-├── frontend/   le site Angular : pages, composants réutilisables, mode démo
+├── frontend/   le site Angular : pages, composants réutilisables
 ├── backend/    l'API Express : routes, services, assistant IA, données de démonstration, tests
-├── shared/     les règles communes au serveur et au mode démo (maîtrise, parcours, validation)
+├── shared/     les règles métier pures (maîtrise, parcours, examens, validation), utilisées par le serveur et les formulaires
 ├── docs/       la documentation technique
 └── assets/     les images de ce README
 ```
@@ -268,7 +268,7 @@ La structure complète, dossier par dossier, est dans [docs/DETAILS.md](docs/DET
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | l'architecture du backend, avec les diagrammes UML |
 | [`docs/AGENT.md`](docs/AGENT.md) | l'assistant IA : outils, règles, mémoire, évaluation |
 | [`backend/README.md`](backend/README.md) | l'API : commandes, variables d'environnement, routes |
-| [`frontend/README.md`](frontend/README.md) | le site : commandes, mode démo, mise en ligne |
+| [`frontend/README.md`](frontend/README.md) | le site : commandes, mise en ligne |
 
 ## Équipe
 

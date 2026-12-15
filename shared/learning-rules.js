@@ -1,9 +1,8 @@
 // Les règles métier de Fhemt ?, écrites UNE SEULE FOIS.
 //
 // Ce module est importé à deux endroits :
-//  - par le backend (backend/src/services/*), qui reste la vraie autorité ;
-//  - par le mode démo du frontend (frontend/src/app/core/demo-api.ts), qui joue le rôle du
-//    serveur sur GitHub Pages.
+//  - par le backend (backend/src/services/*), qui calcule tout ;
+//  - par le frontend (core/levels.ts), pour les seuils « en cours » et « maîtrisé ».
 // Avant, chaque règle existait en deux copies qui pouvaient diverger sans que personne ne le
 // voie. Changer une règle ici la change partout. Les types sont dans learning-rules.d.ts.
 //

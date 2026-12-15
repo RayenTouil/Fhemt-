@@ -1,7 +1,7 @@
-// AJOUTER LE NOUVEAU CONTENU DES SEEDS SANS RIEN EFFACER, écrit une fois pour le backend
-// (JsonFileDatabase.open) et pour le mode démo (DemoApi, données dans le localStorage).
+// AJOUTER LE NOUVEAU CONTENU DES SEEDS SANS RIEN EFFACER, utilisé par le backend
+// (JsonFileDatabase.open).
 //
-// Problème : une base déjà créée (data/db.json, ou le localStorage d'un visiteur de fhemt.me)
+// Problème : une base déjà créée (data/db.json)
 // ne relit jamais les fichiers seed. Un nouveau cours ajouté aux seeds n'y apparaîtrait donc
 // pas. Règle : pour les collections de CONTENU, un enregistrement des seeds dont la clé est
 // absente est ajouté ; un enregistrement présent n'est JAMAIS modifié (une leçon réécrite par

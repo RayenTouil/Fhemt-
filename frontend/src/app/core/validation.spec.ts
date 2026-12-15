@@ -1,4 +1,4 @@
-// Tests des règles de validation partagées par les formulaires et le mode démo
+// Tests des règles de validation partagées par les formulaires et le backend
 // (les mêmes que backend/src/services/validation.js).
 import { validateContact, validateProfile, validateQuestion } from './validation';
 

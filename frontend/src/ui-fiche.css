@@ -118,8 +118,6 @@
   --fiche-input-focus: #fffde0;
   --hl-yellow-soft: #fff9a8; /* surligneur jaune pâle (survol) */
   --postit: #fff7a8;
-  --postit-line: #ece08a;
-  --postit-text: #4d4100;
   --postit-text-dark: #3d3400;
   --postit-shadow: rgba(77, 65, 0, 0.6);
   --pen-gold: #8a6a00; /* texte « en cours » */
@@ -296,16 +294,6 @@
 }
 :root[data-ui='fiche'] .ui-toggle__switch::after {
   background: var(--ink);
-}
-
-/* ---- bandeau du mode démo : un post-it ------------------------------------ */
-:root[data-ui='fiche'] .demo-banner {
-  position: relative;
-  z-index: 1; /* au-dessus du trait de marge */
-  background: var(--postit);
-  color: var(--postit-text);
-  border-bottom: 1px solid var(--postit-line);
-  box-shadow: 0 6px 12px -10px var(--postit-shadow);
 }
 
 /* ---- boutons : à l'encre bleue --------------------------------------------- */

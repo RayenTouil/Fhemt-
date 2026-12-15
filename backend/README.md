@@ -10,7 +10,7 @@ npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
 npm test           # 148 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, examens, contenu, routes
-npm run seed:build # vérifie les cours de data/packs/ et régénère data/seed/ et ../frontend/public/demo/
+npm run seed:build # vérifie les cours de data/packs/ et régénère data/seed/
 npm run reset      # reconstruit data/db.json à partir de data/seed
 npm run eval:ai    # évalue l'IA avec le VRAI modèle : 12 scénarios × 3 (voir docs/AGENT.md, § 13)
 ```
@@ -115,17 +115,16 @@ l'affiche sous le bon champ :
 | `src/repositories/contracts.js` | les contrats d'accès aux données (classes abstraites, méthodes asynchrones) |
 | `src/repositories/json/` | leur implémentation dans un fichier JSON : écritures en file, écriture atomique |
 | `src/security/` | empreintes de mots de passe (scrypt), jetons signés (JWT HS256), limite de tentatives |
-| `../shared/` | les règles métier et la validation, **partagées avec le mode démo du frontend** |
+| `../shared/` | les règles métier et la validation, **fonctions pures**, aussi utilisées par les formulaires du frontend |
 | `data/packs/*.json` | un fichier par cours complet (chapitres, leçons, exercices, examens) ; chaque réponse chiffrée porte son `calcul`, refait par `npm run seed:build` |
 | `scripts/build-seed.mjs`, `src/content/packs.js` | vérification des packs (`checkPack`) et composition du seed ; rien n'est écrit si un pack a une erreur |
-| `data/seed/*.json` | données de démonstration (copiées dans `frontend/public/demo/`, **sauf** `credentials.json`) ; une base existante reçoit au démarrage les enregistrements nouveaux du seed, sans toucher aux autres (`shared/seed-merge.js`) |
+| `data/seed/*.json` | données de démonstration ; une base existante reçoit au démarrage les enregistrements nouveaux du seed, sans toucher aux autres (`shared/seed-merge.js`) |
 | `data/db.json` | données d'exécution, créées à partir du seed, ignorées par git |
 | `test/rules.test.js` | maîtrise, parcours, carte de chaleur |
 | `test/validation.test.js` | les règles des formulaires |
 | `test/security.test.js` | mots de passe, jetons falsifiés ou expirés, limite de tentatives, configuration |
 | `test/database.test.js` | migration, 50 écritures simultanées, fichier corrompu, copies, contrats abstraits |
 | `test/api.test.js` | les routes par de vraies requêtes HTTP (dont l'usurpation d'identité, refusée) |
-| `test/seed-sync.test.js` | `data/seed/` et `frontend/public/demo/` sont identiques ; les empreintes ne sont jamais publiées |
 | `test/content.test.js` | chaque pack est valide (calculs refaits), identifiants uniques, seeds à jour, sujets publics sans réponse |
 | `test/exams.test.js` | routes des examens, notation étape par étape, mentions, chronométrage, base existante complétée |
 
@@ -133,4 +132,5 @@ l'affiche sous le bon champ :
 
 `../render.yaml` décrit un service web gratuit sur Render pour ce dossier (avec un secret de jetons
 généré par Render). L'offre gratuite se met en veille
-quand personne ne l'utilise et remet `data/db.json` à zéro à chaque redémarrage, ce qui convient pour une démo.
+quand personne ne l'utilise et remet `data/db.json` à zéro à chaque redémarrage : c'est pourquoi la base passe
+à MongoDB Atlas pendant le MVP ([décisions D3 et D4](../docs/conception/03-architecture-et-choix.md)).

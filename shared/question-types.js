@@ -1,4 +1,5 @@
-// Les TYPES DE QUESTIONS de Fhemt ?, écrits une seule fois (backend + mode démo).
+// Les TYPES DE QUESTIONS de Fhemt ?, écrits une seule fois (correction côté backend,
+// validation des formulaires de l'éditeur d'exercices côté frontend).
 //
 // Polymorphisme : chaque type est une sous-classe de QuestionType et sait lui-même
 //   - valider une question écrite par un enseignant  (validate)

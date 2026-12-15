@@ -15,7 +15,7 @@ export class CourseAccessPolicy {
     this.enrollments = enrollments;
   }
 
-  // Les règles elles-mêmes sont dans shared/access-rules.js (partagées avec le mode démo) ;
+  // Les règles elles-mêmes sont dans shared/access-rules.js (fonctions pures) ;
   // cette classe y ajoute la lecture des inscriptions et les erreurs HTTP.
   isEditor(user, course) {
     return isCourseEditor(user, course);

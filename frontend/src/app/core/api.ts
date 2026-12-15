@@ -41,10 +41,8 @@ import {
 } from './models';
 import { environment } from '../../environments/environment';
 
-// L'adresse où écoute le backend Express (voir backend/src/server.js).
-// Vide en production = mode démo (voir demo-api.ts et app.config.ts).
+// L'adresse où écoute le backend Express (voir src/environments/ et backend/src/server.js).
 export const API_URL = environment.apiUrl;
-export const DEMO_MODE = !environment.apiUrl;
 
 // Intercepteur = du code exécuté sur chaque requête HTTP qui sort d'Angular.
 // Il ajoute le jeton de session signé (« Authorization: Bearer … »), que le backend vérifie
@@ -310,12 +308,7 @@ function contextParams(context: AssistantContext): Record<string, string> {
   return context.courseId ? { courseId: context.courseId } : {};
 }
 
-// Le « contrat » de l'API : la liste des méthodes publiques d'ApiService avec leurs types.
-// DemoApi doit le respecter (implements ApiContract) : si on ajoute une méthode ici et qu'on
-// oublie de l'écrire dans DemoApi, la compilation échoue. Le mode démo ne peut pas être oublié.
-export type ApiContract = { [K in keyof ApiService]: ApiService[K] };
-
-// La forme d'une erreur renvoyée par le backend (ou par DemoApi) : { error, fields? }.
+// La forme d'une erreur renvoyée par le backend : { error, fields? }.
 interface ApiError {
   status?: number;
   error?: { error?: string; fields?: Record<string, string> };

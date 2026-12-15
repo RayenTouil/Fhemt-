@@ -1,5 +1,4 @@
-// `npm run seed:build` : intègre les cours réels (data/packs/*.json) aux fichiers seed, puis
-// copie les seeds dans le site public (frontend/public/demo), sauf credentials.json.
+// `npm run seed:build` : intègre les cours réels (data/packs/*.json) aux fichiers seed.
 // Rien n'est écrit si un pack a un problème (réponse numérique fausse, leçon manquante…).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,9 +8,7 @@ import { checkPack, checkUnique, composeSeed, describePack } from '../src/conten
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const packsDir = path.join(root, 'backend', 'data', 'packs');
 const seedDir = path.join(root, 'backend', 'data', 'seed');
-const demoDir = path.join(root, 'frontend', 'public', 'demo');
 const CONTENT = ['courses', 'concepts', 'lessons', 'questions', 'exams', 'enrollments'];
-const BACKEND_ONLY = ['credentials.json'];
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const files = fs.existsSync(packsDir) ? fs.readdirSync(packsDir).filter((f) => f.endsWith('.json')).sort() : [];
@@ -26,8 +23,5 @@ if (problems.length) {
 
 const seed = composeSeed(base, packs);
 for (const name of CONTENT) fs.writeFileSync(path.join(seedDir, `${name}.json`), `${JSON.stringify(seed[name], null, 2)}\n`);
-for (const file of fs.readdirSync(seedDir).filter((f) => f.endsWith('.json') && !BACKEND_ONLY.includes(f))) {
-  fs.copyFileSync(path.join(seedDir, file), path.join(demoDir, file));
-}
 for (const p of packs) console.log(describePack(p));
-console.log(`Seeds à jour (${packs.length} cours réels) et copiés dans frontend/public/demo.`);
+console.log(`Seeds à jour (${packs.length} cours réels).`);

@@ -20,7 +20,7 @@ export class About {
     {
       name: 'Wajdi Zentani',
       initials: 'WZ',
-      role: 'Backend, IA et qualité : API Express, cours et examens, assistant IA, mode démo, tests et CI.',
+      role: 'Backend, IA et qualité : API Express, cours et examens, assistant IA, tests et CI.',
     },
   ];
 
