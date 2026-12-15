@@ -9,16 +9,14 @@
 //    l'exemple résolu. Un passage = une idée, avec une ancre (#s-1, #formules…) : la source
 //    pointe au bon endroit. (Mesuré dans le guide du projet : des pages entières citent la
 //    mauvaise page ; des passages courts, 6 bonnes sur 6.)
-// 2. Recherche HYBRIDE :
-//      - lexicale (BM25), toujours disponible : retrouve les mots exacts (« QAM », « Shannon ») ;
-//      - par le sens (embeddings), si un Embedder est configuré : retrouve les reformulations ;
-//    les deux classements sont fusionnés par « Reciprocal Rank Fusion ».
+// 2. Recherche LEXICALE (BM25) : retrouve les passages qui contiennent les mots de la question
+//    (« QAM », « Shannon »), pondérés par leur rareté. Rapide, sans modèle ni service externe.
 // 3. Fraîcheur : l'index d'un cours est reconstruit dès qu'une leçon ou un chapitre change
-//    (signature updatedAt + titres) ; seuls les passages modifiés sont revectorisés.
+//    (signature updatedAt + titres).
 //
 // Contrat : KnowledgeIndex. Implémentation : InMemoryCourseIndex (suffisant pour des dizaines
-// de cours). Passer à Qdrant = une autre implémentation, rien d'autre ne change.
-import { cosine } from './Embedder.js';
+// de cours). Passer à une recherche par le sens (embeddings, Qdrant…) = une autre
+// implémentation de ce contrat, rien d'autre ne change.
 
 export class KnowledgeIndex {
   constructor() {
@@ -115,38 +113,27 @@ class Bm25 {
 }
 
 // ---- L'index en mémoire --------------------------------------------------------------------
-const RRF_K = 60;
 const round = (x) => Math.round(x * 100) / 100;
 
 export class InMemoryCourseIndex extends KnowledgeIndex {
-  #courses = new Map(); // courseId -> { signature, passages, bm25, vectors }
-  #vectors = new Map(); // texte du passage -> vecteur (cache : un passage inchangé n'est pas revectorisé)
+  #courses = new Map(); // courseId -> { signature, passages, bm25 }
   #building = new Map();
 
   /**
    * @param {{ concepts, lessons }} repositories
-   * @param {import('./Embedder.js').Embedder | null} embedder
-   * @param {{ minLexical?: number, minSemantic?: number }} thresholds en dessous, un passage
-   *   n'est PAS pertinent (c'est ce qui permet de dire « ce n'est pas dans le cours »).
-   *   Calibrés sur les 10 leçons de démonstration (qwen3-embedding:0.6b) : le meilleur passage
-   *   d'une question du cours a BM25 ≥ 3,6 et similarité ≥ 0,60 ; une question hors cours
-   *   (capitale, football, pizza, algorithmique) au plus 2,8 et 0,48.
+   * @param {{ minLexical?: number }} thresholds en dessous, un passage n'est PAS pertinent
+   *   (c'est ce qui permet de dire « ce n'est pas dans le cours »). Calibré sur les leçons de
+   *   démonstration : le meilleur passage d'une question du cours a un BM25 ≥ 3,6 ; une
+   *   question hors cours (capitale, football, pizza, algorithmique) au plus 2,8.
    */
-  constructor({ concepts, lessons }, embedder = null, { minLexical = 3.2, minSemantic = 0.55 } = {}) {
+  constructor({ concepts, lessons }, { minLexical = 3.2 } = {}) {
     super();
-    Object.assign(this, { concepts, lessons, embedder, minLexical, minSemantic });
+    Object.assign(this, { concepts, lessons, minLexical });
   }
 
-  // Construit l'index de chaque cours (au démarrage, en arrière-plan) : le premier étudiant
-  // n'attend pas le chargement du modèle d'embeddings (mesuré : 50 s à froid, puis 40 ms).
+  // Construit l'index de chaque cours au démarrage, en arrière-plan.
   async warmUp(courseIds) {
     for (const id of courseIds) await this.#entry(id).catch(() => {});
-    return this.semantic;
-  }
-
-  // La recherche par le sens est-elle active (dernier index construit) ?
-  get semantic() {
-    return [...this.#courses.values()].some((e) => e.vectors);
   }
 
   async chapter(concept) {
@@ -160,38 +147,17 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
     if (!keep.some(Boolean) || !String(query ?? '').trim()) return [];
 
     const lexical = entry.bm25.scores(tokens(query));
-    let semantic = null;
-    if (entry.vectors) {
-      try {
-        const [q] = await this.embedder.embed([query], { kind: 'query' });
-        semantic = entry.vectors.map((v) => cosine(q, v));
-      } catch {
-        semantic = null; // modèle d'embeddings indisponible : la recherche lexicale suffit
-      }
-    }
-
-    // Un passage est candidat s'il passe AU MOINS un des deux seuils.
-    const rankOf = (scores) => {
-      const order = scores.map((s, i) => [s, i]).filter(([, i]) => keep[i]).sort((a, b) => b[0] - a[0]);
-      return new Map(order.map(([, i], r) => [i, r + 1]));
-    };
-    const lexRank = rankOf(lexical);
-    const semRank = semantic ? rankOf(semantic) : new Map();
-    const candidates = entry.passages
+    return entry.passages
       .map((p, i) => ({ p, i }))
-      .filter(({ i }) => keep[i] && (lexical[i] >= this.minLexical || (semantic && semantic[i] >= this.minSemantic)));
-
-    const fused = candidates.map(({ p, i }) => {
-      const rrf = (lexical[i] > 0 ? 1 / (RRF_K + lexRank.get(i)) : 0) + (semantic ? 1 / (RRF_K + semRank.get(i)) : 0);
-      // Score lisible (0-1) : la similarité si on l'a, sinon le BM25 ramené à 0-1.
-      const score = semantic ? Math.max(0, semantic[i]) : Math.min(1, lexical[i] / (Math.max(this.minLexical, 1) * 4));
-      const match = { lexical: round(lexical[i]), semantic: semantic ? round(semantic[i]) : null };
-      return { ...p, score: round(score), match, rrf };
-    });
-    return fused
-      .sort((a, b) => b.rrf - a.rrf)
+      .filter(({ i }) => keep[i] && lexical[i] >= this.minLexical)
+      .sort((a, b) => lexical[b.i] - lexical[a.i])
       .slice(0, k)
-      .map(({ rrf, ...p }) => p); // eslint-disable-line no-unused-vars
+      // Score lisible (0-1) : le BM25 ramené à 0-1.
+      .map(({ p, i }) => ({
+        ...p,
+        score: round(Math.min(1, lexical[i] / (Math.max(this.minLexical, 1) * 4))),
+        match: { lexical: round(lexical[i]) },
+      }));
   }
 
   // L'index du cours, reconstruit si une leçon ou un chapitre a changé. Deux recherches
@@ -201,10 +167,7 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
     const lessons = await Promise.all(concepts.map((c) => this.lessons.findByConcept(c.id)));
     const signature = concepts.map((c, i) => `${c.id}:${c.title}:${c.summary?.length ?? 0}:${lessons[i]?.updatedAt ?? '-'}`).join('|');
     const current = this.#courses.get(courseId);
-    // À jour, sauf si les embeddings manquaient (Ollama lancé après le serveur) : nouvel essai
-    // au plus une fois par minute.
-    const retryVectors = current && this.embedder && !current.vectors && Date.now() - current.builtAt > 60_000;
-    if (current?.signature === signature && !retryVectors) return current;
+    if (current?.signature === signature) return current;
     const key = `${courseId}|${signature}`;
     if (!this.#building.has(key)) {
       this.#building.set(
@@ -220,22 +183,7 @@ export class InMemoryCourseIndex extends KnowledgeIndex {
   async #build(concepts, lessons, signature) {
     const passages = concepts.flatMap((c, i) => passagesOf(c, lessons[i]));
     // Le titre du chapitre et de la section font partie du texte indexé.
-    const indexed = passages.map((p) => `${p.chapter}. ${p.heading}. ${p.text}`);
-    const bm25 = new Bm25(indexed.map(tokens));
-    let vectors = null;
-    if (this.embedder && (await this.embedder.ready().catch(() => false))) {
-      try {
-        const missing = indexed.filter((t) => !this.#vectors.has(t));
-        if (missing.length) {
-          const fresh = await this.embedder.embed(missing, { kind: 'document' });
-          missing.forEach((t, i) => this.#vectors.set(t, fresh[i]));
-        }
-        vectors = indexed.map((t) => this.#vectors.get(t));
-      } catch (err) {
-        console.warn(`Recherche dans le cours : embeddings indisponibles (${err.message}), recherche lexicale seule.`);
-        vectors = null;
-      }
-    }
-    return { signature, passages, bm25, vectors, builtAt: Date.now() };
+    const bm25 = new Bm25(passages.map((p) => tokens(`${p.chapter}. ${p.heading}. ${p.text}`)));
+    return { signature, passages, bm25 };
   }
 }

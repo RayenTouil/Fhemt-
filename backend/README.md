@@ -32,15 +32,8 @@ mot de passe **`fhemt-demo`**.
 | `CORS_ORIGINS` | `*` | origines autorisées, séparées par des virgules (ex. `https://fhemt.me`) |
 | `FHEMT_LOGIN_ATTEMPTS` | `10` | tentatives de connexion par (IP, e-mail) et par 15 min |
 | `FHEMT_DB_FILE` | `data/db.json` | fichier de la base (les tests utilisent un fichier temporaire) |
-| `AI_PROVIDER` | `groq` s'il y a une clé, sinon `none` | `ollama` (modèle local), `groq` (API en ligne) ou `none` |
-| `OLLAMA_MODEL` | `llama3.1:8b` (notre `.env.example` : `qwen2.5:3b`) | modèle Ollama, à télécharger avec `ollama pull <modèle>` |
-| `OLLAMA_URL` | `http://localhost:11434` | adresse du serveur Ollama |
-| `OLLAMA_TIMEOUT_MS` | `120000` | délai maximal d'une réponse du modèle local |
-| `OLLAMA_KEEP_ALIVE` | `30m` | durée pendant laquelle le modèle reste en mémoire (il est aussi chargé au démarrage) |
-| `OLLAMA_EMBED_MODEL` | — (notre `.env.example` : `qwen3-embedding:0.6b`) | recherche dans le cours **par le sens** ; vide = par les mots seulement |
-| `OLLAMA_NUM_CTX` | `8192` | taille du contexte (jetons) : Ollama coupe le début d'un prompt trop long |
-| `OLLAMA_THINK` | — | `false` pour les modèles qui « réfléchissent » (qwen3, deepseek-r1) : réponse directe |
-| `GROQ_API_KEY` | — | clé Groq (si `AI_PROVIDER=groq`) |
+| `AI_PROVIDER` | `groq` s'il y a une clé, sinon `none` | `groq` (API en ligne) ou `none` (IA coupée) ; toute autre valeur empêche le démarrage |
+| `GROQ_API_KEY` | — | clé Groq ([console.groq.com/keys](https://console.groq.com/keys)) ; sans clé, l'IA est désactivée |
 | `GROQ_MODEL` | `llama-3.3-70b-versatile` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
 | `FHEMT_AI_REQUESTS_PER_HOUR` | `30` | demandes IA par utilisateur et par heure |
 

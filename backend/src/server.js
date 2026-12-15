@@ -27,22 +27,15 @@ if (!config.production && !process.env.FHEMT_TOKEN_SECRET) {
   console.warn('FHEMT_TOKEN_SECRET absent : secret de développement utilisé (interdit en production).');
 }
 
-if (config.aiProvider !== 'none') {
-  const model = config.aiProvider === 'ollama' ? `${config.ollamaModel} sur ${config.ollamaUrl}` : config.groqModel;
-  console.log(`IA : ${config.aiProvider} (${model}).`);
-}
-// Modèle local : on le charge en mémoire tout de suite, en arrière-plan (sans retarder le démarrage).
-if (typeof container.llm.warmUp === 'function') {
-  container.llm.warmUp().then((ok) => {
-    console.log(ok ? 'IA locale : modèle chargé en mémoire.' : 'IA locale : modèle non chargé (Ollama est-il lancé ?).');
-  });
-}
+// IA : le nom du modèle seulement (jamais la clé).
+if (container.llm.enabled) console.log(`IA : groq (${config.groqModel}).`);
+else console.log(config.aiProvider === 'groq' ? 'IA : désactivée (GROQ_API_KEY absente).' : 'IA : désactivée.');
 
-// L'index de recherche dans les cours aussi (vectoriser les leçons prend du temps à froid).
-if (config.aiProvider !== 'none') {
+// L'index de recherche dans les cours, construit en arrière-plan (sans retarder le démarrage).
+if (container.llm.enabled) {
   container.repositories.courses.findAll().then(async (courses) => {
-    const semantic = await container.knowledge.warmUp(courses.map((c) => c.id));
-    console.log(`Recherche dans les cours : ${courses.length} cours indexés (${semantic ? 'par le sens et par les mots' : 'par les mots'}).`);
+    await container.knowledge.warmUp(courses.map((c) => c.id));
+    console.log(`Recherche dans les cours : ${courses.length} cours indexés (par les mots).`);
   });
 }
 

@@ -11,6 +11,7 @@ import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
 import { FakeLlmClient } from '../src/ai/LlmClient.js';
+import { AiBusyError } from '../src/domain/errors.js';
 import { MAX_STEPS } from '../src/ai/AssistantAgent.js';
 import { Interaction } from '../src/ai/interactions/Interaction.js';
 import { TutorInteraction } from '../src/ai/interactions/interactions.js';
@@ -328,6 +329,29 @@ describe('streaming', () => {
     assert.deepEqual(done.toolsUsed, ['calculate']);
     // Le résultat exact de la calculatrice est revenu au modèle.
     assert.match(fake.calls.at(-1).messages.find((m) => m.role === 'tool').content, /"result":30898/);
+  });
+
+  test('en-têtes du flux : ni compression ni mise en mémoire tampon, même si le navigateur accepte gzip', async () => {
+    script = ['Bonjour !'];
+    const res = await fetch(`${base}/assistant/stream`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept-encoding': 'gzip, br', authorization: `Bearer ${tokens.student}` },
+      body: JSON.stringify({ message: 'Salut', place: 'course', courseId: 'c-comnum' }),
+    });
+    assert.equal(res.headers.get('cache-control'), 'no-cache, no-transform');
+    assert.equal(res.headers.get('x-accel-buffering'), 'no');
+    assert.equal(res.headers.get('content-encoding'), null); // aucune compression
+    assert.match(await res.text(), /"type":"done"/);
+  });
+
+  test('Groq très demandé (429) : un message clair, pas une erreur 500', async () => {
+    // Un « thenable » : l'erreur n'est créée qu'au moment de l'appel au modèle.
+    script = [{ then: (_ok, fail) => fail(new AiBusyError()) }];
+    const { status, events, body } = await stream('student', { message: 'Bonjour', place: 'course', courseId: 'c-comnum' });
+    const error = events ? events.at(-1) : { ...body, status };
+    assert.equal(error.status, 503);
+    assert.equal(error.error, "L'assistant est très demandé, réessaie dans une minute.");
+    assert.equal(error.code, 'ai_busy');
   });
 
   test('une erreur avant le premier événement reste une erreur HTTP (validation, droits)', async () => {

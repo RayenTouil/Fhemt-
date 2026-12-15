@@ -238,7 +238,7 @@ export class ApiService {
     );
   }
 
-  // ---- IA (Ollama ou Groq, côté serveur) ---------------------------------------------
+  // ---- IA (Groq, côté serveur) ------------------------------------------------------
   aiStatus() {
     return this.http.get<{ enabled: boolean }>(`${API_URL}/ai/status`);
   }

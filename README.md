@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="Fhemt ? (فهمت؟) — plateforme web d'apprentissage adaptatif. Sache ce que tu maîtrises. Sache quoi réviser ensuite.">
 
-<img src="assets/stack.svg" width="100%" alt="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. IA : Ollama (modèle local) et Groq (en ligne). Prochaines étapes : MongoDB, Firebase Auth, Render (l'API en ligne).">
+<img src="assets/stack.svg" width="100%" alt="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. IA : Groq (en ligne). Prochaines étapes : MongoDB, Firebase Auth, Render (l'API en ligne).">
 
 [![Site en ligne](https://img.shields.io/badge/en%20ligne-fhemt.me-c8102e)](https://fhemt.me)
 [![CI](https://github.com/RayenTouil/Fhemt-/actions/workflows/ci.yml/badge.svg)](https://github.com/RayenTouil/Fhemt-/actions/workflows/ci.yml)
@@ -81,7 +81,7 @@ Un bouton **« Assistant »** est présent sur toutes les pages (sauf pendant un
 - **explique une erreur** (bouton « Pourquoi ? »), fait un **bilan personnalisé** pour l'étudiant ;
 - pour l'enseignant, **analyse la classe** (sans les noms des étudiants) et **propose des exercices**, que l'enseignant relit avant de les publier.
 
-Il utilise un modèle de langue installé sur l'ordinateur (**Ollama**) ou en ligne (**Groq**). Son fonctionnement est décrit dans [`docs/AGENT.md`](docs/AGENT.md).
+Il utilise le modèle de langue de **Groq**, en ligne. Son fonctionnement est décrit dans [`docs/AGENT.md`](docs/AGENT.md).
 
 ## Essayer le site
 
@@ -141,7 +141,7 @@ flowchart LR
     A --> D[("Base de données<br/>fichier JSON")]
     A --> I["Assistant IA"]
     I -->|"cherche dans les leçons"| D
-    I --> M["Modèle de langue<br/>Ollama ou Groq"]
+    I --> M["Modèle de langue<br/>Groq"]
 ```
 
 **Exemple : Amira répond à une question du quiz.**
@@ -166,7 +166,7 @@ Pour aller plus loin : [l'architecture en détail](docs/DETAILS.md#6-larchitectu
 | Site (frontend) | **Angular 22**, TypeScript, HTML, CSS | les pages et l'interface |
 | Serveur (backend) | **Node.js**, **Express 5** | l'API : connexion, cours, quiz, maîtrise, droits |
 | Données | fichier JSON | comptes, cours, exercices, progression, conversations |
-| Intelligence artificielle | **Ollama** (modèle local) ou **Groq** (en ligne) | le modèle de langue de l'assistant |
+| Intelligence artificielle | **Groq** (en ligne, `llama-3.3-70b-versatile`) | le modèle de langue de l'assistant |
 | Qualité | Vitest, node:test, ESLint, Prettier, **GitHub Actions** | tests et vérifications automatiques à chaque envoi de code |
 | Mise en ligne | **GitHub Pages**, Namecheap | le site public sur fhemt.me |
 
@@ -199,33 +199,13 @@ Pour remettre les données de démonstration à zéro : `npm run reset` dans `ba
 
 ### Activer l'assistant IA (facultatif)
 
-Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. Pour l'activer, choisir **une** des deux options :
+Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. Pour l'activer :
 
-| | Option A · Ollama | Option B · Groq |
-|---|---|---|
-| Où tourne le modèle | sur l'ordinateur (rien ne sort de la machine) | sur les serveurs de Groq |
-| Ce qu'il faut | [installer Ollama](https://ollama.com/download), puis environ 2,6 Go de modèles | une clé, à créer sur [console.groq.com](https://console.groq.com/keys) |
+1. créer une clé gratuite sur [console.groq.com/keys](https://console.groq.com/keys) ;
+2. copier `backend/.env.example` en `backend/.env` et coller la clé après `GROQ_API_KEY=` ;
+3. relancer l'API (`npm run dev` dans `backend/`).
 
-**Option A · Ollama :**
-
-```bash
-ollama pull qwen2.5:3b              # le modèle qui répond (environ 2 Go)
-ollama pull qwen3-embedding:0.6b    # le modèle qui cherche dans les leçons par le sens (640 Mo)
-cd Fhemt-/backend
-cp .env.example .env                # ce fichier contient déjà les réglages pour Ollama
-npm run dev
-```
-
-**Option B · Groq :** copier `backend/.env.example` en `backend/.env`. Dans ce nouveau fichier, remplacer la ligne `AI_PROVIDER=ollama` par `AI_PROVIDER=groq`, puis ajouter la clé :
-
-```bash
-AI_PROVIDER=groq
-GROQ_API_KEY=ta_clé_groq
-```
-
-Relancer ensuite l'API (`npm run dev` dans `backend/`).
-
-Au redémarrage de l'API, la console affiche `IA : ollama (…)` ou `IA : groq (…)`, et le bouton « Assistant » apparaît sur le site.
+La console affiche alors `IA : groq (llama-3.3-70b-versatile)` et le bouton « Assistant » apparaît sur le site. La question et les passages du cours utiles sont envoyés à Groq ; la clé reste sur le serveur.
 
 ## Tests
 

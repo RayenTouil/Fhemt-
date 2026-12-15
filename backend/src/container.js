@@ -11,7 +11,6 @@ import { AssistantAgent } from './ai/AssistantAgent.js';
 import { AssistantService } from './ai/AssistantService.js';
 import { createTools } from './ai/tools/tools.js';
 import { createLlmClient } from './ai/LlmClient.js';
-import { createEmbedder } from './ai/knowledge/Embedder.js';
 import { InMemoryCourseIndex } from './ai/knowledge/CourseIndex.js';
 import { JsonFileDatabase } from './repositories/json/JsonFileDatabase.js';
 import { migrateJsonData } from './repositories/json/migrations.js';
@@ -34,8 +33,8 @@ import { PasswordResetService } from './services/PasswordResetService.js';
 import { ProfileService } from './services/ProfileService.js';
 import { TeacherService } from './services/TeacherService.js';
 
-// Les options remplacent une dépendance externe (tests) : llm, embedder, email.
-export async function createContainer(config, { llm, embedder, email } = {}) {
+// Les options remplacent une dépendance externe (tests) : llm, email.
+export async function createContainer(config, { llm, email } = {}) {
   const { db, opened, repositories, label } = await openDatabase(config);
   // Ce que le serveur et GET /api/health savent de la base : son nom, un test, la fermeture.
   const database = { label, opened, ping: () => db.ping(), close: () => db.close() };
@@ -60,9 +59,9 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
   };
   // Un seul quota IA par utilisateur, partagé par toutes les fonctions IA.
   const aiLimiter = new RateLimiter({ max: config.aiRequestsPerHour, windowMs: 60 * 60 * 1000 });
-  // La recherche dans le cours (RAG) : lexicale toujours, par le sens si un modèle
-  // d'embeddings est configuré (OLLAMA_EMBED_MODEL). Passer à Qdrant : changer cette ligne.
-  const knowledge = new InMemoryCourseIndex(repositories, embedder === undefined ? createEmbedder(config) : embedder);
+  // La recherche dans le cours (RAG) : lexicale (BM25), en mémoire. Passer à une recherche
+  // par le sens (embeddings, Qdrant…) : changer cette ligne.
+  const knowledge = new InMemoryCourseIndex(repositories);
   Object.assign(services, {
     ai: new AiService({ ...shared, llm, limiter: aiLimiter, knowledge }),
     assistant: new AssistantService({
