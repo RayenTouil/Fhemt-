@@ -216,12 +216,14 @@ cp .env.example .env                # ce fichier contient déjà les réglages p
 npm run dev
 ```
 
-**Option B · Groq :** copier `backend/.env.example` en `backend/.env`, puis y écrire :
+**Option B · Groq :** copier `backend/.env.example` en `backend/.env`. Dans ce nouveau fichier, remplacer la ligne `AI_PROVIDER=ollama` par `AI_PROVIDER=groq`, puis ajouter la clé :
 
 ```bash
 AI_PROVIDER=groq
 GROQ_API_KEY=ta_clé_groq
 ```
+
+Relancer ensuite l'API (`npm run dev` dans `backend/`).
 
 Au redémarrage de l'API, la console affiche `IA : ollama (…)` ou `IA : groq (…)`, et le bouton « Assistant » apparaît sur le site.
 
