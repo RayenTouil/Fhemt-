@@ -20,11 +20,11 @@ export class About {
     {
       name: 'Wajdi Zentani',
       initials: 'WZ',
-      role: 'Backend et qualité : API Express, règles, mode démo, tests et CI.',
+      role: 'Backend, IA et qualité : API Express, cours et examens, assistant IA, mode démo, tests et CI.',
     },
   ];
 
-  // Les quatre objectifs du projet web, du cadrage au site finalisé.
+  // Les étapes du projet web, du cadrage à la version finale.
   readonly milestones = [
     {
       title: 'Objectif 1 · Définir le projet',
@@ -42,11 +42,16 @@ export class About {
       title: 'Objectif 4 · Site finalisé',
       text: 'Toutes les pages, des composants réutilisables, l’accessibilité, la performance et des tests.',
     },
+    {
+      title: 'Version finale · Plateforme et assistant IA',
+      text: 'Dix cours, des leçons, cinq types d’exercices, des examens blancs et un assistant IA qui répond à partir du cours.',
+    },
   ];
 
   readonly stack = [
     { name: 'Angular 22', role: 'l’interface : pages, composants, routing' },
     { name: 'Node.js + Express 5', role: 'l’API REST et le contrôle des rôles' },
+    { name: 'Ollama ou Groq', role: 'le modèle de langue de l’assistant IA' },
     { name: 'GitHub Actions', role: 'les tests automatiques à chaque push' },
     { name: 'GitHub Pages', role: 'l’hébergement du site sur fhemt.me' },
   ];
