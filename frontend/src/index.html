@@ -10,7 +10,31 @@
       content="Fhemt ? (فهمت؟) : plateforme d'apprentissage adaptatif. Plusieurs cours, des leçons, des quiz et des examens blancs : un niveau de maîtrise par chapitre et un parcours de révision où chaque étape a sa raison."
     />
     <meta name="theme-color" content="#1b365d" />
-    <!-- Icône du site : un SVG de 0,5 Ko (net à toutes les tailles) + un PNG pour l'écran d'accueil des iPhone -->
+    <!-- L'adresse officielle de la page. scripts/deploy.mjs écrit une copie de ce fichier par
+         route (about.html…) avec son propre titre, sa description, son adresse et son og:url. -->
+    <link rel="canonical" href="https://fhemt.me/" />
+    <!-- L'aperçu quand on partage un lien (WhatsApp, LinkedIn, Facebook, X) : titre, description,
+         image de 1200 × 630 px (générée par npm run images) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fhemt ?" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Fhemt ? · Sache ce que tu maîtrises" />
+    <meta
+      property="og:description"
+      content="Fhemt ? (فهمت؟) : plateforme d'apprentissage adaptatif. Plusieurs cours, des leçons, des quiz et des examens blancs : un niveau de maîtrise par chapitre et un parcours de révision où chaque étape a sa raison."
+    />
+    <meta property="og:url" content="https://fhemt.me/" />
+    <meta property="og:image" content="https://fhemt.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Fhemt ? : plateforme d'apprentissage adaptatif. Sache ce que tu maîtrises."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Icônes du site : favicon.ico (16, 32 et 48 px) pour les navigateurs qui le demandent,
+         un SVG de 0,5 Ko (net à toutes les tailles) et un PNG pour l'écran d'accueil des iPhone -->
+    <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <!-- Polices du mode fiche (chargées seulement si ce mode est choisi, avec display=swap) :

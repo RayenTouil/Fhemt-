@@ -545,6 +545,9 @@ fieldset {
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4) var(--space-4);
   margin: 0 0 var(--space-4);
+  /* Par défaut, un fieldset est au moins aussi large que son contenu : sur téléphone, il
+     dépassait de l'écran. */
+  min-width: 0;
 }
 legend {
   font-weight: 600;
@@ -1007,6 +1010,7 @@ legend {
 }
 .choice-rows {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* les lignes de choix rétrécissent sur téléphone */
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
@@ -1630,22 +1634,6 @@ fieldset.field--invalid {
 }
 
 /* ---- Cours, leçons, exercices et IA (plateforme multi-cours) ---------------------- */
-.course-switcher {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-}
-.course-switcher__label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.course-switcher select {
-  max-width: 22rem;
-}
 .course-grid {
   margin-bottom: var(--space-6);
 }
@@ -1766,6 +1754,9 @@ fieldset.field--invalid {
 }
 .qfields {
   display: grid;
+  /* Une seule colonne qui peut rétrécir : la liste « Type » (options longues) ne force plus
+     une largeur plus grande que l'écran. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 .hints {
