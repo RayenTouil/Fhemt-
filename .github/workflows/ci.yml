@@ -33,6 +33,13 @@ jobs:
   backend:
     name: Backend (Express)
     runs-on: ubuntu-latest
+    # Une vraie base MongoDB pour les tests qui la demandent (npm run test:mongo).
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['27017:27017']
+    env:
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27017/
     defaults:
       run:
         working-directory: backend
@@ -45,6 +52,8 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm test
+      - name: Les mêmes tests de l'API, sur MongoDB
+        run: npm run test:mongo
       # Toutes les routes de données demandent un jeton : on se connecte avec un compte de
       # démonstration, puis on lit le catalogue des cours avec ce jeton.
       - name: L'API démarre et répond

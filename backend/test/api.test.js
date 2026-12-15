@@ -13,12 +13,14 @@ import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
 import { FakeLlmClient } from '../src/ai/LlmClient.js';
+import { closeTestDatabase, testDatabase } from './helpers/database.js';
 
 const DEMO_PASSWORD = 'fhemt-demo';
 const config = {
   ...loadConfig({}),
   dbFile: path.join(os.tmpdir(), `fhemt-test-${process.pid}.json`),
   loginAttempts: 5,
+  ...(await testDatabase('api')),
 };
 
 let server;
@@ -38,8 +40,9 @@ before(async () => {
   tokens.teacher = (await login('teacher@fhemt.tn')).body.token;
 });
 
-after(() => {
+after(async () => {
   server.close();
+  await closeTestDatabase(container);
   fs.rmSync(config.dbFile, { force: true });
 });
 
@@ -344,7 +347,7 @@ describe('fonctions IA (fournisseur simulé)', () => {
 describe('IA non configurée', () => {
   test('sans clé, les fonctions IA répondent 503 et le reste fonctionne', async () => {
     const file = path.join(os.tmpdir(), `fhemt-noai-${process.pid}.json`);
-    const plain = await createContainer({ ...config, dbFile: file, aiProvider: 'none' });
+    const plain = await createContainer({ ...config, mongoUri: '', dbFile: file, aiProvider: 'none' });
     const srv = createApp(plain).listen(0);
     await once(srv, 'listening');
     const url = `http://127.0.0.1:${srv.address().port}/api`;

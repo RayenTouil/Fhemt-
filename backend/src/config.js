@@ -14,9 +14,16 @@ export function loadConfig(env = process.env) {
     // Sans secret, n'importe qui pourrait fabriquer un jeton valide : on refuse de démarrer.
     throw new Error('FHEMT_TOKEN_SECRET (32 caractères minimum) est obligatoire en production.');
   }
+  // La base : MongoDB si MONGODB_URI est donnée, sinon le fichier JSON (tests, essai rapide).
+  // En production, le disque du serveur est effacé à chaque redémarrage : MongoDB est obligatoire.
+  const mongoUri = env.MONGODB_URI || '';
+  if (production && !mongoUri) {
+    throw new Error('MONGODB_URI est obligatoire en production (le fichier JSON serait effacé au redémarrage).');
+  }
   return {
     port: Number(env.PORT) || 3000,
     production,
+    mongoUri,
     dbFile: env.FHEMT_DB_FILE || path.join(DATA_DIR, 'db.json'),
     seedDir: path.join(DATA_DIR, 'seed'),
     tokenSecret,

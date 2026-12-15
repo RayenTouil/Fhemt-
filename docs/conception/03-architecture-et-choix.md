@@ -32,6 +32,12 @@ Le risque de MongoDB, c'est de tout imbriquer puis de ne plus pouvoir interroger
 | **Schéma Mongoose** avec types, `required` et énumérations ; la validation métier reste dans `shared/validation.js` | `role: { enum: ['student','teacher','admin'] }` |
 | Pas de transaction dans le MVP : chaque écriture touche un seul document ; le reste est recalculé | la progression d'un cours est calculée, jamais stockée |
 
+**Le fichier JSON reste la seconde implémentation** des mêmes contrats : aucun service ne change, les tests
+tournent sans rien installer, et `test/repositories.contract.test.js` vérifie que les deux renvoient exactement les
+mêmes données (lectures sur tout le seed, écritures, accès simultanés). Il est **refusé en production**.
+La maîtrise est mise à jour par « comparer puis échanger » (on n'écrit que si personne n'a changé le niveau depuis
+la lecture, sinon on recommence) : deux réponses simultanées sont toutes les deux comptées, sans transaction.
+
 ### 3.1.2 Environnements (D4)
 
 | Environnement | Frontend | API | Base | Mis à jour |

@@ -9,13 +9,26 @@ l'architecture (diagrammes UML, choix justifiés) dans [`docs/ARCHITECTURE.md`](
 npm install
 npm run dev        # http://localhost:3000, redémarre à chaque modification (node --watch)
 npm start          # pareil, sans redémarrage automatique
-npm test           # 148 tests : règles, types d'exercices, droits, sécurité, stockage, IA simulée, examens, contenu, routes
+npm test           # 170 tests : règles, types d'exercices, droits, sécurité, stockage (JSON et MongoDB), IA simulée, examens, routes
+npm run test:mongo # les tests de l'API, des examens et de l'assistant, sur MongoDB
 npm run seed:build # vérifie les cours de data/packs/ et régénère data/seed/
-npm run reset      # reconstruit data/db.json à partir de data/seed
+npm run reset      # remet la base (MongoDB ou data/db.json) dans l'état de data/seed : EFFACE les données d'utilisation
 npm run eval:ai    # évalue l'IA avec le VRAI modèle : 12 scénarios × 3 (voir docs/AGENT.md, § 13)
 ```
 
-`GET http://localhost:3000/api/health` indique si l'API tourne.
+`GET http://localhost:3000/api/health` indique si l'API tourne, et sur quelle base (`"database": "mongodb"` ou `"json"`).
+
+### La base de données
+
+- **MongoDB** (normal) : `docker compose up -d mongo` à la racine du dépôt (ou une base MongoDB Atlas gratuite), puis
+  `MONGODB_URI=mongodb://127.0.0.1:27017/fhemt` dans `.env`. Une base vide reçoit les données de démonstration au
+  premier démarrage ; une base existante reçoit seulement le nouveau contenu des seeds.
+- **Fichier JSON** (sans `MONGODB_URI`) : `data/db.json`, rien à installer. Pratique pour un essai rapide et pour les
+  tests ; **refusé en production**, car le disque de Render est effacé à chaque redémarrage.
+
+Les deux implémentent les mêmes contrats (`src/repositories/contracts.js`) ; `test/repositories.contract.test.js`
+vérifie qu'elles renvoient exactement les mêmes données. Les tests trouvent MongoDB seuls : `MONGODB_TEST_URI` s'il
+est donné (la CI), sinon un `mongod` temporaire téléchargé une fois par `mongodb-memory-server`.
 
 Comptes de démonstration (`data/seed/users.json`) : `amira@fhemt.tn`, `youssef@fhemt.tn`,
 `yasmine@fhemt.tn`, `teacher@fhemt.tn` (cours COM-NUM), `leila@fhemt.tn` (cours RES-PROT), tous avec le
@@ -26,7 +39,8 @@ mot de passe **`fhemt-demo`**.
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `PORT` | `3000` | port d'écoute |
-| `NODE_ENV` | — | `production` : le secret devient obligatoire |
+| `NODE_ENV` | — | `production` : le secret et `MONGODB_URI` deviennent obligatoires |
+| `MONGODB_URI` | — (fichier JSON) | adresse de la base MongoDB (`mongodb://127.0.0.1:27017/fhemt`, ou Atlas) |
 | `FHEMT_TOKEN_SECRET` | secret de développement | signe les jetons de session ; **obligatoire en production** (32 caractères minimum) |
 | `FHEMT_TOKEN_TTL` | `43200` (12 h) | durée de validité d'un jeton, en secondes |
 | `CORS_ORIGINS` | `*` | origines autorisées, séparées par des virgules (ex. `https://fhemt.me`) |
@@ -106,14 +120,16 @@ l'affiche sous le bon champ :
 |---|---|
 | `src/server.js` | point d'entrée : lit la configuration, assemble l'application, écoute |
 | `src/config.js` | toutes les variables d'environnement, lues à un seul endroit |
-| `src/container.js` | **racine de composition** : le seul fichier qui choisit les implémentations (JSON aujourd'hui, MongoDB demain) |
+| `src/container.js` | **racine de composition** : le seul fichier qui choisit les implémentations (MongoDB ou fichier JSON) |
 | `src/app.js` | crée l'application Express à partir du container : middlewares, routes, erreurs JSON |
 | `src/routes/*.js` | un fichier par fonctionnalité ; chaque route ne fait qu'appeler un service |
 | `src/middleware/` | authentification par jeton et rôles (`auth.js`), limite de tentatives, gestion des erreurs |
 | `src/services/*Service.js` | les cas d'utilisation (connexion, quiz, espace enseignant, profil, contact), sans Express |
 | `src/domain/errors.js` | les erreurs métier (`ValidationError`, `NotFoundError`…), une classe par statut HTTP |
 | `src/repositories/contracts.js` | les contrats d'accès aux données (classes abstraites, méthodes asynchrones) |
+| `src/repositories/mongo/` | leur implémentation MongoDB (Mongoose) : schémas et index (`models.js`), connexion et seed (`MongoDatabase.js`) |
 | `src/repositories/json/` | leur implémentation dans un fichier JSON : écritures en file, écriture atomique |
+| `src/repositories/seed-files.js`, `ids.js` | lecture des seeds et identifiants, communs aux deux implémentations |
 | `src/security/` | empreintes de mots de passe (scrypt), jetons signés (JWT HS256), limite de tentatives |
 | `../shared/` | les règles métier et la validation, **fonctions pures**, aussi utilisées par les formulaires du frontend |
 | `data/packs/*.json` | un fichier par cours complet (chapitres, leçons, exercices, examens) ; chaque réponse chiffrée porte son `calcul`, refait par `npm run seed:build` |

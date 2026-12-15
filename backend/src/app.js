@@ -21,7 +21,7 @@ import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
 import { userRoutes } from './routes/users.js';
 
-export function createApp({ config, services, loginLimiter }) {
+export function createApp({ config, services, loginLimiter, database }) {
   const app = express();
   app.disable('x-powered-by'); // ne pas annoncer la technologie du serveur
   if (config.production) app.set('trust proxy', 1); // derrière l'hébergeur (Render) : la vraie IP
@@ -51,7 +51,7 @@ export function createApp({ config, services, loginLimiter }) {
 
   // Test de santé : ouvre http://localhost:3000/api/health pour vérifier que l'API tourne.
   app.get('/api/health', (req, res) => {
-    res.json({ ok: true, service: 'fhemt-backend', time: new Date().toISOString() });
+    res.json({ ok: true, service: 'fhemt-backend', database, time: new Date().toISOString() });
   });
 
   app.use('/api', notFoundHandler); // toute autre adresse sous /api : une erreur 404 en JSON
