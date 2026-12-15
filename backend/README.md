@@ -34,7 +34,8 @@ mot de passe **`fhemt-demo`**.
 | `FHEMT_DB_FILE` | `data/db.json` | fichier de la base (les tests utilisent un fichier temporaire) |
 | `AI_PROVIDER` | `groq` s'il y a une clé, sinon `none` | `groq` (API en ligne) ou `none` (IA coupée) ; toute autre valeur empêche le démarrage |
 | `GROQ_API_KEY` | — | clé Groq ([console.groq.com/keys](https://console.groq.com/keys)) ; sans clé, l'IA est désactivée |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | modèle Groq ([liste](https://console.groq.com/docs/models)) |
+| `GROQ_FALLBACK_MODEL` | `qwen/qwen3.8-27b` | modèle(s) de secours quand le quota du premier est atteint (virgules ; `none` = aucun) |
 | `FHEMT_AI_REQUESTS_PER_HOUR` | `30` | demandes IA par utilisateur et par heure |
 
 Les variables peuvent être mises dans `backend/.env` (voir `.env.example`), lu par `npm start` et `npm run dev`. Ce fichier est ignoré par git.

@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="Fhemt ? (فهمت؟) — plateforme web d'apprentissage adaptatif. Sache ce que tu maîtrises. Sache quoi réviser ensuite.">
 
-<img src="assets/stack.svg" width="100%" alt="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. IA : Groq (en ligne). Prochaines étapes : MongoDB, Firebase Auth, Render (l'API en ligne).">
+<img src="assets/stack.svg" width="100%" alt="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. Données et services : MongoDB Atlas, Render (l'API en ligne), Resend (e-mails), Groq (IA). Prochaine étape : la connexion avec un compte Google.">
 
 [![Site en ligne](https://img.shields.io/badge/en%20ligne-fhemt.me-c8102e)](https://fhemt.me)
 [![CI](https://github.com/RayenTouil/Fhemt-/actions/workflows/ci.yml/badge.svg)](https://github.com/RayenTouil/Fhemt-/actions/workflows/ci.yml)
@@ -87,9 +87,13 @@ Il utilise le modèle de langue de **Groq**, en ligne. Son fonctionnement est d�
 
 ### En ligne, sans rien installer : [fhemt.me](https://fhemt.me)
 
-C'est une **version de démonstration** : tout fonctionne directement dans le navigateur, **sauf l'assistant IA**, qui a besoin du serveur (voir [Lancer le projet](#lancer-le-projet-sur-son-ordinateur)).
+C'est la **version complète** : le site parle à l'API en ligne (`api.fhemt.me`), les données sont enregistrées dans MongoDB Atlas et l'assistant IA répond. Il suffit de **créer un compte** (étudiant) sur la page de connexion.
 
-Sur la page de connexion, il suffit de cliquer sur un compte de démonstration :
+> L'API est hébergée gratuitement : après un long moment sans visite, elle s'endort. La première page peut alors afficher « Le serveur se réveille, cela peut prendre jusqu'à une minute… ».
+
+### Les comptes de démonstration
+
+En local (voir [Lancer le projet](#lancer-le-projet-sur-son-ordinateur)), des comptes préparés montrent chaque rôle. Sur la page de connexion, il suffit de cliquer sur l'un d'eux :
 
 | Compte | Rôle | Ce qu'on y voit |
 |---|---|---|
@@ -98,7 +102,7 @@ Sur la page de connexion, il suffit de cliquer sur un compte de démonstration :
 | `teacher@fhemt.tn` | enseignant | la classe du cours COM-NUM, les exercices |
 | `leila@fhemt.tn` | enseignante | le cours RES-PROT, que `teacher@` ne peut pas modifier |
 
-Mot de passe de tous ces comptes : **`fhemt-demo`**.
+Mot de passe de tous ces comptes : **`fhemt-demo`**. Ils n'existent pas sur fhemt.me : leur mot de passe est public.
 
 ## Captures d'écran
 
@@ -132,13 +136,14 @@ Mot de passe de tous ces comptes : **`fhemt-demo`**.
 
 ## Comment ça marche
 
-Le projet a trois parties : le **site** (ce que l'on voit), l'**API** (le serveur, qui fait les calculs et vérifie les droits) et la **base de données** (où tout est enregistré).
+Le projet a trois parties : le **site** (ce que l'on voit), l'**API** (le serveur, qui fait les calculs et vérifie les droits) et la **base de données** (où tout est enregistré). Chacune est hébergée chez un service différent.
 
 ```mermaid
 flowchart LR
-    N["Navigateur<br/>site Angular"] -->|"requête HTTP<br/>+ jeton de connexion"| A["API Node.js / Express<br/>vérifie qui tu es et tes droits"]
+    N["Navigateur<br/>site Angular<br/>(fhemt.me, GitHub Pages)"] -->|"requête HTTPS<br/>+ jeton de connexion"| A["API Node.js / Express<br/>(api.fhemt.me, Render)<br/>vérifie qui tu es et tes droits"]
     A --> R["Règles<br/>maîtrise, parcours, notes"]
-    A --> D[("Base de données<br/>fichier JSON")]
+    A --> D[("MongoDB Atlas<br/>(Paris)")]
+    A --> E["Resend<br/>e-mails"]
     A --> I["Assistant IA"]
     I -->|"cherche dans les leçons"| D
     I --> M["Modèle de langue<br/>Groq"]
@@ -152,10 +157,11 @@ flowchart LR
 4. Le nouveau niveau est enregistré dans la base de données.
 5. Le site affiche aussitôt la correction et le nouveau niveau.
 
-**Deux remarques :**
+**À savoir :**
 
-- **La base de données** est un fichier JSON (`backend/data/db.json`), créé au premier démarrage : il n'y a rien à installer. Le code y accède par une couche séparée (les *repositories*) : passer à MongoDB ne changerait que cette couche.
-- **Sur fhemt.me**, il n'y a pas de serveur (GitHub Pages n'héberge que des fichiers). Les mêmes règles tournent alors dans le navigateur (**mode démo**), et la progression reste sur l'appareil.
+- **La base de données** est MongoDB Atlas en ligne. Le code y accède par une couche séparée (les *repositories*) : la même API fonctionne aussi avec un simple fichier JSON (`backend/data/db.json`), utilisé pour développer sans connexion et pour les tests.
+- **Les e-mails** (formulaire de contact, « mot de passe oublié ») partent par Resend ; l'**assistant** utilise le modèle de langue de Groq. Les clés restent sur le serveur.
+- **Le mode démo** : sans adresse d'API, les mêmes règles tournent dans le navigateur. Il sert seulement au développement et aux tests ; fhemt.me ne l'utilise plus.
 
 Pour aller plus loin : [l'architecture en détail](docs/DETAILS.md#6-larchitecture) et [les diagrammes UML](docs/ARCHITECTURE.md).
 
@@ -165,16 +171,18 @@ Pour aller plus loin : [l'architecture en détail](docs/DETAILS.md#6-larchitectu
 |---|---|---|
 | Site (frontend) | **Angular 22**, TypeScript, HTML, CSS | les pages et l'interface |
 | Serveur (backend) | **Node.js**, **Express 5** | l'API : connexion, cours, quiz, maîtrise, droits |
-| Données | fichier JSON | comptes, cours, exercices, progression, conversations |
-| Intelligence artificielle | **Groq** (en ligne, `llama-3.3-70b-versatile`) | le modèle de langue de l'assistant |
+| Données | **MongoDB Atlas** (Paris) ; fichier JSON en développement | comptes, cours, exercices, progression, messages, conversations |
+| E-mails | **Resend** | formulaire de contact, « mot de passe oublié » |
+| Intelligence artificielle | **Groq** (en ligne, `gpt-oss-120b`, secours `qwen3.8-27b`) | le modèle de langue de l'assistant |
+| Sécurité | helmet, Content-Security-Policy, scrypt | en-têtes de sécurité, mots de passe jamais stockés en clair |
 | Qualité | Vitest, node:test, ESLint, Prettier, **GitHub Actions** | tests et vérifications automatiques à chaque envoi de code |
-| Mise en ligne | **GitHub Pages**, Namecheap | le site public sur fhemt.me |
+| Mise en ligne | **GitHub Pages** (site), **Render** (API, Francfort), Namecheap (domaine) | fhemt.me et api.fhemt.me |
 
 ## Lancer le projet sur son ordinateur
 
-C'est la **version complète**, avec le serveur et (si on le souhaite) l'assistant IA.
+Avec le serveur, les comptes de démonstration et (si on le souhaite) l'assistant IA.
 
-**Prérequis :** [Node.js](https://nodejs.org) 20 ou plus récent. Rien d'autre : pas de base de données à installer, pas de Docker.
+**Prérequis :** [Node.js](https://nodejs.org) 20 ou plus récent. Rien d'autre : sans réglage, l'API enregistre tout dans un fichier JSON, pas de base de données à installer, pas de Docker.
 
 **1. Récupérer le code et lancer l'API** (dans un premier terminal) :
 
@@ -197,6 +205,8 @@ npm start          # le site s'ouvre sur http://localhost:4200
 
 Pour remettre les données de démonstration à zéro : `npm run reset` dans `backend/`.
 
+**Avec MongoDB, les e-mails, ou en ligne :** tous les réglages sont dans `backend/.env.example` (à copier en `backend/.env`, jamais publié). La mise en ligne complète, pas à pas (Atlas, Resend, Groq, Render, GitHub Pages) : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+
 ### Activer l'assistant IA (facultatif)
 
 Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. Pour l'activer :
@@ -205,14 +215,14 @@ Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. P
 2. copier `backend/.env.example` en `backend/.env` et coller la clé après `GROQ_API_KEY=` ;
 3. relancer l'API (`npm run dev` dans `backend/`).
 
-La console affiche alors `IA : groq (llama-3.3-70b-versatile)` et le bouton « Assistant » apparaît sur le site. La question et les passages du cours utiles sont envoyés à Groq ; la clé reste sur le serveur.
+La console affiche alors `IA : groq (…)` avec le nom du modèle, et le bouton « Assistant » apparaît sur le site. La question et les passages du cours utiles sont envoyés à Groq ; la clé reste sur le serveur.
 
 ## Tests
 
 | Commande | Dossier | Ce qu'elle vérifie |
 |---|---|---|
-| `npm test` | `backend/` | 148 tests : règles, sécurité, routes de l'API, examens, assistant IA (avec un modèle simulé) |
-| `npx ng test --watch=false` | `frontend/` | 50 tests : composants, services, mode démo |
+| `npm test` | `backend/` | 196 tests : règles, sécurité, routes de l'API, examens, messagerie, e-mails, assistant IA (avec un modèle simulé), sur fichier JSON et sur MongoDB (en CI) |
+| `npx ng test --watch=false` | `frontend/` | 60 tests : composants, services, mode démo, message de réveil du serveur |
 | `npm run e2e` | `frontend/` | un parcours complet joué dans de vrais navigateurs (Chrome, Edge), sur téléphone et sur ordinateur |
 
 À chaque envoi de code sur GitHub, la **CI** (GitHub Actions) relance automatiquement les tests, la vérification du code et la compilation : le badge **CI** en haut de cette page est vert quand tout passe. Toutes les commandes : [docs/DETAILS.md](docs/DETAILS.md#9-toutes-les-commandes-de-test).
@@ -238,7 +248,7 @@ La structure complète, dossier par dossier, est dans [docs/DETAILS.md](docs/DET
 - [x] **Objectif 4 :** site finalisé — toutes les pages, accessibilité, performance, tests
 - [x] **Version finale :** 10 cours, leçons, 5 types d'exercices, examens blancs et assistant IA
 
-**Prochaines étapes :** une vraie base MongoDB, la connexion avec un compte Google (Firebase), et l'hébergement de l'API en ligne (Render) pour avoir l'assistant IA sur fhemt.me.
+**Prochaines étapes :** la connexion avec un compte Google, l'export et la suppression de son compte directement depuis le profil, et des notifications par e-mail pour les nouveaux messages.
 
 ## Documentation
 
@@ -247,6 +257,7 @@ La structure complète, dossier par dossier, est dans [docs/DETAILS.md](docs/DET
 | [`docs/DETAILS.md`](docs/DETAILS.md) | tous les détails : plan du site, routes de l'API, droits, accessibilité, performance, tests |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | l'architecture du backend, avec les diagrammes UML |
 | [`docs/AGENT.md`](docs/AGENT.md) | l'assistant IA : outils, règles, mémoire, évaluation |
+| [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md) | la mise en ligne pas à pas : Atlas, Resend, Groq, Render, GitHub Pages ; la sécurité |
 | [`backend/README.md`](backend/README.md) | l'API : commandes, variables d'environnement, routes |
 | [`frontend/README.md`](frontend/README.md) | le site : commandes, mode démo, mise en ligne |
 

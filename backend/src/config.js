@@ -8,6 +8,9 @@ const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '
 const DEV_SECRET = 'fhemt-dev-secret-ne-pas-utiliser-en-production';
 
 const AI_PROVIDERS = ['groq', 'none'];
+// Modèles Groq par défaut (choisis avec npm run eval:ai, voir docs/AGENT.md § 13).
+export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
+export const DEFAULT_GROQ_FALLBACK = 'qwen/qwen3.8-27b';
 
 export function loadConfig(env = process.env) {
   const production = env.NODE_ENV === 'production';
@@ -64,7 +67,13 @@ export function loadConfig(env = process.env) {
     // sinon aucune IA (le reste de la plateforme fonctionne normalement).
     aiProvider,
     groqApiKey: env.GROQ_API_KEY || '',
-    groqModel: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    groqModel: env.GROQ_MODEL || DEFAULT_GROQ_MODEL,
+    // Modèle(s) de secours quand le premier atteint son quota (séparés par des virgules ;
+    // « none » = aucun).
+    groqFallbackModels: (env.GROQ_FALLBACK_MODEL ?? DEFAULT_GROQ_FALLBACK)
+      .split(',')
+      .map((m) => m.trim())
+      .filter((m) => m && m !== 'none'),
     // Demandes IA permises par utilisateur et par heure (protège le quota de la clé).
     aiRequestsPerHour: Number(env.FHEMT_AI_REQUESTS_PER_HOUR) || 30,
   };

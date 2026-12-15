@@ -1,5 +1,5 @@
-// Garde-fou du mode démo : le site publié (fhemt.me) n'a pas de serveur, il lit des copies
-// des fichiers seed dans frontend/public/demo/. Ce test échoue si les deux dossiers ne
+// Garde-fou du mode démo (développement sans serveur et tests e2e) : il lit des copies
+// des fichiers seed dans frontend/public/demo/ (jamais publiées sur fhemt.me). Ce test échoue si les deux dossiers ne
 // contiennent plus exactement les mêmes fichiers, avec le même contenu.
 // Après avoir modifié un seed :  cp backend/data/seed/*.json frontend/public/demo/
 // (SAUF credentials.json : les empreintes de mots de passe ne sont jamais publiées sur le site.)
