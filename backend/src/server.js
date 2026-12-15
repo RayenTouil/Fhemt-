@@ -5,7 +5,9 @@ import { createContainer } from './container.js';
 
 const config = loadConfig();
 const container = await createContainer(config);
-if (container.opened.created) console.log(`${config.dbFile} créé à partir des fichiers seed.`);
+const where = container.database === 'mongodb' ? `MongoDB (base « ${container.db.name} »)` : config.dbFile;
+if (container.opened.created) console.log(`${where} : créée à partir des fichiers seed.`);
+else console.log(`Base : ${where}.`);
 if (!config.production && !process.env.FHEMT_TOKEN_SECRET) {
   console.warn('FHEMT_TOKEN_SECRET absent : secret de développement utilisé (interdit en production).');
 }

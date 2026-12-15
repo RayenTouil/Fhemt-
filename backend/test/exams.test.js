@@ -9,11 +9,16 @@ import path from 'node:path';
 import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
+import { closeTestDatabase, testDatabase } from './helpers/database.js';
 import { JsonFileDatabase } from '../src/repositories/json/JsonFileDatabase.js';
 import { gradeExam, mentionOf, timing } from '../../shared/exam-rules.js';
 
-const config = { ...loadConfig({}), dbFile: path.join(os.tmpdir(), `fhemt-exams-${process.pid}.json`) };
-let server, base;
+const config = {
+  ...loadConfig({}),
+  dbFile: path.join(os.tmpdir(), `fhemt-exams-${process.pid}.json`),
+  ...(await testDatabase('exams')),
+};
+let server, base, container;
 const tokens = {};
 const EXAM = 'x-tn-indp2-1';
 
@@ -28,7 +33,7 @@ const call = async (method, url, { as, body } = {}) => {
 
 before(async () => {
   fs.rmSync(config.dbFile, { force: true });
-  const container = await createContainer(config);
+  container = await createContainer(config);
   server = createApp(container).listen(0);
   await once(server, 'listening');
   base = `http://127.0.0.1:${server.address().port}/api`;
@@ -36,8 +41,9 @@ before(async () => {
     tokens[who] = (await call('POST', '/auth/login', { body: { email, password: 'fhemt-demo' } })).body.token;
   }
 });
-after(() => {
+after(async () => {
   server.close();
+  await closeTestDatabase(container);
   fs.rmSync(config.dbFile, { force: true });
 });
 

@@ -1,0 +1,13 @@
+# La base de données en local : `docker compose up -d mongo` (Docker Desktop lancé), puis
+# MONGODB_URI=mongodb://127.0.0.1:27017/fhemt dans backend/.env.
+# Le port n'est ouvert que sur 127.0.0.1 : la base, sans mot de passe ici, reste invisible
+# depuis le Wi-Fi. Les données survivent aux redémarrages (volume mongo_data).
+name: fhemt
+services:
+  mongo:
+    image: mongo:8
+    command: ['--wiredTigerCacheSizeGB', '0.25']
+    ports: ['127.0.0.1:27017:27017']
+    volumes: [mongo_data:/data/db]
+volumes:
+  mongo_data:

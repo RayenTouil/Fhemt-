@@ -9,12 +9,17 @@
     "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "reset": "node --env-file-if-exists=.env src/reset.js",
     "test": "node --test",
+    "test:mongo": "node --env-file=test/mongodb.env --test test/api.test.js test/exams.test.js test/assistant.test.js test/repositories.contract.test.js",
     "eval:ai": "node --env-file-if-exists=.env eval/ai-eval.js",
     "seed:build": "node scripts/build-seed.mjs"
   },
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "mongoose": "^9.13.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0"
   }
 }

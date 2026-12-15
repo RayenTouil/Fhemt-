@@ -48,5 +48,11 @@ test('limite : 3 tentatives permises, la 4e attend, puis la fenêtre se rouvre',
 test('configuration : la production refuse de démarrer sans secret', () => {
   assert.throws(() => loadConfig({ NODE_ENV: 'production' }), /FHEMT_TOKEN_SECRET/);
   assert.throws(() => loadConfig({ NODE_ENV: 'production', FHEMT_TOKEN_SECRET: 'court' }), /32 caractères/);
-  assert.equal(loadConfig({ NODE_ENV: 'production', FHEMT_TOKEN_SECRET: SECRET }).tokenSecret, SECRET);
+  const mongo = 'mongodb://127.0.0.1:27017/fhemt';
+  assert.equal(loadConfig({ NODE_ENV: 'production', FHEMT_TOKEN_SECRET: SECRET, MONGODB_URI: mongo }).tokenSecret, SECRET);
+});
+
+test('configuration : la production refuse de démarrer sans MongoDB (le disque serait effacé)', () => {
+  assert.throws(() => loadConfig({ NODE_ENV: 'production', FHEMT_TOKEN_SECRET: SECRET }), /MONGODB_URI/);
+  assert.equal(loadConfig({}).mongoUri, ''); // en développement : le fichier JSON suffit
 });

@@ -10,7 +10,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 |---|---|---|---|
 | MVP-FND-1 | En tant que développeur, je veux un seul nom, `Chapter`, pour un chapitre (D6) | plus aucun `concept`/`conceptId` dans le code, l'API, les seeds et l'interface (sauf la future V3) ; script de migration des données ; tous les tests verts ; **une seule branche, fusionnée avant tout autre travail** | ✅ |
 | MVP-FND-7 | En tant que développeur, je veux un seul backend (D4) | `demo-api.ts`, `demo-exams.ts`, `public/demo/`, le test de synchronisation et le bandeau « mode démo » supprimés ; tests frontend réécrits avec `HttpTestingController` ; fhemt.me inchangé (version déjà publiée) | ✅ |
-| MVP-FND-2 | En tant que développeur, je veux une base MongoDB en local et en ligne | `docker compose up mongo` démarre ; Atlas M0 créé (bases `fhemt-staging` et `fhemt`) ; `MONGODB_URI` dans `.env.example` ; index uniques de §3.1.1 créés ; `/api/health` indique la base | ❌ |
+| MVP-FND-2 | En tant que développeur, je veux une base MongoDB en local et en ligne | `docker compose up mongo` démarre ; Atlas M0 créé (bases `fhemt-staging` et `fhemt`) ; `MONGODB_URI` dans `.env.example` ; index uniques de §3.1.1 créés ; `/api/health` indique la base | ⚠️ local et CI ✅ ; Atlas à créer (compte) |
 | MVP-FND-8 | En tant qu'équipe, je veux une préproduction en ligne | Render déploie l'API et le site à chaque fusion dans `main` ; la page d'accueil gère le réveil du serveur | ❌ |
 | MVP-FND-3 | En tant que développeur, je veux la structure `modules/` et `features/` | dossiers créés, un module témoin migré (`users`), CI verte | ❌ |
 | MVP-FND-4 | En tant que développeur, je veux des données de démonstration dans Mongo | `npm run seed` charge cours, chapitres, leçons, questions, examens, comptes | ⚠️ (seed JSON existant) |
@@ -22,7 +22,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
 | MVP-AUTH-1 | En tant que visiteur, je veux créer un compte | nom, e-mail unique, mot de passe ≥ 8 ; rôle `student` imposé par le serveur ; 409 si l'e-mail existe | ✅ |
-| MVP-AUTH-2 | En tant qu'utilisateur, je veux me connecter et me déconnecter | jeton valable 12 h ; déconnexion efface la session ; redirection selon le rôle (étudiant → tableau de bord, enseignant → espace enseignant) | ⚠️ (vérifier la déconnexion) |
+| MVP-AUTH-2 | En tant qu'utilisateur, je veux me connecter et me déconnecter | jeton valable 12 h ; déconnexion efface la session ; redirection selon le rôle (étudiant → tableau de bord, enseignant → espace enseignant) | ⚠️ (vérifier la déconnexion ; bug : les connexions réussies comptent dans la limite de tentatives) |
 | MVP-AUTH-3 | En tant qu'utilisateur, je veux des pages claires quand l'accès est refusé | page 401 (« connecte-toi ») avec retour à la page demandée ; page 403 (« réservé aux enseignants ») ; page 404 | ⚠️ (404 seulement) |
 | MVP-AUTH-4 | En tant qu'admin, je veux changer le rôle d'un compte | `PATCH /api/admin/users/:id/role` ; refusé (403) à tout autre rôle | ❌ |
 | MVP-AUTH-5 | En tant qu'utilisateur, je veux modifier mon profil | nom et préférences ; jamais l'e-mail ni le rôle | ✅ |

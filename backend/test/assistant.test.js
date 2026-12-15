@@ -10,6 +10,7 @@ import path from 'node:path';
 import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
+import { closeTestDatabase, testDatabase } from './helpers/database.js';
 import { FakeLlmClient } from '../src/ai/LlmClient.js';
 import { MAX_STEPS } from '../src/ai/AssistantAgent.js';
 import { Interaction } from '../src/ai/interactions/Interaction.js';
@@ -17,7 +18,12 @@ import { TutorInteraction } from '../src/ai/interactions/interactions.js';
 
 // Quota relevé : ce fichier envoie plus de 30 messages du même étudiant (le quota lui-même est
 // testé dans api.test.js).
-const config = { ...loadConfig({}), dbFile: path.join(os.tmpdir(), `fhemt-assistant-${process.pid}.json`), aiRequestsPerHour: 1000 };
+const config = {
+  ...loadConfig({}),
+  dbFile: path.join(os.tmpdir(), `fhemt-assistant-${process.pid}.json`),
+  aiRequestsPerHour: 1000,
+  ...(await testDatabase('assistant')),
+};
 let server, base, container;
 const tokens = {};
 let script = []; // réponses successives du modèle simulé
@@ -48,8 +54,9 @@ before(async () => {
     tokens[who] = (await res.json()).token;
   }
 });
-after(() => {
+after(async () => {
   server.close();
+  await closeTestDatabase(container);
   fs.rmSync(config.dbFile, { force: true });
 });
 

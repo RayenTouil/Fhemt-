@@ -14,22 +14,8 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { mergeNewSeed } from '../../../../shared/seed-merge.js';
+import { COLLECTIONS, loadSeedFiles } from '../seed-files.js';
 
-export const COLLECTIONS = [
-  'courses',
-  'enrollments',
-  'chapters',
-  'lessons',
-  'questions',
-  'users',
-  'credentials',
-  'mastery',
-  'messages',
-  'answers',
-  'conversations',
-  'exams',
-  'examAttempts',
-];
 // Les « concepts » s'appellent « chapters » depuis le MVP (décision D6) : une base créée avant
 // garde les anciennes clés (concepts, conceptId, conceptIds…). On les renomme partout, avant
 // toute autre mise à niveau. Renvoie true si quelque chose a changé.
@@ -50,9 +36,6 @@ export function renameLegacyKeys(node) {
   }
   return changed;
 }
-
-// Collections créées vides, sans fichier seed (données produites par l'utilisation).
-const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts'];
 
 export class JsonFileDatabase {
   #file;
@@ -135,11 +118,8 @@ export class JsonFileDatabase {
     await fs.rename(tmp, this.#file);
   }
 
-  async #loadSeed() {
-    const seed = Object.fromEntries(RUNTIME_ONLY.map((n) => [n, []]));
-    for (const name of COLLECTIONS.filter((n) => !RUNTIME_ONLY.includes(n))) {
-      seed[name] = JSON.parse(await fs.readFile(path.join(this.#seedDir, `${name}.json`), 'utf8'));
-    }
-    return seed;
+  #loadSeed() {
+    return loadSeedFiles(this.#seedDir);
   }
+
 }
