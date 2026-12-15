@@ -44,3 +44,25 @@ export function contactEmail({ id, name, email, subject, message, userId, create
   );
   return { subject: oneLine(`[Contact] ${subject} · ${name}`), text, html };
 }
+
+/** Le lien « mot de passe oublié », envoyé à la personne qui l'a demandé. */
+export function passwordResetEmail({ name, link, minutes }) {
+  const text = [
+    `Bonjour ${name},`,
+    '',
+    'Tu as demandé à changer ton mot de passe sur Fhemt ?. Ouvre ce lien pour en choisir un nouveau :',
+    link,
+    '',
+    `Ce lien est valable ${minutes} minutes et ne sert qu'une fois.`,
+    "Si tu n'as rien demandé, ignore cet e-mail : ton mot de passe ne change pas.",
+  ].join('\n');
+  const html = layout(
+    'Choisis un nouveau mot de passe',
+    `<p style="margin:0 0 16px">Bonjour ${escapeHtml(name)},</p>
+    <p style="margin:0 0 16px">Tu as demandé à changer ton mot de passe sur Fhemt ?.</p>
+    <p style="margin:0 0 16px"><a href="${escapeHtml(link)}" style="display:inline-block;background:#1f5fd1;color:#ffffff;text-decoration:none;padding:10px 16px;border-radius:6px">Choisir un nouveau mot de passe</a></p>
+    <p style="margin:0 0 8px;color:#5b6475;font-size:13px">Ce lien est valable ${minutes} minutes et ne sert qu'une fois. Si le bouton ne marche pas, copie cette adresse : ${escapeHtml(link)}</p>
+    <p style="margin:0;color:#5b6475;font-size:13px">Si tu n'as rien demandé, ignore cet e-mail : ton mot de passe ne change pas.</p>`,
+  );
+  return { subject: 'Ton lien pour changer de mot de passe', text, html };
+}

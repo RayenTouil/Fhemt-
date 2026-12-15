@@ -95,6 +95,12 @@ export class UserRepository extends AbstractRepository {
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object|null>} */
   update(id, changes) { return this.notImplemented('update'); }
+  /**
+   * Note la date du dernier changement de mot de passe : les jetons de session émis AVANT
+   * sont refusés (AuthService.authenticate), ce qui déconnecte les anciennes sessions.
+   * @returns {Promise<void>}
+   */
+  setPasswordChangedAt(id, at) { return this.notImplemented('setPasswordChangedAt'); }
 }
 
 // Les mots de passe sont rangés À PART des utilisateurs : un objet User renvoyé par l'API
@@ -128,6 +134,24 @@ export class AnswerRepository extends AbstractRepository {
    * @returns {Promise<object[]>} de la plus récente à la plus ancienne
    */
   findRecent({ userId = null, conceptIds, limit = 50 }) { return this.notImplemented('findRecent'); }
+}
+
+// Les demandes « mot de passe oublié » : { id, userId, tokenHash, expiresAt, usedAt, createdAt }.
+// On ne garde que l'EMPREINTE (SHA-256) du jeton envoyé par e-mail, jamais le jeton lui-même :
+// quelqu'un qui lirait la base ne pourrait pas s'en servir.
+export class PasswordResetRepository extends AbstractRepository {
+  /** @returns {Promise<object>} la demande enregistrée */
+  create({ userId, tokenHash, expiresAt }) { return this.notImplemented('create'); }
+  /** @returns {Promise<object|null>} */
+  findByTokenHash(tokenHash) { return this.notImplemented('findByTokenHash'); }
+  /**
+   * Marque la demande comme utilisée, de façon ATOMIQUE : deux requêtes simultanées avec le même
+   * lien ne peuvent pas réussir toutes les deux.
+   * @returns {Promise<boolean>} vrai si c'est cet appel qui l'a marquée
+   */
+  markUsed(id) { return this.notImplemented('markUsed'); }
+  /** @returns {Promise<void>} toutes les demandes encore valables de cet utilisateur deviennent inutilisables */
+  invalidateForUser(userId) { return this.notImplemented('invalidateForUser'); }
 }
 
 // La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,

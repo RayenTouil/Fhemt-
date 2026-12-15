@@ -19,6 +19,7 @@ const CONTRACTS = {
   mastery: contracts.MasteryRepository,
   answers: contracts.AnswerRepository,
   contactMessages: contracts.ContactMessageRepository,
+  passwordResets: contracts.PasswordResetRepository,
   conversations: contracts.ConversationRepository,
   exams: contracts.ExamRepository,
   examAttempts: contracts.ExamAttemptRepository,
@@ -75,6 +76,29 @@ export function defineRepositoryContract(label, open, seed, { skip = false } = {
       assert.ok(updated.updatedAt);
       assert.deepEqual(await repos.users.findById(student.id), updated);
       assert.equal(await repos.users.update('inconnu', { name: 'X' }), null);
+
+      await repos.users.setPasswordChangedAt(student.id, '2026-12-01T10:00:00.000Z');
+      assert.equal((await repos.users.findById(student.id)).passwordChangedAt, '2026-12-01T10:00:00.000Z');
+    });
+
+    it('mot de passe oublié : demande, lecture par empreinte, usage unique', async () => {
+      const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+      const first = await repos.passwordResets.create({ userId: student.id, tokenHash: 'a'.repeat(64), expiresAt });
+      assert.match(first.id, /^pr-/);
+      assert.equal(first.usedAt, null);
+      assert.deepEqual(await repos.passwordResets.findByTokenHash('a'.repeat(64)), first);
+      assert.equal(await repos.passwordResets.findByTokenHash('b'.repeat(64)), null);
+
+      const [one, two] = await Promise.all([repos.passwordResets.markUsed(first.id), repos.passwordResets.markUsed(first.id)]);
+      assert.deepEqual([one, two].sort(), [false, true]); // une seule des deux réussit
+      assert.ok((await repos.passwordResets.findByTokenHash('a'.repeat(64))).usedAt);
+      assert.equal(await repos.passwordResets.markUsed('inconnu'), false);
+
+      const second = await repos.passwordResets.create({ userId: student.id, tokenHash: 'c'.repeat(64), expiresAt });
+      const other = await repos.passwordResets.create({ userId: 'u-autre', tokenHash: 'd'.repeat(64), expiresAt });
+      await repos.passwordResets.invalidateForUser(student.id);
+      assert.ok((await repos.passwordResets.findByTokenHash(second.tokenHash)).usedAt);
+      assert.equal((await repos.passwordResets.findByTokenHash(other.tokenHash)).usedAt, null);
     });
 
     it('les objets renvoyés sont des copies', async () => {

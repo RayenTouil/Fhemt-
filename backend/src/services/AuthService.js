@@ -42,9 +42,15 @@ export class AuthService {
   }
 
   // Le jeton -> l'utilisateur à jour (son rôle est relu à chaque requête), ou null.
+  // Un jeton émis AVANT le dernier changement de mot de passe est refusé : réinitialiser son
+  // mot de passe déconnecte toutes les anciennes sessions (un autre ordinateur, un voleur…).
   async authenticate(token) {
-    const userId = this.tokens.verify(token);
-    return userId ? this.users.findById(userId) : null;
+    const payload = this.tokens.verifyPayload(token);
+    if (!payload) return null;
+    const user = await this.users.findById(payload.userId);
+    if (!user) return null;
+    const changedAt = user.passwordChangedAt ? Date.parse(user.passwordChangedAt) : 0;
+    return payload.issuedAtMs < changedAt ? null : user;
   }
 
   #session(user) {

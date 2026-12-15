@@ -45,6 +45,9 @@
           required
         />
       </app-form-field>
+      @if (mode() === 'login') {
+        <p class="auth__forgot"><a routerLink="/forgot-password">Mot de passe oublié ?</a></p>
+      }
 
       <div aria-live="polite">
         @if (error()) {

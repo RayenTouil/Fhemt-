@@ -137,6 +137,9 @@ const SEEDED: SeededCollection[] = [
 export const DEMO_PASSWORD = 'fhemt-demo';
 const BAD_CREDENTIALS = 'E-mail ou mot de passe incorrect.';
 const NOT_LOGGED_IN = "Connecte-toi d'abord.";
+// Les fonctions de la version de production (e-mails, messagerie…) ne sont pas recopiées
+// dans le mode démo : elles ont besoin du vrai serveur.
+const SERVER_ONLY = 'Cette fonction nécessite le serveur.';
 const AI_DISABLED =
   "L'IA a besoin du serveur (sa clé ne peut pas être publiée sur un site statique). Lance le backend pour l'essayer.";
 const STORAGE_KEY = 'fhemt.demo';
@@ -571,6 +574,15 @@ export class DemoApi implements ApiContract {
       this.save();
       return of({ user: { ...user } });
     });
+  }
+
+  // « Mot de passe oublié » : il faut envoyer un e-mail, donc le serveur (503).
+  forgotPassword(): Observable<{ ok: boolean; message: string }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+
+  resetPassword(): Observable<{ ok: boolean; message: string }> {
+    return this.fail(503, SERVER_ONLY);
   }
 
   // POST /api/contact : ouvert à tous, même sans compte.

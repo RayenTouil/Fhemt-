@@ -29,6 +29,7 @@ import { CourseAccessPolicy } from './services/CourseAccessPolicy.js';
 import { CourseService } from './services/CourseService.js';
 import { ExamService } from './services/ExamService.js';
 import { LearningService } from './services/LearningService.js';
+import { PasswordResetService } from './services/PasswordResetService.js';
 import { ProfileService } from './services/ProfileService.js';
 import { TeacherService } from './services/TeacherService.js';
 
@@ -44,8 +45,10 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
   const shared = { ...repositories, access, courseService: course };
   llm ??= createLlmClient(config);
   email ??= createEmailSender(config);
+  const hasher = new PasswordHasher();
   const services = {
-    auth: new AuthService({ ...repositories, hasher: new PasswordHasher(), tokens }),
+    auth: new AuthService({ ...repositories, hasher, tokens }),
+    passwordReset: new PasswordResetService({ ...repositories, hasher, email, appUrl: config.appUrl }),
     course,
     learning: new LearningService(shared),
     teacher: new TeacherService(shared),
@@ -69,8 +72,14 @@ export async function createContainer(config, { llm, embedder, email } = {}) {
   });
 
   const loginLimiter = new RateLimiter({ max: config.loginAttempts, windowMs: config.loginWindowMs });
+  const { perIp, perEmail, attemptsPerIp, windowMs } = config.resetLimits;
+  const resetLimiters = {
+    byIp: new RateLimiter({ max: perIp, windowMs }),
+    byEmail: new RateLimiter({ max: perEmail, windowMs }),
+    resetByIp: new RateLimiter({ max: attemptsPerIp, windowMs }),
+  };
 
-  return { config, db, opened, database, repositories, services, loginLimiter, llm, knowledge, email };
+  return { config, db, opened, database, repositories, services, loginLimiter, resetLimiters, llm, knowledge, email };
 }
 
 // Resend s'il y a une clé ; sinon les e-mails sont écrits dans les logs (en production, sans

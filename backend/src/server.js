@@ -62,6 +62,7 @@ async function stop(signal) {
     server.close(resolve); // appelé quand la dernière requête en cours est terminée
     server.closeIdleConnections();
   });
+  await container.services.passwordReset.idle(); // les e-mails « mot de passe oublié » en cours
   await container.database.close().catch(() => {});
   process.exit(0);
 }

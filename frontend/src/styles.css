@@ -795,6 +795,11 @@ legend {
 .auth__card {
   width: min(460px, 100%);
 }
+.auth__forgot {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+  text-align: right;
+  font-size: 0.9rem;
+}
 .demo {
   margin-top: var(--space-5);
   border-top: 1px solid var(--line);

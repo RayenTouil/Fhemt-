@@ -81,6 +81,20 @@ export class ApiService {
     return this.http.post<AuthSession>(`${API_URL}/auth/register`, account);
   }
 
+  // « Mot de passe oublié » : le serveur répond toujours la même chose (voir la page).
+  forgotPassword(email: string) {
+    return this.http.post<{ ok: boolean; message: string }>(`${API_URL}/auth/forgot-password`, {
+      email,
+    });
+  }
+
+  resetPassword(token: string, password: string) {
+    return this.http.post<{ ok: boolean; message: string }>(`${API_URL}/auth/reset-password`, {
+      token,
+      password,
+    });
+  }
+
   // ---- cours, chapitres, leçons --------------------------------------------
   courses() {
     return this.http.get<{ courses: CourseSummary[] }>(`${API_URL}/courses`);
@@ -318,7 +332,7 @@ export type ApiContract = { [K in keyof ApiService]: ApiService[K] };
 // La forme d'une erreur renvoyée par le backend (ou par DemoApi) : { error, fields? }.
 interface ApiError {
   status?: number;
-  error?: { error?: string; fields?: Record<string, string> };
+  error?: { error?: string; fields?: Record<string, string>; code?: string };
   cause?: unknown;
 }
 
@@ -335,6 +349,12 @@ export function errorMessage(err: unknown): string {
     return 'Le serveur est injoignable. Lance-le avec « npm run dev » dans le dossier backend.';
   }
   return e.error?.error || 'Une erreur est survenue. Réessaie.';
+}
+
+// Le code d'une erreur précise, quand le serveur en donne un (ex. 'expired' pour un lien
+// « mot de passe oublié » trop vieux), sinon ''.
+export function errorCode(err: unknown): string {
+  return unwrap(err).error?.code ?? '';
 }
 
 // Les erreurs champ par champ renvoyées par la validation du serveur (400), par exemple

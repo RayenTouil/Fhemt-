@@ -22,10 +22,9 @@ describe('liste des pages du site (scripts/routes.mjs)', () => {
     for (const page of PAGES.filter((p) => p.index)) {
       expect(staticRoutes.find((r) => r.path === page.path)?.canActivate ?? []).toEqual([]);
     }
-    for (const page of PAGES.filter((p) => !p.index)) {
-      expect(staticRoutes.find((r) => r.path === page.path)?.canActivate?.length).toBeGreaterThan(
-        0,
-      );
+    // Et une page réservée (avec guard) n'est jamais annoncée.
+    for (const route of staticRoutes.filter((r) => r.canActivate?.length)) {
+      expect(PAGES.find((p) => p.path === route.path)?.index).toBe(false);
     }
   });
 });
