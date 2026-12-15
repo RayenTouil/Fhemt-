@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "de-intro",
       "title": "Science et ingénierie des données, CRISP-DM",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "intro": "Les données sont partout : capteurs, réseaux, transactions, journaux d'applications. Les transformer en décisions demande une méthode et plusieurs métiers. L'ingénierie des données construit l'infrastructure qui collecte, nettoie et met les données à disposition ; la science des données en tire des modèles. Ce chapitre situe ces rôles et présente la méthodologie de référence, CRISP-DM.",
       "sections": [
         {
@@ -111,7 +111,7 @@
       }
     },
     {
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "intro": "Le type d'une donnée détermine les opérations qui ont un sens (on ne calcule pas la moyenne d'une couleur), les graphiques adaptés et les transformations à appliquer avant un modèle. Il faut aussi connaître sa structure et sa source pour choisir le stockage et l'outil.",
       "sections": [
         {
@@ -157,7 +157,7 @@
       }
     },
     {
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "intro": "Avant de transformer ou de modéliser, il faut comprendre les données : leur distribution, leurs valeurs extrêmes, leurs relations, leurs défauts. L'analyse exploratoire des données (EDA) combine statistiques descriptives et graphiques ; elle débouche sur un diagnostic de qualité qui guide le nettoyage.",
       "sections": [
         {
@@ -207,7 +207,7 @@
       }
     },
     {
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "intro": "Des données réelles contiennent des trous, des doublons, des formats incohérents et des valeurs impossibles. Le nettoyage corrige ce qui peut l'être, documente ce qui est supprimé, et évite d'introduire des biais. C'est l'étape la plus longue d'un projet et celle qui conditionne la fiabilité de tout le reste.",
       "sections": [
         {
@@ -257,7 +257,7 @@
       }
     },
     {
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "intro": "Les données utiles sont rarement dans une seule table. Il faut les intégrer (joindre des sources par une clé commune), puis les mettre sous une forme exploitable : échelles comparables, variables catégorielles encodées, nouvelles variables. Une jointure mal choisie fait silencieusement perdre ou dupliquer des lignes.",
       "sections": [
         {
@@ -307,7 +307,7 @@
       }
     },
     {
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "intro": "En production, la préparation des données n'est pas un script lancé une fois : c'est un pipeline automatisé qui ingère les données en continu ou par lots, les stocke, les transforme et les sert aux applications, avec surveillance de la qualité et des volumes. Son architecture dépend des débits, des délais acceptables et des usages.",
       "sections": [
         {
@@ -349,7 +349,7 @@
   "questions": [
     {
       "id": "de-intro-1",
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans un projet de données, quelle phase de CRISP-DM consomme en général le plus d'effort ?",
@@ -367,7 +367,7 @@
     },
     {
       "id": "de-intro-2",
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "type": "ordering",
       "difficulty": 2,
       "text": "Remettez dans l'ordre les six phases de la méthodologie CRISP-DM.",
@@ -386,7 +386,7 @@
     },
     {
       "id": "de-intro-3",
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes sur les rôles.",
@@ -408,7 +408,7 @@
     },
     {
       "id": "de-intro-4",
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Parmi ces propositions, lesquelles sont des « V » des données massives ?",
@@ -430,7 +430,7 @@
     },
     {
       "id": "de-intro-5",
-      "conceptId": "de-intro",
+      "chapterId": "de-intro",
       "type": "single-choice",
       "difficulty": 3,
       "text": "Un modèle de prédiction du churn atteint 95 % de précision, mais seuls 3 % des clients résilient. Lors de la phase d'évaluation, que faut-il conclure ?",
@@ -448,7 +448,7 @@
     },
     {
       "id": "de-types-1",
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le niveau de satisfaction d'un client (faible, moyen, élevé) est une variable :",
@@ -466,7 +466,7 @@
     },
     {
       "id": "de-types-2",
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les associations exactes.",
@@ -488,7 +488,7 @@
     },
     {
       "id": "de-types-3",
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Des journaux d'application au format JSON, dont les champs varient selon le type d'événement, sont des données :",
@@ -506,7 +506,7 @@
     },
     {
       "id": "de-types-4",
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un DataFrame de 2 400 lignes contient une colonne 'debit' dont 120 valeurs sont manquantes, et une colonne 'satisfaction' notée de 1 à 5 étoiles.",
@@ -549,7 +549,7 @@
     },
     {
       "id": "de-types-5",
-      "conceptId": "de-types",
+      "chapterId": "de-types",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : des images de caméras de surveillance sont des données non structurées.",
@@ -565,7 +565,7 @@
     },
     {
       "id": "de-eda-1",
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Quelle statistique est la plus robuste aux valeurs aberrantes ?",
@@ -583,7 +583,7 @@
     },
     {
       "id": "de-eda-2",
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Durées de session (minutes) : 12, 15, 15, 18, 20, 22, 25, 90.",
@@ -620,7 +620,7 @@
     },
     {
       "id": "de-eda-3",
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Même série : 12, 15, 15, 18, 20, 22, 25, 90. Quartiles calculés comme Pandas (interpolation linéaire, position (n − 1)·p).",
@@ -666,7 +666,7 @@
     },
     {
       "id": "de-eda-4",
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Quelles sont des dimensions de la qualité des données ?",
@@ -688,7 +688,7 @@
     },
     {
       "id": "de-eda-5",
-      "conceptId": "de-eda",
+      "chapterId": "de-eda",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Que donne df.describe() pour une colonne numérique ?",
@@ -706,7 +706,7 @@
     },
     {
       "id": "de-net-1",
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Des données sont manquantes « complètement au hasard » (MCAR) quand :",
@@ -724,7 +724,7 @@
     },
     {
       "id": "de-net-2",
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Colonne x : 10, NaN, 14, NaN, 16. On impute les valeurs manquantes par la moyenne des valeurs observées (variances empiriques avec ddof = 1).",
@@ -771,7 +771,7 @@
     },
     {
       "id": "de-net-3",
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Une colonne de revenus contient des valeurs manquantes et quelques revenus extrêmes. Quelle imputation simple choisir ?",
@@ -789,7 +789,7 @@
     },
     {
       "id": "de-net-4",
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les instructions Pandas correctes.",
@@ -811,7 +811,7 @@
     },
     {
       "id": "de-net-5",
-      "conceptId": "de-nettoyage",
+      "chapterId": "de-nettoyage",
       "type": "numeric",
       "difficulty": 2,
       "text": "Un fichier de 10 000 lignes contient 300 lignes en double (copies exactes d'autres lignes). Combien de lignes reste-t-il après drop_duplicates() ?",
@@ -826,7 +826,7 @@
     },
     {
       "id": "de-tr-1",
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "type": "single-choice",
       "difficulty": 1,
       "text": "pd.merge(A, B, on='id', how='left') garde :",
@@ -844,7 +844,7 @@
     },
     {
       "id": "de-tr-2",
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "type": "multi-part",
       "difficulty": 3,
       "text": "A contient les clients 1, 2, 3, 4 (une ligne chacun) ; B contient des contrats pour les clients 3, 4, 5 (une ligne chacun). Jointures sur l'identifiant client.",
@@ -889,7 +889,7 @@
     },
     {
       "id": "de-tr-3",
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Mise à l'échelle d'une valeur x = 70.",
@@ -918,7 +918,7 @@
     },
     {
       "id": "de-tr-4",
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une colonne 'ville' prend 5 valeurs distinctes. Combien de colonnes crée pd.get_dummies(df, columns=['ville'], drop_first=True) ?",
@@ -933,7 +933,7 @@
     },
     {
       "id": "de-tr-5",
-      "conceptId": "de-transformation",
+      "chapterId": "de-transformation",
       "type": "multiple-answer",
       "difficulty": 3,
       "text": "Standardisation avant un modèle : cochez les affirmations exactes.",
@@ -955,7 +955,7 @@
     },
     {
       "id": "de-pip-1",
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans un pipeline ELT :",
@@ -973,7 +973,7 @@
     },
     {
       "id": "de-pip-2",
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -995,7 +995,7 @@
     },
     {
       "id": "de-pip-3",
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Pour détecter en quelques secondes une fraude ou une panne de réseau, on choisit un traitement :",
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "de-pip-4",
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un réseau émet 2 000 événements par seconde de 1 ko (1 000 octets) chacun.",
@@ -1052,7 +1052,7 @@
     },
     {
       "id": "de-pip-5",
-      "conceptId": "de-pipelines",
+      "chapterId": "de-pipelines",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : en ETL, les données sont transformées avant d'être chargées dans l'entrepôt.",
@@ -1083,7 +1083,7 @@
             {
               "id": "x-data-1-a1",
               "points": 1,
-              "conceptId": "de-intro",
+              "chapterId": "de-intro",
               "question": {
                 "type": "single-choice",
                 "text": "Quelle phase de CRISP-DM représente en général la plus grande part de l'effort ?",
@@ -1100,7 +1100,7 @@
             {
               "id": "x-data-1-a2",
               "points": 1,
-              "conceptId": "de-types",
+              "chapterId": "de-types",
               "question": {
                 "type": "single-choice",
                 "text": "La classe énergétique d'un bâtiment (A, B, C, D, E) est une variable :",
@@ -1117,7 +1117,7 @@
             {
               "id": "x-data-1-a3",
               "points": 1,
-              "conceptId": "de-types",
+              "chapterId": "de-types",
               "question": {
                 "type": "single-choice",
                 "text": "Des journaux d'événements au format JSON, aux champs variables, sont des données :",
@@ -1134,7 +1134,7 @@
             {
               "id": "x-data-1-a4",
               "points": 1,
-              "conceptId": "de-pipelines",
+              "chapterId": "de-pipelines",
               "question": {
                 "type": "multiple-answer",
                 "text": "ETL, ELT et stockage :",
@@ -1155,7 +1155,7 @@
             {
               "id": "x-data-1-a5",
               "points": 1,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "multiple-answer",
                 "text": "Quelles sont des dimensions de la qualité des données ?",
@@ -1176,7 +1176,7 @@
             {
               "id": "x-data-1-a6",
               "points": 1,
-              "conceptId": "de-nettoyage",
+              "chapterId": "de-nettoyage",
               "question": {
                 "type": "single-choice",
                 "text": "Les abonnés aux plus gros revenus ne renseignent pas leur revenu. Les données manquantes sont :",
@@ -1199,7 +1199,7 @@
             {
               "id": "x-data-1-b1",
               "points": 1,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "numeric",
                 "text": "Moyenne de la colonne.",
@@ -1213,7 +1213,7 @@
             {
               "id": "x-data-1-b2",
               "points": 1,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "numeric",
                 "text": "Médiane de la colonne.",
@@ -1227,7 +1227,7 @@
             {
               "id": "x-data-1-b3",
               "points": 1.5,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "numeric",
                 "text": "Troisième quartile Q3 (convention Pandas).",
@@ -1241,7 +1241,7 @@
             {
               "id": "x-data-1-b4",
               "points": 1.5,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "numeric",
                 "text": "Borne haute de Tukey, Q3 + 1,5·IQR (Q1 = 15).",
@@ -1255,7 +1255,7 @@
             {
               "id": "x-data-1-b5",
               "points": 1,
-              "conceptId": "de-nettoyage",
+              "chapterId": "de-nettoyage",
               "question": {
                 "type": "single-choice",
                 "text": "Que faire de la valeur 90 ?",
@@ -1272,7 +1272,7 @@
             {
               "id": "x-data-1-b6",
               "points": 1,
-              "conceptId": "de-eda",
+              "chapterId": "de-eda",
               "question": {
                 "type": "numeric",
                 "text": "Moyenne si l'on exclut la valeur 90.",
@@ -1292,7 +1292,7 @@
             {
               "id": "x-data-1-c1",
               "points": 1,
-              "conceptId": "de-transformation",
+              "chapterId": "de-transformation",
               "question": {
                 "type": "numeric",
                 "text": "Nombre de lignes de pd.merge(clients, contrats, on='id', how='inner').",
@@ -1306,7 +1306,7 @@
             {
               "id": "x-data-1-c2",
               "points": 1,
-              "conceptId": "de-transformation",
+              "chapterId": "de-transformation",
               "question": {
                 "type": "numeric",
                 "text": "Nombre de lignes avec how='outer'.",
@@ -1320,7 +1320,7 @@
             {
               "id": "x-data-1-c3",
               "points": 1,
-              "conceptId": "de-transformation",
+              "chapterId": "de-transformation",
               "question": {
                 "type": "numeric",
                 "text": "Nombre de colonnes créées par pd.get_dummies(df, columns=['ville']) (sans drop_first).",
@@ -1334,7 +1334,7 @@
             {
               "id": "x-data-1-c4",
               "points": 1,
-              "conceptId": "de-transformation",
+              "chapterId": "de-transformation",
               "question": {
                 "type": "numeric",
                 "text": "Valeur normalisée min-max d'un débit de 70 Mbit/s.",
@@ -1348,7 +1348,7 @@
             {
               "id": "x-data-1-c5",
               "points": 1,
-              "conceptId": "de-transformation",
+              "chapterId": "de-transformation",
               "question": {
                 "type": "numeric",
                 "text": "Z-score d'un débit de 70 Mbit/s.",
@@ -1362,7 +1362,7 @@
             {
               "id": "x-data-1-c6",
               "points": 2,
-              "conceptId": "de-pipelines",
+              "chapterId": "de-pipelines",
               "question": {
                 "type": "ordering",
                 "text": "Remettez dans l'ordre les étapes d'un script de préparation sous Pandas.",

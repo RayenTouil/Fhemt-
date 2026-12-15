@@ -114,7 +114,7 @@ describe('règles des examens (shared/exam-rules.js)', () => {
           {
             id: 'mp',
             points: 4,
-            conceptId: 'k',
+            chapterId: 'k',
             question: {
               type: 'multi-part',
               text: 'Un exercice en deux parties.',
@@ -125,7 +125,7 @@ describe('règles des examens (shared/exam-rules.js)', () => {
               ],
             },
           },
-          { id: 'n', points: 16, conceptId: 'k', question: { type: 'numeric', text: 'Une valeur seule.', answer: 2, tolerance: 0.01, explanation: 'Corrigé.' } },
+          { id: 'n', points: 16, chapterId: 'k', question: { type: 'numeric', text: 'Une valeur seule.', answer: 2, tolerance: 0.01, explanation: 'Corrigé.' } },
         ],
       },
     ],
@@ -154,14 +154,14 @@ test('une base existante reçoit le nouveau contenu des seeds, sans perdre le si
   // Simule une base créée AVANT les cours réels, puis modifiée par un enseignant.
   await db.transaction((d) => {
     d.courses = d.courses.filter((c) => c.id !== 'c-tn-indp2');
-    d.concepts = d.concepts.filter((c) => c.courseId !== 'c-tn-indp2');
+    d.chapters = d.chapters.filter((c) => c.courseId !== 'c-tn-indp2');
     d.exams = [];
-    d.lessons.find((l) => l.conceptId === 'nyquist').intro = 'Leçon réécrite par l’enseignant.';
+    d.lessons.find((l) => l.chapterId === 'nyquist').intro = 'Leçon réécrite par l’enseignant.';
   });
   const reopened = new JsonFileDatabase({ file, seedDir: loadConfig({}).seedDir });
   const { added } = await reopened.open();
-  assert.ok(added.courses >= 1 && added.concepts >= 6 && added.exams >= 1);
+  assert.ok(added.courses >= 1 && added.chapters >= 6 && added.exams >= 1);
   assert.ok(reopened.collection('courses').some((c) => c.id === 'c-tn-indp2'));
-  assert.equal(reopened.collection('lessons').find((l) => l.conceptId === 'nyquist').intro, 'Leçon réécrite par l’enseignant.');
+  assert.equal(reopened.collection('lessons').find((l) => l.chapterId === 'nyquist').intro, 'Leçon réécrite par l’enseignant.');
   fs.rmSync(file, { force: true });
 });

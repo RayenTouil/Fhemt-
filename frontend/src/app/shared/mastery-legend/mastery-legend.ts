@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { IN_PROGRESS, MASTERED } from '../../core/levels';
 
-// Légende des quatre couleurs de maîtrise, sous la carte des concepts et la carte de chaleur.
+// Légende des quatre couleurs de maîtrise, sous la carte des chapitres et la carte de chaleur.
 // Les pastilles utilisent les mêmes classes CSS que les barres : si une couleur change dans
 // styles.css (ou dans le mode fiche), la légende suit toute seule.
 @Component({

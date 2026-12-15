@@ -57,15 +57,15 @@ export function contextFromUrl(url: string, courseId: string | null): AssistantC
   const path = url.split(/[?#]/)[0];
   const seg = path.split('/').filter(Boolean);
   const base: AssistantContext = { place: 'other', ...(courseId ? { courseId } : {}) };
-  if (seg[0] === 'lessons' && seg[1]) return { place: 'lesson', conceptId: seg[1] };
-  if (seg[0] === 'quiz' && seg[1]) return { place: 'quiz', conceptId: seg[1] };
+  if (seg[0] === 'lessons' && seg[1]) return { place: 'lesson', chapterId: seg[1] };
+  if (seg[0] === 'quiz' && seg[1]) return { place: 'quiz', chapterId: seg[1] };
   // Examen blanc : comme à un vrai examen, pas d'assistant (le panneau est caché).
   if (seg[0] === 'exams') return { ...base, place: 'exam' };
   if (seg[0] === 'courses' && seg[1]) return { place: 'course', courseId: seg[1] };
-  if (seg[0] === 'dashboard' || seg[0] === 'concepts') return { ...base, place: 'dashboard' };
+  if (seg[0] === 'dashboard' || seg[0] === 'chapters') return { ...base, place: 'dashboard' };
   if (seg[0] === 'path') return { ...base, place: 'path' };
   if (seg[0] === 'teacher' && seg[1] === 'lessons' && seg[2])
-    return { place: 'editor', conceptId: seg[2] };
+    return { place: 'editor', chapterId: seg[2] };
   if (seg[0] === 'teacher' && seg[1] === 'courses' && seg[2] && seg[2] !== 'new')
     return { place: 'editor', courseId: seg[2] };
   if (seg[0] === 'teacher' && seg[1]) return { ...base, place: 'editor' };
@@ -109,7 +109,7 @@ export class AssistantService {
   // La clé du fil : changer de chapitre = changer de conversation.
   private readonly threadKey = computed(() => {
     const c = this.context();
-    return c.conceptId ? `k:${c.conceptId}` : c.courseId ? `c:${c.courseId}` : 'general';
+    return c.chapterId ? `k:${c.chapterId}` : c.courseId ? `c:${c.courseId}` : 'general';
   });
   readonly starters = computed(() => {
     const s = STARTERS[this.context().place] ?? STARTERS['other'];

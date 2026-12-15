@@ -5,35 +5,35 @@ import { chapterText, Interaction } from './Interaction.js';
 import { CITATIONS, GROUNDING, GUIDANCE, jsonOnly, NO_SPOILER, PRIVACY, STYLE, TOOL_USE } from './policy.js';
 
 // Schémas JSON (sorties structurées) : un identifiant de chapitre ne peut être qu'un chapitre réel.
-const conceptIdSchema = (conceptsById) => ({ type: 'string', enum: [...conceptsById.keys()] });
-const listSchema = (key, field, conceptsById, max) => ({
+const chapterIdSchema = (chaptersById) => ({ type: 'string', enum: [...chaptersById.keys()] });
+const listSchema = (key, field, chaptersById, max) => ({
   type: 'object',
   properties: {
     summary: { type: 'string' },
     [key]: {
       type: 'array',
       maxItems: max,
-      items: { type: 'object', properties: { conceptId: conceptIdSchema(conceptsById), [field]: { type: 'string' } }, required: ['conceptId', field] },
+      items: { type: 'object', properties: { chapterId: chapterIdSchema(chaptersById), [field]: { type: 'string' } }, required: ['chapterId', field] },
     },
   },
   required: ['summary', key],
 });
 
 // ---- Étudiant : le tuteur d'un chapitre (sans outils) ----------------------------------
-// input : { course, concept, lesson, history, message }
+// input : { course, chapter, lesson, history, message }
 export class TutorInteraction extends Interaction {
   constructor() {
     super({ id: 'tutor', audience: 'student', maxTokens: 600, temperature: 0.4 });
   }
-  system({ course, concept, lesson }) {
+  system({ course, chapter, lesson }) {
     return [
-      `Tu es le tuteur du cours « ${course.title} », chapitre « ${concept.title} ».`,
+      `Tu es le tuteur du cours « ${course.title} », chapitre « ${chapter.title} ».`,
       STYLE,
       GROUNDING,
       GUIDANCE,
       'Réponse : 180 mots maximum.',
       '--- CONTENU DU COURS ---',
-      chapterText(concept, lesson),
+      chapterText(chapter, lesson),
     ].join('\n\n');
   }
   conversation({ history = [], message }) {
@@ -42,14 +42,14 @@ export class TutorInteraction extends Interaction {
 }
 
 // ---- Étudiant : expliquer une erreur, juste après la correction -------------------------
-// input : { concept, question, typeLabel, publicView, response, score, answer }
+// input : { chapter, question, typeLabel, publicView, response, score, answer }
 export class ExplainMistakeInteraction extends Interaction {
   constructor() {
     super({ id: 'explain-mistake', audience: 'student', maxTokens: 450 });
   }
-  system({ concept }) {
+  system({ chapter }) {
     return [
-      `Tu es le tuteur du chapitre « ${concept.title} ».`,
+      `Tu es le tuteur du chapitre « ${chapter.title} ».`,
       STYLE,
       "Un étudiant vient de répondre à un exercice. Explique en 120 mots maximum : ce que sa réponse montre comme " +
         "confusion probable, puis la démarche correcte. Appuie-toi sur le corrigé de l'enseignant, qui fait foi. " +
@@ -74,7 +74,7 @@ export class ExplainMistakeInteraction extends Interaction {
 }
 
 // ---- Étudiant : bilan personnalisé et priorités de révision ------------------------------
-// input : { course, facts, conceptsById }
+// input : { course, facts, chaptersById }
 export class ProgressReviewInteraction extends Interaction {
   constructor() {
     super({ id: 'progress-review', audience: 'student', output: 'json', maxTokens: 700 });
@@ -86,29 +86,29 @@ export class ProgressReviewInteraction extends Interaction {
       `À partir des DONNÉES (niveaux par chapitre, seuil de maîtrise ${MASTERED} %, prérequis, dernières réponses), ` +
         'rédige un bilan honnête et encourageant. Respecte les prérequis : un prérequis faible passe avant le ' +
         'chapitre qui en dépend.',
-      jsonOnly('{ "summary": "3 phrases maximum", "priorities": [ { "conceptId": "id d’un chapitre des données", "advice": "1 à 2 phrases concrètes" } ] } avec au plus 3 priorités.'),
+      jsonOnly('{ "summary": "3 phrases maximum", "priorities": [ { "chapterId": "id d’un chapitre des données", "advice": "1 à 2 phrases concrètes" } ] } avec au plus 3 priorités.'),
     ].join('\n\n');
   }
   conversation({ facts }) {
     return [{ role: 'user', content: `DONNÉES : ${JSON.stringify(facts)}` }];
   }
-  schema({ conceptsById }) {
-    return listSchema('priorities', 'advice', conceptsById, 3);
+  schema({ chaptersById }) {
+    return listSchema('priorities', 'advice', chaptersById, 3);
   }
   // Le modèle ne choisit que parmi les chapitres réels du cours.
-  parse(result, { conceptsById }) {
+  parse(result, { chaptersById }) {
     return {
       summary: String(result.summary ?? '').slice(0, 1000),
       priorities: (Array.isArray(result.priorities) ? result.priorities : [])
-        .filter((p) => conceptsById.has(p?.conceptId))
+        .filter((p) => chaptersById.has(p?.chapterId))
         .slice(0, 3)
-        .map((p) => ({ conceptId: p.conceptId, title: conceptsById.get(p.conceptId).title, advice: String(p.advice ?? '').slice(0, 500) })),
+        .map((p) => ({ chapterId: p.chapterId, title: chaptersById.get(p.chapterId).title, advice: String(p.advice ?? '').slice(0, 500) })),
     };
   }
 }
 
 // ---- Enseignant : où la classe bloque et quoi faire en séance ----------------------------
-// input : { facts, conceptsById } (facts sont anonymes)
+// input : { facts, chaptersById } (facts sont anonymes)
 export class ClassInsightsInteraction extends Interaction {
   constructor() {
     super({ id: 'class-insights', audience: 'teacher', output: 'json', maxTokens: 800 });
@@ -120,28 +120,28 @@ export class ClassInsightsInteraction extends Interaction {
       PRIVACY,
       'À partir des DONNÉES de la classe, identifie où la classe bloque et pourquoi (pense aux prérequis), puis ' +
         'propose des actions concrètes pour la séance.',
-      jsonOnly('{ "summary": "4 phrases maximum", "actions": [ { "conceptId": "id d’un chapitre des données", "action": "1 à 2 phrases" } ] } avec au plus 4 actions.'),
+      jsonOnly('{ "summary": "4 phrases maximum", "actions": [ { "chapterId": "id d’un chapitre des données", "action": "1 à 2 phrases" } ] } avec au plus 4 actions.'),
     ].join('\n\n');
   }
   conversation({ facts }) {
     return [{ role: 'user', content: `DONNÉES : ${JSON.stringify(facts)}` }];
   }
-  schema({ conceptsById }) {
-    return listSchema('actions', 'action', conceptsById, 4);
+  schema({ chaptersById }) {
+    return listSchema('actions', 'action', chaptersById, 4);
   }
-  parse(result, { conceptsById }) {
+  parse(result, { chaptersById }) {
     return {
       summary: String(result.summary ?? '').slice(0, 1500),
       actions: (Array.isArray(result.actions) ? result.actions : [])
-        .filter((a) => conceptsById.has(a?.conceptId))
+        .filter((a) => chaptersById.has(a?.chapterId))
         .slice(0, 4)
-        .map((a) => ({ conceptId: a.conceptId, title: conceptsById.get(a.conceptId).title, action: String(a.action ?? '').slice(0, 500) })),
+        .map((a) => ({ chapterId: a.chapterId, title: chaptersById.get(a.chapterId).title, action: String(a.action ?? '').slice(0, 500) })),
     };
   }
 }
 
 // ---- Enseignant : brouillons d'exercices à partir de la leçon ----------------------------
-// input : { concept, lesson, type, difficulty, count, existing }
+// input : { chapter, lesson, type, difficulty, count, existing }
 const TYPE_SCHEMAS = {
   'single-choice': '{ "type": "single-choice", "text": "…", "choices": ["…", "…", "…", "…"], "correctIndex": 0, "hints": ["…"], "explanation": "solution détaillée…" }',
   'multiple-answer': '{ "type": "multiple-answer", "text": "…", "choices": ["…", "…", "…", "…"], "correctIndexes": [0, 2], "hints": ["…"], "explanation": "…" }',
@@ -183,7 +183,7 @@ export class ExerciseGeneratorInteraction extends Interaction {
   constructor() {
     super({ id: 'exercise-generator', audience: 'teacher', output: 'json', maxTokens: 2500, temperature: 0.7 });
   }
-  system({ concept, lesson, type, difficulty, count, existing }) {
+  system({ chapter, lesson, type, difficulty, count, existing }) {
     return [
       "Tu aides un enseignant de Sup'Com à préparer des exercices.",
       STYLE,
@@ -194,7 +194,7 @@ export class ExerciseGeneratorInteraction extends Interaction {
         'la plateforme fait elle-même le calcul. Détaille la démarche dans « explanation ». Ne reprends pas un exercice existant.',
       jsonOnly(`{ "questions": [ ${TYPE_SCHEMAS[type]} ] }`),
       '--- CONTENU DU COURS ---',
-      chapterText(concept, lesson),
+      chapterText(chapter, lesson),
       `--- EXERCICES EXISTANTS (à ne pas répéter) ---\n${existing.map((t) => `- ${t}`).join('\n') || '(aucun)'}`,
     ].join('\n\n');
   }
@@ -214,7 +214,7 @@ export class ExerciseGeneratorInteraction extends Interaction {
 // ---- L'assistant de la plateforme (agent avec outils) ------------------------------------
 // N'utilise pas run() : la boucle d'outils est dans AssistantAgent. Cette classe ne fait que
 // construire le message système selon le rôle et la page où se trouve l'utilisateur.
-// input : { user, place, course, concept, lesson }
+// input : { user, place, course, chapter, lesson }
 const PLACES = {
   lesson: 'la leçon du chapitre',
   quiz: 'le quiz du chapitre (ne donne pas les réponses des exercices en cours)',
@@ -234,7 +234,7 @@ export class AssistantInteraction extends Interaction {
   //            la leçon du chapitre courant, comme avant) ;
   // focus    : l'exercice affiché à l'écran pendant un quiz (énoncé public, pistes, et la
   //            correction seulement si l'étudiant a déjà répondu).
-  system({ user, place, course, concept, lesson, facts = [], passages = null, focus = null }) {
+  system({ user, place, course, chapter, lesson, facts = [], passages = null, focus = null }) {
     const teacher = user.role !== 'student';
     const spoilerFree = focus && !focus.reveal;
     return [
@@ -246,8 +246,8 @@ export class AssistantInteraction extends Interaction {
       teacher ? PRIVACY : GUIDANCE,
       passages ? CITATIONS : '',
       course ? `Cours courant : « ${course.title} » (id ${course.id}).` : 'Aucun cours choisi pour l’instant.',
-      concept ? `Chapitre courant : « ${concept.title} » (id ${concept.id}).` : '',
-      passagesText(passages, concept, lesson),
+      chapter ? `Chapitre courant : « ${chapter.title} » (id ${chapter.id}).` : '',
+      passagesText(passages, chapter, lesson),
       focus ? focusText(focus) : '',
       facts.length
         ? `--- DONNÉES DE LA PLATEFORME (exactes, à utiliser telles quelles) ---\n${facts.map((f) => `[${f.name}] ${f.data}`).join('\n')}`
@@ -271,8 +271,8 @@ export class AssistantInteraction extends Interaction {
   }
 }
 
-function passagesText(passages, concept, lesson) {
-  if (!passages) return concept ? `--- CONTENU DU COURS ---\n${chapterText(concept, lesson)}` : '';
+function passagesText(passages, chapter, lesson) {
+  if (!passages) return chapter ? `--- CONTENU DU COURS ---\n${chapterText(chapter, lesson)}` : '';
   if (!passages.length) return '--- EXTRAITS DU COURS ---\n(aucun extrait du cours ne correspond à cette question)';
   return `--- EXTRAITS DU COURS ---\n${passages.map((p) => `[${p.n}] ${p.chapter} › ${p.heading}\n${p.text}`).join('\n\n')}`;
 }

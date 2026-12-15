@@ -71,19 +71,19 @@ export class QuestionEditor {
     params: () => this.context.courseId() ?? undefined,
     stream: ({ params }) => this.api.course(params),
   });
-  readonly concepts = computed(() => (this.course.hasValue() ? this.course.value().concepts : []));
+  readonly chapters = computed(() => (this.course.hasValue() ? this.course.value().chapters : []));
 
-  readonly conceptId = linkedSignal<string[], string>({
-    source: () => this.concepts().map((c) => c.id),
+  readonly chapterId = linkedSignal<string[], string>({
+    source: () => this.chapters().map((c) => c.id),
     computation: (ids, previous) =>
       previous && ids.includes(previous.value) ? previous.value : (ids[0] ?? ''),
   });
-  readonly conceptTitle = computed(
-    () => this.concepts().find((c) => c.id === this.conceptId())?.title ?? '',
+  readonly chapterTitle = computed(
+    () => this.chapters().find((c) => c.id === this.chapterId())?.title ?? '',
   );
 
   readonly questions = rxResource({
-    params: () => this.conceptId() || undefined,
+    params: () => this.chapterId() || undefined,
     stream: ({ params }) => this.api.teacherQuestions(params),
   });
 
@@ -92,7 +92,7 @@ export class QuestionEditor {
   readonly errors = signal<Record<string, string>>({});
   readonly saving = signal(false);
   readonly status = signal('');
-  readonly savedConcept = signal('');
+  readonly savedChapter = signal('');
   readonly error = signal('');
 
   // ---- générateur IA ----
@@ -141,8 +141,8 @@ export class QuestionEditor {
     this.patch({ hints: this.draft().hints.filter((_, j) => j !== i) });
   }
 
-  selectConcept(id: string) {
-    this.conceptId.set(id);
+  selectChapter(id: string) {
+    this.chapterId.set(id);
     this.newQuestion();
     this.status.set('');
     this.drafts.set([]);
@@ -162,8 +162,8 @@ export class QuestionEditor {
 
   // Charge une question (existante ou brouillon IA) dans le formulaire.
   private load(q: QuestionInput) {
-    const { conceptId, difficulty, hints, explanation, ...fields } = q;
-    void conceptId;
+    const { chapterId, difficulty, hints, explanation, ...fields } = q;
+    void chapterId;
     this.draft.set({
       fields: structuredClone(fields),
       difficulty: difficulty ?? 1,
@@ -189,7 +189,7 @@ export class QuestionEditor {
     const d = this.draft();
     return {
       ...d.fields,
-      conceptId: this.editing()?.conceptId ?? this.conceptId(),
+      chapterId: this.editing()?.chapterId ?? this.chapterId(),
       difficulty: d.difficulty,
       hints: d.hints.map((h) => h.trim()).filter(Boolean),
       explanation: d.explanation,
@@ -203,7 +203,7 @@ export class QuestionEditor {
     // Les MÊMES règles que le serveur (shared/question-types.js), pour prévenir tout de suite.
     const { errors } = validateQuestion(
       input as unknown as Record<string, unknown>,
-      this.concepts().map((c) => c.id),
+      this.chapters().map((c) => c.id),
     );
     this.errors.set(errors);
     if (hasErrors(errors)) {
@@ -221,9 +221,9 @@ export class QuestionEditor {
         this.status.set(
           editing
             ? 'Exercice modifié. Les étudiants voient déjà la nouvelle version.'
-            : `Exercice créé : il apparaît maintenant dans le quiz « ${this.conceptTitle()} ».`,
+            : `Exercice créé : il apparaît maintenant dans le quiz « ${this.chapterTitle()} ».`,
         );
-        this.savedConcept.set(question.conceptId);
+        this.savedChapter.set(question.chapterId);
         this.newQuestion();
         this.questions.reload();
         this.course.reload();
@@ -241,7 +241,7 @@ export class QuestionEditor {
     this.genStatus.set('');
     this.api
       .generate({
-        conceptId: this.conceptId(),
+        chapterId: this.chapterId(),
         type: this.genType(),
         difficulty: this.genDifficulty(),
         count: this.genCount(),

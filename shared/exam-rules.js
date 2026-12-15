@@ -6,7 +6,7 @@
 // question-types.js (souvent un exercice en plusieurs étapes), avec ses points et son chapitre.
 //
 //   exam = { id, courseId, title, session, durationMinutes, documents, instructions,
-//            sections: [ { title, context, items: [ { id, points, conceptId, question } ] } ] }
+//            sections: [ { title, context, items: [ { id, points, chapterId, question } ] } ] }
 //
 // Pendant l'examen : ni indice, ni correction (publicExam). À la fin : la note sur 20, le
 // détail par partie et par chapitre, et le corrigé de chaque item (gradeExam). Le résultat
@@ -50,7 +50,7 @@ export function publicExam(exam) {
       items: s.items.map((it) => ({
         id: it.id,
         points: it.points,
-        conceptId: it.conceptId,
+        chapterId: it.chapterId,
         question: typeOf(itemQuestion(it)).toPublic({ ...itemQuestion(it), hints: undefined, difficulty: undefined }),
       })),
     })),
@@ -111,7 +111,7 @@ function gradeItem(q, response) {
 export function gradeExam(exam, responses = {}) {
   const items = [];
   const sections = [];
-  const concepts = {};
+  const chapters = {};
   for (const s of exam.sections) {
     let earned = 0;
     for (const it of s.items) {
@@ -120,12 +120,12 @@ export function gradeExam(exam, responses = {}) {
       const { answered, score, answer } = gradeItem(q, response);
       const got = round2(score * it.points);
       earned += got;
-      const c = (concepts[it.conceptId] ??= { earned: 0, points: 0 });
+      const c = (chapters[it.chapterId] ??= { earned: 0, points: 0 });
       c.earned = round2(c.earned + got);
       c.points = round2(c.points + it.points);
       items.push({
         id: it.id,
-        conceptId: it.conceptId,
+        chapterId: it.chapterId,
         points: it.points,
         earned: got,
         score,
@@ -138,7 +138,7 @@ export function gradeExam(exam, responses = {}) {
     sections.push({ title: s.title, earned: round2(earned), points: sectionPoints(s) });
   }
   const score = round2(sections.reduce((sum, s) => sum + s.earned, 0));
-  return { score, total: examTotal(exam), mention: mentionOf(score), sections, concepts, items };
+  return { score, total: examTotal(exam), mention: mentionOf(score), sections, chapters, items };
 }
 
 // L'échelle des mentions de l'enseignement supérieur tunisien (et français).
@@ -154,10 +154,10 @@ export function mentionOf(score) {
 // sur ce chapitre, au poids d'un exercice « niveau examen ».
 export function masteryAfterExam(levels, result) {
   const updates = {};
-  for (const [conceptId, { earned, points }] of Object.entries(result.concepts)) {
+  for (const [chapterId, { earned, points }] of Object.entries(result.chapters)) {
     if (!points) continue;
-    const before = levels[conceptId];
-    updates[conceptId] = { before: before ?? null, after: nextLevel(before, earned / points, EXAM_DIFFICULTY) };
+    const before = levels[chapterId];
+    updates[chapterId] = { before: before ?? null, after: nextLevel(before, earned / points, EXAM_DIFFICULTY) };
   }
   return updates;
 }
@@ -176,7 +176,7 @@ export function timing(exam, startedAt, submittedAt = new Date()) {
  * item est une question valide d'un chapitre du cours, les identifiants sont uniques.
  * @returns {string[]} les problèmes trouvés (vide si l'examen est valide)
  */
-export function validateExam(exam, conceptIds) {
+export function validateExam(exam, chapterIds) {
   const problems = [];
   if (!exam?.id || !exam.courseId || !exam.title) problems.push('id, courseId et title sont obligatoires.');
   if (!(exam?.durationMinutes >= 30 && exam.durationMinutes <= 240)) problems.push('Durée entre 30 et 240 minutes.');
@@ -190,8 +190,8 @@ export function validateExam(exam, conceptIds) {
       if (!it.id || ids.has(it.id)) problems.push(`${where} : identifiant manquant ou en double.`);
       ids.add(it.id);
       if (!(it.points > 0) || Math.round(it.points * 4) !== it.points * 4) problems.push(`${where} : points positifs, au quart de point.`);
-      if (!conceptIds.includes(it.conceptId)) problems.push(`${where} : chapitre inconnu (${it.conceptId}).`);
-      const { errors } = validateQuestion({ ...it.question, conceptId: it.conceptId, difficulty: EXAM_DIFFICULTY }, conceptIds);
+      if (!chapterIds.includes(it.chapterId)) problems.push(`${where} : chapitre inconnu (${it.chapterId}).`);
+      const { errors } = validateQuestion({ ...it.question, chapterId: it.chapterId, difficulty: EXAM_DIFFICULTY }, chapterIds);
       for (const [field, msg] of Object.entries(errors)) problems.push(`${where} : ${field} : ${msg}`);
     }
   }

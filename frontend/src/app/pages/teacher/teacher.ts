@@ -14,7 +14,7 @@ import { PageHeader } from '../../shared/page-header/page-header';
 import { Skeleton } from '../../shared/skeleton/skeleton';
 
 // Espace enseignant : la carte de chaleur de la classe (une ligne par étudiant, une colonne
-// par concept) et le concept où la classe bloque. Réservé aux rôles teacher et admin.
+// par chapitre) et le chapitre où la classe bloque. Réservé aux rôles teacher et admin.
 @Component({
   selector: 'app-teacher',
   imports: [
@@ -92,8 +92,8 @@ export class Teacher {
   readonly errorMessage = errorMessage;
 
   // Ce que lit un lecteur d'écran pour une cellule : « Amira, Nyquist : 70 %, maîtrisé ».
-  cellLabel(student: string, concept: string, level: number | undefined): string {
-    if (level === undefined) return `${student}, ${concept} : non évalué`;
-    return `${student}, ${concept} : ${level} %, ${labelOf(statusOf(level)).toLowerCase()}`;
+  cellLabel(student: string, chapter: string, level: number | undefined): string {
+    if (level === undefined) return `${student}, ${chapter} : non évalué`;
+    return `${student}, ${chapter} : ${level} %, ${labelOf(statusOf(level)).toLowerCase()}`;
   }
 }

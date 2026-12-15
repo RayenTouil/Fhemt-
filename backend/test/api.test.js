@@ -143,7 +143,7 @@ describe('quiz et maîtrise', () => {
   test('tableau de bord, parcours et carte de chaleur répondent', async () => {
     const dash = await call('GET', '/mastery/me?courseId=c-comnum', { as: STUDENT });
     assert.equal(dash.status, 200);
-    assert.ok(dash.body.concepts.length > 0);
+    assert.ok(dash.body.chapters.length > 0);
     const steps = await call('GET', '/path/me?courseId=c-comnum', { as: STUDENT });
     assert.ok(Array.isArray(steps.body.steps));
     const heat = await call('GET', '/teacher/heatmap?courseId=c-comnum', { as: TEACHER });
@@ -164,12 +164,12 @@ describe('cours et droits d’accès', () => {
 
   test('un étudiant non inscrit voit le cours et ses leçons, mais pas ses quiz (403)', async () => {
     assert.equal((await call('GET', '/courses/c-reseaux', { as: STUDENT })).status, 200);
-    assert.equal((await call('GET', '/concepts/ipv4/lesson', { as: STUDENT })).status, 200);
+    assert.equal((await call('GET', '/chapters/ipv4/lesson', { as: STUDENT })).status, 200);
     assert.equal((await call('GET', '/quiz/ipv4', { as: STUDENT })).status, 403);
   });
 
   test('un enseignant ne modifie pas le cours d’une collègue (403)', async () => {
-    const put = await call('PUT', '/concepts/ipv4/lesson', {
+    const put = await call('PUT', '/chapters/ipv4/lesson', {
       as: TEACHER,
       body: { intro: 'Tentative de modification.', sections: [{ heading: 'X', body: 'Contenu modifié.' }] },
     });
@@ -187,12 +187,12 @@ describe('cours et droits d’accès', () => {
     assert.equal(created.body.course.code, 'TH-INFO');
     assert.equal((await call('GET', `/courses/${id}`, { as: STUDENT })).status, 404); // non publié : invisible
 
-    const chapter = await call('POST', `/courses/${id}/concepts`, {
+    const chapter = await call('POST', `/courses/${id}/chapters`, {
       as: TEACHER,
       body: { title: 'Entropie', short: 'Entropie', summary: 'La quantité moyenne d’information d’une source.' },
     });
     assert.equal(chapter.status, 201);
-    const lesson = await call('PUT', `/concepts/${chapter.body.concept.id}/lesson`, {
+    const lesson = await call('PUT', `/chapters/${chapter.body.chapter.id}/lesson`, {
       as: TEACHER,
       body: {
         intro: 'L’entropie mesure l’incertitude d’une source.',
@@ -210,7 +210,7 @@ describe('cours et droits d’accès', () => {
   });
 
   test('un prérequis qui crée une boucle est refusé (400)', async () => {
-    const { status, body } = await call('PUT', '/concepts/signals', {
+    const { status, body } = await call('PUT', '/chapters/signals', {
       as: TEACHER,
       body: { title: 'Signaux et spectre', short: 'Signaux', summary: 'Représentations temporelle et fréquentielle.', prerequisites: ['capacity'] },
     });
@@ -265,7 +265,7 @@ describe('types de questions', () => {
 
   test('un enseignant crée un exercice numérique ; une tolérance absurde est refusée', async () => {
     const base = {
-      conceptId: 'capacity',
+      chapterId: 'capacity',
       type: 'numeric',
       difficulty: 2,
       text: 'B = 2 kHz et S/N = 3. Quelle est la capacité du canal ?',
@@ -278,7 +278,7 @@ describe('types de questions', () => {
     assert.equal(bad.status, 400);
     assert.ok(bad.body.fields.tolerance);
     // Le chapitre d'une collègue : refusé.
-    assert.equal((await call('POST', '/teacher/questions', { as: TEACHER, body: { ...base, conceptId: 'ipv4' } })).status, 403);
+    assert.equal((await call('POST', '/teacher/questions', { as: TEACHER, body: { ...base, chapterId: 'ipv4' } })).status, 403);
   });
 });
 
@@ -292,7 +292,7 @@ describe('fonctions IA (fournisseur simulé)', () => {
     const llm = container.llm;
     const { status, body } = await call('POST', '/ai/tutor', {
       as: STUDENT,
-      body: { conceptId: 'nyquist', message: 'Pourquoi faut-il un filtre avant ?' },
+      body: { chapterId: 'nyquist', message: 'Pourquoi faut-il un filtre avant ?' },
     });
     assert.equal(status, 200);
     assert.equal(body.reply, 'Réponse simulée du tuteur.');
@@ -302,7 +302,7 @@ describe('fonctions IA (fournisseur simulé)', () => {
   });
 
   test('tuteur : réservé aux inscrits (403)', async () => {
-    const res = await call('POST', '/ai/tutor', { as: STUDENT, body: { conceptId: 'ipv4', message: 'Bonjour ?' } });
+    const res = await call('POST', '/ai/tutor', { as: STUDENT, body: { chapterId: 'ipv4', message: 'Bonjour ?' } });
     assert.equal(res.status, 403);
   });
 
@@ -316,17 +316,17 @@ describe('fonctions IA (fournisseur simulé)', () => {
       });
     const { status, body } = await call('POST', '/ai/generate', {
       as: TEACHER,
-      body: { conceptId: 'capacity', type: 'numeric', difficulty: 2, count: 2 },
+      body: { chapterId: 'capacity', type: 'numeric', difficulty: 2, count: 2 },
     });
     assert.equal(status, 200);
     assert.equal(body.drafts.length, 1);
     assert.equal(body.rejected, 1);
-    assert.equal(body.drafts[0].conceptId, 'capacity');
-    assert.equal((await call('POST', '/ai/generate', { as: STUDENT, body: { conceptId: 'capacity' } })).status, 403);
+    assert.equal(body.drafts[0].chapterId, 'capacity');
+    assert.equal((await call('POST', '/ai/generate', { as: STUDENT, body: { chapterId: 'capacity' } })).status, 403);
   });
 
   test('analyse de classe : aucun nom d’étudiant n’est envoyé au fournisseur', async () => {
-    fakeReply = () => JSON.stringify({ summary: 'La classe bloque sur Nyquist.', actions: [{ conceptId: 'nyquist', action: 'Reprendre le repliement.' }, { conceptId: 'inconnu', action: 'x' }] });
+    fakeReply = () => JSON.stringify({ summary: 'La classe bloque sur Nyquist.', actions: [{ chapterId: 'nyquist', action: 'Reprendre le repliement.' }, { chapterId: 'inconnu', action: 'x' }] });
     const { status, body } = await call('POST', '/ai/insights', { as: TEACHER, body: { courseId: 'c-comnum' } });
     assert.equal(status, 200);
     assert.equal(body.actions.length, 1); // le chapitre inventé est écarté
@@ -335,7 +335,7 @@ describe('fonctions IA (fournisseur simulé)', () => {
   });
 
   test('bilan personnalisé : priorités limitées aux chapitres du cours', async () => {
-    fakeReply = () => JSON.stringify({ summary: 'Bon début.', priorities: [{ conceptId: 'sampling', advice: 'Refais le quiz.' }] });
+    fakeReply = () => JSON.stringify({ summary: 'Bon début.', priorities: [{ chapterId: 'sampling', advice: 'Refais le quiz.' }] });
     const { body } = await call('POST', '/ai/feedback', { as: STUDENT, body: { courseId: 'c-comnum' } });
     assert.equal(body.priorities[0].title, 'Échantillonnage');
   });
@@ -356,7 +356,7 @@ describe('IA non configurée', () => {
       })).json();
       const auth = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
       assert.deepEqual(await (await fetch(`${url}/ai/status`, { headers: auth })).json(), { enabled: false, search: 'lexical' });
-      const res = await fetch(`${url}/ai/tutor`, { method: 'POST', headers: auth, body: JSON.stringify({ conceptId: 'nyquist', message: 'Bonjour ?' }) });
+      const res = await fetch(`${url}/ai/tutor`, { method: 'POST', headers: auth, body: JSON.stringify({ chapterId: 'nyquist', message: 'Bonjour ?' }) });
       assert.equal(res.status, 503);
       assert.equal((await fetch(`${url}/quiz/nyquist`, { headers: auth })).status, 200);
     } finally {
@@ -437,7 +437,7 @@ describe('POST /api/contact (création d’un message)', () => {
 
 describe('/api/teacher/questions (création et modification de questions)', () => {
   const question = {
-    conceptId: 'sampling',
+    chapterId: 'sampling',
     text: 'Un CAN échantillonne à 8 kHz. Combien d’échantillons par seconde ?',
     choices: ['8', '800', '8000', '80 000'],
     correctIndex: 2,
@@ -445,20 +445,20 @@ describe('/api/teacher/questions (création et modification de questions)', () =
   };
 
   test('refuse un étudiant (403) et une personne non connectée (401)', async () => {
-    assert.equal((await call('GET', '/teacher/questions?conceptId=sampling', { as: STUDENT })).status, 403);
+    assert.equal((await call('GET', '/teacher/questions?chapterId=sampling', { as: STUDENT })).status, 403);
     assert.equal((await call('POST', '/teacher/questions', { body: question })).status, 401);
   });
 
-  test('liste les questions d’un concept avec les réponses (enseignant)', async () => {
-    const { status, body } = await call('GET', '/teacher/questions?conceptId=sampling', { as: TEACHER });
+  test('liste les questions d’un chapitre avec les réponses (enseignant)', async () => {
+    const { status, body } = await call('GET', '/teacher/questions?chapterId=sampling', { as: TEACHER });
     assert.equal(status, 200);
     assert.ok(body.questions.length >= 3);
     const single = body.questions.filter((q) => q.type === 'single-choice');
     assert.ok(single.length && single.every((q) => Number.isInteger(q.correctIndex))); // avec les réponses
   });
 
-  test('concept inconnu (404)', async () => {
-    const { status } = await call('GET', '/teacher/questions?conceptId=astrologie', { as: TEACHER });
+  test('chapter inconnu (404)', async () => {
+    const { status } = await call('GET', '/teacher/questions?chapterId=astrologie', { as: TEACHER });
     assert.equal(status, 404);
   });
 

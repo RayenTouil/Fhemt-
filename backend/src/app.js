@@ -11,7 +11,7 @@ import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { aiRoutes } from './routes/ai.js';
 import { assistantRoutes } from './routes/assistant.js';
 import { authRoutes } from './routes/auth.js';
-import { conceptRoutes } from './routes/concepts.js';
+import { chapterRoutes } from './routes/chapters.js';
 import { contactRoutes } from './routes/contact.js';
 import { courseRoutes } from './routes/courses.js';
 import { examRoutes } from './routes/exams.js';
@@ -38,7 +38,7 @@ export function createApp({ config, services, loginLimiter }) {
 
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/courses', courseRoutes(deps));
-  app.use('/api/concepts', conceptRoutes(deps));
+  app.use('/api/chapters', chapterRoutes(deps));
   app.use('/api/exams', examRoutes(deps));
   app.use('/api/ai', aiRoutes(deps));
   app.use('/api/assistant', assistantRoutes(deps));

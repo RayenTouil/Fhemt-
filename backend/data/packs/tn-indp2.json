@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "tn-chaine",
       "title": "Chaîne de transmission et modulation en bande de base",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "intro": "Une transmission numérique transporte une suite de bits à travers un canal analogique (câble, fibre, radio). L'émetteur transforme les bits en un signal physique adapté au canal ; le récepteur doit retrouver les bits malgré le filtrage et le bruit. Ce chapitre fixe le vocabulaire et les grandeurs utilisées dans tout le cours : symboles, rapidité de modulation, débit binaire, efficacité spectrale et rapport Eb/N0.",
       "sections": [
         {
@@ -133,7 +133,7 @@
       }
     },
     {
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "intro": "Un code en ligne est la forme concrète du signal en bande de base : il fixe l'alphabet des symboles et l'impulsion émise. Ce choix détermine la bande occupée, la présence d'une composante continue (gênante sur les lignes à transformateurs), la présence de raies (utiles à la récupération d'horloge) et la richesse en transitions. L'outil central pour comparer les codes est la densité spectrale de puissance (DSP).",
       "sections": [
         {
@@ -193,7 +193,7 @@
       }
     },
     {
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "intro": "Le canal et les filtres étalent chaque impulsion dans le temps : au moment de décider sur le symbole a_n, les impulsions des symboles voisins peuvent encore contribuer. C'est l'interférence entre symboles (IES). Le critère de Nyquist dit exactement à quelle condition le filtrage GLOBAL de la chaîne l'élimine aux instants d'échantillonnage, et quelle bande minimale cela coûte.",
       "sections": [
         {
@@ -251,7 +251,7 @@
       }
     },
     {
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "intro": "Au point de décision, deux défauts s'ajoutent au symbole utile : l'IES (chapitre 3) et le bruit. Le filtre de réception doit à la fois respecter le critère de Nyquist et maximiser le rapport signal à bruit (RSB) à l'instant d'échantillonnage. Le filtre adapté répond à la seconde exigence ; partager le filtrage de Nyquist entre émission et réception répond aux deux.",
       "sections": [
         {
@@ -305,7 +305,7 @@
       }
     },
     {
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "intro": "Après filtrage adapté et échantillonnage sans IES, le récepteur dispose de z_n = a_n + b_n, où b_n est gaussien centré de variance σ² = N0/2 (impulsion normalisée à l'énergie unité). Il reste à décider. Ce chapitre calcule la probabilité d'erreur des modulations en bande de base en fonction de Eb/N0, la grandeur qui permet de comparer des systèmes de débits différents.",
       "sections": [
         {
@@ -370,7 +370,7 @@
       }
     },
     {
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "intro": "Pour passer dans une bande radio ou une fibre, le signal en bande de base module une porteuse de fréquence f0. En utilisant le cosinus et le sinus (deux porteuses en quadrature), on transmet deux signaux en bande de base dans la même bande : les modulations deviennent des constellations dans le plan complexe, et leurs performances se lisent sur les distances entre points.",
       "sections": [
         {
@@ -438,7 +438,7 @@
   "questions": [
     {
       "id": "tn-chaine-1",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Une MDA-16 est transmise à la rapidité R = 10 kbauds. Quel est le débit binaire ?",
@@ -456,7 +456,7 @@
     },
     {
       "id": "tn-chaine-2",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : à rapidité de modulation égale, passer d'une MDA-2 à une MDA-16 multiplie le débit binaire par 8.",
@@ -472,7 +472,7 @@
     },
     {
       "id": "tn-chaine-3",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "numeric",
       "difficulty": 2,
       "text": "On veut transmettre Db = 9,6 Mbit/s en MDA-M sur un canal dont la bande utile est B = 1,6 MHz, avec un filtrage de Nyquist idéal (B = R/2). Quel est le plus petit ordre M (puissance de 2) qui convient ?",
@@ -488,7 +488,7 @@
     },
     {
       "id": "tn-chaine-4",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Une liaison transmet une MDA-4 à R = 500 kbauds. La puissance reçue utile vaut P = 1 µW et la DSP du bruit N0 = 2·10^-14 W/Hz.",
@@ -525,7 +525,7 @@
     },
     {
       "id": "tn-chaine-5",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un système transmet Db = 20 Mbit/s dans une bande B = 5 MHz avec Eb/N0 = 10 dB.",
@@ -573,7 +573,7 @@
     },
     {
       "id": "tn-chaine-6",
-      "conceptId": "tn-chaine",
+      "chapterId": "tn-chaine",
       "type": "multi-part",
       "difficulty": 3,
       "text": "MDA-8 : a_n ∈ {±1, ±3, ±5, ±7}·A, symboles équiprobables, impulsion rectangulaire d'amplitude 1 et de durée T (signal sur 1 Ω).",
@@ -611,7 +611,7 @@
     },
     {
       "id": "tn-codes-1",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Quel code en ligne n'a JAMAIS de composante continue, quelle que soit la suite de bits ?",
@@ -629,7 +629,7 @@
     },
     {
       "id": "tn-codes-2",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Code RZ unipolaire : a_n ∈ {0, A} équiprobables, impulsion rectangulaire de durée T/2. Cochez les affirmations exactes.",
@@ -652,7 +652,7 @@
     },
     {
       "id": "tn-codes-3",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Code NRZ bipolaire, a_n ∈ {−A, +A} équiprobables avec A = 2 V, rapidité 1 Mbaud, impulsion rectangulaire d'amplitude 1 et de durée T.",
@@ -689,7 +689,7 @@
     },
     {
       "id": "tn-codes-4",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "single-choice",
       "difficulty": 2,
       "text": "À débit égal, la largeur du lobe principal de la DSP du code Manchester comparée à celle du NRZ bipolaire est :",
@@ -707,7 +707,7 @@
     },
     {
       "id": "tn-codes-5",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Code bipolaire AMI (NRZ, A = 1 V) sur une liaison E1 à Db = 2,048 Mbit/s, bits indépendants équiprobables.",
@@ -757,7 +757,7 @@
     },
     {
       "id": "tn-codes-6",
-      "conceptId": "tn-codes",
+      "chapterId": "tn-codes",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Symboles indépendants a_n ∈ {0, 1, 2} (en volts) avec P(0) = 1/4, P(1) = 1/2, P(2) = 1/4, impulsion rectangulaire d'amplitude 1 et de durée T. Appliquez la formule de Bennett.",
@@ -805,7 +805,7 @@
     },
     {
       "id": "tn-nyquist-1",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : pour éviter l'IES, il suffit que le filtre d'émission vérifie le critère de Nyquist.",
@@ -821,7 +821,7 @@
     },
     {
       "id": "tn-nyquist-2",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "numeric",
       "difficulty": 2,
       "text": "Un canal téléphonique offre une bande de 2,4 kHz. Avec un filtrage global en cosinus surélevé α = 0,2 et une MDA-8, quel débit binaire maximal (bit/s) peut-on atteindre sans IES ?",
@@ -836,7 +836,7 @@
     },
     {
       "id": "tn-nyquist-3",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Filtre global en cosinus surélevé de facteur α. Cochez les affirmations exactes.",
@@ -858,7 +858,7 @@
     },
     {
       "id": "tn-nyquist-4",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Sur un diagramme de l'œil, l'ouverture verticale à l'instant d'échantillonnage optimal mesure :",
@@ -876,7 +876,7 @@
     },
     {
       "id": "tn-nyquist-5",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "multi-part",
       "difficulty": 3,
       "text": "On veut transmettre Db = 2 Mbit/s en MDA-M sur un canal de bande 600 kHz avec un cosinus surélevé α = 0,25.",
@@ -914,7 +914,7 @@
     },
     {
       "id": "tn-nyquist-6",
-      "conceptId": "tn-nyquist",
+      "chapterId": "tn-nyquist",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Système duobinaire : symboles a_n ∈ {−1, +1} indépendants équiprobables, filtre global tel que r(0) = r(T) = 1 et r(kT) = 0 sinon (t0 = 0). L'échantillon vaut y_n = a_n + a_{n−1} (sans bruit).",
@@ -951,7 +951,7 @@
     },
     {
       "id": "tn-filtre-1",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : le filtre adapté élimine l'interférence entre symboles.",
@@ -967,7 +967,7 @@
     },
     {
       "id": "tn-filtre-2",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Vrai ou faux : le bruit à la sortie du filtre de réception est blanc.",
@@ -983,7 +983,7 @@
     },
     {
       "id": "tn-filtre-3",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "numeric",
       "difficulty": 2,
       "text": "Impulsion reçue h(t) = A·sin(πt/T) sur [0, T] (nulle ailleurs), avec A = 2 mV et T = 10 µs, bruit blanc de DSP N0/2 avec N0 = 4·10^-12 W/Hz. Quel est le RSB maximal à l'instant de décision, en dB ?",
@@ -999,7 +999,7 @@
     },
     {
       "id": "tn-filtre-4",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Filtre adapté g(t) = h(t0 − t) à une impulsion h(t) de durée T. Cochez les affirmations exactes.",
@@ -1021,7 +1021,7 @@
     },
     {
       "id": "tn-filtre-5",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Impulsion reçue h(t) = A sur [0, T[. Par erreur, le filtre de réception est g(t) = 1 sur [0, T/2[ seulement (mal adapté). Bruit blanc de DSP N0/2, Eh = A²T.",
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "tn-filtre-6",
-      "conceptId": "tn-filtre",
+      "chapterId": "tn-filtre",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un système UMTS utilise un filtrage racine de cosinus surélevé (α = 0,35) à l'émission et à la réception, avec R = 3,84 Mbauds.",
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "tn-erreur-1",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Avec un codage de Gray en MDA-M, deux niveaux voisins diffèrent de :",
@@ -1120,7 +1120,7 @@
     },
     {
       "id": "tn-erreur-2",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "numeric",
       "difficulty": 2,
       "text": "MDA-2 antipodale avec filtre adapté et Eb/N0 = 8 dB. Probabilité d'erreur binaire (ex. 1,9e-4) ?",
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "tn-erreur-3",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "numeric",
       "difficulty": 2,
       "text": "Quel rapport Eb/N0 (en dB) faut-il en MDA-2 antipodale pour obtenir Pb = 10^-6 ? (On donne Q⁻¹(10^-6) ≈ 4,753.)",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "tn-erreur-4",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Vrai ou faux : en signalisation unipolaire (tout ou rien) à énergie MOYENNE par bit égale, on perd 3 dB par rapport à la signalisation antipodale.",
@@ -1166,7 +1166,7 @@
     },
     {
       "id": "tn-erreur-5",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Décision binaire : z = a + n avec a ∈ {−1, +1} V, P(a = +1) = 0,9 et n gaussien centré d'écart-type σ = 0,4 V. On décide +1 si z > S.",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "tn-erreur-6",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "multi-part",
       "difficulty": 3,
       "text": "MDA-8 avec codage de Gray et Eb/N0 = 14 dB.",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "tn-erreur-7",
-      "conceptId": "tn-erreur",
+      "chapterId": "tn-erreur",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Bruit de Laplace de densité f(n) = (1/(2b))·e^{−|n|/b} avec b = 0,25 ; symboles a ∈ {−1, +1} équiprobables, seuil 0.",
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "tn-porteuse-1",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "single-choice",
       "difficulty": 1,
       "text": "En MDP-4 (QPSK) avec codage de Gray, comparée à la MDP-2 au même Eb/N0, la probabilité d'erreur binaire est :",
@@ -1316,7 +1316,7 @@
     },
     {
       "id": "tn-porteuse-2",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Modulations sur porteuse : cochez les affirmations exactes.",
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "tn-porteuse-3",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "numeric",
       "difficulty": 2,
       "text": "MDP-8 avec Es/N0 = 16 dB. Probabilité d'erreur symbole approchée (ex. 6,4e-4) ?",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "tn-porteuse-4",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "numeric",
       "difficulty": 2,
       "text": "Quelle bande (en MHz) occupe sur porteuse une MAQ-64 à Db = 30 Mbit/s avec un filtrage en cosinus surélevé α = 0,2 ?",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "tn-porteuse-5",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "multi-part",
       "difficulty": 3,
       "text": "MAQ-64 carrée (niveaux ±1, ±3, ±5, ±7 par voie), codage de Gray, bruit gaussien de DSP N0/2 par voie.",
@@ -1414,7 +1414,7 @@
     },
     {
       "id": "tn-porteuse-6",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "multi-part",
       "difficulty": 3,
       "text": "MDP-2 démodulée avec une erreur de phase φ de l'oscillateur local : la variable de décision vaut √Eb·cos φ + n, d'où Pb = Q(√(2Eb/N0)·cos φ). On prend Eb/N0 = 9,6 dB.",
@@ -1451,7 +1451,7 @@
     },
     {
       "id": "tn-porteuse-7",
-      "conceptId": "tn-porteuse",
+      "chapterId": "tn-porteuse",
       "type": "single-choice",
       "difficulty": 3,
       "text": "À Eb/N0 égal et forte valeur de Eb/N0, quel est approximativement l'écart de performance entre une MAQ-16 carrée et une MDP-16 ?",
@@ -1484,7 +1484,7 @@
             {
               "id": "x-tn-1-c1",
               "points": 0.5,
-              "conceptId": "tn-nyquist",
+              "chapterId": "tn-nyquist",
               "question": {
                 "type": "single-choice",
                 "text": "Un filtre de Nyquist a une réponse impulsionnelle nulle partout sauf en t = 0.",
@@ -1499,7 +1499,7 @@
             {
               "id": "x-tn-1-c2",
               "points": 0.5,
-              "conceptId": "tn-filtre",
+              "chapterId": "tn-filtre",
               "question": {
                 "type": "single-choice",
                 "text": "Le filtre adapté est le filtre inverse du filtre d'émission.",
@@ -1514,7 +1514,7 @@
             {
               "id": "x-tn-1-c3",
               "points": 0.5,
-              "conceptId": "tn-filtre",
+              "chapterId": "tn-filtre",
               "question": {
                 "type": "single-choice",
                 "text": "Avec un filtrage racine de Nyquist adapté, les échantillons de bruit pris aux instants t0 + nT sont décorrélés.",
@@ -1529,7 +1529,7 @@
             {
               "id": "x-tn-1-c4",
               "points": 0.5,
-              "conceptId": "tn-chaine",
+              "chapterId": "tn-chaine",
               "question": {
                 "type": "single-choice",
                 "text": "À rapidité de modulation égale, une MDA-8 transmet trois fois plus de bits par seconde qu'une MDA-2.",
@@ -1544,7 +1544,7 @@
             {
               "id": "x-tn-1-c5",
               "points": 0.5,
-              "conceptId": "tn-codes",
+              "chapterId": "tn-codes",
               "question": {
                 "type": "single-choice",
                 "text": "La DSP du code Manchester présente une raie en f = 0.",
@@ -1559,7 +1559,7 @@
             {
               "id": "x-tn-1-c6",
               "points": 0.5,
-              "conceptId": "tn-nyquist",
+              "chapterId": "tn-nyquist",
               "question": {
                 "type": "single-choice",
                 "text": "Un cosinus surélevé de facteur α = 1 occupe la bande 1/T en bande de base.",
@@ -1574,7 +1574,7 @@
             {
               "id": "x-tn-1-c7",
               "points": 0.5,
-              "conceptId": "tn-erreur",
+              "chapterId": "tn-erreur",
               "question": {
                 "type": "single-choice",
                 "text": "Avec un codage de Gray, une erreur symbole vers un niveau voisin ne coûte qu'un bit faux.",
@@ -1589,7 +1589,7 @@
             {
               "id": "x-tn-1-c8",
               "points": 0.5,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "single-choice",
                 "text": "En MDP-4 avec codage de Gray, Pb en fonction de Eb/N0 est la même qu'en MDP-2.",
@@ -1610,7 +1610,7 @@
             {
               "id": "x-tn-1-e1a",
               "points": 1.5,
-              "conceptId": "tn-erreur",
+              "chapterId": "tn-erreur",
               "question": {
                 "type": "numeric",
                 "text": "Calculer le seuil de décision optimal S (en V).",
@@ -1624,7 +1624,7 @@
             {
               "id": "x-tn-1-e1b",
               "points": 1.5,
-              "conceptId": "tn-erreur",
+              "chapterId": "tn-erreur",
               "question": {
                 "type": "numeric",
                 "text": "Probabilité d'erreur binaire si l'on garde le seuil S = 0.",
@@ -1638,7 +1638,7 @@
             {
               "id": "x-tn-1-e1c",
               "points": 1.5,
-              "conceptId": "tn-erreur",
+              "chapterId": "tn-erreur",
               "question": {
                 "type": "numeric",
                 "text": "Probabilité d'erreur binaire avec le seuil optimal.",
@@ -1652,7 +1652,7 @@
             {
               "id": "x-tn-1-e1d",
               "points": 1.5,
-              "conceptId": "tn-filtre",
+              "chapterId": "tn-filtre",
               "question": {
                 "type": "numeric",
                 "text": "La variable z est normalisée de sorte que A² = Eb et σ² = N0/2. Que vaut Eb/N0 en dB ?",
@@ -1672,7 +1672,7 @@
             {
               "id": "x-tn-1-e2a",
               "points": 1,
-              "conceptId": "tn-nyquist",
+              "chapterId": "tn-nyquist",
               "question": {
                 "type": "numeric",
                 "text": "Rapidité de modulation maximale (en bauds).",
@@ -1686,7 +1686,7 @@
             {
               "id": "x-tn-1-e2b",
               "points": 1,
-              "conceptId": "tn-chaine",
+              "chapterId": "tn-chaine",
               "question": {
                 "type": "numeric",
                 "text": "Plus petit ordre M (puissance de 2) permettant d'atteindre Db = 16 kbit/s.",
@@ -1700,7 +1700,7 @@
             {
               "id": "x-tn-1-e2c",
               "points": 1,
-              "conceptId": "tn-chaine",
+              "chapterId": "tn-chaine",
               "question": {
                 "type": "numeric",
                 "text": "Débit binaire obtenu avec ce M à la rapidité maximale (bit/s).",
@@ -1714,7 +1714,7 @@
             {
               "id": "x-tn-1-e2d",
               "points": 1,
-              "conceptId": "tn-nyquist",
+              "chapterId": "tn-nyquist",
               "question": {
                 "type": "single-choice",
                 "text": "À bande B fixée, quel est l'effet d'une augmentation de α ?",
@@ -1737,7 +1737,7 @@
             {
               "id": "x-tn-1-e3a",
               "points": 1,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "numeric",
                 "text": "Nombre moyen de voisins à la distance minimale, N̄.",
@@ -1751,7 +1751,7 @@
             {
               "id": "x-tn-1-e3b",
               "points": 1,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "numeric",
                 "text": "Distance minimale dmin entre deux points (V).",
@@ -1765,7 +1765,7 @@
             {
               "id": "x-tn-1-e3c",
               "points": 1,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "numeric",
                 "text": "Énergie moyenne par symbole Es.",
@@ -1779,7 +1779,7 @@
             {
               "id": "x-tn-1-e3d",
               "points": 1,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "numeric",
                 "text": "Énergie moyenne par bit Eb.",
@@ -1793,7 +1793,7 @@
             {
               "id": "x-tn-1-e3e",
               "points": 1,
-              "conceptId": "tn-erreur",
+              "chapterId": "tn-erreur",
               "question": {
                 "type": "numeric",
                 "text": "Probabilité d'erreur binaire approchée pour Eb/N0 = 10 dB.",
@@ -1807,7 +1807,7 @@
             {
               "id": "x-tn-1-e3f",
               "points": 1,
-              "conceptId": "tn-porteuse",
+              "chapterId": "tn-porteuse",
               "question": {
                 "type": "numeric",
                 "text": "Dégradation (en dB) par rapport à la MDA-2 à fort RSB.",

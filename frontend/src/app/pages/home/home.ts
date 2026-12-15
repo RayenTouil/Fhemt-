@@ -19,17 +19,17 @@ export class Home {
     {
       name: 'Amira',
       levels: [
-        { concept: 'Échantillonnage', level: 80 },
-        { concept: 'Nyquist', level: 70 },
-        { concept: 'Modulation', level: 20 },
+        { chapter: 'Échantillonnage', level: 80 },
+        { chapter: 'Nyquist', level: 70 },
+        { chapter: 'Modulation', level: 20 },
       ],
     },
     {
       name: 'Youssef',
       levels: [
-        { concept: 'Échantillonnage', level: 20 },
-        { concept: 'Nyquist', level: 10 },
-        { concept: 'Modulation', level: 80 },
+        { chapter: 'Échantillonnage', level: 20 },
+        { chapter: 'Nyquist', level: 10 },
+        { chapter: 'Modulation', level: 80 },
       ],
     },
   ];

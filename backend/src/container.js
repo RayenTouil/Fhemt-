@@ -72,9 +72,9 @@ export async function createContainer(config, { llm, embedder } = {}) {
 const LEGACY_COURSE = 'c-comnum';
 function migrateToCourses(data) {
   let changed = false;
-  for (const concept of data.concepts) {
-    if (!concept.courseId) {
-      concept.courseId = LEGACY_COURSE;
+  for (const chapter of data.chapters) {
+    if (!chapter.courseId) {
+      chapter.courseId = LEGACY_COURSE;
       changed = true;
     }
   }

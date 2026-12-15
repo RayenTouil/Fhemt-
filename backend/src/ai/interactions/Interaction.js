@@ -54,8 +54,8 @@ export class Interaction {
 }
 
 // Le chapitre (et sa leçon) en texte, pour l'envoyer au modèle.
-export function chapterText(concept, lesson) {
-  const lines = [`Chapitre : ${concept.title}`, `Résumé : ${concept.summary}`];
+export function chapterText(chapter, lesson) {
+  const lines = [`Chapitre : ${chapter.title}`, `Résumé : ${chapter.summary}`];
   if (!lesson) return [...lines, '(Pas encore de leçon écrite pour ce chapitre.)'].join('\n');
   lines.push(`Introduction : ${lesson.intro}`);
   for (const s of lesson.sections) lines.push(`## ${s.heading}\n${s.body}`);

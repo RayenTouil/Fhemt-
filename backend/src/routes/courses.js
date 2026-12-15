@@ -6,7 +6,7 @@
 // GET  /api/courses/:id             -> le cours et ses chapitres
 // PUT  /api/courses/:id             -> modifier le cours (son enseignant)
 // POST /api/courses/:id/enroll      -> s'inscrire
-// POST /api/courses/:id/concepts    -> ajouter un chapitre (son enseignant)
+// POST /api/courses/:id/chapters    -> ajouter un chapitre (son enseignant)
 import { Router } from 'express';
 
 export function courseRoutes({ course, requireUser }) {
@@ -28,8 +28,8 @@ export function courseRoutes({ course, requireUser }) {
   router.post('/:id/enroll', async (req, res) => {
     res.json(await course.enroll(req.user, req.params.id));
   });
-  router.post('/:id/concepts', async (req, res) => {
-    res.status(201).json({ concept: await course.createConcept(req.user, req.params.id, req.body ?? {}) });
+  router.post('/:id/chapters', async (req, res) => {
+    res.status(201).json({ chapter: await course.createChapter(req.user, req.params.id, req.body ?? {}) });
   });
   return router;
 }

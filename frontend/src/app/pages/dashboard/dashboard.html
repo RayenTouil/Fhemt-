@@ -18,13 +18,13 @@
     } @else {
       @let d = mastery.value();
 
-      @if (d.counts.notAssessed === d.concepts.length) {
+      @if (d.counts.notAssessed === d.chapters.length) {
         <app-empty-state
           heading="Aucun chapitre évalué pour l'instant"
-          message="Commence par un quiz de diagnostic : trois questions suffisent pour connaître ton niveau sur un concept."
+          message="Commence par un quiz de diagnostic : trois questions suffisent pour connaître ton niveau sur un chapitre."
         >
-          <a class="btn btn--primary" [routerLink]="['/quiz', d.concepts[0].id]"
-            >Commencer par « {{ d.concepts[0].title }} »</a
+          <a class="btn btn--primary" [routerLink]="['/quiz', d.chapters[0].id]"
+            >Commencer par « {{ d.chapters[0].title }} »</a
           >
         </app-empty-state>
       }
@@ -74,7 +74,7 @@
             </div>
           </dl>
           <p class="muted">
-            sur {{ d.concepts.length }} chapitres · maîtrisé à partir de
+            sur {{ d.chapters.length }} chapitres · maîtrisé à partir de
             {{ d.thresholds.mastered }}&nbsp;%
           </p>
         </article>
@@ -90,7 +90,7 @@
           } @else if (nextStep(); as step) {
             <h2 class="next__title">{{ step.title }}</h2>
             <p class="muted">{{ step.reason }}</p>
-            <a class="btn btn--primary" [routerLink]="['/quiz', step.conceptId]">
+            <a class="btn btn--primary" [routerLink]="['/quiz', step.chapterId]">
               {{ actionLabel(step.level) }}
             </a>
           } @else {
@@ -101,18 +101,18 @@
         </article>
       </section>
 
-      @if (aiEnabled() && d.counts.notAssessed < d.concepts.length) {
+      @if (aiEnabled() && d.counts.notAssessed < d.chapters.length) {
         <section class="card ai-panel" aria-labelledby="coach-title">
           <h2 id="coach-title">Mon bilan personnalisé</h2>
           @if (feedback(); as f) {
             <p>{{ f.summary }}</p>
             @if (f.priorities.length) {
               <ol class="priorities">
-                @for (p of f.priorities; track p.conceptId) {
+                @for (p of f.priorities; track p.chapterId) {
                   <li>
                     <strong>{{ p.title }}</strong> : {{ p.advice }}
-                    <a class="link" [routerLink]="['/lessons', p.conceptId]">leçon</a> ·
-                    <a class="link" [routerLink]="['/quiz', p.conceptId]">quiz</a>
+                    <a class="link" [routerLink]="['/lessons', p.chapterId]">leçon</a> ·
+                    <a class="link" [routerLink]="['/quiz', p.chapterId]">quiz</a>
                   </li>
                 }
               </ol>
@@ -142,23 +142,23 @@
         </section>
       }
 
-      <section class="card" aria-labelledby="concepts-title">
-        <h2 id="concepts-title">Maîtrise par chapitre</h2>
-        <ul class="concepts">
-          @for (c of d.concepts; track c.id) {
-            <li class="concept">
-              <div class="concept__head">
+      <section class="card" aria-labelledby="chapters-title">
+        <h2 id="chapters-title">Maîtrise par chapitre</h2>
+        <ul class="mastery-list">
+          @for (c of d.chapters; track c.id) {
+            <li class="mastery-item">
+              <div class="mastery-item__head">
                 <div>
-                  <h3 class="concept__title">{{ c.title }}</h3>
+                  <h3 class="mastery-item__title">{{ c.title }}</h3>
                   <p class="muted small">
                     {{ c.summary }} <a class="link" [routerLink]="['/lessons', c.id]">Leçon</a>
                   </p>
                 </div>
                 <app-status-badge [status]="c.status" />
               </div>
-              <div class="concept__row">
+              <div class="mastery-item__row">
                 <app-mastery-bar [level]="c.level" [name]="c.title" />
-                <span class="concept__level" aria-hidden="true">{{
+                <span class="mastery-item__level" aria-hidden="true">{{
                   c.level === null ? '—' : c.level + ' %'
                 }}</span>
                 <a

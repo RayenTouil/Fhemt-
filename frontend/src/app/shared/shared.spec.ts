@@ -76,9 +76,9 @@ describe('composants partagés', () => {
 
   it('EmptyState et MasteryLegend affichent leur texte', () => {
     const empty = TestBed.createComponent(EmptyState);
-    empty.componentRef.setInput('heading', 'Aucun concept évalué');
+    empty.componentRef.setInput('heading', 'Aucun chapitre évalué');
     empty.detectChanges();
-    expect(empty.nativeElement.querySelector('h2').textContent).toBe('Aucun concept évalué');
+    expect(empty.nativeElement.querySelector('h2').textContent).toBe('Aucun chapitre évalué');
 
     const legend = TestBed.createComponent(MasteryLegend);
     legend.componentRef.setInput('notAssessedNote', 'pas compté dans la moyenne');

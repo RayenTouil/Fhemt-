@@ -1,6 +1,6 @@
 [
   {
-    "conceptId": "signals",
+    "chapterId": "signals",
     "intro": "Un signal porte une information qui varie dans le temps. On peut le décrire de deux façons équivalentes : par son évolution temporelle x(t), ou par son contenu en fréquences X(f), son spectre. Toute la suite du cours repose sur ce double regard.",
     "sections": [
       {
@@ -51,7 +51,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "sampling",
+    "chapterId": "sampling",
     "intro": "Échantillonner, c'est relever la valeur d'un signal à intervalles réguliers Te. On passe ainsi d'un signal à temps continu à une suite de nombres x[n] = x(nTe), première étape de toute numérisation.",
     "sections": [
       {
@@ -87,7 +87,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "nyquist",
+    "chapterId": "nyquist",
     "intro": "Les copies du spectre créées par l'échantillonnage ne doivent pas se chevaucher, sinon on ne peut plus retrouver le signal d'origine. Le critère de Nyquist–Shannon dit à quelle vitesse il faut échantillonner.",
     "sections": [
       {
@@ -124,7 +124,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "quantization",
+    "chapterId": "quantization",
     "intro": "Après l'échantillonnage, chaque échantillon peut prendre une infinité de valeurs. La quantification les arrondit à un nombre fini de niveaux pour pouvoir les écrire avec n bits : c'est le principe de la MIC (modulation par impulsions codées).",
     "sections": [
       {
@@ -175,7 +175,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "linecodes",
+    "chapterId": "linecodes",
     "intro": "Pour transmettre des bits sur un câble, il faut les représenter par des impulsions électriques : c'est le codage en ligne (en bande de base). Le choix du code fixe la bande nécessaire, la présence d'une composante continue et la facilité de synchronisation.",
     "sections": [
       {
@@ -215,7 +215,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "modulation",
+    "chapterId": "modulation",
     "intro": "Pour transmettre sur une bande de fréquences éloignée de zéro (radio, fibre, ADSL…), on module une porteuse : on fait varier son amplitude, sa phase, ou les deux, au rythme des bits.",
     "sections": [
       {
@@ -261,7 +261,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "noise",
+    "chapterId": "noise",
     "intro": "Tout canal ajoute du bruit au signal. Le modèle de base est le canal à bruit blanc gaussien additif (BBGA) : on mesure la qualité de la liaison par le rapport signal sur bruit, et la qualité du résultat par le taux d'erreur binaire.",
     "sections": [
       {
@@ -306,7 +306,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "capacity",
+    "chapterId": "capacity",
     "intro": "Combien de bits par seconde peut-on faire passer, sans erreur, dans un canal de bande B perturbé par du bruit ? Shannon a donné la réponse en 1948 : c'est la capacité du canal, une limite qu'aucun système ne peut dépasser.",
     "sections": [
       {
@@ -352,7 +352,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "osi",
+    "chapterId": "osi",
     "intro": "Un réseau fait collaborer des matériels et des logiciels très différents. Pour s'y retrouver, on découpe la communication en couches : chaque couche rend un service à la couche du dessus et s'appuie sur celle du dessous.",
     "sections": [
       {
@@ -382,7 +382,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "ipv4",
+    "chapterId": "ipv4",
     "intro": "Une adresse IPv4 est un nombre de 32 bits, écrit en quatre octets décimaux (ex. 192.168.1.10). Le masque indique quelle partie désigne le réseau et quelle partie désigne la machine.",
     "sections": [
       {
@@ -423,7 +423,7 @@
     "updatedAt": "2026-11-01T08:00:00.000Z"
   },
   {
-    "conceptId": "de-intro",
+    "chapterId": "de-intro",
     "intro": "Les données sont partout : capteurs, réseaux, transactions, journaux d'applications. Les transformer en décisions demande une méthode et plusieurs métiers. L'ingénierie des données construit l'infrastructure qui collecte, nettoie et met les données à disposition ; la science des données en tire des modèles. Ce chapitre situe ces rôles et présente la méthodologie de référence, CRISP-DM.",
     "sections": [
       {
@@ -467,7 +467,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "de-types",
+    "chapterId": "de-types",
     "intro": "Le type d'une donnée détermine les opérations qui ont un sens (on ne calcule pas la moyenne d'une couleur), les graphiques adaptés et les transformations à appliquer avant un modèle. Il faut aussi connaître sa structure et sa source pour choisir le stockage et l'outil.",
     "sections": [
       {
@@ -515,7 +515,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "de-eda",
+    "chapterId": "de-eda",
     "intro": "Avant de transformer ou de modéliser, il faut comprendre les données : leur distribution, leurs valeurs extrêmes, leurs relations, leurs défauts. L'analyse exploratoire des données (EDA) combine statistiques descriptives et graphiques ; elle débouche sur un diagnostic de qualité qui guide le nettoyage.",
     "sections": [
       {
@@ -567,7 +567,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "de-nettoyage",
+    "chapterId": "de-nettoyage",
     "intro": "Des données réelles contiennent des trous, des doublons, des formats incohérents et des valeurs impossibles. Le nettoyage corrige ce qui peut l'être, documente ce qui est supprimé, et évite d'introduire des biais. C'est l'étape la plus longue d'un projet et celle qui conditionne la fiabilité de tout le reste.",
     "sections": [
       {
@@ -619,7 +619,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "de-transformation",
+    "chapterId": "de-transformation",
     "intro": "Les données utiles sont rarement dans une seule table. Il faut les intégrer (joindre des sources par une clé commune), puis les mettre sous une forme exploitable : échelles comparables, variables catégorielles encodées, nouvelles variables. Une jointure mal choisie fait silencieusement perdre ou dupliquer des lignes.",
     "sections": [
       {
@@ -671,7 +671,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "de-pipelines",
+    "chapterId": "de-pipelines",
     "intro": "En production, la préparation des données n'est pas un script lancé une fois : c'est un pipeline automatisé qui ingère les données en continu ou par lots, les stocke, les transforme et les sert aux applications, avec surveillance de la qualité et des volumes. Son architecture dépend des débits, des délais acceptables et des usages.",
     "sections": [
       {
@@ -712,7 +712,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-esprit",
+    "chapterId": "ent-esprit",
     "intro": "Un ingénieur sait résoudre des problèmes ; un entrepreneur transforme une solution en valeur pour des clients qui acceptent de payer. Entreprendre n'est pas un titre, c'est une manière de travailler : partir d'un problème réel, formuler ce que l'on croit, le tester vite et à faible coût, et décider sur des preuves plutôt que sur des convictions.",
     "sections": [
       {
@@ -759,7 +759,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-bmc",
+    "chapterId": "ent-bmc",
     "intro": "Le Business Model Canvas décrit sur une page comment une entreprise crée, délivre et capture de la valeur. Il oblige à expliciter pour qui l'on travaille, ce qu'on leur apporte, comment on les atteint, qui paie, et ce que cela coûte. On le remplit au crayon : c'est un ensemble d'hypothèses à tester, pas un document figé.",
     "sections": [
       {
@@ -811,7 +811,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-marche",
+    "chapterId": "ent-marche",
     "intro": "L'étude de marché répond à trois questions : combien de clients potentiels, lesquels viser d'abord, et contre qui. Un investisseur se méfie d'un « marché énorme » sans point d'entrée précis ; il veut voir un marché total crédible, un segment accessible et un objectif réaliste, justifiés par des chiffres sourcés et un travail de terrain.",
     "sections": [
       {
@@ -868,7 +868,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-previsionnel",
+    "chapterId": "ent-previsionnel",
     "intro": "Le plan financier traduit le projet en chiffres : de quoi a-t-on besoin pour démarrer, comment le finance-t-on, et l'activité dégage-t-elle un bénéfice ? Chaque chiffre repose sur une hypothèse explicite (prix, volumes, délais de paiement, salaires) que le jury pourra contester : on les écrit noir sur blanc.",
     "sections": [
       {
@@ -925,7 +925,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-rentabilite",
+    "chapterId": "ent-rentabilite",
     "intro": "Être bénéficiaire sur le papier ne suffit pas : à partir de quel chiffre d'affaires l'entreprise couvre-t-elle ses charges, à quelle date de l'année, avec quelle marge de manœuvre si les ventes déçoivent, et le projet crée-t-il de la valeur pour ceux qui le financent ? Ce chapitre fournit les outils pour le dire et pour tester la solidité des hypothèses.",
     "sections": [
       {
@@ -987,7 +987,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "ent-financement",
+    "chapterId": "ent-financement",
     "intro": "Un projet se finance par étapes, et chaque étape a ses financeurs : les fondateurs et leurs proches, les programmes d'accompagnement, les business angels, puis le capital-risque ou les banques. Les investisseurs en capital deviennent associés : il faut savoir ce que l'on cède. Et rien ne se lève sans un pitch clair et une défense solide devant un jury.",
     "sections": [
       {
@@ -1038,7 +1038,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-bilan",
+    "chapterId": "fin-bilan",
     "intro": "Le bilan est une photographie du patrimoine de l'entreprise à une date donnée : à gauche ce qu'elle possède et ce qu'on lui doit (les emplois, ou actifs), à droite l'origine des ressources qui les financent (capitaux propres et dettes). Il est toujours équilibré, et c'est cet équilibre qui permet de déterminer le résultat de l'exercice.",
     "sections": [
       {
@@ -1091,7 +1091,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-resultat",
+    "chapterId": "fin-resultat",
     "intro": "Le bilan dit ce que l'entreprise possède ; l'état de résultat dit ce qu'elle a gagné ou perdu pendant l'exercice. Il oppose les produits (ventes, produits financiers) aux charges (achats, personnel, amortissements, intérêts, impôt) et fait apparaître des résultats intermédiaires qui permettent de comprendre d'où vient la performance.",
     "sections": [
       {
@@ -1153,7 +1153,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-equilibre",
+    "chapterId": "fin-equilibre",
     "intro": "Une entreprise rentable peut faire faillite si elle manque de trésorerie. L'analyse de l'équilibre financier vérifie que les emplois durables sont financés par des ressources durables, et que le cycle d'exploitation (stocks, crédit aux clients, crédit des fournisseurs) ne crée pas un besoin que l'entreprise ne sait pas couvrir.",
     "sections": [
       {
@@ -1209,7 +1209,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-rentabilite",
+    "chapterId": "fin-rentabilite",
     "intro": "Une entreprise ou un placement se jugent sur deux dimensions : ce qu'ils rapportent (la rentabilité) et l'incertitude de ce rendement (le risque). L'endettement et la diversification sont les deux leviers classiques qui modifient cet équilibre.",
     "sections": [
       {
@@ -1266,7 +1266,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-investissement",
+    "chapterId": "fin-investissement",
     "intro": "Investir, c'est dépenser aujourd'hui pour encaisser demain. Pour comparer des montants perçus à des dates différentes, on les actualise : un dinar dans un an vaut moins qu'un dinar aujourd'hui. Les critères de choix (VAN, TRI, indice de profitabilité, délai de récupération) reposent tous sur les cash-flows nets du projet.",
     "sections": [
       {
@@ -1323,7 +1323,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "fin-financement",
+    "chapterId": "fin-financement",
     "intro": "Une fois l'investissement décidé, il faut le financer : par les ressources internes (autofinancement), par emprunt, par augmentation de capital ou par crédit-bail. Chaque source a un coût, et le coût moyen pondéré du capital sert de taux d'actualisation pour juger les projets.",
     "sections": [
       {
@@ -1380,7 +1380,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-regression",
+    "chapterId": "inf-regression",
     "intro": "La régression cherche à expliquer une variable Y (variable de sortie, à expliquer) par une ou plusieurs variables explicatives X, à partir de N observations. Le critère des moindres carrés ordinaires (MCO) choisit les paramètres qui minimisent la somme des carrés des écarts entre les observations et le modèle. C'est le premier estimateur du cours, et le plus utilisé.",
     "sections": [
       {
@@ -1441,7 +1441,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-estimateurs",
+    "chapterId": "inf-estimateurs",
     "intro": "Un estimateur est une fonction des observations aléatoires (une variable aléatoire) ; l'estimation est sa valeur sur un échantillon donné. On juge un estimateur par son biais, sa variance et son erreur quadratique moyenne (EQM), et par son comportement quand la taille N de l'échantillon augmente.",
     "sections": [
       {
@@ -1493,7 +1493,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-mv",
+    "chapterId": "inf-mv",
     "intro": "Le maximum de vraisemblance (MV) choisit la valeur du paramètre qui rend les observations les plus probables. C'est une méthode générale, qui donne souvent les estimateurs « naturels » (moyenne, proportion) et qui possède de très bonnes propriétés asymptotiques.",
     "sections": [
       {
@@ -1550,7 +1550,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-crb",
+    "chapterId": "inf-crb",
     "intro": "Quelle précision peut-on espérer au mieux ? La borne de Cramér–Rao (BCR) donne la plus petite variance possible pour un estimateur sans biais. Elle sert d'étalon : un estimateur qui l'atteint est dit efficace, et l'on ne peut pas faire mieux sans biais.",
     "sections": [
       {
@@ -1607,7 +1607,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-bayes",
+    "chapterId": "inf-bayes",
     "intro": "En estimation bayésienne, le paramètre θ est lui-même une variable aléatoire, de loi a priori connue. Les observations mettent à jour cette loi : la loi a posteriori résume tout ce que l'on sait de θ après les mesures. L'estimateur dépend alors du coût choisi.",
     "sections": [
       {
@@ -1673,7 +1673,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "inf-ic",
+    "chapterId": "inf-ic",
     "intro": "Une estimation ponctuelle ne dit rien de sa précision. Un intervalle de confiance donne une plage de valeurs plausibles avec un niveau garanti, et la théorie de la détection décide entre deux hypothèses en contrôlant le risque de fausse alarme. Les deux reposent sur les mêmes lois d'échantillonnage.",
     "sections": [
       {
@@ -1730,7 +1730,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-fibre",
+    "chapterId": "opt-fibre",
     "intro": "Une fibre optique guide la lumière dans un cœur de silice d'indice n1, entouré d'une gaine d'indice n2 légèrement plus faible. Ce faible écart d'indice suffit à piéger la lumière sur des milliers de kilomètres. Ce chapitre explique comment, et combien de « chemins » (modes) la lumière peut emprunter.",
     "sections": [
       {
@@ -1791,7 +1791,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-attenuation",
+    "chapterId": "opt-attenuation",
     "intro": "Même dans une silice ultra-pure, la lumière s'affaiblit en se propageant. L'atténuation, exprimée en dB/km, fixe la distance entre l'émetteur et le récepteur (ou entre deux amplificateurs). Le bilan de liaison vérifie qu'il reste assez de puissance au récepteur, avec une marge.",
     "sections": [
       {
@@ -1843,7 +1843,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-dispersion",
+    "chapterId": "opt-dispersion",
     "intro": "Une impulsion lumineuse s'élargit en se propageant : ses différentes composantes n'arrivent pas en même temps. Si l'élargissement devient comparable à la durée d'un bit, les impulsions voisines se chevauchent (interférence entre symboles) et le récepteur se trompe. La dispersion limite donc le produit débit × distance.",
     "sections": [
       {
@@ -1899,7 +1899,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-sources",
+    "chapterId": "opt-sources",
     "intro": "Les sources des communications optiques sont des composants à semi-conducteur : diodes électroluminescentes (DEL) pour les liaisons courtes et bon marché, lasers pour le haut débit et la longue distance. Les deux émettent par recombinaison électron–trou ; le laser ajoute une cavité et l'émission stimulée.",
     "sections": [
       {
@@ -1970,7 +1970,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-detecteurs",
+    "chapterId": "opt-detecteurs",
     "intro": "Le photodétecteur convertit la puissance optique reçue en courant électrique. Il doit être sensible à la longueur d'onde utilisée, rapide et peu bruyant. Deux familles : la photodiode PIN, simple et rapide, et la photodiode à avalanche (APD), qui amplifie le courant à l'intérieur même du composant.",
     "sections": [
       {
@@ -2031,7 +2031,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "opt-bruit",
+    "chapterId": "opt-bruit",
     "intro": "La qualité d'une réception optique se mesure par le rapport signal à bruit (SNR) du photocourant, qui fixe la probabilité d'erreur. Deux bruits dominent : le bruit de grenaille, lié à la nature corpusculaire du courant, et le bruit thermique de la résistance de charge. Le choix entre PIN et APD en découle.",
     "sections": [
       {
@@ -2088,7 +2088,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-bilan",
+    "chapterId": "prop-bilan",
     "intro": "Concevoir une liaison radio, c'est vérifier qu'à la distance visée, la puissance reçue dépasse assez le bruit du récepteur pour atteindre la qualité voulue. Le bilan de liaison additionne en décibels tout ce qui se passe entre l'émetteur et le démodulateur : puissance, gains d'antennes, affaiblissement de propagation, bruit et marges.",
     "sections": [
       {
@@ -2145,7 +2145,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-masquage",
+    "chapterId": "prop-masquage",
     "intro": "Entre l'espace libre et la réalité, deux effets à grande échelle s'ajoutent : un affaiblissement moyen qui croît plus vite que d², et des variations lentes dues aux obstacles (bâtiments, relief) qui masquent l'émetteur. Le masquage se traite statistiquement, par une marge choisie pour garantir un taux de couverture.",
     "sections": [
       {
@@ -2191,7 +2191,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-fading",
+    "chapterId": "prop-fading",
     "intro": "En milieu urbain, le signal arrive par de nombreux trajets (réflexions, diffractions, diffusions) qui s'additionnent avec des phases quasi aléatoires. Selon que ces contributions s'ajoutent ou s'annulent, la puissance reçue varie de plusieurs dizaines de dB sur une demi-longueur d'onde : ce sont les évanouissements multitrajets, le défi central des communications mobiles.",
     "sections": [
       {
@@ -2256,7 +2256,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-selectivite",
+    "chapterId": "prop-selectivite",
     "intro": "Les trajets n'arrivent pas en même temps : leurs retards s'étalent sur quelques dizaines de nanosecondes à l'intérieur d'un bâtiment, et jusqu'à des dizaines de microsecondes en zone montagneuse. Si cet étalement n'est pas négligeable devant la durée d'un symbole, les symboles se mélangent et le canal filtre le signal : il devient sélectif en fréquence.",
     "sections": [
       {
@@ -2307,7 +2307,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-doppler",
+    "chapterId": "prop-doppler",
     "intro": "Quand le mobile se déplace, chaque trajet subit un décalage de fréquence Doppler qui dépend de son angle d'arrivée. Le signal reçu n'est plus une raie mais un spectre étalé, et le canal varie dans le temps : on passe d'un évanouissement à l'autre en quelques millisecondes à vitesse urbaine.",
     "sections": [
       {
@@ -2353,7 +2353,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "prop-diversite",
+    "chapterId": "prop-diversite",
     "intro": "Il est peu probable que plusieurs versions indépendantes d'un même signal soient en évanouissement profond au même instant. La diversité exploite cette idée : on reçoit le signal par plusieurs branches (antennes, fréquences, instants) et on les combine. Le gain est spectaculaire : avec L branches indépendantes, la probabilité d'erreur décroît en 1/γ̄^L.",
     "sections": [
       {
@@ -2415,7 +2415,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-concept",
+    "chapterId": "rc-concept",
     "intro": "Les fréquences sont rares et chères ; une seule antenne très puissante couvrirait une ville mais ne servirait que quelques dizaines d'appels simultanés. Le concept cellulaire résout ce problème : on découpe le territoire en cellules de faible puissance et l'on RÉUTILISE les mêmes fréquences dans des cellules suffisamment éloignées. Le prix à payer est l'interférence co-canal, qu'il faut maîtriser par la planification.",
     "sections": [
       {
@@ -2472,7 +2472,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-trafic",
+    "chapterId": "rc-trafic",
     "intro": "Combien de canaux faut-il dans une cellule ? Trop peu, et les appels sont refusés ; trop, et l'on paie des équipements inutilisés. La théorie du trafic, due à A. K. Erlang, relie le trafic offert, le nombre de circuits et la probabilité de blocage. C'est l'outil de base du dimensionnement, des centraux téléphoniques aux cellules 4G.",
     "sections": [
       {
@@ -2532,7 +2532,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-gsm",
+    "chapterId": "rc-gsm",
     "intro": "Le GSM (2G) a fixé l'architecture dont héritent tous les réseaux suivants : un réseau d'accès radio qui gère les canaux, un cœur de réseau qui gère les abonnés, la mobilité et les appels, et des bases de données qui savent où se trouve chaque mobile. Le GPRS y ajoute un cœur paquet pour les données.",
     "sections": [
       {
@@ -2592,7 +2592,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-mobilite",
+    "chapterId": "rc-mobilite",
     "intro": "Un réseau mobile doit savoir où joindre chaque abonné, et ne pas couper un appel quand l'abonné se déplace. Deux mécanismes distincts y répondent : la gestion de la localisation, pour les mobiles en veille, et le handover, pour les mobiles en communication.",
     "sections": [
       {
@@ -2633,7 +2633,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-umts",
+    "chapterId": "rc-umts",
     "intro": "L'UMTS (3G) a été conçu pour la mobilité universelle et les services multimédia : voix, vidéo, internet. Il remplace l'accès TDMA du GSM par l'accès W-CDMA : tous les utilisateurs d'une cellule émettent en même temps, sur la même fréquence, et sont séparés par leurs codes.",
     "sections": [
       {
@@ -2689,7 +2689,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "rc-lte5g",
+    "chapterId": "rc-lte5g",
     "intro": "Le LTE (4G) abandonne le mode circuit : tout est IP, de la voix (VoLTE) aux données. Son architecture est aplatie (le contrôleur radio disparaît) et son interface radio repose sur l'OFDMA. La 5G prolonge ce mouvement avec une interface radio flexible et un cœur de réseau orienté services.",
     "sections": [
       {
@@ -2741,7 +2741,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-chaine",
+    "chapterId": "tn-chaine",
     "intro": "Une transmission numérique transporte une suite de bits à travers un canal analogique (câble, fibre, radio). L'émetteur transforme les bits en un signal physique adapté au canal ; le récepteur doit retrouver les bits malgré le filtrage et le bruit. Ce chapitre fixe le vocabulaire et les grandeurs utilisées dans tout le cours : symboles, rapidité de modulation, débit binaire, efficacité spectrale et rapport Eb/N0.",
     "sections": [
       {
@@ -2807,7 +2807,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-codes",
+    "chapterId": "tn-codes",
     "intro": "Un code en ligne est la forme concrète du signal en bande de base : il fixe l'alphabet des symboles et l'impulsion émise. Ce choix détermine la bande occupée, la présence d'une composante continue (gênante sur les lignes à transformateurs), la présence de raies (utiles à la récupération d'horloge) et la richesse en transitions. L'outil central pour comparer les codes est la densité spectrale de puissance (DSP).",
     "sections": [
       {
@@ -2869,7 +2869,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-nyquist",
+    "chapterId": "tn-nyquist",
     "intro": "Le canal et les filtres étalent chaque impulsion dans le temps : au moment de décider sur le symbole a_n, les impulsions des symboles voisins peuvent encore contribuer. C'est l'interférence entre symboles (IES). Le critère de Nyquist dit exactement à quelle condition le filtrage GLOBAL de la chaîne l'élimine aux instants d'échantillonnage, et quelle bande minimale cela coûte.",
     "sections": [
       {
@@ -2929,7 +2929,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-filtre",
+    "chapterId": "tn-filtre",
     "intro": "Au point de décision, deux défauts s'ajoutent au symbole utile : l'IES (chapitre 3) et le bruit. Le filtre de réception doit à la fois respecter le critère de Nyquist et maximiser le rapport signal à bruit (RSB) à l'instant d'échantillonnage. Le filtre adapté répond à la seconde exigence ; partager le filtrage de Nyquist entre émission et réception répond aux deux.",
     "sections": [
       {
@@ -2985,7 +2985,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-erreur",
+    "chapterId": "tn-erreur",
     "intro": "Après filtrage adapté et échantillonnage sans IES, le récepteur dispose de z_n = a_n + b_n, où b_n est gaussien centré de variance σ² = N0/2 (impulsion normalisée à l'énergie unité). Il reste à décider. Ce chapitre calcule la probabilité d'erreur des modulations en bande de base en fonction de Eb/N0, la grandeur qui permet de comparer des systèmes de débits différents.",
     "sections": [
       {
@@ -3052,7 +3052,7 @@
     "updatedAt": "2026-12-12T08:00:00.000Z"
   },
   {
-    "conceptId": "tn-porteuse",
+    "chapterId": "tn-porteuse",
     "intro": "Pour passer dans une bande radio ou une fibre, le signal en bande de base module une porteuse de fréquence f0. En utilisant le cosinus et le sinus (deux porteuses en quadrature), on transmet deux signaux en bande de base dans la même bande : les modulations deviennent des constellations dans le plan complexe, et leurs performances se lisent sur les distances entre points.",
     "sections": [
       {

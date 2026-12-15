@@ -366,7 +366,7 @@
   border: 1.5px solid var(--pen);
   border-radius: 4px;
 }
-/* le concept bloquant : un post-it collé sur la copie */
+/* le chapitre bloquant : un post-it collé sur la copie */
 :root[data-ui='fiche'] .alert--info {
   background: var(--postit);
   color: var(--postit-text-dark);
@@ -418,25 +418,25 @@
     transform: scaleX(0);
   }
 }
-:root[data-ui='fiche'] .concept:nth-child(2) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(2) .bar__fill {
   animation-delay: 0.07s;
 }
-:root[data-ui='fiche'] .concept:nth-child(3) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(3) .bar__fill {
   animation-delay: 0.14s;
 }
-:root[data-ui='fiche'] .concept:nth-child(4) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(4) .bar__fill {
   animation-delay: 0.21s;
 }
-:root[data-ui='fiche'] .concept:nth-child(5) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(5) .bar__fill {
   animation-delay: 0.28s;
 }
-:root[data-ui='fiche'] .concept:nth-child(6) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(6) .bar__fill {
   animation-delay: 0.35s;
 }
-:root[data-ui='fiche'] .concept:nth-child(7) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(7) .bar__fill {
   animation-delay: 0.42s;
 }
-:root[data-ui='fiche'] .concept:nth-child(8) .bar__fill {
+:root[data-ui='fiche'] .mastery-item:nth-child(8) .bar__fill {
   animation-delay: 0.49s;
 }
 
@@ -474,10 +474,10 @@
 }
 
 /* ---- tableau de maîtrise --------------------------------------------------- */
-:root[data-ui='fiche'] .concept {
+:root[data-ui='fiche'] .mastery-item {
   border-top: 1px dashed var(--fiche-dash);
 }
-:root[data-ui='fiche'] .concept__level {
+:root[data-ui='fiche'] .mastery-item__level {
   font-family: var(--f-hand);
   font-size: 1.15rem;
   color: var(--ink);
@@ -673,7 +673,7 @@
   color: var(--ink);
 }
 
-/* ---- carte des concepts ------------------------------------------------------- */
+/* ---- carte des chapitres ------------------------------------------------------- */
 :root[data-ui='fiche'] .map__canvas line {
   stroke: var(--ink);
   stroke-width: 1.6;
@@ -726,7 +726,7 @@
   animation: fiche-draw 0.5s ease-out forwards;
 }
 
-/* légendes (carte des concepts et carte de chaleur) aux couleurs des surligneurs */
+/* légendes (carte des chapitres et carte de chaleur) aux couleurs des surligneurs */
 :root[data-ui='fiche'] .legend i {
   border-radius: 2px 5px 2px 4px;
 }
@@ -767,7 +767,7 @@
   font-size: 0.95rem;
   color: var(--ink);
 }
-/* le concept bloquant : entouré au stylo rouge */
+/* le chapitre bloquant : entouré au stylo rouge */
 :root[data-ui='fiche'] .heatmap tfoot td.is-blocking {
   background: transparent;
   color: var(--pen);
@@ -934,7 +934,7 @@
   background: linear-gradient(transparent 55%, var(--hl-green) 55%);
 }
 
-/* ---- carte des concepts : anneau de focus et liste (petits écrans) ----------------------- */
+/* ---- carte des chapitres : anneau de focus et liste (petits écrans) ----------------------- */
 :root[data-ui='fiche'] .node__ring {
   stroke: var(--ink);
   stroke-dasharray: 3 3;

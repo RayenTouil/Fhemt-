@@ -133,8 +133,8 @@ export function validateCourse(body = {}) {
   return { value, errors };
 }
 
-// POST /api/courses/:id/concepts et PUT /api/concepts/:id (un chapitre du cours)
-export function validateConcept(body = {}, otherConceptIds = []) {
+// POST /api/courses/:id/chapters et PUT /api/chapters/:id (un chapitre du cours)
+export function validateChapter(body = {}, otherChapterIds = []) {
   const value = {
     title: text(body.title),
     short: text(body.short),
@@ -145,13 +145,13 @@ export function validateConcept(body = {}, otherConceptIds = []) {
   checkText(errors, 'title', value.title, LIMITS.courseTitle);
   checkText(errors, 'short', value.short, LIMITS.short);
   checkText(errors, 'summary', value.summary, LIMITS.summary);
-  if (value.prerequisites.some((id) => !otherConceptIds.includes(id))) {
+  if (value.prerequisites.some((id) => !otherChapterIds.includes(id))) {
     errors.prerequisites = 'Un prérequis doit être un autre chapitre du même cours.';
   }
   return { value, errors };
 }
 
-// PUT /api/concepts/:id/lesson
+// PUT /api/chapters/:id/lesson
 //   { intro, sections: [{ heading, body }], formulas: [{ label, expression, note }],
 //     example: { statement, steps: [texte], result } }
 export function validateLesson(body = {}) {

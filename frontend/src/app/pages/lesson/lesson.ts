@@ -18,12 +18,12 @@ import { Skeleton } from '../../shared/skeleton/skeleton';
 })
 export class LessonPage {
   private readonly api = inject(ApiService);
-  readonly conceptId = input.required<string>(); // /lessons/:conceptId
+  readonly chapterId = input.required<string>(); // /lessons/:chapterId
   // #s-2, #formules… : la section citée par une source de l'assistant.
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
 
   readonly data = rxResource({
-    params: () => this.conceptId(),
+    params: () => this.chapterId(),
     stream: ({ params }) => this.api.lesson(params),
   });
   readonly assistant = inject(AssistantService);

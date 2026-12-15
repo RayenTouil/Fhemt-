@@ -3,7 +3,7 @@ import { kindLabel, labelOf } from '../../core/levels';
 import { MasteryStatus, PathStep } from '../../core/models';
 
 // Pastille de statut. Deux usages :
-//  - le niveau de maîtrise d'un concept : <app-status-badge status="mastered" />  → « Maîtrisé »
+//  - le niveau de maîtrise d'un chapitre : <app-status-badge status="mastered" />  → « Maîtrisé »
 //  - le type d'une étape du parcours :    <app-status-badge kind="diagnostic" />  → « Diagnostic »
 // La couleur vient des classes CSS is-… et kind-… (styles.css et ui-fiche.css).
 @Component({

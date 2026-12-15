@@ -36,7 +36,7 @@ test('profil : seuls les champs envoyés sont validés', () => {
 });
 
 test('question : 2 à 4 choix, tous différents, et une bonne réponse parmi eux', () => {
-  const base = { conceptId: 'a', text: 'Une question assez longue ?', explanation: 'Une explication.' };
+  const base = { chapterId: 'a', text: 'Une question assez longue ?', explanation: 'Une explication.' };
   const ok = validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 1 }, ['a']);
   assert.deepEqual(ok.errors, {});
   assert.ok(validateQuestion({ ...base, choices: ['Seul'], correctIndex: 0 }, ['a']).errors.choices);
@@ -45,7 +45,7 @@ test('question : 2 à 4 choix, tous différents, et une bonne réponse parmi eux
     'Deux choix sont identiques.',
   );
   assert.ok(validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 2 }, ['a']).errors.correctIndex);
-  assert.ok(validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 0 }, ['b']).errors.conceptId);
+  assert.ok(validateQuestion({ ...base, choices: ['Oui', 'Non'], correctIndex: 0 }, ['b']).errors.chapterId);
 });
 
 test('connexion : e-mail valide et mot de passe obligatoire (jamais nettoyé)', () => {

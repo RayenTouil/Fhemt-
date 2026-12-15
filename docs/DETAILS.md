@@ -1,6 +1,6 @@
 # Fhemt ? en détail
 
-> **Note (décembre 2026, sprint 0 du MVP) :** ce document décrit le site tel qu'il a été construit pour les objectifs 3 et 4. Depuis, le *mode démo* (`DemoApi`, données dans le navigateur) a été retiré du code ([décision D4](conception/03-architecture-et-choix.md)) : le site parle toujours à la vraie API. La conception à jour est dans [`docs/conception/`](conception/README.md).
+> **Note (décembre 2026, sprint 0 du MVP) :** ce document décrit le site tel qu'il a été construit pour les objectifs 3 et 4. Depuis, le *mode démo* (`DemoApi`, données dans le navigateur) a été retiré du code ([décision D4](conception/03-architecture-et-choix.md)) : le site parle toujours à la vraie API. Et les « concepts » du code s'appellent désormais « chapitres » (`Chapter`, `chapterId`, `/api/chapters`, [décision D6](conception/03-architecture-et-choix.md)). La conception à jour est dans [`docs/conception/`](conception/README.md).
 
 Ce document rassemble les détails techniques du projet. Pour une présentation rapide, lire d'abord le [README](../README.md).
 

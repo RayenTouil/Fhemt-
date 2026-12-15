@@ -164,7 +164,7 @@ classDiagram
 Règles du MVP :
 - **Progression d'un cours** = moyenne de trois parts : leçons lues, chapitres maîtrisés (≥ 70 %), meilleur examen. La formule exacte est une règle pure dans `shared/` (décision au sprint 2).
 - Un cours non publié est invisible pour les autres (404) ; seuls le propriétaire et l'admin le modifient (403 sinon).
-- `LessonProgress` est **nouveau** ; `Chapter` s'appelle aujourd'hui `Concept` dans le code (voir décision D6).
+- `LessonProgress` est **nouveau**. `Chapter` s'appelait `Concept` dans le code jusqu'au sprint 0 (décision D6, histoire MVP-FND-1).
 
 ### V2 : ajouts
 

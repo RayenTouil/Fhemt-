@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "fin-bilan",
       "title": "Le bilan comptable",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "intro": "Le bilan est une photographie du patrimoine de l'entreprise à une date donnée : à gauche ce qu'elle possède et ce qu'on lui doit (les emplois, ou actifs), à droite l'origine des ressources qui les financent (capitaux propres et dettes). Il est toujours équilibré, et c'est cet équilibre qui permet de déterminer le résultat de l'exercice.",
       "sections": [
         {
@@ -120,7 +120,7 @@
       }
     },
     {
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "intro": "Le bilan dit ce que l'entreprise possède ; l'état de résultat dit ce qu'elle a gagné ou perdu pendant l'exercice. Il oppose les produits (ventes, produits financiers) aux charges (achats, personnel, amortissements, intérêts, impôt) et fait apparaître des résultats intermédiaires qui permettent de comprendre d'où vient la performance.",
       "sections": [
         {
@@ -180,7 +180,7 @@
       }
     },
     {
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "intro": "Une entreprise rentable peut faire faillite si elle manque de trésorerie. L'analyse de l'équilibre financier vérifie que les emplois durables sont financés par des ressources durables, et que le cycle d'exploitation (stocks, crédit aux clients, crédit des fournisseurs) ne crée pas un besoin que l'entreprise ne sait pas couvrir.",
       "sections": [
         {
@@ -234,7 +234,7 @@
       }
     },
     {
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "intro": "Une entreprise ou un placement se jugent sur deux dimensions : ce qu'ils rapportent (la rentabilité) et l'incertitude de ce rendement (le risque). L'endettement et la diversification sont les deux leviers classiques qui modifient cet équilibre.",
       "sections": [
         {
@@ -289,7 +289,7 @@
       }
     },
     {
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "intro": "Investir, c'est dépenser aujourd'hui pour encaisser demain. Pour comparer des montants perçus à des dates différentes, on les actualise : un dinar dans un an vaut moins qu'un dinar aujourd'hui. Les critères de choix (VAN, TRI, indice de profitabilité, délai de récupération) reposent tous sur les cash-flows nets du projet.",
       "sections": [
         {
@@ -344,7 +344,7 @@
       }
     },
     {
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "intro": "Une fois l'investissement décidé, il faut le financer : par les ressources internes (autofinancement), par emprunt, par augmentation de capital ou par crédit-bail. Chaque source a un coût, et le coût moyen pondéré du capital sert de taux d'actualisation pour juger les projets.",
       "sections": [
         {
@@ -402,7 +402,7 @@
   "questions": [
     {
       "id": "fin-bilan-1",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans le bilan d'un opérateur, la licence d'exploitation télécom est :",
@@ -420,7 +420,7 @@
     },
     {
       "id": "fin-bilan-2",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Classement au bilan : cochez les affirmations exactes.",
@@ -442,7 +442,7 @@
     },
     {
       "id": "fin-bilan-3",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Éléments du bilan (DT) : licence 60 000 ; équipements réseau 90 000 ; matériel de transport 25 000 ; titres de participation 20 000 ; stocks 40 000 ; créances clients 35 000 ; liquidités 30 000 ; capital 200 000 ; réserves 15 000 ; emprunt à long terme 50 000 ; fournisseurs d'exploitation 25 000.",
@@ -487,7 +487,7 @@
     },
     {
       "id": "fin-bilan-4",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une entreprise a un actif total de 500 000 DT et des dettes (passifs courants et non courants) de 320 000 DT. Situation nette comptable (DT) ?",
@@ -502,7 +502,7 @@
     },
     {
       "id": "fin-bilan-5",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : le résultat de l'exercice figure au passif du bilan, parmi les capitaux propres.",
@@ -518,7 +518,7 @@
     },
     {
       "id": "fin-bilan-6",
-      "conceptId": "fin-bilan",
+      "chapterId": "fin-bilan",
       "type": "numeric",
       "difficulty": 3,
       "text": "Un associé apporte son commerce : actifs apportés (hors fonds commercial) 400 000 DT, dettes reprises par la société 150 000 DT, valeur d'apport convenue 300 000 DT. Valeur du fonds commercial (DT) ?",
@@ -533,7 +533,7 @@
     },
     {
       "id": "fin-res-1",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Une dotation aux amortissements est :",
@@ -551,7 +551,7 @@
     },
     {
       "id": "fin-res-2",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Chiffre d'affaires 800 000 DT ; achats consommés 300 000 ; charges de personnel 200 000 ; autres charges d'exploitation 80 000 ; dotations aux amortissements 60 000 ; charges financières 20 000 ; produits financiers 5 000 ; impôt sur les bénéfices 30 %.",
@@ -596,7 +596,7 @@
     },
     {
       "id": "fin-res-3",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -618,7 +618,7 @@
     },
     {
       "id": "fin-res-4",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Matériel acquis 100 000 DT, durée d'utilisation 5 ans, valeur résiduelle nulle.",
@@ -663,7 +663,7 @@
     },
     {
       "id": "fin-res-5",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Produit vendu 25 DT HT, coût variable 14,700 DT par unité ; charges fixes décaissées 42 000 DT/an ; machine de 28 000 DT amortie linéairement sur 5 ans.",
@@ -702,7 +702,7 @@
     },
     {
       "id": "fin-res-6",
-      "conceptId": "fin-resultat",
+      "chapterId": "fin-resultat",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le chiffre d'affaires apparaît :",
@@ -720,7 +720,7 @@
     },
     {
       "id": "fin-eq-1",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le fonds de roulement est égal à :",
@@ -738,7 +738,7 @@
     },
     {
       "id": "fin-eq-2",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Capitaux propres 250 000 ; dettes à long terme 150 000 ; actifs non courants 320 000 ; stocks 60 000 ; créances clients 90 000 ; fournisseurs 60 000 ; liquidités 15 000 ; concours bancaires 25 000 (DT).",
@@ -785,7 +785,7 @@
     },
     {
       "id": "fin-eq-3",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "numeric",
       "difficulty": 2,
       "text": "Capitaux propres 250 000 DT, total du passif 485 000 DT. Ratio d'autonomie financière (entre 0 et 1) ?",
@@ -800,7 +800,7 @@
     },
     {
       "id": "fin-eq-4",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -822,7 +822,7 @@
     },
     {
       "id": "fin-eq-5",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Chiffre d'affaires annuel HT 720 000 DT, achats annuels HT 480 000 DT ; créances clients 90 000 ; stocks 60 000 ; dettes fournisseurs 60 000 (DT). Année de 360 jours.",
@@ -869,7 +869,7 @@
     },
     {
       "id": "fin-eq-6",
-      "conceptId": "fin-equilibre",
+      "chapterId": "fin-equilibre",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : la trésorerie nette est égale au fonds de roulement moins le besoin en fonds de roulement.",
@@ -885,7 +885,7 @@
     },
     {
       "id": "fin-rent-1",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La rentabilité financière rapporte le résultat net :",
@@ -903,7 +903,7 @@
     },
     {
       "id": "fin-rent-2",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "multi-part",
       "difficulty": 2,
       "text": "Actif économique 1 000 000 DT, résultat d'exploitation 150 000 DT, impôt 30 %, financement : 600 000 de capitaux propres et 400 000 de dettes à 8 %.",
@@ -942,7 +942,7 @@
     },
     {
       "id": "fin-rent-3",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Rendement d'une action selon la conjoncture : récession (probabilité 0,25) −5 % ; normale (0,5) +10 % ; expansion (0,25) +25 %.",
@@ -971,7 +971,7 @@
     },
     {
       "id": "fin-rent-4",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Portefeuille de deux titres : E1 = 8 %, σ1 = 10 % ; E2 = 14 %, σ2 = 20 % ; corrélation ρ = 0,2 ; poids w1 = 0,6 et w2 = 0,4.",
@@ -1008,7 +1008,7 @@
     },
     {
       "id": "fin-rent-5",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "fin-rent-6",
-      "conceptId": "fin-rentabilite",
+      "chapterId": "fin-rentabilite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : si la rentabilité économique est inférieure au coût de la dette après impôt, s'endetter davantage diminue la rentabilité financière.",
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "fin-inv-1",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Un projet d'investissement est acceptable selon le critère de la VAN si :",
@@ -1064,7 +1064,7 @@
     },
     {
       "id": "fin-inv-2",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Investissement de 100 000 DT, cash-flows de 30 000 DT par an pendant 5 ans, taux d'actualisation 10 %. VAN (DT) ?",
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "fin-inv-3",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Machine de 30 000 DT amortie linéairement sur 5 ans (valeur résiduelle nulle) ; 6 000 unités/an vendues 20 DT HT, coût variable 12 DT/unité ; charges fixes décaissées 36 000 DT/an ; impôt 30 % ; taux d'actualisation 10 %.",
@@ -1125,7 +1125,7 @@
     },
     {
       "id": "fin-inv-4",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Deux projets exclusifs : A (investissement 100 000 DT, VAN 25 000 DT) et B (investissement 300 000 DT, VAN 45 000 DT).",
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "fin-inv-5",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Cochez les affirmations exactes.",
@@ -1186,7 +1186,7 @@
     },
     {
       "id": "fin-inv-6",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Valeur actuelle (DT) de 50 000 DT reçus dans 3 ans, au taux de 8 % ?",
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "fin-inv-7",
-      "conceptId": "fin-investissement",
+      "chapterId": "fin-investissement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Délai de récupération simple (années) d'un investissement de 30 000 DT qui rapporte 10 200 DT par an ?",
@@ -1216,7 +1216,7 @@
     },
     {
       "id": "fin-fin-1",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le coût de la dette après impôt vaut :",
@@ -1234,7 +1234,7 @@
     },
     {
       "id": "fin-fin-2",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Emprunt de 100 000 DT à 8 % sur 5 ans, remboursé par annuités constantes. Montant de l'annuité (DT) ?",
@@ -1249,7 +1249,7 @@
     },
     {
       "id": "fin-fin-3",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Même emprunt (100 000 DT, 8 %, 5 ans, annuités constantes de 25 045,65 DT) : première ligne du tableau d'amortissement.",
@@ -1286,7 +1286,7 @@
     },
     {
       "id": "fin-fin-4",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "numeric",
       "difficulty": 2,
       "text": "Capitaux propres 60 % (coût 12 %), dettes 40 % (coût avant impôt 8 %), impôt 30 %. Coût moyen pondéré du capital (%) ?",
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "fin-fin-5",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Taux sans risque 4 %, rendement espéré du marché 10 %, bêta de l'action 1,2. L'entreprise est financée à 70 % par capitaux propres et 30 % par dettes à 7 % ; impôt 30 %.",
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "fin-fin-6",
-      "conceptId": "fin-financement",
+      "chapterId": "fin-financement",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Modes de financement : cochez les affirmations exactes.",
@@ -1367,7 +1367,7 @@
             {
               "id": "x-fin-1-e1a",
               "points": 1.5,
-              "conceptId": "fin-bilan",
+              "chapterId": "fin-bilan",
               "question": {
                 "type": "numeric",
                 "text": "Résultat de l'exercice (DT, négatif en cas de perte).",
@@ -1381,7 +1381,7 @@
             {
               "id": "x-fin-1-e1b",
               "points": 1.5,
-              "conceptId": "fin-equilibre",
+              "chapterId": "fin-equilibre",
               "question": {
                 "type": "numeric",
                 "text": "Fonds de roulement (DT).",
@@ -1395,7 +1395,7 @@
             {
               "id": "x-fin-1-e1c",
               "points": 1.5,
-              "conceptId": "fin-equilibre",
+              "chapterId": "fin-equilibre",
               "question": {
                 "type": "numeric",
                 "text": "Besoin en fonds de roulement (DT).",
@@ -1409,7 +1409,7 @@
             {
               "id": "x-fin-1-e1d",
               "points": 1.5,
-              "conceptId": "fin-equilibre",
+              "chapterId": "fin-equilibre",
               "question": {
                 "type": "numeric",
                 "text": "Trésorerie nette (DT).",
@@ -1429,7 +1429,7 @@
             {
               "id": "x-fin-1-e2a",
               "points": 2,
-              "conceptId": "fin-investissement",
+              "chapterId": "fin-investissement",
               "question": {
                 "type": "numeric",
                 "text": "Cash-flow net annuel (DT).",
@@ -1443,7 +1443,7 @@
             {
               "id": "x-fin-1-e2b",
               "points": 2,
-              "conceptId": "fin-investissement",
+              "chapterId": "fin-investissement",
               "question": {
                 "type": "numeric",
                 "text": "VAN du projet au taux de 12 % (DT).",
@@ -1457,7 +1457,7 @@
             {
               "id": "x-fin-1-e2c",
               "points": 1.5,
-              "conceptId": "fin-investissement",
+              "chapterId": "fin-investissement",
               "question": {
                 "type": "numeric",
                 "text": "Indice de profitabilité.",
@@ -1471,7 +1471,7 @@
             {
               "id": "x-fin-1-e2d",
               "points": 1.5,
-              "conceptId": "fin-investissement",
+              "chapterId": "fin-investissement",
               "question": {
                 "type": "numeric",
                 "text": "TRI du projet par interpolation linéaire (%).",
@@ -1485,7 +1485,7 @@
             {
               "id": "x-fin-1-e2e",
               "points": 1,
-              "conceptId": "fin-investissement",
+              "chapterId": "fin-investissement",
               "question": {
                 "type": "single-choice",
                 "text": "Décision :",
@@ -1507,7 +1507,7 @@
             {
               "id": "x-fin-1-e3a",
               "points": 1.5,
-              "conceptId": "fin-rentabilite",
+              "chapterId": "fin-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Rentabilité économique après impôt (%).",
@@ -1521,7 +1521,7 @@
             {
               "id": "x-fin-1-e3b",
               "points": 1.5,
-              "conceptId": "fin-rentabilite",
+              "chapterId": "fin-rentabilite",
               "question": {
                 "type": "numeric",
                 "text": "Rentabilité financière (%).",
@@ -1535,7 +1535,7 @@
             {
               "id": "x-fin-1-e3c",
               "points": 1.5,
-              "conceptId": "fin-financement",
+              "chapterId": "fin-financement",
               "question": {
                 "type": "numeric",
                 "text": "La dette de 800 000 DT est remboursée par annuités constantes sur 7 ans au taux de 9 %. Montant de l'annuité (DT).",
@@ -1549,7 +1549,7 @@
             {
               "id": "x-fin-1-e3d",
               "points": 1.5,
-              "conceptId": "fin-financement",
+              "chapterId": "fin-financement",
               "question": {
                 "type": "numeric",
                 "text": "Coût moyen pondéré du capital (%).",

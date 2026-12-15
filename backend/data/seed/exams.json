@@ -15,7 +15,7 @@
           {
             "id": "x-data-1-a1",
             "points": 1,
-            "conceptId": "de-intro",
+            "chapterId": "de-intro",
             "question": {
               "type": "single-choice",
               "text": "Quelle phase de CRISP-DM représente en général la plus grande part de l'effort ?",
@@ -32,7 +32,7 @@
           {
             "id": "x-data-1-a2",
             "points": 1,
-            "conceptId": "de-types",
+            "chapterId": "de-types",
             "question": {
               "type": "single-choice",
               "text": "La classe énergétique d'un bâtiment (A, B, C, D, E) est une variable :",
@@ -49,7 +49,7 @@
           {
             "id": "x-data-1-a3",
             "points": 1,
-            "conceptId": "de-types",
+            "chapterId": "de-types",
             "question": {
               "type": "single-choice",
               "text": "Des journaux d'événements au format JSON, aux champs variables, sont des données :",
@@ -66,7 +66,7 @@
           {
             "id": "x-data-1-a4",
             "points": 1,
-            "conceptId": "de-pipelines",
+            "chapterId": "de-pipelines",
             "question": {
               "type": "multiple-answer",
               "text": "ETL, ELT et stockage :",
@@ -87,7 +87,7 @@
           {
             "id": "x-data-1-a5",
             "points": 1,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "multiple-answer",
               "text": "Quelles sont des dimensions de la qualité des données ?",
@@ -108,7 +108,7 @@
           {
             "id": "x-data-1-a6",
             "points": 1,
-            "conceptId": "de-nettoyage",
+            "chapterId": "de-nettoyage",
             "question": {
               "type": "single-choice",
               "text": "Les abonnés aux plus gros revenus ne renseignent pas leur revenu. Les données manquantes sont :",
@@ -131,7 +131,7 @@
           {
             "id": "x-data-1-b1",
             "points": 1,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "numeric",
               "text": "Moyenne de la colonne.",
@@ -144,7 +144,7 @@
           {
             "id": "x-data-1-b2",
             "points": 1,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "numeric",
               "text": "Médiane de la colonne.",
@@ -157,7 +157,7 @@
           {
             "id": "x-data-1-b3",
             "points": 1.5,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "numeric",
               "text": "Troisième quartile Q3 (convention Pandas).",
@@ -170,7 +170,7 @@
           {
             "id": "x-data-1-b4",
             "points": 1.5,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "numeric",
               "text": "Borne haute de Tukey, Q3 + 1,5·IQR (Q1 = 15).",
@@ -183,7 +183,7 @@
           {
             "id": "x-data-1-b5",
             "points": 1,
-            "conceptId": "de-nettoyage",
+            "chapterId": "de-nettoyage",
             "question": {
               "type": "single-choice",
               "text": "Que faire de la valeur 90 ?",
@@ -200,7 +200,7 @@
           {
             "id": "x-data-1-b6",
             "points": 1,
-            "conceptId": "de-eda",
+            "chapterId": "de-eda",
             "question": {
               "type": "numeric",
               "text": "Moyenne si l'on exclut la valeur 90.",
@@ -219,7 +219,7 @@
           {
             "id": "x-data-1-c1",
             "points": 1,
-            "conceptId": "de-transformation",
+            "chapterId": "de-transformation",
             "question": {
               "type": "numeric",
               "text": "Nombre de lignes de pd.merge(clients, contrats, on='id', how='inner').",
@@ -232,7 +232,7 @@
           {
             "id": "x-data-1-c2",
             "points": 1,
-            "conceptId": "de-transformation",
+            "chapterId": "de-transformation",
             "question": {
               "type": "numeric",
               "text": "Nombre de lignes avec how='outer'.",
@@ -245,7 +245,7 @@
           {
             "id": "x-data-1-c3",
             "points": 1,
-            "conceptId": "de-transformation",
+            "chapterId": "de-transformation",
             "question": {
               "type": "numeric",
               "text": "Nombre de colonnes créées par pd.get_dummies(df, columns=['ville']) (sans drop_first).",
@@ -258,7 +258,7 @@
           {
             "id": "x-data-1-c4",
             "points": 1,
-            "conceptId": "de-transformation",
+            "chapterId": "de-transformation",
             "question": {
               "type": "numeric",
               "text": "Valeur normalisée min-max d'un débit de 70 Mbit/s.",
@@ -271,7 +271,7 @@
           {
             "id": "x-data-1-c5",
             "points": 1,
-            "conceptId": "de-transformation",
+            "chapterId": "de-transformation",
             "question": {
               "type": "numeric",
               "text": "Z-score d'un débit de 70 Mbit/s.",
@@ -284,7 +284,7 @@
           {
             "id": "x-data-1-c6",
             "points": 2,
-            "conceptId": "de-pipelines",
+            "chapterId": "de-pipelines",
             "question": {
               "type": "ordering",
               "text": "Remettez dans l'ordre les étapes d'un script de préparation sous Pandas.",
@@ -319,7 +319,7 @@
           {
             "id": "x-ent-1-a1",
             "points": 1,
-            "conceptId": "ent-bmc",
+            "chapterId": "ent-bmc",
             "question": {
               "type": "single-choice",
               "text": "Dans le Business Model Canvas d'Irrigo, l'opérateur qui fournit la connectivité LoRaWAN est :",
@@ -336,7 +336,7 @@
           {
             "id": "x-ent-1-a2",
             "points": 1,
-            "conceptId": "ent-esprit",
+            "chapterId": "ent-esprit",
             "question": {
               "type": "single-choice",
               "text": "Quelle hypothèse Irrigo peut-elle réellement tester avant sa création ?",
@@ -353,7 +353,7 @@
           {
             "id": "x-ent-1-a3",
             "points": 1,
-            "conceptId": "ent-marche",
+            "chapterId": "ent-marche",
             "question": {
               "type": "single-choice",
               "text": "Les serres en goutte-à-goutte du Sahel, joignables via les coopératives avec lesquelles Irrigo a des contacts, constituent :",
@@ -370,7 +370,7 @@
           {
             "id": "x-ent-1-a4",
             "points": 1,
-            "conceptId": "ent-financement",
+            "chapterId": "ent-financement",
             "question": {
               "type": "multiple-answer",
               "text": "Financement d'Irrigo : cochez les affirmations exactes.",
@@ -391,7 +391,7 @@
           {
             "id": "x-ent-1-a5",
             "points": 1,
-            "conceptId": "ent-financement",
+            "chapterId": "ent-financement",
             "question": {
               "type": "single-choice",
               "text": "Le jury demande : « Et si vos clients refusent votre prix ? » La meilleure réponse est :",
@@ -414,7 +414,7 @@
           {
             "id": "x-ent-1-b1",
             "points": 1,
-            "conceptId": "ent-previsionnel",
+            "chapterId": "ent-previsionnel",
             "question": {
               "type": "numeric",
               "text": "Total des actifs non courants du bilan d'ouverture (DT).",
@@ -427,7 +427,7 @@
           {
             "id": "x-ent-1-b2",
             "points": 1.5,
-            "conceptId": "ent-previsionnel",
+            "chapterId": "ent-previsionnel",
             "question": {
               "type": "numeric",
               "text": "Fonds de roulement d'ouverture (DT).",
@@ -440,7 +440,7 @@
           {
             "id": "x-ent-1-b3",
             "points": 1,
-            "conceptId": "ent-previsionnel",
+            "chapterId": "ent-previsionnel",
             "question": {
               "type": "numeric",
               "text": "Besoin en fonds de roulement d'ouverture (DT).",
@@ -453,7 +453,7 @@
           {
             "id": "x-ent-1-b4",
             "points": 2,
-            "conceptId": "ent-previsionnel",
+            "chapterId": "ent-previsionnel",
             "question": {
               "type": "numeric",
               "text": "Résultat net prévisionnel de l'an 1 (DT).",
@@ -466,7 +466,7 @@
           {
             "id": "x-ent-1-b5",
             "points": 1.5,
-            "conceptId": "ent-previsionnel",
+            "chapterId": "ent-previsionnel",
             "question": {
               "type": "numeric",
               "text": "Capacité d'autofinancement de l'an 1 (DT).",
@@ -479,7 +479,7 @@
           {
             "id": "x-ent-1-b6",
             "points": 1,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Taux de marge sur coût variable de l'an 1 (%).",
@@ -498,7 +498,7 @@
           {
             "id": "x-ent-1-c1",
             "points": 1.5,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Seuil de rentabilité de l'an 1 (DT).",
@@ -511,7 +511,7 @@
           {
             "id": "x-ent-1-c2",
             "points": 1,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Point mort de l'an 1 (mois).",
@@ -524,7 +524,7 @@
           {
             "id": "x-ent-1-c3",
             "points": 1,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Marge de sécurité de l'an 1 (%).",
@@ -537,7 +537,7 @@
           {
             "id": "x-ent-1-c4",
             "points": 1.5,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "numeric",
               "text": "VAN du projet sur 3 ans au CMPC (DT).",
@@ -550,7 +550,7 @@
           {
             "id": "x-ent-1-c5",
             "points": 1,
-            "conceptId": "ent-financement",
+            "chapterId": "ent-financement",
             "question": {
               "type": "numeric",
               "text": "Part du capital que détiendrait le business angel (%).",
@@ -563,7 +563,7 @@
           {
             "id": "x-ent-1-c6",
             "points": 1,
-            "conceptId": "ent-rentabilite",
+            "chapterId": "ent-rentabilite",
             "question": {
               "type": "single-choice",
               "text": "Quelle synthèse présenter au jury ?",
@@ -597,7 +597,7 @@
           {
             "id": "x-fin-1-e1a",
             "points": 1.5,
-            "conceptId": "fin-bilan",
+            "chapterId": "fin-bilan",
             "question": {
               "type": "numeric",
               "text": "Résultat de l'exercice (DT, négatif en cas de perte).",
@@ -610,7 +610,7 @@
           {
             "id": "x-fin-1-e1b",
             "points": 1.5,
-            "conceptId": "fin-equilibre",
+            "chapterId": "fin-equilibre",
             "question": {
               "type": "numeric",
               "text": "Fonds de roulement (DT).",
@@ -623,7 +623,7 @@
           {
             "id": "x-fin-1-e1c",
             "points": 1.5,
-            "conceptId": "fin-equilibre",
+            "chapterId": "fin-equilibre",
             "question": {
               "type": "numeric",
               "text": "Besoin en fonds de roulement (DT).",
@@ -636,7 +636,7 @@
           {
             "id": "x-fin-1-e1d",
             "points": 1.5,
-            "conceptId": "fin-equilibre",
+            "chapterId": "fin-equilibre",
             "question": {
               "type": "numeric",
               "text": "Trésorerie nette (DT).",
@@ -655,7 +655,7 @@
           {
             "id": "x-fin-1-e2a",
             "points": 2,
-            "conceptId": "fin-investissement",
+            "chapterId": "fin-investissement",
             "question": {
               "type": "numeric",
               "text": "Cash-flow net annuel (DT).",
@@ -668,7 +668,7 @@
           {
             "id": "x-fin-1-e2b",
             "points": 2,
-            "conceptId": "fin-investissement",
+            "chapterId": "fin-investissement",
             "question": {
               "type": "numeric",
               "text": "VAN du projet au taux de 12 % (DT).",
@@ -681,7 +681,7 @@
           {
             "id": "x-fin-1-e2c",
             "points": 1.5,
-            "conceptId": "fin-investissement",
+            "chapterId": "fin-investissement",
             "question": {
               "type": "numeric",
               "text": "Indice de profitabilité.",
@@ -694,7 +694,7 @@
           {
             "id": "x-fin-1-e2d",
             "points": 1.5,
-            "conceptId": "fin-investissement",
+            "chapterId": "fin-investissement",
             "question": {
               "type": "numeric",
               "text": "TRI du projet par interpolation linéaire (%).",
@@ -707,7 +707,7 @@
           {
             "id": "x-fin-1-e2e",
             "points": 1,
-            "conceptId": "fin-investissement",
+            "chapterId": "fin-investissement",
             "question": {
               "type": "single-choice",
               "text": "Décision :",
@@ -729,7 +729,7 @@
           {
             "id": "x-fin-1-e3a",
             "points": 1.5,
-            "conceptId": "fin-rentabilite",
+            "chapterId": "fin-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Rentabilité économique après impôt (%).",
@@ -742,7 +742,7 @@
           {
             "id": "x-fin-1-e3b",
             "points": 1.5,
-            "conceptId": "fin-rentabilite",
+            "chapterId": "fin-rentabilite",
             "question": {
               "type": "numeric",
               "text": "Rentabilité financière (%).",
@@ -755,7 +755,7 @@
           {
             "id": "x-fin-1-e3c",
             "points": 1.5,
-            "conceptId": "fin-financement",
+            "chapterId": "fin-financement",
             "question": {
               "type": "numeric",
               "text": "La dette de 800 000 DT est remboursée par annuités constantes sur 7 ans au taux de 9 %. Montant de l'annuité (DT).",
@@ -768,7 +768,7 @@
           {
             "id": "x-fin-1-e3d",
             "points": 1.5,
-            "conceptId": "fin-financement",
+            "chapterId": "fin-financement",
             "question": {
               "type": "numeric",
               "text": "Coût moyen pondéré du capital (%).",
@@ -798,7 +798,7 @@
           {
             "id": "x-inf-1-e1a",
             "points": 1.25,
-            "conceptId": "inf-regression",
+            "chapterId": "inf-regression",
             "question": {
               "type": "numeric",
               "text": "Calculer la pente β̂1.",
@@ -811,7 +811,7 @@
           {
             "id": "x-inf-1-e1b",
             "points": 1.25,
-            "conceptId": "inf-regression",
+            "chapterId": "inf-regression",
             "question": {
               "type": "numeric",
               "text": "Calculer l'ordonnée à l'origine β̂0.",
@@ -824,7 +824,7 @@
           {
             "id": "x-inf-1-e1c",
             "points": 1.25,
-            "conceptId": "inf-regression",
+            "chapterId": "inf-regression",
             "question": {
               "type": "numeric",
               "text": "Prédire Y pour X = 7.",
@@ -837,7 +837,7 @@
           {
             "id": "x-inf-1-e1d",
             "points": 1.25,
-            "conceptId": "inf-regression",
+            "chapterId": "inf-regression",
             "question": {
               "type": "multiple-answer",
               "text": "On envisage un second modèle Ỹ = γ0 + γ1·log(X + 2). Cochez les affirmations exactes.",
@@ -864,7 +864,7 @@
           {
             "id": "x-inf-1-e2a",
             "points": 1.5,
-            "conceptId": "inf-mv",
+            "chapterId": "inf-mv",
             "question": {
               "type": "numeric",
               "text": "Valeur de l'estimateur du maximum de vraisemblance de A.",
@@ -877,7 +877,7 @@
           {
             "id": "x-inf-1-e2b",
             "points": 1.5,
-            "conceptId": "inf-crb",
+            "chapterId": "inf-crb",
             "question": {
               "type": "numeric",
               "text": "Borne de Cramér–Rao pour A.",
@@ -890,7 +890,7 @@
           {
             "id": "x-inf-1-e2c",
             "points": 2,
-            "conceptId": "inf-crb",
+            "chapterId": "inf-crb",
             "question": {
               "type": "multiple-answer",
               "text": "Cochez les affirmations exactes.",
@@ -911,7 +911,7 @@
           {
             "id": "x-inf-1-e2d",
             "points": 2,
-            "conceptId": "inf-crb",
+            "chapterId": "inf-crb",
             "question": {
               "type": "numeric",
               "text": "Nombre minimal d'observations pour que l'écart-type de Â soit au plus 0,2.",
@@ -930,7 +930,7 @@
           {
             "id": "x-inf-1-e3a",
             "points": 1,
-            "conceptId": "inf-bayes",
+            "chapterId": "inf-bayes",
             "question": {
               "type": "numeric",
               "text": "La loi a posteriori est une loi Gamma(a, b). Que vaut a ?",
@@ -943,7 +943,7 @@
           {
             "id": "x-inf-1-e3b",
             "points": 1,
-            "conceptId": "inf-bayes",
+            "chapterId": "inf-bayes",
             "question": {
               "type": "numeric",
               "text": "Que vaut b ?",
@@ -956,7 +956,7 @@
           {
             "id": "x-inf-1-e3c",
             "points": 2,
-            "conceptId": "inf-bayes",
+            "chapterId": "inf-bayes",
             "question": {
               "type": "numeric",
               "text": "Estimateur bayésien de λ pour un coût quadratique (MMSE).",
@@ -969,7 +969,7 @@
           {
             "id": "x-inf-1-e3d",
             "points": 2,
-            "conceptId": "inf-bayes",
+            "chapterId": "inf-bayes",
             "question": {
               "type": "numeric",
               "text": "Estimateur du maximum a posteriori (MAP).",
@@ -982,7 +982,7 @@
           {
             "id": "x-inf-1-e3e",
             "points": 1,
-            "conceptId": "inf-mv",
+            "chapterId": "inf-mv",
             "question": {
               "type": "numeric",
               "text": "Estimateur du maximum de vraisemblance de λ (sans a priori).",
@@ -995,7 +995,7 @@
           {
             "id": "x-inf-1-e3f",
             "points": 1,
-            "conceptId": "inf-bayes",
+            "chapterId": "inf-bayes",
             "question": {
               "type": "single-choice",
               "text": "Quand N devient grand (avec Σx/N fixé), les trois estimateurs :",
@@ -1029,7 +1029,7 @@
           {
             "id": "x-opt-1-c1",
             "points": 1,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "multiple-answer",
               "text": "Quels facteurs déterminent la stabilité spectrale d'un laser à semi-conducteur ?",
@@ -1050,7 +1050,7 @@
           {
             "id": "x-opt-1-c2",
             "points": 1,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "multiple-answer",
               "text": "Au-dessus du seuil, par rapport au fonctionnement sous le seuil :",
@@ -1071,7 +1071,7 @@
           {
             "id": "x-opt-1-c3",
             "points": 1,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "single-choice",
               "text": "Dans une double hétérostructure, la couche active de petit gap entourée de matériaux de grand gap :",
@@ -1088,7 +1088,7 @@
           {
             "id": "x-opt-1-c4",
             "points": 1,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "multiple-answer",
               "text": "Comparaison d'un laser et d'une DEL :",
@@ -1109,7 +1109,7 @@
           {
             "id": "x-opt-1-c5",
             "points": 1,
-            "conceptId": "opt-detecteurs",
+            "chapterId": "opt-detecteurs",
             "question": {
               "type": "multiple-answer",
               "text": "Bande passante d'un photodétecteur :",
@@ -1136,7 +1136,7 @@
           {
             "id": "x-opt-1-e1a",
             "points": 1.5,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "numeric",
               "text": "Espacement entre modes longitudinaux (nm).",
@@ -1149,7 +1149,7 @@
           {
             "id": "x-opt-1-e1b",
             "points": 1,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "numeric",
               "text": "Nombre de modes longitudinaux dans la bande de gain (partie entière).",
@@ -1162,7 +1162,7 @@
           {
             "id": "x-opt-1-e1c",
             "points": 1.5,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "numeric",
               "text": "Gain modal au seuil g_th (cm⁻¹).",
@@ -1175,7 +1175,7 @@
           {
             "id": "x-opt-1-e1d",
             "points": 1.5,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "numeric",
               "text": "Courant de seuil à 60 °C (mA), avec I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
@@ -1188,7 +1188,7 @@
           {
             "id": "x-opt-1-e1e",
             "points": 1.5,
-            "conceptId": "opt-sources",
+            "chapterId": "opt-sources",
             "question": {
               "type": "numeric",
               "text": "Puissance émise à 20 °C quand le laser fonctionne à 150 % de son courant de seuil (mW).",
@@ -1207,7 +1207,7 @@
           {
             "id": "x-opt-1-e2a",
             "points": 1,
-            "conceptId": "opt-detecteurs",
+            "chapterId": "opt-detecteurs",
             "question": {
               "type": "numeric",
               "text": "Sensibilité de la photodiode (A/W).",
@@ -1220,7 +1220,7 @@
           {
             "id": "x-opt-1-e2b",
             "points": 1,
-            "conceptId": "opt-detecteurs",
+            "chapterId": "opt-detecteurs",
             "question": {
               "type": "numeric",
               "text": "Photocourant après multiplication par avalanche (µA).",
@@ -1233,7 +1233,7 @@
           {
             "id": "x-opt-1-e2c",
             "points": 1.5,
-            "conceptId": "opt-bruit",
+            "chapterId": "opt-bruit",
             "question": {
               "type": "numeric",
               "text": "Courant efficace de bruit thermique (µA).",
@@ -1246,7 +1246,7 @@
           {
             "id": "x-opt-1-e2d",
             "points": 1,
-            "conceptId": "opt-detecteurs",
+            "chapterId": "opt-detecteurs",
             "question": {
               "type": "numeric",
               "text": "Facteur de bruit en excès F(M).",
@@ -1259,7 +1259,7 @@
           {
             "id": "x-opt-1-e2e",
             "points": 2,
-            "conceptId": "opt-bruit",
+            "chapterId": "opt-bruit",
             "question": {
               "type": "numeric",
               "text": "SNR en sortie de l'APD (dB), bruit d'avalanche et bruit thermique compris.",
@@ -1272,7 +1272,7 @@
           {
             "id": "x-opt-1-e2f",
             "points": 1.5,
-            "conceptId": "opt-bruit",
+            "chapterId": "opt-bruit",
             "question": {
               "type": "numeric",
               "text": "SNR d'une photodiode PIN de mêmes caractéristiques, sans gain (dB).",
@@ -1302,7 +1302,7 @@
           {
             "id": "x-prop-1-a1",
             "points": 1.5,
-            "conceptId": "prop-doppler",
+            "chapterId": "prop-doppler",
             "question": {
               "type": "numeric",
               "text": "Décalage Doppler maximal fD (Hz).",
@@ -1315,7 +1315,7 @@
           {
             "id": "x-prop-1-a2",
             "points": 1.5,
-            "conceptId": "prop-doppler",
+            "chapterId": "prop-doppler",
             "question": {
               "type": "numeric",
               "text": "Durée minimale du temps de cohérence Tc (ms).",
@@ -1328,7 +1328,7 @@
           {
             "id": "x-prop-1-a3",
             "points": 1,
-            "conceptId": "prop-doppler",
+            "chapterId": "prop-doppler",
             "question": {
               "type": "single-choice",
               "text": "Les évanouissements sont-ils lents ?",
@@ -1344,7 +1344,7 @@
           {
             "id": "x-prop-1-a4",
             "points": 1.5,
-            "conceptId": "prop-selectivite",
+            "chapterId": "prop-selectivite",
             "question": {
               "type": "numeric",
               "text": "Étalement efficace des retards στ (µs).",
@@ -1357,7 +1357,7 @@
           {
             "id": "x-prop-1-a5",
             "points": 1.5,
-            "conceptId": "prop-selectivite",
+            "chapterId": "prop-selectivite",
             "question": {
               "type": "numeric",
               "text": "Bande de cohérence Bc (kHz).",
@@ -1370,7 +1370,7 @@
           {
             "id": "x-prop-1-a6",
             "points": 1,
-            "conceptId": "prop-selectivite",
+            "chapterId": "prop-selectivite",
             "question": {
               "type": "single-choice",
               "text": "Le canal est-il sélectif en fréquence pour ce signal ?",
@@ -1392,7 +1392,7 @@
           {
             "id": "x-prop-1-b1",
             "points": 1.5,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "numeric",
               "text": "Espacement minimal des deux antennes pour des évanouissements décorrélés (cm).",
@@ -1405,7 +1405,7 @@
           {
             "id": "x-prop-1-b2",
             "points": 1,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "ordering",
               "text": "Remettez dans l'ordre les blocs de la chaîne de réception descendante.",
@@ -1422,7 +1422,7 @@
           {
             "id": "x-prop-1-b3",
             "points": 2,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "numeric",
               "text": "Avec γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, probabilité de coupure P_out(γth).",
@@ -1435,7 +1435,7 @@
           {
             "id": "x-prop-1-b4",
             "points": 2,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "numeric",
               "text": "SNR moyen en sortie de sélection pour γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, en multiple de γ̄.",
@@ -1448,7 +1448,7 @@
           {
             "id": "x-prop-1-b5",
             "points": 1.5,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "numeric",
               "text": "SNR moyen en sortie si γ̄1 = γ̄2 = γ̄, en multiple de γ̄.",
@@ -1461,7 +1461,7 @@
           {
             "id": "x-prop-1-b6",
             "points": 1.5,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "numeric",
               "text": "Taux d'erreur moyen DPSK avec sélection si γ̄1 = γ̄2 = γ̄ = 15 dB (ex. 9,1e-4).",
@@ -1474,7 +1474,7 @@
           {
             "id": "x-prop-1-b7",
             "points": 1.5,
-            "conceptId": "prop-fading",
+            "chapterId": "prop-fading",
             "question": {
               "type": "numeric",
               "text": "Taux d'erreur moyen DPSK avec une seule antenne au même γ̄ = 15 dB.",
@@ -1487,7 +1487,7 @@
           {
             "id": "x-prop-1-b8",
             "points": 1,
-            "conceptId": "prop-diversite",
+            "chapterId": "prop-diversite",
             "question": {
               "type": "single-choice",
               "text": "Conclusion sur l'apport de la diversité :",
@@ -1520,7 +1520,7 @@
           {
             "id": "x-rc-1-a1",
             "points": 1,
-            "conceptId": "rc-concept",
+            "chapterId": "rc-concept",
             "question": {
               "type": "multiple-answer",
               "text": "Dans un système cellulaire, le concept de réutilisation de fréquence permet :",
@@ -1540,7 +1540,7 @@
           {
             "id": "x-rc-1-a2",
             "points": 1,
-            "conceptId": "rc-concept",
+            "chapterId": "rc-concept",
             "question": {
               "type": "multiple-answer",
               "text": "Un système cellulaire peut couvrir de très grandes zones malgré un spectre limité car :",
@@ -1560,7 +1560,7 @@
           {
             "id": "x-rc-1-a3",
             "points": 1,
-            "conceptId": "rc-mobilite",
+            "chapterId": "rc-mobilite",
             "question": {
               "type": "multiple-answer",
               "text": "La procédure de handover peut avoir un impact sur :",
@@ -1581,7 +1581,7 @@
           {
             "id": "x-rc-1-a4",
             "points": 1,
-            "conceptId": "rc-mobilite",
+            "chapterId": "rc-mobilite",
             "question": {
               "type": "multiple-answer",
               "text": "La mise à jour de localisation périodique :",
@@ -1601,7 +1601,7 @@
           {
             "id": "x-rc-1-a5",
             "points": 1,
-            "conceptId": "rc-lte5g",
+            "chapterId": "rc-lte5g",
             "question": {
               "type": "multiple-answer",
               "text": "Parmi les objectifs des systèmes 5G :",
@@ -1622,7 +1622,7 @@
           {
             "id": "x-rc-1-a6",
             "points": 1,
-            "conceptId": "rc-umts",
+            "chapterId": "rc-umts",
             "question": {
               "type": "multiple-answer",
               "text": "L'UMTS TDD offre :",
@@ -1642,7 +1642,7 @@
           {
             "id": "x-rc-1-a7",
             "points": 1,
-            "conceptId": "rc-umts",
+            "chapterId": "rc-umts",
             "question": {
               "type": "multiple-answer",
               "text": "Les objectifs de l'UMTS sont :",
@@ -1662,7 +1662,7 @@
           {
             "id": "x-rc-1-a8",
             "points": 1,
-            "conceptId": "rc-concept",
+            "chapterId": "rc-concept",
             "question": {
               "type": "multiple-answer",
               "text": "Dans un réseau cellulaire, le modèle hexagonal :",
@@ -1688,7 +1688,7 @@
           {
             "id": "x-rc-1-b1",
             "points": 2,
-            "conceptId": "rc-lte5g",
+            "chapterId": "rc-lte5g",
             "question": {
               "type": "multiple-answer",
               "text": "Pour passer d'un réseau GSM/GPRS à un réseau LTE-A, quelles modifications sont exactes ?",
@@ -1709,7 +1709,7 @@
           {
             "id": "x-rc-1-b2",
             "points": 2,
-            "conceptId": "rc-gsm",
+            "chapterId": "rc-gsm",
             "question": {
               "type": "ordering",
               "text": "Appel vers un mobile GSM : remettez dans l'ordre les échanges entre le poste appelant, le GMSC, le HLR et le MSC/VLR.",
@@ -1727,7 +1727,7 @@
           {
             "id": "x-rc-1-b3",
             "points": 2,
-            "conceptId": "rc-gsm",
+            "chapterId": "rc-gsm",
             "question": {
               "type": "multiple-answer",
               "text": "Fonctions d'un réseau cellulaire et entités qui les réalisent : cochez les associations exactes.",
@@ -1754,7 +1754,7 @@
           {
             "id": "x-rc-1-c1",
             "points": 1.5,
-            "conceptId": "rc-concept",
+            "chapterId": "rc-concept",
             "question": {
               "type": "numeric",
               "text": "C/I (en dB) d'un motif N = 7 en omnidirectionnel.",
@@ -1767,7 +1767,7 @@
           {
             "id": "x-rc-1-c2",
             "points": 1.5,
-            "conceptId": "rc-concept",
+            "chapterId": "rc-concept",
             "question": {
               "type": "numeric",
               "text": "C/I (en dB) d'un motif N = 4 avec trois secteurs de 120°.",
@@ -1780,7 +1780,7 @@
           {
             "id": "x-rc-1-c3",
             "points": 1.5,
-            "conceptId": "rc-trafic",
+            "chapterId": "rc-trafic",
             "question": {
               "type": "numeric",
               "text": "Nombre maximal d'abonnés à 30 mErl que peut servir la cellule de 22 canaux.",
@@ -1793,7 +1793,7 @@
           {
             "id": "x-rc-1-c4",
             "points": 1.5,
-            "conceptId": "rc-trafic",
+            "chapterId": "rc-trafic",
             "question": {
               "type": "multiple-answer",
               "text": "Si l'on découpe cette cellule en 3 secteurs de 7 à 8 canaux sans changer le motif, quelles affirmations sont exactes ?",
@@ -1831,7 +1831,7 @@
           {
             "id": "x-tn-1-c1",
             "points": 0.5,
-            "conceptId": "tn-nyquist",
+            "chapterId": "tn-nyquist",
             "question": {
               "type": "single-choice",
               "text": "Un filtre de Nyquist a une réponse impulsionnelle nulle partout sauf en t = 0.",
@@ -1846,7 +1846,7 @@
           {
             "id": "x-tn-1-c2",
             "points": 0.5,
-            "conceptId": "tn-filtre",
+            "chapterId": "tn-filtre",
             "question": {
               "type": "single-choice",
               "text": "Le filtre adapté est le filtre inverse du filtre d'émission.",
@@ -1861,7 +1861,7 @@
           {
             "id": "x-tn-1-c3",
             "points": 0.5,
-            "conceptId": "tn-filtre",
+            "chapterId": "tn-filtre",
             "question": {
               "type": "single-choice",
               "text": "Avec un filtrage racine de Nyquist adapté, les échantillons de bruit pris aux instants t0 + nT sont décorrélés.",
@@ -1876,7 +1876,7 @@
           {
             "id": "x-tn-1-c4",
             "points": 0.5,
-            "conceptId": "tn-chaine",
+            "chapterId": "tn-chaine",
             "question": {
               "type": "single-choice",
               "text": "À rapidité de modulation égale, une MDA-8 transmet trois fois plus de bits par seconde qu'une MDA-2.",
@@ -1891,7 +1891,7 @@
           {
             "id": "x-tn-1-c5",
             "points": 0.5,
-            "conceptId": "tn-codes",
+            "chapterId": "tn-codes",
             "question": {
               "type": "single-choice",
               "text": "La DSP du code Manchester présente une raie en f = 0.",
@@ -1906,7 +1906,7 @@
           {
             "id": "x-tn-1-c6",
             "points": 0.5,
-            "conceptId": "tn-nyquist",
+            "chapterId": "tn-nyquist",
             "question": {
               "type": "single-choice",
               "text": "Un cosinus surélevé de facteur α = 1 occupe la bande 1/T en bande de base.",
@@ -1921,7 +1921,7 @@
           {
             "id": "x-tn-1-c7",
             "points": 0.5,
-            "conceptId": "tn-erreur",
+            "chapterId": "tn-erreur",
             "question": {
               "type": "single-choice",
               "text": "Avec un codage de Gray, une erreur symbole vers un niveau voisin ne coûte qu'un bit faux.",
@@ -1936,7 +1936,7 @@
           {
             "id": "x-tn-1-c8",
             "points": 0.5,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "single-choice",
               "text": "En MDP-4 avec codage de Gray, Pb en fonction de Eb/N0 est la même qu'en MDP-2.",
@@ -1957,7 +1957,7 @@
           {
             "id": "x-tn-1-e1a",
             "points": 1.5,
-            "conceptId": "tn-erreur",
+            "chapterId": "tn-erreur",
             "question": {
               "type": "numeric",
               "text": "Calculer le seuil de décision optimal S (en V).",
@@ -1970,7 +1970,7 @@
           {
             "id": "x-tn-1-e1b",
             "points": 1.5,
-            "conceptId": "tn-erreur",
+            "chapterId": "tn-erreur",
             "question": {
               "type": "numeric",
               "text": "Probabilité d'erreur binaire si l'on garde le seuil S = 0.",
@@ -1983,7 +1983,7 @@
           {
             "id": "x-tn-1-e1c",
             "points": 1.5,
-            "conceptId": "tn-erreur",
+            "chapterId": "tn-erreur",
             "question": {
               "type": "numeric",
               "text": "Probabilité d'erreur binaire avec le seuil optimal.",
@@ -1996,7 +1996,7 @@
           {
             "id": "x-tn-1-e1d",
             "points": 1.5,
-            "conceptId": "tn-filtre",
+            "chapterId": "tn-filtre",
             "question": {
               "type": "numeric",
               "text": "La variable z est normalisée de sorte que A² = Eb et σ² = N0/2. Que vaut Eb/N0 en dB ?",
@@ -2015,7 +2015,7 @@
           {
             "id": "x-tn-1-e2a",
             "points": 1,
-            "conceptId": "tn-nyquist",
+            "chapterId": "tn-nyquist",
             "question": {
               "type": "numeric",
               "text": "Rapidité de modulation maximale (en bauds).",
@@ -2028,7 +2028,7 @@
           {
             "id": "x-tn-1-e2b",
             "points": 1,
-            "conceptId": "tn-chaine",
+            "chapterId": "tn-chaine",
             "question": {
               "type": "numeric",
               "text": "Plus petit ordre M (puissance de 2) permettant d'atteindre Db = 16 kbit/s.",
@@ -2041,7 +2041,7 @@
           {
             "id": "x-tn-1-e2c",
             "points": 1,
-            "conceptId": "tn-chaine",
+            "chapterId": "tn-chaine",
             "question": {
               "type": "numeric",
               "text": "Débit binaire obtenu avec ce M à la rapidité maximale (bit/s).",
@@ -2054,7 +2054,7 @@
           {
             "id": "x-tn-1-e2d",
             "points": 1,
-            "conceptId": "tn-nyquist",
+            "chapterId": "tn-nyquist",
             "question": {
               "type": "single-choice",
               "text": "À bande B fixée, quel est l'effet d'une augmentation de α ?",
@@ -2077,7 +2077,7 @@
           {
             "id": "x-tn-1-e3a",
             "points": 1,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "numeric",
               "text": "Nombre moyen de voisins à la distance minimale, N̄.",
@@ -2090,7 +2090,7 @@
           {
             "id": "x-tn-1-e3b",
             "points": 1,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "numeric",
               "text": "Distance minimale dmin entre deux points (V).",
@@ -2103,7 +2103,7 @@
           {
             "id": "x-tn-1-e3c",
             "points": 1,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "numeric",
               "text": "Énergie moyenne par symbole Es.",
@@ -2116,7 +2116,7 @@
           {
             "id": "x-tn-1-e3d",
             "points": 1,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "numeric",
               "text": "Énergie moyenne par bit Eb.",
@@ -2129,7 +2129,7 @@
           {
             "id": "x-tn-1-e3e",
             "points": 1,
-            "conceptId": "tn-erreur",
+            "chapterId": "tn-erreur",
             "question": {
               "type": "numeric",
               "text": "Probabilité d'erreur binaire approchée pour Eb/N0 = 10 dB.",
@@ -2142,7 +2142,7 @@
           {
             "id": "x-tn-1-e3f",
             "points": 1,
-            "conceptId": "tn-porteuse",
+            "chapterId": "tn-porteuse",
             "question": {
               "type": "numeric",
               "text": "Dégradation (en dB) par rapport à la MDA-2 à fort RSB.",

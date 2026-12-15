@@ -2,7 +2,7 @@
 // enseignant n'agit que sur SES cours (vérifié par CourseAccessPolicy dans TeacherService).
 //
 // GET  /api/teacher/heatmap?courseId=…     -> la carte de chaleur des inscrits d'un cours
-// GET  /api/teacher/questions?conceptId=…  -> les questions d'un concept, AVEC les réponses
+// GET  /api/teacher/questions?chapterId=…  -> les questions d'un chapitre, AVEC les réponses
 // POST /api/teacher/questions              -> créer une question
 // PUT  /api/teacher/questions/:id          -> modifier une question
 import { Router } from 'express';
@@ -17,7 +17,7 @@ export function teacherRoutes({ teacher, requireUser }) {
   });
 
   router.get('/questions', async (req, res) => {
-    res.json({ questions: await teacher.listQuestions(req.user, req.query.conceptId) });
+    res.json({ questions: await teacher.listQuestions(req.user, req.query.chapterId) });
   });
 
   router.post('/questions', async (req, res) => {

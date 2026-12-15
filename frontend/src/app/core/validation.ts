@@ -9,7 +9,7 @@ export {
   LIMITS,
   UI_MODES,
   hasErrors,
-  validateConcept,
+  validateChapter,
   validateContact,
   validateCourse,
   validateLesson,

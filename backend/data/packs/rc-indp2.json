@@ -13,7 +13,7 @@
     "u-youssef",
     "u-yasmine"
   ],
-  "concepts": [
+  "chapters": [
     {
       "id": "rc-concept",
       "title": "Concept cellulaire et réutilisation des fréquences",
@@ -69,7 +69,7 @@
   ],
   "lessons": [
     {
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "intro": "Les fréquences sont rares et chères ; une seule antenne très puissante couvrirait une ville mais ne servirait que quelques dizaines d'appels simultanés. Le concept cellulaire résout ce problème : on découpe le territoire en cellules de faible puissance et l'on RÉUTILISE les mêmes fréquences dans des cellules suffisamment éloignées. Le prix à payer est l'interférence co-canal, qu'il faut maîtriser par la planification.",
       "sections": [
         {
@@ -124,7 +124,7 @@
       }
     },
     {
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "intro": "Combien de canaux faut-il dans une cellule ? Trop peu, et les appels sont refusés ; trop, et l'on paie des équipements inutilisés. La théorie du trafic, due à A. K. Erlang, relie le trafic offert, le nombre de circuits et la probabilité de blocage. C'est l'outil de base du dimensionnement, des centraux téléphoniques aux cellules 4G.",
       "sections": [
         {
@@ -182,7 +182,7 @@
       }
     },
     {
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "intro": "Le GSM (2G) a fixé l'architecture dont héritent tous les réseaux suivants : un réseau d'accès radio qui gère les canaux, un cœur de réseau qui gère les abonnés, la mobilité et les appels, et des bases de données qui savent où se trouve chaque mobile. Le GPRS y ajoute un cœur paquet pour les données.",
       "sections": [
         {
@@ -240,7 +240,7 @@
       }
     },
     {
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "intro": "Un réseau mobile doit savoir où joindre chaque abonné, et ne pas couper un appel quand l'abonné se déplace. Deux mécanismes distincts y répondent : la gestion de la localisation, pour les mobiles en veille, et le handover, pour les mobiles en communication.",
       "sections": [
         {
@@ -279,7 +279,7 @@
       }
     },
     {
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "intro": "L'UMTS (3G) a été conçu pour la mobilité universelle et les services multimédia : voix, vidéo, internet. Il remplace l'accès TDMA du GSM par l'accès W-CDMA : tous les utilisateurs d'une cellule émettent en même temps, sur la même fréquence, et sont séparés par leurs codes.",
       "sections": [
         {
@@ -333,7 +333,7 @@
       }
     },
     {
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "intro": "Le LTE (4G) abandonne le mode circuit : tout est IP, de la voix (VoLTE) aux données. Son architecture est aplatie (le contrôleur radio disparaît) et son interface radio repose sur l'OFDMA. La 5G prolonge ce mouvement avec une interface radio flexible et un cœur de réseau orienté services.",
       "sections": [
         {
@@ -386,7 +386,7 @@
   "questions": [
     {
       "id": "rc-concept-1",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans un réseau cellulaire, le modèle hexagonal :",
@@ -404,7 +404,7 @@
     },
     {
       "id": "rc-concept-2",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Quelles tailles de motif N sont possibles sur une grille hexagonale ?",
@@ -426,7 +426,7 @@
     },
     {
       "id": "rc-concept-3",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "numeric",
       "difficulty": 2,
       "text": "Motif N = 7 et rayon de cellule R = 2 km : quelle est la distance de réutilisation D (en km) ?",
@@ -441,7 +441,7 @@
     },
     {
       "id": "rc-concept-4",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Affaiblissement en d^−4 (γ = 4), interférence des cellules co-canal du premier anneau, objectif C/I ≥ 18 dB.",
@@ -489,7 +489,7 @@
     },
     {
       "id": "rc-concept-5",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Une BTS équipée d'antennes directives (sectorisation) permet :",
@@ -510,7 +510,7 @@
     },
     {
       "id": "rc-concept-6",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Un opérateur GSM 900 dispose de 25 MHz par sens, en porteuses de 200 kHz, dont une sert de bande de garde. Motif N = 4.",
@@ -547,7 +547,7 @@
     },
     {
       "id": "rc-concept-7",
-      "conceptId": "rc-concept",
+      "chapterId": "rc-concept",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Vrai ou faux : réduire la taille des cellules augmente la capacité par km², au prix de plus de sites et de handovers.",
@@ -563,7 +563,7 @@
     },
     {
       "id": "rc-trafic-1",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Un abonné téléphone en moyenne 3 minutes pendant l'heure chargée. Son trafic vaut :",
@@ -581,7 +581,7 @@
     },
     {
       "id": "rc-trafic-2",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "numeric",
       "difficulty": 2,
       "text": "Un trafic de 10 Erl est offert à 15 circuits (appels bloqués perdus). Probabilité de blocage (ex. 0,036) ?",
@@ -596,7 +596,7 @@
     },
     {
       "id": "rc-trafic-3",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "numeric",
       "difficulty": 2,
       "text": "Trafic maximal (en Erl) que peuvent écouler 14 canaux de trafic avec un GoS de 2 % ?",
@@ -611,7 +611,7 @@
     },
     {
       "id": "rc-trafic-4",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Une cellule GSM a 3 porteuses, dont 2 timeslots réservés à la signalisation, soit 22 canaux de trafic. GoS = 2 %, trafic par abonné = 25 mErl.",
@@ -648,7 +648,7 @@
     },
     {
       "id": "rc-trafic-5",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "multi-part",
       "difficulty": 3,
       "text": "On compare une cellule omnidirectionnelle de 30 canaux et la même cellule découpée en 3 secteurs de 10 canaux, avec un GoS de 2 %.",
@@ -685,7 +685,7 @@
     },
     {
       "id": "rc-trafic-6",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Vrai ou faux : à GoS égal, deux cellules de 10 canaux écoulent autant de trafic qu'une cellule de 20 canaux.",
@@ -701,7 +701,7 @@
     },
     {
       "id": "rc-trafic-7",
-      "conceptId": "rc-trafic",
+      "chapterId": "rc-trafic",
       "type": "numeric",
       "difficulty": 3,
       "text": "Combien de circuits faut-il au minimum pour écouler 20 Erl avec au plus 1 % de blocage ?",
@@ -716,7 +716,7 @@
     },
     {
       "id": "rc-gsm-1",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Quelle entité stocke de façon permanente le profil de l'abonné et le MSC/VLR où il se trouve ?",
@@ -734,7 +734,7 @@
     },
     {
       "id": "rc-gsm-2",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Identités du GSM : cochez les définitions exactes.",
@@ -756,7 +756,7 @@
     },
     {
       "id": "rc-gsm-3",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "numeric",
       "difficulty": 2,
       "text": "Une trame TDMA GSM dure 120/26 ms et contient 8 intervalles de temps. Durée d'un timeslot (µs) ?",
@@ -771,7 +771,7 @@
     },
     {
       "id": "rc-gsm-4",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Interface radio GSM 900 : F_UL = 890 + 0,2·n MHz, écart duplex de 45 MHz, débit brut 270,833 kbit/s par porteuse, avance en temps sur 6 bits (0 à 63), un pas valant une durée de bit.",
@@ -808,7 +808,7 @@
     },
     {
       "id": "rc-gsm-5",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "ordering",
       "difficulty": 3,
       "text": "Appel vers un mobile GSM : remettez les étapes dans l'ordre.",
@@ -827,7 +827,7 @@
     },
     {
       "id": "rc-gsm-6",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Authentification et chiffrement GSM : cochez les affirmations exactes.",
@@ -849,7 +849,7 @@
     },
     {
       "id": "rc-gsm-7",
-      "conceptId": "rc-gsm",
+      "chapterId": "rc-gsm",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Quelles entités le GPRS ajoute-t-il au réseau GSM ?",
@@ -867,7 +867,7 @@
     },
     {
       "id": "rc-mobilite-1",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Le handover intercellulaire désigne :",
@@ -885,7 +885,7 @@
     },
     {
       "id": "rc-mobilite-2",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "La mise à jour de localisation périodique :",
@@ -906,7 +906,7 @@
     },
     {
       "id": "rc-mobilite-3",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Un mobile en veille passe d'une cellule dépendant de MSC/VLR1 à une cellule dépendant de MSC/VLR2. Son profil :",
@@ -924,7 +924,7 @@
     },
     {
       "id": "rc-mobilite-4",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Une zone de localisation regroupe 20 cellules ; chaque cellule voit 300 appels entrants par heure chargée vers des mobiles qu'elle sert.",
@@ -963,7 +963,7 @@
     },
     {
       "id": "rc-mobilite-5",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Critère de handover avec hystérésis : la voisine doit dépasser la cellule serveuse de H = 4 dB. Niveau reçu de la serveuse : −95 dBm ; de la voisine : −92 dBm.",
@@ -1003,7 +1003,7 @@
     },
     {
       "id": "rc-mobilite-6",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Types de handover : cochez les affirmations exactes.",
@@ -1025,7 +1025,7 @@
     },
     {
       "id": "rc-mobilite-7",
-      "conceptId": "rc-mobilite",
+      "chapterId": "rc-mobilite",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La sélection/resélection de cellule permet au mobile en veille :",
@@ -1043,7 +1043,7 @@
     },
     {
       "id": "rc-umts-1",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "single-choice",
       "difficulty": 1,
       "text": "La technique d'accès utilisée en UMTS FDD est :",
@@ -1061,7 +1061,7 @@
     },
     {
       "id": "rc-umts-2",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "UMTS FDD en Europe : cochez les affirmations exactes.",
@@ -1083,7 +1083,7 @@
     },
     {
       "id": "rc-umts-3",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "numeric",
       "difficulty": 2,
       "text": "Gain de traitement (en dB) d'un service vocal AMR à 12,2 kbit/s en W-CDMA (3,84 Mcps) ?",
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "rc-umts-4",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "multi-part",
       "difficulty": 3,
       "text": "W-CDMA, W = 3,84 Mcps. Voix à R = 12,2 kbit/s, Eb/I0 requis = 5 dB, facteur d'interférence des autres cellules f = 0,65, activité vocale ν = 0,5. On admet N ≈ 1 + (W/R)/(Eb/I0) · 1/((1 + f)ν).",
@@ -1144,7 +1144,7 @@
     },
     {
       "id": "rc-umts-5",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Classes de qualité de service UMTS : cochez les descriptions exactes.",
@@ -1166,7 +1166,7 @@
     },
     {
       "id": "rc-umts-6",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "single-choice",
       "difficulty": 2,
       "text": "L'UMTS R99 offre un débit maximal de :",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "rc-umts-7",
-      "conceptId": "rc-umts",
+      "chapterId": "rc-umts",
       "type": "single-choice",
       "difficulty": 3,
       "text": "Le soft handover est possible en UMTS parce que :",
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "rc-lte5g-1",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Dans le cœur LTE (EPC), l'entité qui gère la signalisation de mobilité et l'authentification, avec le HSS, est :",
@@ -1220,7 +1220,7 @@
     },
     {
       "id": "rc-lte5g-2",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Passage d'un réseau GSM/GPRS à un réseau LTE-A : cochez les correspondances exactes.",
@@ -1242,7 +1242,7 @@
     },
     {
       "id": "rc-lte5g-3",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "numeric",
       "difficulty": 2,
       "text": "Combien de sous-porteuses utiles compte une porteuse LTE de 20 MHz (100 blocs de ressources) ?",
@@ -1257,7 +1257,7 @@
     },
     {
       "id": "rc-lte5g-4",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Débit crête LTE : 20 MHz (100 RB), 14 symboles OFDM par ms (préfixe cyclique normal), 64-QAM, MIMO 4×4.",
@@ -1302,7 +1302,7 @@
     },
     {
       "id": "rc-lte5g-5",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "multiple-answer",
       "difficulty": 2,
       "text": "Parmi les objectifs des systèmes 5G, cochez ceux qui sont exacts.",
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "rc-lte5g-6",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "multi-part",
       "difficulty": 3,
       "text": "Numérologies 5G NR : espacement Δf = 15·2^μ kHz, créneau (slot) de 14 symboles d'une durée de 1/2^μ ms.",
@@ -1371,7 +1371,7 @@
     },
     {
       "id": "rc-lte5g-7",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "single-choice",
       "difficulty": 2,
       "text": "Vrai ou faux : en LTE, la voix est transportée en mode circuit par un MSC.",
@@ -1387,7 +1387,7 @@
     },
     {
       "id": "rc-lte5g-8",
-      "conceptId": "rc-lte5g",
+      "chapterId": "rc-lte5g",
       "type": "single-choice",
       "difficulty": 1,
       "text": "Quelle technique d'accès le LTE utilise-t-il en voie montante ?",
@@ -1420,7 +1420,7 @@
             {
               "id": "x-rc-1-a1",
               "points": 1,
-              "conceptId": "rc-concept",
+              "chapterId": "rc-concept",
               "question": {
                 "type": "multiple-answer",
                 "text": "Dans un système cellulaire, le concept de réutilisation de fréquence permet :",
@@ -1440,7 +1440,7 @@
             {
               "id": "x-rc-1-a2",
               "points": 1,
-              "conceptId": "rc-concept",
+              "chapterId": "rc-concept",
               "question": {
                 "type": "multiple-answer",
                 "text": "Un système cellulaire peut couvrir de très grandes zones malgré un spectre limité car :",
@@ -1460,7 +1460,7 @@
             {
               "id": "x-rc-1-a3",
               "points": 1,
-              "conceptId": "rc-mobilite",
+              "chapterId": "rc-mobilite",
               "question": {
                 "type": "multiple-answer",
                 "text": "La procédure de handover peut avoir un impact sur :",
@@ -1481,7 +1481,7 @@
             {
               "id": "x-rc-1-a4",
               "points": 1,
-              "conceptId": "rc-mobilite",
+              "chapterId": "rc-mobilite",
               "question": {
                 "type": "multiple-answer",
                 "text": "La mise à jour de localisation périodique :",
@@ -1501,7 +1501,7 @@
             {
               "id": "x-rc-1-a5",
               "points": 1,
-              "conceptId": "rc-lte5g",
+              "chapterId": "rc-lte5g",
               "question": {
                 "type": "multiple-answer",
                 "text": "Parmi les objectifs des systèmes 5G :",
@@ -1522,7 +1522,7 @@
             {
               "id": "x-rc-1-a6",
               "points": 1,
-              "conceptId": "rc-umts",
+              "chapterId": "rc-umts",
               "question": {
                 "type": "multiple-answer",
                 "text": "L'UMTS TDD offre :",
@@ -1542,7 +1542,7 @@
             {
               "id": "x-rc-1-a7",
               "points": 1,
-              "conceptId": "rc-umts",
+              "chapterId": "rc-umts",
               "question": {
                 "type": "multiple-answer",
                 "text": "Les objectifs de l'UMTS sont :",
@@ -1562,7 +1562,7 @@
             {
               "id": "x-rc-1-a8",
               "points": 1,
-              "conceptId": "rc-concept",
+              "chapterId": "rc-concept",
               "question": {
                 "type": "multiple-answer",
                 "text": "Dans un réseau cellulaire, le modèle hexagonal :",
@@ -1588,7 +1588,7 @@
             {
               "id": "x-rc-1-b1",
               "points": 2,
-              "conceptId": "rc-lte5g",
+              "chapterId": "rc-lte5g",
               "question": {
                 "type": "multiple-answer",
                 "text": "Pour passer d'un réseau GSM/GPRS à un réseau LTE-A, quelles modifications sont exactes ?",
@@ -1609,7 +1609,7 @@
             {
               "id": "x-rc-1-b2",
               "points": 2,
-              "conceptId": "rc-gsm",
+              "chapterId": "rc-gsm",
               "question": {
                 "type": "ordering",
                 "text": "Appel vers un mobile GSM : remettez dans l'ordre les échanges entre le poste appelant, le GMSC, le HLR et le MSC/VLR.",
@@ -1627,7 +1627,7 @@
             {
               "id": "x-rc-1-b3",
               "points": 2,
-              "conceptId": "rc-gsm",
+              "chapterId": "rc-gsm",
               "question": {
                 "type": "multiple-answer",
                 "text": "Fonctions d'un réseau cellulaire et entités qui les réalisent : cochez les associations exactes.",
@@ -1654,7 +1654,7 @@
             {
               "id": "x-rc-1-c1",
               "points": 1.5,
-              "conceptId": "rc-concept",
+              "chapterId": "rc-concept",
               "question": {
                 "type": "numeric",
                 "text": "C/I (en dB) d'un motif N = 7 en omnidirectionnel.",
@@ -1668,7 +1668,7 @@
             {
               "id": "x-rc-1-c2",
               "points": 1.5,
-              "conceptId": "rc-concept",
+              "chapterId": "rc-concept",
               "question": {
                 "type": "numeric",
                 "text": "C/I (en dB) d'un motif N = 4 avec trois secteurs de 120°.",
@@ -1682,7 +1682,7 @@
             {
               "id": "x-rc-1-c3",
               "points": 1.5,
-              "conceptId": "rc-trafic",
+              "chapterId": "rc-trafic",
               "question": {
                 "type": "numeric",
                 "text": "Nombre maximal d'abonnés à 30 mErl que peut servir la cellule de 22 canaux.",
@@ -1696,7 +1696,7 @@
             {
               "id": "x-rc-1-c4",
               "points": 1.5,
-              "conceptId": "rc-trafic",
+              "chapterId": "rc-trafic",
               "question": {
                 "type": "multiple-answer",
                 "text": "Si l'on découpe cette cellule en 3 secteurs de 7 à 8 canaux sans changer le motif, quelles affirmations sont exactes ?",

@@ -14,7 +14,7 @@
   <app-error-state [message]="errorMessage(course.error())" (retry)="course.reload()" />
 } @else if (!course.hasValue()) {
   <div aria-busy="true"><app-skeleton variant="list" label="Chargement des chapitres…" /></div>
-} @else if (concepts().length === 0) {
+} @else if (chapters().length === 0) {
   <app-empty-state
     heading="Ce cours n'a pas encore de chapitre"
     message="Ajoute des chapitres avant de créer des exercices."
@@ -26,13 +26,13 @@
 } @else {
   <div class="toolbar">
     <div class="field">
-      <label class="field__label" for="concept-select">Chapitre</label>
+      <label class="field__label" for="chapter-select">Chapitre</label>
       <select
-        id="concept-select"
-        [value]="conceptId()"
-        (change)="selectConcept($any($event.target).value)"
+        id="chapter-select"
+        [value]="chapterId()"
+        (change)="selectChapter($any($event.target).value)"
       >
-        @for (c of concepts(); track c.id) {
+        @for (c of chapters(); track c.id) {
           <option [value]="c.id">{{ c.title }} ({{ c.questionCount ?? 0 }} exercices)</option>
         }
       </select>
@@ -43,7 +43,7 @@
     <section class="card ai-panel" aria-labelledby="gen-title">
       <h2 id="gen-title">Générer des exercices avec l'IA</h2>
       <p class="small muted">
-        À partir de la leçon de « {{ conceptTitle() }} ». Les brouillons ne sont pas enregistrés :
+        À partir de la leçon de « {{ chapterTitle() }} ». Les brouillons ne sont pas enregistrés :
         relis-les, corrige-les, puis enregistre.
       </p>
       <div class="form-row">
@@ -121,7 +121,7 @@
   <div class="editor">
     <section class="card" aria-labelledby="list-title" [attr.aria-busy]="questions.isLoading()">
       <div class="editor__head">
-        <h2 id="list-title">Exercices · {{ conceptTitle() }}</h2>
+        <h2 id="list-title">Exercices · {{ chapterTitle() }}</h2>
         <button type="button" class="btn btn--small" (click)="newQuestion()">
           + Nouvel exercice
         </button>
@@ -157,7 +157,7 @@
       <h2 id="form-title" #formHeading tabindex="-1">
         {{ editing() ? 'Modifier l’exercice' : 'Nouvel exercice' }}
       </h2>
-      <p class="muted small">Chapitre : {{ conceptTitle() }}</p>
+      <p class="muted small">Chapitre : {{ chapterTitle() }}</p>
 
       <form (submit)="$event.preventDefault(); save()" novalidate>
         <div class="field" [class.field--invalid]="errors()['difficulty']">
@@ -228,7 +228,7 @@
         <div aria-live="polite">
           @if (status()) {
             <p class="alert alert--success">
-              {{ status() }} <a [routerLink]="['/quiz', savedConcept()]">Voir le quiz</a>
+              {{ status() }} <a [routerLink]="['/quiz', savedChapter()]">Voir le quiz</a>
             </p>
           }
         </div>

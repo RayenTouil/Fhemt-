@@ -12,8 +12,8 @@ export const SEED_KEYS = {
   credentials: (c) => c.userId,
   courses: (c) => c.id,
   enrollments: (e) => `${e.userId}|${e.courseId}`,
-  concepts: (c) => c.id,
-  lessons: (l) => l.conceptId,
+  chapters: (c) => c.id,
+  lessons: (l) => l.chapterId,
   questions: (q) => q.id,
   exams: (x) => x.id,
 };

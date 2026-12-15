@@ -8,8 +8,8 @@
     <app-skeleton variant="quiz" label="Chargement du quiz…" />
   } @else if (quiz.value(); as q) {
     <app-page-header
-      [eyebrow]="q.course.code + ' · ' + q.concept.title"
-      [heading]="q.concept.summary"
+      [eyebrow]="q.course.code + ' · ' + q.chapter.title"
+      [heading]="q.chapter.summary"
     >
       <p class="level-pill">
         <span class="muted">niveau</span>
@@ -23,7 +23,7 @@
       <section class="card quiz" aria-labelledby="question-text">
         <p class="muted">
           Question {{ index() + 1 }} sur {{ q.questions.length }}
-          <a class="small" [routerLink]="['/lessons', q.concept.id]">· revoir la leçon</a>
+          <a class="small" [routerLink]="['/lessons', q.chapter.id]">· revoir la leçon</a>
         </p>
         <div
           class="progress"
@@ -154,7 +154,7 @@
         </p>
         <div class="hero__actions">
           <button class="btn btn--ghost" type="button" (click)="retry()">Recommencer</button>
-          <a class="btn btn--ghost" [routerLink]="['/lessons', q.concept.id]">Revoir la leçon</a>
+          <a class="btn btn--ghost" [routerLink]="['/lessons', q.chapter.id]">Revoir la leçon</a>
           <a class="btn btn--primary" routerLink="/path">Voir mon parcours</a>
         </div>
       </section>

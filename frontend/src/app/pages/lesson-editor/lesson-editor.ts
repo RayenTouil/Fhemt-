@@ -24,10 +24,10 @@ const EMPTY: Lesson = {
 })
 export class LessonEditor {
   private readonly api = inject(ApiService);
-  readonly conceptId = input.required<string>(); // /teacher/lessons/:conceptId
+  readonly chapterId = input.required<string>(); // /teacher/lessons/:chapterId
 
   readonly data = rxResource({
-    params: () => this.conceptId(),
+    params: () => this.chapterId(),
     stream: ({ params }) => this.api.lesson(params),
   });
 
@@ -100,7 +100,7 @@ export class LessonEditor {
     this.errors.set(errors);
     if (hasErrors(errors)) return;
     this.saving.set(true);
-    this.api.saveLesson(this.conceptId(), value).subscribe({
+    this.api.saveLesson(this.chapterId(), value).subscribe({
       next: () => {
         this.saving.set(false);
         this.status.set('Leçon enregistrée : les étudiants la voient déjà.');

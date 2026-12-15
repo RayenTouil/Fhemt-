@@ -3,7 +3,7 @@
 export interface ExamItemSource {
   id: string;
   points: number;
-  conceptId: string;
+  chapterId: string;
   question: Record<string, unknown> & { type?: string; text: string; explanation: string };
 }
 export interface ExamSectionSource {
@@ -24,7 +24,7 @@ export interface ExamSource {
 
 export interface GradedItem {
   id: string;
-  conceptId: string;
+  chapterId: string;
   points: number;
   earned: number;
   score: number;
@@ -38,7 +38,7 @@ export interface ExamGrade {
   total: number;
   mention: string;
   sections: { title: string; earned: number; points: number }[];
-  concepts: Record<string, { earned: number; points: number }>;
+  chapters: Record<string, { earned: number; points: number }>;
   items: GradedItem[];
 }
 
@@ -59,4 +59,4 @@ export declare function timing(
   startedAt: string,
   submittedAt?: Date | string,
 ): { minutes: number | null; late: boolean };
-export declare function validateExam(exam: ExamSource, conceptIds: string[]): string[];
+export declare function validateExam(exam: ExamSource, chapterIds: string[]): string[];

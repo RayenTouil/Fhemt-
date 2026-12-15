@@ -8,7 +8,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
-| MVP-FND-1 | En tant que développeur, je veux un seul nom, `Chapter`, pour un chapitre (D6) | plus aucun `concept`/`conceptId` dans le code, l'API, les seeds et l'interface (sauf la future V3) ; script de migration des données ; tous les tests verts ; **une seule branche, fusionnée avant tout autre travail** | ❌ |
+| MVP-FND-1 | En tant que développeur, je veux un seul nom, `Chapter`, pour un chapitre (D6) | plus aucun `concept`/`conceptId` dans le code, l'API, les seeds et l'interface (sauf la future V3) ; script de migration des données ; tous les tests verts ; **une seule branche, fusionnée avant tout autre travail** | ✅ |
 | MVP-FND-7 | En tant que développeur, je veux un seul backend (D4) | `demo-api.ts`, `demo-exams.ts`, `public/demo/`, le test de synchronisation et le bandeau « mode démo » supprimés ; tests frontend réécrits avec `HttpTestingController` ; fhemt.me inchangé (version déjà publiée) | ✅ |
 | MVP-FND-2 | En tant que développeur, je veux une base MongoDB en local et en ligne | `docker compose up mongo` démarre ; Atlas M0 créé (bases `fhemt-staging` et `fhemt`) ; `MONGODB_URI` dans `.env.example` ; index uniques de §3.1.1 créés ; `/api/health` indique la base | ❌ |
 | MVP-FND-8 | En tant qu'équipe, je veux une préproduction en ligne | Render déploie l'API et le site à chaque fusion dans `main` ; la page d'accueil gère le réveil du serveur | ❌ |
@@ -83,7 +83,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
 | MVP-QLT-1 | Règle des 3 clics | chaque tâche clé de l'objectif 2 §3 atteinte en ≤ 3 clics après connexion (tableau vérifié) | ⚠️ |
-| MVP-QLT-2 | Responsive et accessible | 0 erreur axe, 360 / 768 / 1280 px, sans débordement horizontal (bug actuel du sélecteur de cours à 360 px) | ⚠️ |
+| MVP-QLT-2 | Responsive et accessible | 0 erreur axe, 360 / 768 / 1280 px, sans débordement horizontal (bugs actuels du sélecteur de cours : 60 px de trop à 360 px, et il affiche le premier cours au lieu du cours choisi) | ⚠️ |
 | MVP-QLT-3 | Performance | Lighthouse ≥ 90 dans les 4 catégories sur les pages publiques | ✅ |
 | MVP-QLT-4 | Parcours e2e | le scénario de démo (`01` §1.5) automatisé dans Chrome, Edge, Firefox | ⚠️ |
 | MVP-QLT-5 | Mise en production | à la porte de validation : fhemt.me publié avec l'adresse de l'API de production, base `fhemt` remplie par le seed | ❌ |

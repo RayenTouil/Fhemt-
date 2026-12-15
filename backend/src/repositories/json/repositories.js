@@ -3,7 +3,7 @@
 // lui donner un JsonUserRepository aujourd'hui, un MongoUserRepository demain.
 import {
   AnswerRepository,
-  ConceptRepository,
+  ChapterRepository,
   ConversationRepository,
   CourseRepository,
   CredentialRepository,
@@ -77,30 +77,30 @@ export class JsonEnrollmentRepository extends EnrollmentRepository {
   }
 }
 
-export class JsonConceptRepository extends ConceptRepository {
+export class JsonChapterRepository extends ChapterRepository {
   constructor(db) {
     super();
     this.db = db;
   }
   async findByCourse(courseId) {
-    return copy(this.db.collection('concepts').filter((c) => c.courseId === courseId));
+    return copy(this.db.collection('chapters').filter((c) => c.courseId === courseId));
   }
   async findById(id) {
-    return copy(this.db.collection('concepts').find((c) => c.id === id));
+    return copy(this.db.collection('chapters').find((c) => c.id === id));
   }
   create(data) {
     return this.db.transaction((d) => {
-      const concept = { id: newId('k'), ...data, createdAt: now() };
-      d.concepts.push(concept); // l'ordre du tableau = l'ordre des chapitres
-      return copy(concept);
+      const chapter = { id: newId('k'), ...data, createdAt: now() };
+      d.chapters.push(chapter); // l'ordre du tableau = l'ordre des chapitres
+      return copy(chapter);
     });
   }
   update(id, changes) {
     return this.db.transaction((d) => {
-      const concept = d.concepts.find((c) => c.id === id);
-      if (!concept) return null;
-      Object.assign(concept, changes, { updatedAt: now() });
-      return copy(concept);
+      const chapter = d.chapters.find((c) => c.id === id);
+      if (!chapter) return null;
+      Object.assign(chapter, changes, { updatedAt: now() });
+      return copy(chapter);
     });
   }
 }
@@ -110,17 +110,17 @@ export class JsonLessonRepository extends LessonRepository {
     super();
     this.db = db;
   }
-  async findByConcept(conceptId) {
-    return copy(this.db.collection('lessons').find((l) => l.conceptId === conceptId));
+  async findByChapter(chapterId) {
+    return copy(this.db.collection('lessons').find((l) => l.chapterId === chapterId));
   }
-  async conceptIdsWithLesson(conceptIds) {
-    const wanted = new Set(conceptIds);
-    return this.db.collection('lessons').filter((l) => wanted.has(l.conceptId)).map((l) => l.conceptId);
+  async chapterIdsWithLesson(chapterIds) {
+    const wanted = new Set(chapterIds);
+    return this.db.collection('lessons').filter((l) => wanted.has(l.chapterId)).map((l) => l.chapterId);
   }
-  save(conceptId, lesson) {
+  save(chapterId, lesson) {
     return this.db.transaction((d) => {
-      const saved = { ...lesson, conceptId, updatedAt: now() };
-      const i = d.lessons.findIndex((l) => l.conceptId === conceptId);
+      const saved = { ...lesson, chapterId, updatedAt: now() };
+      const i = d.lessons.findIndex((l) => l.chapterId === chapterId);
       if (i >= 0) d.lessons[i] = saved;
       else d.lessons.push(saved);
       return copy(saved);
@@ -136,20 +136,20 @@ export class JsonQuestionRepository extends QuestionRepository {
   async findById(id) {
     return copy(this.db.collection('questions').find((q) => q.id === id));
   }
-  async findByConcept(conceptId) {
-    return copy(this.db.collection('questions').filter((q) => q.conceptId === conceptId));
+  async findByChapter(chapterId) {
+    return copy(this.db.collection('questions').filter((q) => q.chapterId === chapterId));
   }
-  async countByConcept(conceptIds) {
-    const wanted = new Set(conceptIds);
+  async countByChapter(chapterIds) {
+    const wanted = new Set(chapterIds);
     const counts = {};
     for (const q of this.db.collection('questions')) {
-      if (wanted.has(q.conceptId)) counts[q.conceptId] = (counts[q.conceptId] ?? 0) + 1;
+      if (wanted.has(q.chapterId)) counts[q.chapterId] = (counts[q.chapterId] ?? 0) + 1;
     }
     return counts;
   }
   create(data) {
     return this.db.transaction((d) => {
-      const question = { id: newId(`q-${data.conceptId}`), ...data, createdAt: now() };
+      const question = { id: newId(`q-${data.chapterId}`), ...data, createdAt: now() };
       d.questions.push(question);
       return copy(question);
     });
@@ -227,18 +227,18 @@ export class JsonMasteryRepository extends MasteryRepository {
     const result = new Map(userIds.map((id) => [id, {}]));
     for (const m of this.db.collection('mastery')) {
       const levels = result.get(m.userId);
-      if (levels) levels[m.conceptId] = m.level;
+      if (levels) levels[m.chapterId] = m.level;
     }
     return result;
   }
-  update(userId, conceptId, computeNext) {
+  update(userId, chapterId, computeNext) {
     // Lecture ET écriture dans la même transaction : aucune autre écriture ne passe entre les deux.
     return this.db.transaction((d) => {
-      const row = d.mastery.find((m) => m.userId === userId && m.conceptId === conceptId);
+      const row = d.mastery.find((m) => m.userId === userId && m.chapterId === chapterId);
       const before = row?.level;
       const after = computeNext(before);
       if (row) Object.assign(row, { level: after, updatedAt: now() });
-      else d.mastery.push({ userId, conceptId, level: after, updatedAt: now() });
+      else d.mastery.push({ userId, chapterId, level: after, updatedAt: now() });
       return { before, after };
     });
   }
@@ -254,11 +254,11 @@ export class JsonAnswerRepository extends AnswerRepository {
       d.answers.push({ ...entry, at: now() });
     });
   }
-  async findRecent({ userId = null, conceptIds, limit = 50 }) {
-    const wanted = new Set(conceptIds);
+  async findRecent({ userId = null, chapterIds, limit = 50 }) {
+    const wanted = new Set(chapterIds);
     const rows = this.db
       .collection('answers')
-      .filter((a) => wanted.has(a.conceptId) && (userId === null || a.userId === userId));
+      .filter((a) => wanted.has(a.chapterId) && (userId === null || a.userId === userId));
     return copy(rows.slice(-limit).reverse());
   }
 }
@@ -271,11 +271,11 @@ export class JsonConversationRepository extends ConversationRepository {
   async find(userId, threadKey) {
     return copy(this.db.collection('conversations').find((c) => c.userId === userId && c.threadKey === threadKey));
   }
-  append(userId, threadKey, { courseId = null, conceptId = null }, messages, keep = 50) {
+  append(userId, threadKey, { courseId = null, chapterId = null }, messages, keep = 50) {
     return this.db.transaction((d) => {
       let conv = d.conversations.find((c) => c.userId === userId && c.threadKey === threadKey);
       if (!conv) {
-        conv = { userId, threadKey, courseId, conceptId, messages: [], createdAt: now() };
+        conv = { userId, threadKey, courseId, chapterId, messages: [], createdAt: now() };
         d.conversations.push(conv);
       }
       conv.messages.push(...messages.map((m) => ({ id: newId('msg'), ...m, at: now() })));
@@ -366,7 +366,7 @@ export function createJsonRepositories(db) {
   return {
     courses: new JsonCourseRepository(db),
     enrollments: new JsonEnrollmentRepository(db),
-    concepts: new JsonConceptRepository(db),
+    chapters: new JsonChapterRepository(db),
     lessons: new JsonLessonRepository(db),
     questions: new JsonQuestionRepository(db),
     users: new JsonUserRepository(db),

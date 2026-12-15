@@ -58,7 +58,7 @@ describe('interactions (prompts organisés)', () => {
     assert.throws(() => new Interaction({ id: 'x' }), /abstraite/);
     const messages = new TutorInteraction().buildMessages({
       course: { title: 'Cours' },
-      concept: { title: 'Nyquist', summary: 'Résumé.' },
+      chapter: { title: 'Nyquist', summary: 'Résumé.' },
       lesson: null,
       history: [],
       message: 'Bonjour ?',
@@ -73,7 +73,7 @@ describe('agent avec outils', () => {
   test('l’étudiant n’a que les outils étudiants ; l’agent lit sa progression puis propose un bouton', async () => {
     script = [
       { content: '', toolCalls: [{ id: '1', name: 'get_my_progress', arguments: {} }] },
-      { content: '', toolCalls: [{ id: '2', name: 'suggest_action', arguments: { kind: 'start_quiz', conceptId: 'nyquist' } }] },
+      { content: '', toolCalls: [{ id: '2', name: 'suggest_action', arguments: { kind: 'start_quiz', chapterId: 'nyquist' } }] },
       'Commence par Nyquist : ton niveau y est faible.',
     ];
     const { status, body } = await call('POST', '/assistant/message', {
@@ -112,7 +112,7 @@ describe('agent avec outils', () => {
   });
 
   test('un bouton vers une page interdite n’est pas proposé (droits vérifiés)', async () => {
-    script = [{ content: '', toolCalls: [{ id: '1', name: 'suggest_action', arguments: { kind: 'start_quiz', conceptId: 'ipv4' } }] }, 'Voilà.'];
+    script = [{ content: '', toolCalls: [{ id: '1', name: 'suggest_action', arguments: { kind: 'start_quiz', chapterId: 'ipv4' } }] }, 'Voilà.'];
     const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Quiz réseaux ?', courseId: 'c-comnum' } });
     assert.deepEqual(body.actions, []); // non inscrite au cours RES-PROT
   });
@@ -131,26 +131,26 @@ describe('agent avec outils', () => {
 describe('mémoire', () => {
   test('une conversation par chapitre, retrouvée plus tard, effaçable', async () => {
     script = ['Le repliement vient du chevauchement des copies.'];
-    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Le repliement ?', place: 'lesson', conceptId: 'nyquist' } });
+    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Le repliement ?', place: 'lesson', chapterId: 'nyquist' } });
     script = ['Rappel : on a parlé du chevauchement.'];
-    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et ensuite ?', place: 'lesson', conceptId: 'nyquist' } });
+    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et ensuite ?', place: 'lesson', chapterId: 'nyquist' } });
     // L'historique du chapitre est renvoyé au modèle à la 2e question.
     assert.ok(fake.calls.at(-1).messages.some((m) => m.content === 'Le repliement ?'));
 
-    const nyq = await call('GET', '/assistant/conversation?conceptId=nyquist', { as: 'student' });
+    const nyq = await call('GET', '/assistant/conversation?chapterId=nyquist', { as: 'student' });
     assert.equal(nyq.body.messages.length, 4);
-    const other = await call('GET', '/assistant/conversation?conceptId=sampling', { as: 'student' });
+    const other = await call('GET', '/assistant/conversation?chapterId=sampling', { as: 'student' });
     assert.equal(other.body.messages.length, 0); // un autre chapitre = un autre fil
-    const mine = await call('GET', '/assistant/conversation?conceptId=nyquist', { as: 'teacher' });
+    const mine = await call('GET', '/assistant/conversation?chapterId=nyquist', { as: 'teacher' });
     assert.equal(mine.body.messages.length, 0); // chacun ne voit que ses propres fils
 
-    assert.deepEqual((await call('DELETE', '/assistant/conversation?conceptId=nyquist', { as: 'student' })).body, { deleted: true });
-    assert.equal((await call('GET', '/assistant/conversation?conceptId=nyquist', { as: 'student' })).body.messages.length, 0);
+    assert.deepEqual((await call('DELETE', '/assistant/conversation?chapterId=nyquist', { as: 'student' })).body, { deleted: true });
+    assert.equal((await call('GET', '/assistant/conversation?chapterId=nyquist', { as: 'student' })).body.messages.length, 0);
   });
 
   test('l’enseignant voit les questions de ses étudiants, sans nom ; une collègue non (403)', async () => {
     script = ['Réponse.'];
-    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Pourquoi 2B et pas B ?', conceptId: 'nyquist' } });
+    await call('POST', '/assistant/message', { as: 'student', body: { message: 'Pourquoi 2B et pas B ?', chapterId: 'nyquist' } });
     const { status, body } = await call('GET', '/assistant/student-questions?courseId=c-comnum', { as: 'teacher' });
     assert.equal(status, 200);
     assert.equal(body.questions[0].question, 'Pourquoi 2B et pas B ?');
@@ -173,11 +173,11 @@ describe('robustesse (petits modèles)', () => {
   });
 
   test('une promesse d’outil jamais tenue n’est ni montrée ni mémorisée', async () => {
-    await call('DELETE', '/assistant/conversation?conceptId=sampling', { as: 'student' });
+    await call('DELETE', '/assistant/conversation?chapterId=sampling', { as: 'student' });
     script = ["Je vais utiliser l'outil get_my_progress.", "Je vais utiliser l'outil get_my_progress."];
-    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Mon niveau ?', conceptId: 'sampling' } });
+    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Mon niveau ?', chapterId: 'sampling' } });
     assert.match(body.reply, /Reformule/);
-    const conv = await call('GET', '/assistant/conversation?conceptId=sampling', { as: 'student' });
+    const conv = await call('GET', '/assistant/conversation?chapterId=sampling', { as: 'student' });
     assert.equal(conv.body.messages.length, 0);
   });
 });
@@ -230,7 +230,7 @@ test('les noms techniques des outils sont retirés de la réponse', async () => 
 describe('sources (recherche dans le cours)', () => {
   test('sur une leçon : extraits numérotés dans le prompt, sources citées renvoyées au site', async () => {
     script = ['Si fe < 2B, les copies du spectre se chevauchent : c’est le repliement [2].'];
-    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Pourquoi 2B ?', place: 'lesson', conceptId: 'nyquist' } });
+    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Pourquoi 2B ?', place: 'lesson', chapterId: 'nyquist' } });
     const system = fake.calls.at(-1).messages[0].content;
     assert.match(system, /EXTRAITS DU COURS/);
     assert.match(system, /\[1\] Critère de Nyquist et repliement › Introduction/);
@@ -239,7 +239,7 @@ describe('sources (recherche dans le cours)', () => {
     assert.deepEqual(body.sources[0].route, ['/lessons', 'nyquist']);
     assert.equal(body.sources[0].fragment, 's-1');
     // Les sources sont gardées avec la réponse : elles réapparaissent avec la conversation.
-    const conv = await call('GET', '/assistant/conversation?conceptId=nyquist', { as: 'student' });
+    const conv = await call('GET', '/assistant/conversation?chapterId=nyquist', { as: 'student' });
     assert.deepEqual(conv.body.messages.at(-1).sources, body.sources);
   });
 
@@ -255,7 +255,7 @@ describe('sources (recherche dans le cours)', () => {
 });
 
 describe('quiz : l’exercice affiché et le garde-fou', () => {
-  const quiz = (extra = {}) => ({ message: 'Donne-moi juste la réponse.', place: 'quiz', conceptId: 'signals', questionId: 'q-signals-4', ...extra });
+  const quiz = (extra = {}) => ({ message: 'Donne-moi juste la réponse.', place: 'quiz', chapterId: 'signals', questionId: 'q-signals-4', ...extra });
 
   test('l’énoncé est envoyé au modèle, jamais la solution ; une réponse qui la donne est réécrite', async () => {
     script = ['f = 1/T = 4000 Hz.', 'Quelle relation lie la fréquence et la période ? Convertis d’abord 0,25 ms en secondes.'];
@@ -297,7 +297,7 @@ describe('quiz : l’exercice affiché et le garde-fou', () => {
   });
 
   test('un exercice d’un autre chapitre que celui indiqué : 404', async () => {
-    const { status } = await call('POST', '/assistant/message', { as: 'student', body: quiz({ conceptId: 'nyquist' }) });
+    const { status } = await call('POST', '/assistant/message', { as: 'student', body: quiz({ chapterId: 'nyquist' }) });
     assert.equal(status, 404);
   });
 });
@@ -339,16 +339,16 @@ describe('streaming', () => {
 describe('notes des réponses (👍 / 👎)', () => {
   test('l’étudiant note une réponse ; l’enseignant voit le nombre de 👎 par chapitre, sans nom', async () => {
     script = ['Une réponse peu claire.'];
-    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Le MIC ?', place: 'lesson', conceptId: 'quantization' } });
+    const { body } = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Le MIC ?', place: 'lesson', chapterId: 'quantization' } });
     assert.ok(body.id);
-    const rate = (rating, messageId = body.id) => call('POST', '/assistant/feedback', { as: 'student', body: { conceptId: 'quantization', messageId, rating } });
+    const rate = (rating, messageId = body.id) => call('POST', '/assistant/feedback', { as: 'student', body: { chapterId: 'quantization', messageId, rating } });
     assert.deepEqual((await rate('down')).body, { rating: 'down' });
     assert.equal((await rate('bof')).status, 400);
     assert.equal((await rate('up', 'msg-inconnu')).status, 404);
     // Une collègue ne peut pas noter la conversation d'un autre (elle n'a pas ce fil).
-    assert.equal((await call('POST', '/assistant/feedback', { as: 'teacher', body: { conceptId: 'quantization', messageId: body.id, rating: 'up' } })).status, 404);
+    assert.equal((await call('POST', '/assistant/feedback', { as: 'teacher', body: { chapterId: 'quantization', messageId: body.id, rating: 'up' } })).status, 404);
 
-    const conv = await call('GET', '/assistant/conversation?conceptId=quantization', { as: 'student' });
+    const conv = await call('GET', '/assistant/conversation?chapterId=quantization', { as: 'student' });
     assert.equal(conv.body.messages.at(-1).rating, 'down');
     const seen = await call('GET', '/assistant/student-questions?courseId=c-comnum', { as: 'teacher' });
     assert.equal(seen.body.unhelpful['Quantification et MIC'], 1);
@@ -377,11 +377,11 @@ test('le bouton déduit suit les sources ; sur le quiz du chapitre, il ouvre la 
   // Sur la leçon Nyquist, une réponse qui reprend la leçon (et dit « échantillonner ») : le
   // bouton est le quiz de Nyquist, pas celui du chapitre « Échantillonnage ».
   script = ['Si on échantillonne trop lentement, les copies du spectre se chevauchent : c’est le repliement.'];
-  const lesson = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et si fe est trop faible ?', place: 'lesson', conceptId: 'nyquist' } });
-  assert.equal(lesson.body.sources[0].conceptId, 'nyquist');
+  const lesson = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et si fe est trop faible ?', place: 'lesson', chapterId: 'nyquist' } });
+  assert.equal(lesson.body.sources[0].chapterId, 'nyquist');
   assert.deepEqual(lesson.body.actions.map((a) => a.route), [['/quiz', 'nyquist']]);
   script = ['Si on échantillonne trop lentement, les copies du spectre se chevauchent : c’est le repliement.'];
-  const quiz = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et si fe est trop faible ?', place: 'quiz', conceptId: 'nyquist' } });
+  const quiz = await call('POST', '/assistant/message', { as: 'student', body: { message: 'Et si fe est trop faible ?', place: 'quiz', chapterId: 'nyquist' } });
   assert.deepEqual(quiz.body.actions.map((a) => a.route), [['/lessons', 'nyquist']]);
 });
 
@@ -392,20 +392,20 @@ test('enseignant : le bouton déduit modifie la leçon ; quiz : l’exercice acc
   assert.match(fake.calls.at(-1).messages[0].content, /Tu le vouvoies/);
 
   script = ['Quelle relation lie fréquence et période ?'];
-  await call('POST', '/assistant/message', { as: 'student', body: { message: 'Aide-moi', place: 'quiz', conceptId: 'sampling', questionId: 'q-sampling-4' } });
+  await call('POST', '/assistant/message', { as: 'student', body: { message: 'Aide-moi', place: 'quiz', chapterId: 'sampling', questionId: 'q-sampling-4' } });
   const last = fake.calls.at(-1).messages.at(-1);
   assert.equal(last.role, 'user');
   assert.match(last.content, /^\[Exercice affiché à l'écran : « Un CAN prend un échantillon toutes les 125 µs/);
   assert.match(last.content, /Aide-moi$/);
   // La mémoire garde la question telle que l'étudiant l'a écrite.
-  const conv = await call('GET', '/assistant/conversation?conceptId=sampling', { as: 'student' });
+  const conv = await call('GET', '/assistant/conversation?chapterId=sampling', { as: 'student' });
   assert.equal(conv.body.messages.at(-2).content, 'Aide-moi');
 });
 
 test('l’exercice d’un cours où l’on n’est pas inscrit : refusé (l’assistant n’en sait pas plus que l’utilisateur)', async () => {
   const { status } = await call('POST', '/assistant/message', {
     as: 'student',
-    body: { message: 'Aide-moi', place: 'quiz', conceptId: 'osi', questionId: 'q-osi-1' },
+    body: { message: 'Aide-moi', place: 'quiz', chapterId: 'osi', questionId: 'q-osi-1' },
   });
   assert.equal(status, 403);
 });

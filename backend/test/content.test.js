@@ -16,7 +16,7 @@ const seedDir = path.join(root, 'backend', 'data', 'seed');
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const files = fs.existsSync(packsDir) ? fs.readdirSync(packsDir).filter((f) => f.endsWith('.json')).sort() : [];
 const packs = files.map((f) => read(path.join(packsDir, f)));
-const CONTENT = ['courses', 'concepts', 'lessons', 'questions', 'exams', 'enrollments'];
+const CONTENT = ['courses', 'chapters', 'lessons', 'questions', 'exams', 'enrollments'];
 const seed = Object.fromEntries(CONTENT.map((n) => [n, read(path.join(seedDir, `${n}.json`))]));
 
 for (const [i, pack] of packs.entries()) {

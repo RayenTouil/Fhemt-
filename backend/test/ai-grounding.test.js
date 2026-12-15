@@ -14,11 +14,11 @@ import { GroqClient, OllamaClient } from '../src/ai/LlmClient.js';
 import { ExerciseGeneratorInteraction, ProgressReviewInteraction } from '../src/ai/interactions/interactions.js';
 
 const seed = (name) => JSON.parse(fs.readFileSync(new URL(`../data/seed/${name}.json`, import.meta.url), 'utf8'));
-const concepts = seed('concepts');
+const chapters = seed('chapters');
 const lessons = seed('lessons');
 const repos = (lessonList = lessons) => ({
-  concepts: { findByCourse: async (id) => concepts.filter((c) => c.courseId === id) },
-  lessons: { findByConcept: async (id) => lessonList.find((l) => l.conceptId === id) ?? null },
+  chapters: { findByCourse: async (id) => chapters.filter((c) => c.courseId === id) },
+  lessons: { findByChapter: async (id) => lessonList.find((l) => l.chapterId === id) ?? null },
 });
 
 describe('calculatrice (le modèle écrit le calcul, la plateforme le fait)', () => {
@@ -108,8 +108,8 @@ describe('garde-fou du quiz', () => {
 
 describe('recherche dans le cours (RAG)', () => {
   test('une leçon devient des passages ancrés (section, formules, exemple)', () => {
-    const capacity = concepts.find((c) => c.id === 'capacity');
-    const passages = passagesOf(capacity, lessons.find((l) => l.conceptId === 'capacity'));
+    const capacity = chapters.find((c) => c.id === 'capacity');
+    const passages = passagesOf(capacity, lessons.find((l) => l.chapterId === 'capacity'));
     assert.deepEqual(passages.map((p) => p.anchor), ['intro', 's-1', 's-2', 's-3', 'formules', 'exemple']);
     assert.equal(passages[1].heading, 'La formule de Shannon');
     assert.equal(passages[1].id, 'capacity#s-1');
@@ -120,20 +120,20 @@ describe('recherche dans le cours (RAG)', () => {
   });
   test('par les mots : retrouve le bon chapitre ; rien pour une question hors cours', async () => {
     const index = new InMemoryCourseIndex(repos());
-    assert.equal((await index.search('c-comnum', 'Comment calcule-t-on la capacité d’un canal bruité ?'))[0].conceptId, 'capacity');
-    assert.equal((await index.search('c-comnum', 'C’est quoi la modulation QAM ?'))[0].conceptId, 'modulation');
+    assert.equal((await index.search('c-comnum', 'Comment calcule-t-on la capacité d’un canal bruité ?'))[0].chapterId, 'capacity');
+    assert.equal((await index.search('c-comnum', 'C’est quoi la modulation QAM ?'))[0].chapterId, 'modulation');
     assert.deepEqual(await index.search('c-comnum', 'Quelle est la capitale de l’Australie ?'), []);
     assert.deepEqual(await index.search('c-comnum', 'Qui a gagné la coupe du monde 2022 ?'), []);
     // Un chapitre exclu (celui qu'on lit déjà) n'est pas renvoyé.
     const others = await index.search('c-comnum', 'capacité du canal de Shannon', { exclude: ['capacity'] });
-    assert.ok(others.every((p) => p.conceptId !== 'capacity'));
+    assert.ok(others.every((p) => p.chapterId !== 'capacity'));
   });
   test('hybride : avec des embeddings, les deux classements sont fusionnés', async () => {
     const embedder = new FakeEmbedder();
     embedder.ready = async () => true;
     const index = new InMemoryCourseIndex(repos(), embedder, { minSemantic: 0.3 });
     const found = await index.search('c-comnum', 'formule de Shannon pour la capacité');
-    assert.equal(found[0].conceptId, 'capacity');
+    assert.equal(found[0].chapterId, 'capacity');
     assert.notEqual(found[0].match.semantic, null);
     assert.equal(index.semantic, true);
   });
@@ -144,7 +144,7 @@ describe('recherche dans le cours (RAG)', () => {
     const index = new InMemoryCourseIndex(repos(list), embedder);
     assert.deepEqual(await index.search('c-comnum', 'turbo LDPC'), []);
     const calls = embedder.calls;
-    const noise = list.find((l) => l.conceptId === 'noise');
+    const noise = list.find((l) => l.chapterId === 'noise');
     noise.sections.push({ heading: 'Turbo et LDPC', body: 'Les turbo-codes et les codes LDPC approchent la limite de Shannon.' });
     noise.updatedAt = '2026-12-12T10:00:00.000Z';
     const found = await index.search('c-comnum', 'turbo LDPC');
@@ -155,9 +155,9 @@ describe('recherche dans le cours (RAG)', () => {
 
 describe('citations', () => {
   const sources = [
-    { n: 1, id: 'a', conceptId: 'nyquist', heading: 'Le théorème', text: 'Il faut fe ≥ 2B pour éviter le repliement spectral.' },
-    { n: 2, id: 'b', conceptId: 'sampling', heading: 'Période', text: 'La période d’échantillonnage Te vaut 1/fe.' },
-    { n: 3, id: 'c', conceptId: 'capacity', heading: 'Shannon', text: 'C = B·log2(1 + S/N).' },
+    { n: 1, id: 'a', chapterId: 'nyquist', heading: 'Le théorème', text: 'Il faut fe ≥ 2B pour éviter le repliement spectral.' },
+    { n: 2, id: 'b', chapterId: 'sampling', heading: 'Période', text: 'La période d’échantillonnage Te vaut 1/fe.' },
+    { n: 3, id: 'c', chapterId: 'capacity', heading: 'Shannon', text: 'C = B·log2(1 + S/N).' },
   ];
   test('les sources citées sont gardées et renumérotées ; les numéros inventés retirés', () => {
     const { text, used } = citedSources('Il faut fe ≥ 2B [3]. Sinon, repliement [3, 9]. Te = 1/fe [7].', sources);
@@ -198,9 +198,9 @@ describe('exercices générés : réponses numériques calculées par la platefo
     assert.equal(checks[0].part, 'partie 1');
   });
   test('sorties structurées : les chapitres possibles sont une enum, le calcul est exigé', () => {
-    const conceptsById = new Map([['nyquist', {}], ['capacity', {}]]);
-    const review = new ProgressReviewInteraction().schema({ conceptsById });
-    assert.deepEqual(review.properties.priorities.items.properties.conceptId.enum, ['nyquist', 'capacity']);
+    const chaptersById = new Map([['nyquist', {}], ['capacity', {}]]);
+    const review = new ProgressReviewInteraction().schema({ chaptersById });
+    assert.deepEqual(review.properties.priorities.items.properties.chapterId.enum, ['nyquist', 'capacity']);
     const gen = new ExerciseGeneratorInteraction().schema({ type: 'numeric', count: 2 });
     assert.ok(gen.properties.questions.items.required.includes('calcul'));
     assert.equal(gen.properties.questions.minItems, 2);

@@ -22,7 +22,7 @@ export interface ProfileValue {
   preferences?: { uiMode?: UiMode; reduceMotion?: boolean };
 }
 export interface QuestionValue {
-  conceptId: string;
+  chapterId: string;
   text: string;
   choices: string[];
   correctIndex: number;
@@ -69,7 +69,7 @@ export declare function validateProfile(input: {
 }): { value: ProfileValue; errors: FieldErrors };
 export declare function validateQuestion(
   input: Record<string, unknown>,
-  conceptIds: string[],
+  chapterIds: string[],
 ): { value: Record<string, unknown>; errors: FieldErrors };
 
 export interface CourseValue {
@@ -78,7 +78,7 @@ export interface CourseValue {
   description: string;
   published: boolean;
 }
-export interface ConceptValue {
+export interface ChapterValue {
   title: string;
   short: string;
   summary: string;
@@ -95,10 +95,10 @@ export interface TutorMessageValue {
   history: { role: 'user' | 'assistant'; content: string }[];
 }
 export declare function validateCourse(input: Partial<CourseValue>): { value: CourseValue; errors: FieldErrors };
-export declare function validateConcept(
-  input: Partial<ConceptValue>,
-  otherConceptIds: string[],
-): { value: ConceptValue; errors: FieldErrors };
+export declare function validateChapter(
+  input: Partial<ChapterValue>,
+  otherChapterIds: string[],
+): { value: ChapterValue; errors: FieldErrors };
 export declare function validateLesson(input: Partial<LessonValue>): { value: LessonValue; errors: FieldErrors };
 export declare function validateTutorMessage(input: Partial<TutorMessageValue>): {
   value: TutorMessageValue;

@@ -33,7 +33,7 @@ export class CoursePage {
   readonly titles = computed(
     () =>
       new Map(
-        (this.detail.hasValue() ? this.detail.value().concepts : []).map((c) => [c.id, c.title]),
+        (this.detail.hasValue() ? this.detail.value().chapters : []).map((c) => [c.id, c.title]),
       ),
   );
 
