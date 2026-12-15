@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { ApiService, errorMessage, fieldErrors } from '../../core/api';
+import { ApiService, DEMO_MODE, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
 import { DEMO_PASSWORD } from '../../core/demo-api';
 import { fieldError } from '../../core/forms';
@@ -29,6 +29,8 @@ export class Login {
   readonly mode = signal<Mode>('login');
   readonly limits = LIMITS;
   readonly demoPassword = DEMO_PASSWORD;
+  // Les comptes de démonstration et leur mot de passe public : seulement en mode démo.
+  readonly demoMode = DEMO_MODE;
 
   // Le formulaire réactif : un FormControl par champ, avec ses règles.
   readonly form = inject(NonNullableFormBuilder).group({

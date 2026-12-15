@@ -860,34 +860,6 @@ legend {
   color: var(--white);
   font-weight: 800;
 }
-.team__avatar--alt {
-  background: var(--red);
-}
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 var(--space-6);
-  border-left: 3px solid var(--line);
-  display: grid;
-  gap: var(--space-4);
-}
-.timeline__item {
-  position: relative;
-}
-.timeline__item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--space-6) - 9px);
-  top: 0.3rem;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 3px solid var(--cream);
-}
-.timeline__item p {
-  margin: 0;
-}
 .stack {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
