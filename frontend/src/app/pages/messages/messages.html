@@ -19,8 +19,7 @@
         <app-skeleton variant="list" [count]="3" label="Chargement des conversations…" />
       } @else if (threads.value().threads.length === 0) {
         <p class="muted small">
-          Aucune conversation pour l'instant. Pour écrire à ton enseignant, ouvre un de tes cours et
-          choisis « Écrire à l'enseignant ».
+          Aucune conversation. Ouvre un cours, puis « Écrire à l'enseignant ».
         </p>
       } @else {
         <ul class="inbox__threads" role="list">

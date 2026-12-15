@@ -15,6 +15,13 @@ import { UserPreferences } from './models';
 // dans son profil : ils sont alors réappliqués à chaque connexion (applyPreferences).
 export type UiMode = 'classique' | 'fiche';
 
+// Le nom affiché de chaque habillage. La valeur « classique » reste celle qui est enregistrée
+// (localStorage et profil en base) : seul le nom change. C'est l'habillage par défaut.
+export const UI_MODE_LABELS: Record<UiMode, string> = {
+  classique: 'Sidi Bou Saïd',
+  fiche: 'Fiche de révision',
+};
+
 const MODE_KEY = 'fhemt.ui';
 const MOTION_KEY = 'fhemt.motion';
 const FONTS_URL =

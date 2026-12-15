@@ -1,7 +1,7 @@
 <app-page-header
   eyebrow="Catalogue"
   heading="Les cours"
-  subtitle="Inscris-toi à un cours pour suivre tes leçons, faire ses exercices et voir ta progression."
+  subtitle="Inscris-toi à un cours pour suivre ta progression."
 >
   @if (auth.isTeacher()) {
     <a class="btn btn--primary" routerLink="/teacher/courses/new">+ Créer un cours</a>
@@ -65,9 +65,13 @@
     <p>{{ c.description }}</p>
     <div class="course-card__actions">
       @if (c.enrolled || c.canEdit) {
-        <button type="button" class="btn btn--primary btn--small" (click)="open(c)">Ouvrir</button>
+        <button type="button" class="btn btn--primary btn--small" (click)="open(c)">
+          Commencer le cours
+        </button>
       } @else {
-        <button type="button" class="btn btn--small btn--ghost" (click)="open(c)">Découvrir</button>
+        <button type="button" class="btn btn--small btn--ghost" (click)="open(c)">
+          Voir le cours
+        </button>
         <button
           type="button"
           class="btn btn--primary btn--small"

@@ -1,4 +1,4 @@
-<app-page-header eyebrow="Ma maîtrise" [heading]="greeting()">
+<app-page-header class="page-head--sidi" eyebrow="Ma maîtrise" [heading]="greeting()">
   <app-course-switcher />
 </app-page-header>
 
@@ -21,7 +21,7 @@
       @if (d.counts.notAssessed === d.concepts.length) {
         <app-empty-state
           heading="Aucun chapitre évalué pour l'instant"
-          message="Commence par un quiz de diagnostic : trois questions suffisent pour connaître ton niveau sur un concept."
+          message="Fais un premier quiz : trois questions suffisent."
         >
           <a class="btn btn--primary" [routerLink]="['/quiz', d.concepts[0].id]"
             >Commencer par « {{ d.concepts[0].title }} »</a
@@ -79,8 +79,10 @@
           </p>
         </article>
 
-        <article class="card stat next">
-          <p class="eyebrow">Prochaine étape</p>
+        <article class="stat next arch">
+          <p class="arch__eyebrow">
+            <span aria-hidden="true">✦ </span>Ta prochaine étape<span aria-hidden="true"> ✦</span>
+          </p>
           @if (path.error()) {
             <p class="muted">Ton parcours n'a pas pu être calculé.</p>
             <button type="button" class="btn btn--small" (click)="path.reload()">Réessayer</button>
@@ -88,9 +90,9 @@
             <div class="sk sk--line sk--w80" aria-hidden="true"></div>
             <div class="sk sk--line sk--w60" aria-hidden="true"></div>
           } @else if (nextStep(); as step) {
-            <h2 class="next__title">{{ step.title }}</h2>
+            <h2 class="next__title arch__title">{{ step.title }}</h2>
             <p class="muted">{{ step.reason }}</p>
-            <a class="btn btn--primary" [routerLink]="['/quiz', step.conceptId]">
+            <a class="btn btn--accent" [routerLink]="['/quiz', step.conceptId]">
               {{ actionLabel(step.level) }}
             </a>
           } @else {

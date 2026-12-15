@@ -2,12 +2,13 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth';
 import { MasteryBar } from '../../shared/mastery-bar/mastery-bar';
+import { SidiVillage } from '../../shared/sidi/sidi-art';
 
 // Page d'accueil (publique) : le problème, l'exemple « même note, lacunes opposées »
 // et les trois étapes de Fhemt ?.
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MasteryBar],
+  imports: [RouterLink, MasteryBar, SidiVillage],
   templateUrl: './home.html',
 })
 export class Home {

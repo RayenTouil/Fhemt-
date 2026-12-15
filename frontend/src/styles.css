@@ -1,4 +1,5 @@
 /* Version « fiche de révision », activée par le bouton Mode fiche (voir core/ui-mode.ts) */
+@import './ui-sidi.css';
 @import './ui-fiche.css';
 
 /* =====================================================================
@@ -14,26 +15,47 @@
    ===================================================================== */
 
 :root {
-  /* ---- couleurs de la charte --------------------------------------- */
-  --navy: #1b365d;
-  --navy-dark: #122543;
-  --red: #c8102e;
-  --red-dark: #a90d26;
-  --gold: #f2a900;
-  --gold-text: #8a6500; /* l'or quand il sert de texte : 4,9:1 sur le crème (AA) */
+  /* ---- couleurs de la charte : Sidi Bou Saïd ------------------------
+     Le bleu et le blanc dominent ; l'ocre et le rose restent de petites touches.
+     Contrastes (WCAG) : nuit/chaux 12,6:1 · bleu/chaux 6,1:1 · blanc/bleu 6,5:1 ·
+     ocre-texte/chaux 5,6:1 · ciel-texte/chaux 5,2:1 · bougainvillier/chaux 5,5:1 ·
+     nuit/ocre 6,2:1. L'ocre (2,0:1) et le ciel (2,2:1) purs ne servent qu'en fond ou en décor. */
+  --navy: #0b2e5e; /* Nuit : fonds sombres, barre de navigation, titres */
+  --navy-dark: #071f41;
+  --blue: #0e5fa8; /* Bleu Sidi Bou : couleur principale, boutons, liens */
+  --blue-dark: #0a4c88;
+  --sky: #5ab4e5; /* Ciel : accents, barres de progression (décor seulement) */
+  --sky-text: #1f6f9e; /* le ciel quand il sert de texte */
+  --sky-pale: #e4f2fb;
+  --red: #c2185b; /* Bougainvillier : « à revoir », alertes */
+  --red-dark: #9c1249;
+  --brick: #c8102e; /* rouge de la bande du pied de page (comme la bannière) */
+  --gold: #e8a33d; /* Ocre : l'accent unique (le « ? », la prochaine étape) */
+  --gold-text: #8a5a0b; /* l'ocre quand il sert de texte : 5,6:1 sur la chaux (AA) */
   --green: #277a4c; /* 5,3:1 sous un texte blanc (AA) */
-  --cream: #f7f4ee;
+  --cream: #faf8f3; /* Chaux : fond des pages */
   --card: #ffffff;
   --ink: #1d2433;
-  --muted: #5f6672; /* texte secondaire : 5,3:1 sur le crème (AA) */
-  --line: #e4e1da;
+  --muted: #5f6672; /* texte secondaire : 5,4:1 sur la chaux (AA) */
+  --line: #e3e6ec;
   --grey: #c9cdd4;
   --white: #ffffff;
+  --on-dark-text: #d6e4f5; /* texte clair sur la nuit : 10,4:1 */
+
+  /* ---- badges pâles (texte foncé sur fond pâle, ≥ 6:1) --------------- */
+  --badge-green-bg: #e3f4ea;
+  --badge-green-text: #1e5e3a;
+  --badge-ocre-bg: #fcefd9;
+  --badge-ocre-text: #7a4e05;
+  --badge-rose-bg: #fbe4ee;
+  --badge-rose-text: #9c1249;
+  --badge-grey-bg: #eef1f6;
 
   /* ---- surfaces ----------------------------------------------------- */
   --surface-soft: #fafaf7; /* fond très léger (boutons de démo, correction du quiz) */
-  --surface-blue: #eef1f6; /* bouton par défaut, lettre des choix, pied du tableau */
-  --track: #ecebe6; /* fond des barres et de l'anneau */
+  --surface-blue: #e8f0f9; /* bouton par défaut, lettre des choix, pied du tableau */
+  --track: #e2e8f0; /* fond gris-bleu des barres et de l'anneau */
+  --grad-blue: linear-gradient(90deg, var(--blue), var(--sky));
   --edge: #76808f; /* flèches de la carte : 4:1 sur blanc (≥ 3:1 pour un graphique) */
   --shimmer: rgba(255, 255, 255, 0.55); /* reflet qui passe sur les squelettes */
   --on-dark-soft: rgba(255, 255, 255, 0.14); /* survol dans la barre marine */
@@ -53,13 +75,14 @@
   --success-line: #b9e0c8;
 
   /* ---- formes --------------------------------------------------------- */
-  --radius: 14px;
+  --radius: 16px;
+  --radius-arch: 999px 999px var(--radius) var(--radius); /* haut en arc de cercle */
   --radius-md: 12px;
   --radius-sm: 10px;
   --radius-xs: 6px;
   --radius-pill: 999px;
-  --shadow: 0 6px 24px rgba(27, 54, 93, 0.08);
-  --shadow-lg: 0 12px 32px rgba(27, 54, 93, 0.14);
+  --shadow: 0 6px 24px rgba(11, 46, 94, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 46, 94, 0.14);
 
   /* ---- espacements : une échelle de 4 px, comme Material Design et Tailwind */
   --space-1: 0.25rem; /* 4 px */
@@ -75,7 +98,7 @@
   --page-width: 1080px;
 
   /* ---- focus : le contour qui montre où est le clavier ---------------- */
-  --focus: var(--navy);
+  --focus: var(--blue);
   --focus-on-dark: var(--gold);
 
   /* ---- mouvement ------------------------------------------------------ */

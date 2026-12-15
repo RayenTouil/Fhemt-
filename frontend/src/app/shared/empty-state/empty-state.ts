@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { SidiDoor } from '../sidi/sidi-art';
 
 // État vide : quand il n'y a encore rien à afficher, on ne laisse pas un trou blanc.
 // On dit pourquoi c'est vide et quoi faire ensuite (le bouton est projeté entre les balises).
@@ -9,12 +10,10 @@ import { Component, input } from '@angular/core';
 //   </app-empty-state>
 @Component({
   selector: 'app-empty-state',
+  imports: [SidiDoor],
   template: `
     <section class="card state state--empty">
-      <svg class="state__icon" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="9" y="7" width="30" height="36" rx="4" />
-        <path d="M16 17h16M16 24h16M16 31h9" />
-      </svg>
+      <app-sidi-door />
       <h2>{{ heading() }}</h2>
       @if (message()) {
         <p class="muted">{{ message() }}</p>

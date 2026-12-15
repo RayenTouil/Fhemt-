@@ -1,11 +1,8 @@
 <section class="hero">
-  <p class="eyebrow">Apprentissage adaptatif · Plusieurs cours, un seul suivi</p>
-  <h1>Sache ce que tu maîtrises.<br />Sache quoi réviser ensuite.</h1>
-  <p class="lead">
-    Avant chaque examen, la même question : <em>par où commencer ?</em> Fhemt ? y répond concept par
-    concept : un court quiz, un niveau de maîtrise pour chaque concept et un parcours de révision où
-    chaque étape vient avec sa raison.
-  </p>
+  <p class="hero__arabic" lang="ar" dir="rtl">فهمت<span class="hero__q">؟</span></p>
+  <p class="eyebrow">Révise mieux, pas plus</p>
+  <h1>Sache enfin quoi réviser.</h1>
+  <p class="lead">Fhemt ? mesure ta maîtrise de chaque chapitre et te dit quoi réviser.</p>
   <div class="hero__actions">
     @if (auth.isLoggedIn()) {
       <a
@@ -16,15 +13,13 @@
     } @else {
       <a class="btn btn--primary btn--lg" routerLink="/login">Commencer</a>
     }
-    <a class="btn btn--ghost btn--lg" routerLink="/" fragment="comment">Comment ça marche</a>
+    <a class="hero__link" routerLink="/" fragment="comment">Comment ça marche ↓</a>
   </div>
 </section>
 
 <section class="compare card" aria-labelledby="compare-title">
   <h2 id="compare-title">Même note, lacunes opposées</h2>
-  <p class="muted">
-    Une note cache ce que chaque étudiant doit réviser. La maîtrise par concept le montre.
-  </p>
+  <p class="muted">Une note cache tes lacunes. La maîtrise par chapitre les montre.</p>
   <div class="compare__grid">
     @for (student of students; track student.name) {
       <div class="compare__student">
@@ -42,28 +37,38 @@
   <ol class="grid grid--3 steps__list">
     <li class="card step">
       <span class="step__num" aria-hidden="true">1</span>
-      <h3>Quiz de diagnostic</h3>
-      <p>Trois questions rapides par concept, avec correction immédiate et explication.</p>
+      <h3>Fais un quiz</h3>
+      <p>Trois questions, corrigées tout de suite.</p>
     </li>
     <li class="card step">
       <span class="step__num" aria-hidden="true">2</span>
-      <h3>Tableau de maîtrise</h3>
-      <p>
-        Un niveau par concept, de <strong>faible</strong> à <strong>maîtrisé</strong>, et une carte
-        des concepts colorée selon ta maîtrise.
-      </p>
+      <h3>Vois ton niveau</h3>
+      <p>Chaque chapitre, de <strong>faible</strong> à <strong>maîtrisé</strong>.</p>
     </li>
     <li class="card step">
       <span class="step__num" aria-hidden="true">3</span>
-      <h3>Parcours personnalisé</h3>
-      <p>
-        Tes prochaines étapes, chacune avec sa raison :
-        <em>« révise l'échantillonnage avant Nyquist »</em>.
-      </p>
+      <h3>Suis ton parcours</h3>
+      <p>La prochaine étape, avec sa raison.</p>
     </li>
   </ol>
-  <p class="muted center">
-    Les enseignants ont une carte de chaleur de la classe : le concept où la classe bloque, en un
-    coup d'œil.
-  </p>
+  <p class="muted center">Enseignant ? Tu vois où ta classe bloque, en un coup d'œil.</p>
 </section>
+
+<section class="arch home-next" aria-labelledby="home-next-title">
+  <p class="arch__eyebrow">
+    <span aria-hidden="true">✦ </span>Ta prochaine étape<span aria-hidden="true"> ✦</span>
+  </p>
+  @if (auth.isLoggedIn()) {
+    <h2 id="home-next-title" class="arch__title">Reprends là où tu t'es arrêté</h2>
+    <p class="muted">Ton parcours t'attend, avec le prochain concept à réviser et sa raison.</p>
+    <a class="btn btn--accent btn--lg" [routerLink]="auth.isTeacher() ? '/teacher' : '/path'"
+      >Voir ma prochaine étape</a
+    >
+  } @else {
+    <h2 id="home-next-title" class="arch__title">Fais ton premier quiz</h2>
+    <p class="muted">Trois questions suffisent pour savoir où tu en es.</p>
+    <a class="btn btn--accent btn--lg" routerLink="/login">Commencer un quiz</a>
+  }
+</section>
+
+<app-sidi-village />

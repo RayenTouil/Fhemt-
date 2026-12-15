@@ -82,7 +82,7 @@ async function journey(page, width) {
 
   await step('accueil', async () => {
     await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
-    if (!(await text('h1')).startsWith('Sache ce que tu maîtrises')) throw new Error('titre');
+    if (!(await text('h1')).startsWith('Sache enfin quoi réviser')) throw new Error('titre');
   });
   await step('connexion démo (Amira)', () => login(0, '/dashboard'));
   await step('tableau de bord', async () => {

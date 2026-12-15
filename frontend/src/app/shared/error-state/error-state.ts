@@ -23,7 +23,7 @@ import { Component, input, output } from '@angular/core';
   `,
 })
 export class ErrorState {
-  readonly heading = input('Le chargement a échoué.');
+  readonly heading = input('Le chargement a échoué. Réessaie dans un instant.');
   readonly message = input.required<string>();
   readonly canRetry = input(true);
   readonly retry = output<void>();

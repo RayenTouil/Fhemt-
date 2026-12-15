@@ -87,12 +87,9 @@
         @if (assistant.enabled()) {
           <aside class="card ai-panel">
             <h2>Une question sur cette leçon ?</h2>
-            <p class="small muted">
-              L'assistant répond à partir de cette leçon et garde votre conversation pour ce
-              chapitre.
-            </p>
+            <p class="small muted">L'assistant répond à partir de cette leçon.</p>
             <button type="button" class="btn btn--primary" (click)="assistant.open.set(true)">
-              Demander à l'assistant
+              Poser une question
             </button>
           </aside>
         }

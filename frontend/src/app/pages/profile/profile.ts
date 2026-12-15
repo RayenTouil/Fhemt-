@@ -4,7 +4,7 @@ import { ApiService, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
 import { fieldError } from '../../core/forms';
 import { roleLabel } from '../../core/levels';
-import { UiModeService } from '../../core/ui-mode';
+import { UI_MODE_LABELS, UiModeService } from '../../core/ui-mode';
 import { LIMITS } from '../../core/validation';
 import { FieldControl, FormField } from '../../shared/form-field/form-field';
 import { PageHeader } from '../../shared/page-header/page-header';
@@ -23,6 +23,7 @@ export class Profile {
 
   readonly user = this.auth.user;
   readonly roleLabel = roleLabel;
+  readonly modeLabels = UI_MODE_LABELS;
   readonly initials = computed(() =>
     (this.user()?.name ?? '?')
       .split(/\s+/)

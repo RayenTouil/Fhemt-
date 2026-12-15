@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <footer class="footer">
+      <p class="footer__brand" aria-hidden="true">Fhemt <span>?</span> · فهمت؟</p>
       <nav aria-label="Liens du pied de page">
         <ul class="footer__links">
           <li><a routerLink="/about">À propos</a></li>

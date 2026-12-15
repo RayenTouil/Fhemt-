@@ -20,7 +20,7 @@ export const SITE_URL = 'https://fhemt.me';
 export const PAGES = [
   {
     path: '',
-    title: 'Fhemt ? · Sache ce que tu maîtrises',
+    title: 'Fhemt ? · Sache enfin quoi réviser',
     description:
       "Fhemt ? (فهمت؟) : plateforme d'apprentissage adaptatif. Plusieurs cours, des leçons, des quiz et des examens blancs : un niveau de maîtrise par chapitre et un parcours de révision où chaque étape a sa raison.",
     index: true,

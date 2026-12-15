@@ -18,7 +18,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Home, // chargé tout de suite : voir l'exception ci-dessus
-    title: 'Fhemt ? · Sache ce que tu maîtrises',
+    title: 'Fhemt ? · Sache enfin quoi réviser',
   },
   {
     path: 'about',

@@ -1,0 +1,508 @@
+/* =====================================================================
+   Fhemt ? — habillage « Sidi Bou Saïd » (version classique)
+   Le village bleu et blanc au-dessus de la mer, près de Tunis : murs passés à la
+   chaux, portes et moucharabiehs bleus, clous noirs, zellige, bougainvilliers.
+
+   Règles :
+   - les couleurs viennent des variables de styles.css ; les motifs ci-dessous sont
+     de petits SVG en data URI (quelques centaines d'octets, aucune image à charger,
+     autorisés par la CSP : img-src 'self' data:) ;
+   - les motifs décorent sans gêner la lecture : derrière le texte, très légers,
+     jamais porteurs d'information (pseudo-éléments ou SVG aria-hidden) ;
+   - tout est préfixé par :root:not([data-ui='fiche']) : la version « fiche »
+     (ui-fiche.css) garde son propre habillage.
+   ===================================================================== */
+
+:root {
+  /* Étoile khatam à 8 branches (deux carrés croisés), blanche à 9 % : fonds sombres. */
+  --motif-khatam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4.5'/%3E%3Cpath d='M0 0l6 6M56 0l-6 6M0 56l6-6M56 56l-6-6'/%3E%3C/g%3E%3C/svg%3E");
+  /* Moucharabieh : losanges et points, blanc à 8 %. */
+  --motif-moucharabieh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 1l10 10-10 10L1 11z' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/%3E%3Ccircle cx='11' cy='11' r='1.6' fill='%23fff' fill-opacity='.1'/%3E%3C/svg%3E");
+  /* Moucharabieh bleu très pâle, pour un fond clair (en-tête du tableau de bord). */
+  --motif-moucharabieh-clair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 1l10 10-10 10L1 11z' fill='none' stroke='%230e5fa8' stroke-opacity='.08' stroke-width='1.2'/%3E%3Ccircle cx='11' cy='11' r='1.6' fill='%230e5fa8' fill-opacity='.1'/%3E%3C/svg%3E");
+  /* Frise de zellige : étoile bleue, cœur ocre, points ciel. */
+  --frise-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cg fill='%230e5fa8'%3E%3Crect x='4' y='2' width='8' height='8'/%3E%3Crect x='4' y='2' width='8' height='8' transform='rotate(45 8 6)'/%3E%3C/g%3E%3Cpath d='M24 10l-4-4a2.3 2.3 0 014-2.4A2.3 2.3 0 0128 6z' fill='%23e8a33d'/%3E%3Ccircle cx='36' cy='6' r='1.6' fill='%235ab4e5'/%3E%3Ccircle cx='42' cy='6' r='1.6' fill='%235ab4e5'/%3E%3C/svg%3E");
+  /* Clous de porte : quatre points noirs en losange (puces, séparateurs). */
+  --motif-clous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg fill='%230b2e5e'%3E%3Ccircle cx='6' cy='1.8' r='1.5'/%3E%3Ccircle cx='10.2' cy='6' r='1.5'/%3E%3Ccircle cx='6' cy='10.2' r='1.5'/%3E%3Ccircle cx='1.8' cy='6' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  --motif-clous-ligne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6'%3E%3Ccircle cx='9' cy='3' r='1.6' fill='%230b2e5e' fill-opacity='.55'/%3E%3C/svg%3E");
+  /* Branche de bougainvillier : coin des alertes et des cartes « à revoir ». */
+  --motif-bougainvillier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='64'%3E%3Cpath d='M88 2C64 6 50 18 40 34S22 58 8 62' fill='none' stroke='%23476b3c' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%23c2185b'%3E%3Cpath d='M70 6l6-4 2 7-7 2z'/%3E%3Cpath d='M58 14l7-2-1 7-6 0z'/%3E%3Cpath d='M46 24l6-4 3 6-6 3z'/%3E%3Cpath d='M38 38l7-1-2 7-5-1z'/%3E%3Cpath d='M24 50l6-3 2 6-6 2z'/%3E%3C/g%3E%3Cg fill='%23e5508a'%3E%3Cpath d='M78 14l6-2v6l-5 1z'/%3E%3Cpath d='M52 30l5-3 2 6-5 1z'/%3E%3Cpath d='M30 44l6-1-1 6-5 0z'/%3E%3C/g%3E%3Cg fill='%23f7e3a1'%3E%3Ccircle cx='73' cy='7' r='1'/%3E%3Ccircle cx='50' cy='25' r='1'/%3E%3Ccircle cx='41' cy='40' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  --arch-shape: 50% 50% var(--radius) var(--radius) / 140px 140px var(--radius) var(--radius);
+}
+
+/* ---- fond général : chaux, avec un léger halo bleu en haut ------------------- */
+:root:not([data-ui='fiche']) body {
+  background:
+    radial-gradient(1200px 400px at 50% -200px, var(--sky-pale), transparent 70%) no-repeat,
+    var(--cream);
+}
+:root:not([data-ui='fiche']) a {
+  color: var(--blue);
+}
+:root:not([data-ui='fiche']) .link,
+:root:not([data-ui='fiche']) a:hover {
+  color: var(--blue-dark);
+}
+
+/* ---- barre de navigation : la nuit, avec l'étoile khatam ------------------------ */
+:root:not([data-ui='fiche']) .nav {
+  background-color: var(--navy);
+  background-image: var(--motif-khatam);
+  box-shadow: 0 2px 0 var(--blue);
+}
+:root:not([data-ui='fiche']) .nav a {
+  color: var(--white);
+}
+:root:not([data-ui='fiche']) .eyebrow {
+  color: var(--blue);
+}
+
+/* ---- boutons pilule ------------------------------------------------------------- */
+:root:not([data-ui='fiche']) .btn {
+  background: var(--surface-blue);
+  color: var(--navy);
+}
+:root:not([data-ui='fiche']) .btn--primary {
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 0 4px 14px -6px var(--blue);
+}
+:root:not([data-ui='fiche']) .btn--primary:hover {
+  background: var(--blue-dark);
+}
+/* Bouton secondaire : blanc, bordure bleue. */
+:root:not([data-ui='fiche']) .btn--ghost {
+  background: var(--card);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+:root:not([data-ui='fiche']) .nav .btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--on-dark-line);
+}
+:root:not([data-ui='fiche']) .nav .btn--primary {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: none;
+}
+/* Bouton accent ocre, texte nuit : un seul par écran (la prochaine étape). */
+.btn--accent,
+:root:not([data-ui='fiche']) .btn--accent {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 4px 14px -6px var(--gold-text);
+}
+:root:not([data-ui='fiche']) .btn--accent:hover {
+  background: var(--gold);
+  filter: brightness(1.05);
+}
+
+/* ---- cartes : chaux, et une frise de zellige en haut des cartes de cours ------- */
+:root:not([data-ui='fiche']) .course-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--space-5) + 6px);
+}
+:root:not([data-ui='fiche']) .course-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: var(--frise-zellige) repeat-x left center / 48px 12px;
+  opacity: 0.85;
+}
+
+/* Titres de section : une fine frise de zellige dessous. */
+:root:not([data-ui='fiche']) .page-head h1::after,
+:root:not([data-ui='fiche']) .steps h2::after,
+:root:not([data-ui='fiche']) .compare h2::after {
+  content: '';
+  display: block;
+  width: 144px;
+  height: 12px;
+  margin-top: var(--space-2);
+  background: var(--frise-zellige) repeat-x left center / 48px 12px;
+}
+:root:not([data-ui='fiche']) .steps h2::after {
+  margin-inline: auto;
+}
+
+/* Séparateurs et puces en clous de porte. */
+:root:not([data-ui='fiche']) hr {
+  border: 0;
+  height: 6px;
+  margin: var(--space-6) 0;
+  background: var(--motif-clous-ligne) repeat-x center / 18px 6px;
+}
+:root:not([data-ui='fiche']) .lesson ul,
+:root:not([data-ui='fiche']) .about ul {
+  list-style: none;
+  padding-left: var(--space-5);
+}
+:root:not([data-ui='fiche']) .lesson ul > li,
+:root:not([data-ui='fiche']) .about ul > li {
+  position: relative;
+}
+:root:not([data-ui='fiche']) .lesson ul > li::before,
+:root:not([data-ui='fiche']) .about ul > li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-5));
+  top: 0.45em;
+  width: 10px;
+  height: 10px;
+  background: var(--motif-clous) center / contain no-repeat;
+}
+
+/* Indicateur de chargement : un anneau de clous. */
+:root:not([data-ui='fiche']) .spinner {
+  border-style: dotted;
+  border-width: 3px;
+}
+
+/* ---- badges pilule pâles, avec un point de couleur -------------------------------- */
+:root:not([data-ui='fiche']) .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: var(--badge-grey-bg);
+  color: var(--navy);
+}
+:root:not([data-ui='fiche']) .badge::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: currentColor;
+}
+:root:not([data-ui='fiche']) .badge.is-mastered {
+  background: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+:root:not([data-ui='fiche']) .badge.is-in-progress {
+  background: var(--badge-ocre-bg);
+  color: var(--badge-ocre-text);
+}
+:root:not([data-ui='fiche']) .badge.is-weak {
+  background: var(--badge-rose-bg);
+  color: var(--badge-rose-text);
+}
+:root:not([data-ui='fiche']) .badge.is-not-assessed {
+  background: var(--badge-grey-bg);
+  color: var(--muted);
+}
+:root:not([data-ui='fiche']) .badge.kind-diagnostic {
+  background: var(--sky-pale);
+  color: var(--navy);
+}
+:root:not([data-ui='fiche']) .badge.kind-practice {
+  background: var(--badge-ocre-bg);
+  color: var(--badge-ocre-text);
+}
+:root:not([data-ui='fiche']) .badge.kind-prerequisite {
+  background: var(--badge-rose-bg);
+  color: var(--badge-rose-text);
+}
+
+/* ---- barres : fond gris-bleu ; la progression en dégradé bleu → ciel -------------
+   Les barres de maîtrise gardent la couleur de leur état (vert, ocre, rose), toujours
+   accompagnée d'un texte. */
+:root:not([data-ui='fiche']) .progress__fill,
+:root:not([data-ui='fiche']) .bar__fill.is-progress-fill {
+  background: var(--grad-blue);
+}
+:root:not([data-ui='fiche']) .ring {
+  background: conic-gradient(var(--blue) calc(var(--value) * 1%), var(--track) 0);
+}
+:root:not([data-ui='fiche']) .step__num,
+:root:not([data-ui='fiche']) .path__num {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* ---- alertes : un coin de bougainvillier ------------------------------------------- */
+:root:not([data-ui='fiche']) .alert--error {
+  position: relative;
+  padding-right: 96px;
+}
+:root:not([data-ui='fiche']) .alert--error::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 88px;
+  height: 64px;
+  background: var(--motif-bougainvillier) no-repeat top right / contain;
+  pointer-events: none;
+}
+
+/* ---- carte en arche : la forme signature (une seule par page) -------------------- */
+.arch {
+  position: relative;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: var(--arch-shape);
+  padding: var(--space-12) var(--space-6) var(--space-6);
+  box-shadow: var(--shadow);
+}
+.arch::before {
+  /* liseré intérieur, comme l'encadrement des portes */
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--sky-pale);
+  border-radius: var(--arch-shape);
+  pointer-events: none;
+}
+.arch__eyebrow {
+  color: var(--gold-text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+.arch__title {
+  color: var(--navy);
+}
+.arch > * {
+  position: relative;
+}
+.arch .btn {
+  margin-top: var(--space-2);
+}
+/* Sur le tableau de bord, la carte « Prochaine étape » devient l'arche. */
+:root:not([data-ui='fiche']) .next.arch {
+  align-items: center;
+  text-align: center;
+  padding-top: var(--space-10);
+}
+
+/* ---- en-tête du tableau de bord : moucharabieh très pâle -------------------------- */
+:root:not([data-ui='fiche']) .page-head--sidi .page-head {
+  background: var(--motif-moucharabieh-clair);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+/* ---- accueil : une bannière de nuit, comme celle du README ---------------------- */
+:root:not([data-ui='fiche']) .hero {
+  max-width: none;
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--gutter)) var(--space-8);
+  padding: var(--space-12) var(--gutter) var(--space-10);
+  background-color: var(--navy);
+  background-image: var(--motif-khatam);
+  color: var(--on-dark-text);
+  border-radius: 0 0 var(--radius) var(--radius);
+  position: relative;
+  overflow: hidden;
+  animation: hero-in var(--dur-slow) var(--ease-out) both; /* la seule animation d'entrée */
+}
+:root:not([data-ui='fiche']) .hero::after {
+  /* bande rouge + ocre en bas, comme la bannière */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: linear-gradient(var(--brick) 0 5px, var(--gold) 5px);
+}
+:root:not([data-ui='fiche']) .hero h1 {
+  color: var(--white);
+}
+:root:not([data-ui='fiche']) .hero .eyebrow {
+  color: var(--gold);
+}
+:root:not([data-ui='fiche']) .hero .lead {
+  color: var(--on-dark-text);
+  max-width: 680px;
+  margin-inline: auto;
+}
+:root:not([data-ui='fiche']) .hero .btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--on-dark-line);
+}
+:root:not([data-ui='fiche']) .hero .btn--primary {
+  background: var(--white);
+  color: var(--blue);
+}
+.hero__arabic {
+  display: table;
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-6) var(--space-1);
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-radius: 60px 60px var(--radius-xs) var(--radius-xs);
+}
+.hero__q {
+  color: var(--gold);
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---- illustrations (composants de shared/sidi) ----------------------------------- */
+.sidi-art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.sidi-door {
+  width: 120px;
+  margin: 0 auto var(--space-3);
+}
+.state--404 .sidi-door {
+  width: 150px;
+}
+.sidi-village {
+  width: 100%;
+  height: clamp(110px, 14vw, 170px); /* sur mobile, on recadre les côtés plutôt que de rétrécir */
+  margin-top: var(--space-10);
+  margin-bottom: calc(-1 * var(--space-12)); /* posé sur la bande du pied de page */
+}
+.home-next {
+  max-width: 560px;
+  margin: var(--space-10) auto 0;
+}
+.sidi-village + * {
+  margin-top: 0;
+}
+.sidi-lantern {
+  width: 18px;
+  height: 26px;
+  display: inline-block;
+  vertical-align: middle;
+  transform-origin: 50% 0;
+  animation: lantern-sway 1.6s ease-in-out infinite alternate;
+}
+@keyframes lantern-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.sidi-cage {
+  width: 22px;
+  height: 26px;
+  display: inline-block;
+  vertical-align: middle;
+}
+/* couleurs des illustrations : toujours les variables de la charte */
+.sa-wall {
+  fill: var(--white);
+}
+.sa-wall-shade {
+  fill: var(--surface-blue);
+}
+.sa-blue {
+  fill: var(--blue);
+}
+.sa-night {
+  fill: var(--navy);
+}
+.sa-sky {
+  fill: var(--sky);
+}
+.sa-sky-pale {
+  fill: var(--sky-pale);
+}
+.sa-gold {
+  fill: var(--gold);
+}
+.sa-rose {
+  fill: var(--red);
+}
+.sa-line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sa-line--blue {
+  stroke: var(--blue);
+}
+.sa-line--light {
+  stroke: var(--white);
+}
+.sa-line--gold {
+  stroke: var(--gold-text);
+}
+
+/* ---- pied de page : bande rouge + ocre, moucharabieh discret ----------------------- */
+:root:not([data-ui='fiche']) .footer {
+  position: relative;
+  background-color: var(--navy);
+  background-image: var(--motif-moucharabieh);
+  color: var(--on-dark-text);
+  padding: calc(var(--space-6) + 10px) var(--gutter) var(--space-8);
+}
+:root:not([data-ui='fiche']) .footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: linear-gradient(var(--brick) 0 6px, var(--gold) 6px);
+}
+:root:not([data-ui='fiche']) .footer a {
+  color: var(--white);
+}
+:root:not([data-ui='fiche']) .footer :focus-visible {
+  outline-color: var(--gold);
+}
+.footer__brand {
+  font-weight: 800;
+  color: var(--white);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-2) !important;
+}
+.footer__brand span {
+  color: var(--gold);
+}
+:root[data-ui='fiche'] .footer__brand,
+:root[data-ui='fiche'] .footer__brand span {
+  color: inherit;
+}
+
+/* ---- assistant : bouton blanc à la cage bleue ------------------------------------- */
+:root:not([data-ui='fiche']) .assistant__fab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--card);
+  color: var(--navy);
+  border: 2px solid var(--blue);
+  box-shadow: var(--shadow-lg);
+}
+.assistant__head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+:root[data-ui='fiche'] .sidi-cage .sa-line {
+  stroke: currentColor;
+}
+:root[data-ui='fiche'] .sidi-cage .sa-blue {
+  fill: currentColor;
+}
+
+/* Lien secondaire sous le bouton de l'accueil (un seul bouton principal). */
+.hero__link {
+  align-self: center;
+  font-weight: 600;
+  color: var(--navy);
+}
+:root:not([data-ui='fiche']) .hero .hero__link {
+  color: var(--white);
+}

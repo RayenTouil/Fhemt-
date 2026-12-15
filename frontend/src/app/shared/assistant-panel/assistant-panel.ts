@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
 import { AssistantService } from '../../core/assistant';
+import { SidiCage, SidiLantern } from '../sidi/sidi-art';
 
 const PLACE_LABELS: Record<string, string> = {
   lesson: 'cette leçon',
@@ -18,6 +19,7 @@ const PLACE_LABELS: Record<string, string> = {
 // adaptées à la page, et les boutons proposés par l'agent. Caché si l'IA n'est pas disponible.
 @Component({
   selector: 'app-assistant-panel',
+  imports: [SidiCage, SidiLantern],
   template: `
     @if (assistant.enabled() && assistant.context().place !== 'exam') {
       @if (assistant.open()) {
@@ -29,7 +31,7 @@ const PLACE_LABELS: Record<string, string> = {
         >
           <header class="assistant__head">
             <div>
-              <h2 id="assistant-title">Assistant</h2>
+              <h2 id="assistant-title"><app-sidi-cage /> Assistant</h2>
               <p class="small muted">À propos de {{ placeLabel() }}</p>
             </div>
             <div class="assistant__tools">
@@ -70,9 +72,7 @@ const PLACE_LABELS: Record<string, string> = {
                   m.role === 'user' ? 'Toi :' : 'Assistant :'
                 }}</span>
                 @if (m.pending && !m.content) {
-                  <span class="assistant__status">
-                    <span class="spinner" aria-hidden="true"></span> {{ m.status }}
-                  </span>
+                  <span class="assistant__status"> <app-sidi-lantern /> {{ m.status }} </span>
                 } @else {
                   <span class="assistant__text">{{ m.content }}</span>
                   @if (m.pending) {
@@ -135,9 +135,8 @@ const PLACE_LABELS: Record<string, string> = {
             } @empty {
               @if (!assistant.loading()) {
                 <p class="small muted">
-                  Je réponds à partir de tes cours et de ta progression, et je cite les sections de
-                  la leçon que j’utilise. Pendant un quiz, je te guide sans donner la réponse. Je ne
-                  modifie jamais rien : je te propose des pages à ouvrir.
+                  Je réponds avec tes cours et je cite mes sources. Pendant un quiz, je te guide
+                  sans donner la réponse.
                 </p>
               }
             }
@@ -180,7 +179,7 @@ const PLACE_LABELS: Record<string, string> = {
         [attr.aria-expanded]="assistant.open()"
         aria-controls="assistant-title"
       >
-        {{ assistant.open() ? 'Fermer' : 'Assistant' }}
+        <app-sidi-cage /> {{ assistant.open() ? 'Fermer' : 'Assistant' }}
       </button>
     }
   `,

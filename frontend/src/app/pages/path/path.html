@@ -1,7 +1,7 @@
 <app-page-header
   eyebrow="Parcours personnalisé"
   heading="Quoi faire ensuite, et pourquoi"
-  subtitle="Construit à partir de tes niveaux de maîtrise et des prérequis entre chapitres. Il change après chaque quiz."
+  subtitle="Calculé d'après ton niveau. Il change après chaque quiz."
 >
   <app-course-switcher />
 </app-page-header>
@@ -46,8 +46,7 @@
         }
       </ol>
       <p class="muted center small">
-        Règle : un concept est maîtrisé à partir de {{ mastered }}&nbsp;% ; un prérequis faible est
-        toujours proposé avant le concept qui en dépend.
+        Maîtrisé à partir de {{ mastered }}&nbsp;%. Les prérequis faibles passent en premier.
       </p>
     }
   </div>
