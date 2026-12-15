@@ -2024,6 +2024,35 @@ fieldset.field--invalid {
     background: var(--info-bg);
   }
 }
+/* Messagerie : la pastille des non-lus et le lien « Écrire » (les styles de la page
+   /messages sont dans pages/messages/messages.css, chargés avec elle). */
+.nav__badge {
+  display: inline-block;
+  min-width: 1.35rem;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+/* « Écrire » à côté du nom d'un étudiant, dans la vue enseignant. */
+.heatmap__write {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0.2rem var(--space-1); /* une cible d'au moins 24 px de haut, au doigt */
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+/* L'état vide (composant partagé) dans la colonne de la conversation. */
+.inbox__conversation .state {
+  box-shadow: none;
+  border: 0;
+  margin: 0;
+}
 @media print {
   .assistant,
   .assistant__fab {

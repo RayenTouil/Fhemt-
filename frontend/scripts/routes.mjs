@@ -60,6 +60,12 @@ export const PAGES = [
     index: false,
   },
   {
+    path: 'messages',
+    title: 'Messages · Fhemt ?',
+    description: 'La messagerie de Fhemt ? : écris à tes enseignants ou à tes étudiants.',
+    index: false,
+  },
+  {
     path: 'courses',
     title: 'Les cours · Fhemt ?',
     description: 'Le catalogue des cours de Fhemt ? : inscris-toi et révise chapitre par chapitre.',

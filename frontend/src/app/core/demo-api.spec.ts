@@ -271,6 +271,14 @@ describe('DemoApi (mode démo)', () => {
     });
   });
 
+  it('messagerie : la fonction demande le serveur (503)', async () => {
+    const server = { status: 503, error: { error: 'Cette fonction nécessite le serveur.' } };
+    await expect(run(api.inbox())).rejects.toMatchObject(server);
+    await expect(run(api.inboxUnread())).rejects.toMatchObject(server);
+    await expect(run(api.inboxThread())).rejects.toMatchObject(server);
+    await expect(run(api.inboxReply())).rejects.toMatchObject(server);
+  });
+
   it('une bonne réponse fait monter la maîtrise de 20 points', async () => {
     auth.setUser(student);
     const res = await run(api.answer('q1', { choiceIndex: 0 }));

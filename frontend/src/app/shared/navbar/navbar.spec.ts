@@ -25,7 +25,7 @@ describe('Navbar', () => {
       role: 'teacher',
     });
     fixture.detectChanges();
-    expect(links(fixture.nativeElement)).toEqual(['Cours', 'Ma classe', 'Exercices']);
+    expect(links(fixture.nativeElement)).toEqual(['Cours', 'Ma classe', 'Exercices', 'Messages']);
   });
 
   it('le bouton Menu ouvre et ferme le menu (aria-expanded), Échap le referme', () => {

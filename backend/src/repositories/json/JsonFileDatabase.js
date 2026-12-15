@@ -26,13 +26,15 @@ export const COLLECTIONS = [
   'mastery',
   'contactMessages',
   'passwordResets',
+  'inboxThreads',
+  'directMessages',
   'answers',
   'conversations',
   'exams',
   'examAttempts',
 ];
 // Collections créées vides, sans fichier seed (données produites par l'utilisation).
-const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts', 'contactMessages', 'passwordResets'];
+const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts', 'contactMessages', 'passwordResets', 'inboxThreads', 'directMessages'];
 
 // Les fichiers seed (data/seed, qui contient déjà les cours de data/packs : npm run seed:build),
 // lus en un objet { collection: [...] }. Sert aussi à npm run db:seed (MongoDB).

@@ -20,6 +20,8 @@ const CONTRACTS = {
   answers: contracts.AnswerRepository,
   contactMessages: contracts.ContactMessageRepository,
   passwordResets: contracts.PasswordResetRepository,
+  inboxThreads: contracts.InboxRepository,
+  directMessages: contracts.DirectMessageRepository,
   conversations: contracts.ConversationRepository,
   exams: contracts.ExamRepository,
   examAttempts: contracts.ExamAttemptRepository,
@@ -270,6 +272,54 @@ export function defineRepositoryContract(label, open, seed, { skip = false } = {
       assert.equal(await repos.conversations.remove('u-a', 't1'), true);
       assert.equal(await repos.conversations.remove('u-a', 't1'), false);
       assert.equal(await repos.conversations.find('u-a', 't1'), null);
+    });
+
+    it('messagerie : fils (sans doublon), non-lus, ordre', async () => {
+      const first = await repos.inboxThreads.findOrCreate({ participants: ['u-teacher', 'u-amira'], courseId: 'c-1' });
+      assert.match(first.id, /^th-/);
+      assert.deepEqual(first.participants, ['u-amira', 'u-teacher']); // triés
+      assert.equal(first.pairKey, 'u-amira|u-teacher');
+      assert.deepEqual(first.unread, { 'u-amira': 0, 'u-teacher': 0 });
+      assert.equal(first.lastMessage, null);
+      // Même paire, même cours, dans l'autre sens : le même fil.
+      assert.equal((await repos.inboxThreads.findOrCreate({ participants: ['u-amira', 'u-teacher'], courseId: 'c-1' })).id, first.id);
+      const [x, y] = await Promise.all([
+        repos.inboxThreads.findOrCreate({ participants: ['u-amira', 'u-teacher'], courseId: 'c-2' }),
+        repos.inboxThreads.findOrCreate({ participants: ['u-teacher', 'u-amira'], courseId: 'c-2' }),
+      ]);
+      assert.equal(x.id, y.id); // deux créations simultanées : un seul fil
+      const adminThread = await repos.inboxThreads.findOrCreate({ participants: ['u-admin', 'u-amira'], courseId: null });
+      assert.equal(adminThread.courseId, null);
+
+      await repos.inboxThreads.recordMessage(first.id, 'u-amira', { senderId: 'u-teacher', preview: 'Bonjour', at: '2026-12-01T10:00:00.000Z' });
+      await repos.inboxThreads.recordMessage(first.id, 'u-amira', { senderId: 'u-teacher', preview: 'Tu es là ?', at: '2026-12-01T10:05:00.000Z' });
+      await repos.inboxThreads.recordMessage(x.id, 'u-teacher', { senderId: 'u-amira', preview: 'Oui', at: '2026-12-01T09:00:00.000Z' });
+      const thread = await repos.inboxThreads.findById(first.id);
+      assert.deepEqual(thread.lastMessage, { senderId: 'u-teacher', preview: 'Tu es là ?', at: '2026-12-01T10:05:00.000Z' });
+      assert.equal(thread.unread['u-amira'], 2);
+      assert.equal(await repos.inboxThreads.unreadTotal('u-amira'), 2);
+      assert.equal(await repos.inboxThreads.unreadTotal('u-teacher'), 1);
+      assert.equal(await repos.inboxThreads.unreadTotal('u-personne'), 0);
+
+      // Ses fils, du plus récent au plus ancien (le fil sans message est daté de sa création).
+      const mine = (await repos.inboxThreads.findForUser('u-amira')).map((t) => t.id);
+      assert.deepEqual(mine, [adminThread.id, first.id, x.id]);
+      assert.deepEqual((await repos.inboxThreads.findForUser('u-teacher')).map((t) => t.id), [first.id, x.id]);
+
+      await repos.inboxThreads.markRead(first.id, 'u-amira');
+      assert.equal(await repos.inboxThreads.unreadTotal('u-amira'), 0);
+      assert.equal(await repos.inboxThreads.findById('inconnu'), null);
+    });
+
+    it('messagerie : messages d’un fil, du plus ancien au plus récent', async () => {
+      const sent = [];
+      for (const text of ['un', 'deux', 'trois']) sent.push(await repos.directMessages.create({ threadId: 'th-1', senderId: 'u-a', text }));
+      await repos.directMessages.create({ threadId: 'th-2', senderId: 'u-b', text: 'ailleurs' });
+      assert.match(sent[0].id, /^dm-/);
+      assert.ok(sent[0].at);
+      assert.deepEqual(await repos.directMessages.findByThread('th-1'), sent);
+      assert.deepEqual((await repos.directMessages.findByThread('th-1', 2)).map((m) => m.text), ['deux', 'trois']);
+      assert.deepEqual(await repos.directMessages.findByThread('inconnu'), []);
     });
 
     it('messages de contact : création et liste', async () => {

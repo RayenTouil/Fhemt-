@@ -26,6 +26,9 @@ import {
   GenerateRequest,
   GenerateResponse,
   Heatmap,
+  DirectMessage,
+  InboxPrepare,
+  InboxThread,
   Lesson,
   LessonResponse,
   MasteryResponse,
@@ -174,6 +177,43 @@ export class ApiService {
   // ---- création : un message du formulaire de contact ----------------------
   sendContact(message: ContactInput) {
     return this.http.post<{ ok: boolean; id: string }>(`${API_URL}/contact`, message);
+  }
+
+  // ---- messagerie ------------------------------------------------------------
+  inbox() {
+    return this.http.get<{ threads: InboxThread[]; unread: number }>(`${API_URL}/inbox`);
+  }
+
+  inboxUnread() {
+    return this.http.get<{ unread: number }>(`${API_URL}/inbox/unread`);
+  }
+
+  // Avant d'écrire : à qui, pour quel cours, et le fil existant s'il y en a un.
+  inboxPrepare(to: string, courseId: string | null) {
+    const params: Record<string, string> = { to };
+    if (courseId) params['courseId'] = courseId;
+    return this.http.get<InboxPrepare>(`${API_URL}/inbox/new`, { params });
+  }
+
+  inboxThread(threadId: string) {
+    return this.http.get<{ thread: InboxThread; messages: DirectMessage[] }>(
+      `${API_URL}/inbox/${encodeURIComponent(threadId)}`,
+    );
+  }
+
+  inboxStart(recipientId: string, courseId: string | null, text: string) {
+    return this.http.post<{ threadId: string; message: DirectMessage }>(`${API_URL}/inbox`, {
+      recipientId,
+      courseId,
+      text,
+    });
+  }
+
+  inboxReply(threadId: string, text: string) {
+    return this.http.post<{ threadId: string; message: DirectMessage }>(
+      `${API_URL}/inbox/${encodeURIComponent(threadId)}`,
+      { text },
+    );
   }
 
   // ---- espace enseignant ----------------------------------------------------

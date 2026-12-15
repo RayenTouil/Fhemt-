@@ -5,6 +5,7 @@ import { filter } from 'rxjs/operators';
 import { AuthService } from '../../core/auth';
 import { roleLabel } from '../../core/levels';
 import { UiModeService } from '../../core/ui-mode';
+import { UnreadMessages } from '../../core/unread-messages';
 
 // Barre de navigation, différente selon le rôle (visiteur, étudiant, enseignant).
 //
@@ -23,6 +24,7 @@ import { UiModeService } from '../../core/ui-mode';
 export class Navbar {
   readonly auth = inject(AuthService);
   readonly ui = inject(UiModeService);
+  readonly unread = inject(UnreadMessages);
   private readonly router = inject(Router);
   private readonly burger = viewChild<ElementRef<HTMLButtonElement>>('burger');
 

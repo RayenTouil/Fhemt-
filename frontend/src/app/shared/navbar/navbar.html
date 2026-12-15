@@ -21,6 +21,12 @@
       }
     </svg>
     <span>Menu</span>
+    @if (unread.count() > 0) {
+      <span class="nav__badge" aria-hidden="true">{{
+        unread.count() > 99 ? '99+' : unread.count()
+      }}</span>
+      <span class="visually-hidden">({{ unread.count() }} messages non lus)</span>
+    }
   </button>
 
   <div id="nav-menu" class="nav__menu">
@@ -52,6 +58,17 @@
             >Carte</a
           >
         }
+        <a routerLink="/messages" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+          >Messages
+          @if (unread.count() > 0) {
+            <span class="nav__badge" aria-hidden="true">{{
+              unread.count() > 99 ? '99+' : unread.count()
+            }}</span>
+            <span class="visually-hidden"
+              >({{ unread.count() }} {{ unread.count() > 1 ? 'non lus' : 'non lu' }})</span
+            >
+          }
+        </a>
       } @else {
         <a routerLink="/about" routerLinkActive="is-active" ariaCurrentWhenActive="page"
           >À propos</a
