@@ -19,6 +19,8 @@ services:
     buildCommand: npm --prefix backend ci
     startCommand: npm --prefix backend start
     healthCheckPath: /api/health
+    domains:
+      - api.fhemt.me
     envVars:
       - key: NODE_VERSION
         value: "24"
