@@ -1,0 +1,1598 @@
+{
+  "course": {
+    "id": "c-opt-indp2",
+    "code": "OPT-INDP2",
+    "title": "Composants et systèmes de communications optiques",
+    "description": "INDP2, période 2. Guidage dans les fibres (ouverture numérique, fréquence normalisée, monomode/multimode), atténuation et bilan de liaison, dispersions intermodale et chromatique, sources (DEL, laser à semi-conducteur, seuil, température), photodétecteurs PIN et APD, bruit et rapport signal à bruit. Exercices et examen au niveau des DS de l'école.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "opt-fibre",
+      "title": "Guidage dans la fibre optique",
+      "short": "Fibre & guidage",
+      "summary": "Loi de Snell–Descartes, réflexion totale, ouverture numérique, angle d'acceptance, fréquence normalisée V, condition monomode et nombre de modes.",
+      "prerequisites": []
+    },
+    {
+      "id": "opt-attenuation",
+      "title": "Atténuation et bilan de liaison",
+      "short": "Atténuation",
+      "summary": "Fenêtres de transmission, décibels et dBm, diffusion Rayleigh, absorption, bilan de puissance et longueur maximale d'une liaison.",
+      "prerequisites": [
+        "opt-fibre"
+      ]
+    },
+    {
+      "id": "opt-dispersion",
+      "title": "Dispersion et limitation du débit",
+      "short": "Dispersion",
+      "summary": "Dispersion intermodale (saut et gradient d'indice), dispersion chromatique, élargissement des impulsions, produit débit × distance.",
+      "prerequisites": [
+        "opt-fibre"
+      ]
+    },
+    {
+      "id": "opt-sources",
+      "title": "Sources optiques : DEL et lasers à semi-conducteur",
+      "short": "Sources",
+      "summary": "Gap direct, énergie des photons, DEL, émission stimulée, modes longitudinaux, gain au seuil, courant de seuil et température caractéristique T0, puissance émise.",
+      "prerequisites": []
+    },
+    {
+      "id": "opt-detecteurs",
+      "title": "Photodétecteurs PIN et APD",
+      "short": "Photodétecteurs",
+      "summary": "Efficacité quantique, sensibilité, longueur d'onde de coupure, bande passante RC et temps de transit, gain d'avalanche et facteur de bruit en excès.",
+      "prerequisites": [
+        "opt-sources"
+      ]
+    },
+    {
+      "id": "opt-bruit",
+      "title": "Bruit en réception et rapport signal à bruit",
+      "short": "Bruit & SNR",
+      "summary": "Bruit de grenaille, bruit thermique, SNR d'un récepteur PIN et d'un récepteur APD, puissance minimale détectable.",
+      "prerequisites": [
+        "opt-detecteurs"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "opt-fibre",
+      "intro": "Une fibre optique guide la lumière dans un cœur de silice d'indice n1, entouré d'une gaine d'indice n2 légèrement plus faible. Ce faible écart d'indice suffit à piéger la lumière sur des milliers de kilomètres. Ce chapitre explique comment, et combien de « chemins » (modes) la lumière peut emprunter.",
+      "sections": [
+        {
+          "heading": "Réflexion totale et ouverture numérique",
+          "body": "À l'interface cœur–gaine, la loi de Snell–Descartes s'écrit n1·sin θ1 = n2·sin θ2. Au-delà de l'angle critique θc = arcsin(n2/n1) (mesuré par rapport à la normale), il n'y a plus de rayon réfracté : la réflexion est totale et la lumière reste dans le cœur.\n\nCôté entrée, seuls les rayons qui arrivent sous un angle inférieur à l'angle d'acceptance θa sont guidés : l'ouverture numérique vaut NA = sin θa = √(n1² − n2²) (dans l'air) ≈ n1·√(2Δ), avec Δ = (n1 − n2)/n1. Pour n1 = 1,48 et n2 = 1,46 : NA ≈ 0,24, θa ≈ 14°."
+        },
+        {
+          "heading": "Modes et fréquence normalisée",
+          "body": "En optique ondulatoire, seuls certains profils de champ (modes) se propagent. Leur nombre est gouverné par la fréquence normalisée V = (2πa/λ)·NA, où a est le rayon du cœur.\n\nSi V < 2,405, seul le mode fondamental se propage : la fibre est monomode. La longueur d'onde de coupure λc = 2πa·NA/2,405 sépare les deux régimes : la fibre est monomode pour λ > λc. Une fibre à saut d'indice très multimode transporte environ V²/2 modes."
+        },
+        {
+          "heading": "Fibres usuelles",
+          "body": "Multimode à saut d'indice (cœur de 50 à 200 µm) : grand NA, connexion facile, mais forte dispersion intermodale. Multimode à gradient d'indice (cœur de 50 ou 62,5 µm) : l'indice décroît du centre vers la gaine, ce qui égalise les temps de parcours des modes. Monomode (cœur d'environ 8 à 9 µm, gaine de 125 µm) : la fibre des liaisons longue distance, monomode au-delà de λc ≈ 1260 nm."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Snell–Descartes",
+          "expression": "n1·sin θ1 = n2·sin θ2",
+          "note": ""
+        },
+        {
+          "label": "Angle critique",
+          "expression": "θc = arcsin(n2/n1)",
+          "note": "réflexion totale au-delà"
+        },
+        {
+          "label": "Ouverture numérique",
+          "expression": "NA = sin θa = √(n1² − n2²) ≈ n1√(2Δ)",
+          "note": "Δ = (n1 − n2)/n1"
+        },
+        {
+          "label": "Fréquence normalisée",
+          "expression": "V = (2πa/λ)·NA",
+          "note": "monomode si V < 2,405"
+        },
+        {
+          "label": "Longueur d'onde de coupure",
+          "expression": "λc = 2πa·NA/2,405",
+          "note": ""
+        },
+        {
+          "label": "Nombre de modes (saut d'indice)",
+          "expression": "M ≈ V²/2",
+          "note": "V grand"
+        }
+      ],
+      "example": {
+        "statement": "Fibre de rayon de cœur a = 4,1 µm et d'ouverture numérique NA = 0,12. Est-elle monomode à 1310 nm ? à 850 nm ?",
+        "steps": [
+          "À 1310 nm : V = 2π × 4,1/1,31 × 0,12 ≈ 2,36 < 2,405 : monomode.",
+          "Coupure : λc = 2π × 4,1 × 0,12/2,405 ≈ 1,285 µm.",
+          "À 850 nm : V ≈ 3,64 > 2,405 : quelques modes se propagent."
+        ],
+        "result": "Monomode au-delà de 1285 nm (donc à 1310 et 1550 nm), multimode à 850 nm."
+      }
+    },
+    {
+      "conceptId": "opt-attenuation",
+      "intro": "Même dans une silice ultra-pure, la lumière s'affaiblit en se propageant. L'atténuation, exprimée en dB/km, fixe la distance entre l'émetteur et le récepteur (ou entre deux amplificateurs). Le bilan de liaison vérifie qu'il reste assez de puissance au récepteur, avec une marge.",
+      "sections": [
+        {
+          "heading": "Décibels et dBm",
+          "body": "L'atténuation d'une liaison vaut A = 10·log10(Pe/Pr) dB. Une puissance s'exprime en dBm par rapport à 1 mW : P(dBm) = 10·log10(P/1 mW) ; 0 dBm = 1 mW, −3 dBm ≈ 0,5 mW, −30 dBm = 1 µW. Le grand avantage : les pertes en dB s'ADDITIONNENT le long de la liaison, Pr(dBm) = Pe(dBm) − Σ pertes(dB)."
+        },
+        {
+          "heading": "Origines de l'atténuation",
+          "body": "Diffusion Rayleigh, due aux fluctuations microscopiques de densité de la silice : elle varie en 1/λ⁴ et domine aux courtes longueurs d'onde. Absorption infrarouge au-delà de 1,6 µm, et pic d'absorption des ions OH⁻ vers 1383 nm (supprimé dans les fibres modernes). Pertes par courbure et micro-courbures, pertes aux connecteurs et aux épissures.\n\nD'où les fenêtres de transmission : 850 nm (≈ 2,5 dB/km), 1310 nm (≈ 0,35 dB/km, dispersion chromatique nulle) et 1550 nm (≈ 0,2 dB/km, minimum d'atténuation, amplificateurs à erbium)."
+        },
+        {
+          "heading": "Bilan de liaison",
+          "body": "Pr = Pe − α·L − Nc·Ac − Ns·As − marge, avec α en dB/km, Nc connecteurs de perte Ac, Ns épissures de perte As (souvent une tous les quelques km, donc proportionnelles à L) et une marge (vieillissement, réparations), typiquement 3 à 6 dB. La liaison fonctionne si Pr ≥ S, la sensibilité du récepteur. Longueur maximale : L = (Pe − S − pertes fixes − marge)/(α + As/pas d'épissure).\n\nAu-delà, il faut un amplificateur optique ou un régénérateur ; et il faut aussi vérifier que la dispersion ne limite pas la distance avant l'atténuation (chapitre suivant)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Atténuation",
+          "expression": "A = 10·log10(Pe/Pr) dB",
+          "note": ""
+        },
+        {
+          "label": "dBm",
+          "expression": "P(dBm) = 10·log10(P/1 mW)",
+          "note": ""
+        },
+        {
+          "label": "Bilan",
+          "expression": "Pr = Pe − αL − Nc·Ac − Ns·As − marge",
+          "note": "en dBm et dB"
+        },
+        {
+          "label": "Rayleigh",
+          "expression": "α_R ∝ 1/λ⁴",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Émetteur 0 dBm, sensibilité du récepteur −34 dBm, fibre à 0,22 dB/km, 2 connecteurs de 0,5 dB, une épissure de 0,1 dB tous les 4 km, marge de 3 dB. Longueur maximale ?",
+        "steps": [
+          "Budget disponible : 0 − (−34) = 34 dB.",
+          "Pertes fixes : 2 × 0,5 + 3 = 4 dB ; il reste 30 dB pour la fibre et les épissures.",
+          "Pertes par km : 0,22 + 0,1/4 = 0,245 dB/km.",
+          "L ≤ 30/0,245 ≈ 122 km."
+        ],
+        "result": "Environ 122 km, à condition que la dispersion ne limite pas avant."
+      }
+    },
+    {
+      "conceptId": "opt-dispersion",
+      "intro": "Une impulsion lumineuse s'élargit en se propageant : ses différentes composantes n'arrivent pas en même temps. Si l'élargissement devient comparable à la durée d'un bit, les impulsions voisines se chevauchent (interférence entre symboles) et le récepteur se trompe. La dispersion limite donc le produit débit × distance.",
+      "sections": [
+        {
+          "heading": "Dispersion intermodale",
+          "body": "Dans une fibre multimode à saut d'indice, le rayon axial et le rayon le plus incliné ne parcourent pas la même distance. L'écart de temps vaut Δτ ≈ L·n1·Δ/c (avec Δ = (n1 − n2)/n1). Pour n1 = 1,48 et Δ = 1 % : 49 ns/km, d'où un débit limité à environ 1/(2Δτ) ≈ 10 Mbit/s sur 1 km.\n\nFibre à gradient d'indice (profil parabolique) : les rayons inclinés traversent des zones d'indice plus faible, donc plus rapides ; l'écart tombe à Δτ ≈ L·n1·Δ²/(8c), environ 8/Δ = 800 fois moins. Fibre monomode : pas de dispersion intermodale."
+        },
+        {
+          "heading": "Dispersion chromatique",
+          "body": "La vitesse de groupe dépend de la longueur d'onde (dispersion du matériau et du guide). Une source de largeur spectrale Δλ produit un élargissement Δτ = |D|·L·Δλ, où D s'exprime en ps/(nm·km). Fibre monomode standard : D ≈ 0 vers 1310 nm, D ≈ 17 ps/(nm·km) à 1550 nm. Les fibres à dispersion décalée ramènent le zéro vers 1550 nm.\n\nCritère usuel (NRZ) : l'élargissement doit rester inférieur au quart de la durée d'un bit, B·|D|·L·Δλ ≤ 1/4. À débit B quatre fois plus grand, la distance permise est divisée par 4 (si Δλ reste fixé par la source)."
+        },
+        {
+          "heading": "Produit bande × longueur",
+          "body": "On caractérise une fibre multimode par son produit bande passante × longueur (en MHz·km) : 20 MHz·km pour un saut d'indice, 500 MHz·km à quelques GHz·km pour un gradient d'indice. La bande disponible décroît en raison inverse de la longueur. Compenser la dispersion (fibres DCF, réseaux de Bragg, traitement numérique en détection cohérente) permet d'aller bien au-delà."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Intermodale (saut d'indice)",
+          "expression": "Δτ ≈ L·n1·Δ/c",
+          "note": ""
+        },
+        {
+          "label": "Intermodale (gradient d'indice)",
+          "expression": "Δτ ≈ L·n1·Δ²/(8c)",
+          "note": ""
+        },
+        {
+          "label": "Chromatique",
+          "expression": "Δτ = |D|·L·Δλ",
+          "note": "D en ps/(nm·km)"
+        },
+        {
+          "label": "Limite (NRZ)",
+          "expression": "B·|D|·L·Δλ ≤ 1/4",
+          "note": ""
+        },
+        {
+          "label": "Débit limité par Δτ",
+          "expression": "B ≈ 1/(2Δτ)",
+          "note": "ordre de grandeur"
+        }
+      ],
+      "example": {
+        "statement": "Fibre monomode, D = 17 ps/(nm·km) à 1550 nm, source de largeur Δλ = 0,1 nm. Distance maximale à 10 Gbit/s et à 2,5 Gbit/s ?",
+        "steps": [
+          "|D|·Δλ = 17 × 0,1 = 1,7 ps/km.",
+          "À 10 Gbit/s : L ≤ 0,25/(10·10^9 × 1,7·10^-12) ≈ 14,7 km.",
+          "À 2,5 Gbit/s : L ≤ 0,25/(2,5·10^9 × 1,7·10^-12) ≈ 58,8 km."
+        ],
+        "result": "14,7 km à 10 Gbit/s contre 58,8 km à 2,5 Gbit/s : la dispersion chromatique, et non l'atténuation, limite ces liaisons."
+      }
+    },
+    {
+      "conceptId": "opt-sources",
+      "intro": "Les sources des communications optiques sont des composants à semi-conducteur : diodes électroluminescentes (DEL) pour les liaisons courtes et bon marché, lasers pour le haut débit et la longue distance. Les deux émettent par recombinaison électron–trou ; le laser ajoute une cavité et l'émission stimulée.",
+      "sections": [
+        {
+          "heading": "Gap, photons et matériaux",
+          "body": "Un photon émis par recombinaison a une énergie proche du gap : E = hc/λ, soit λ(µm) ≈ 1,24/E(eV). GaAs (1,42 eV) émet vers 870 nm ; InGaAsP sur InP couvre 1,3 à 1,6 µm ; GaN (3,4 eV) émet dans le bleu.\n\nOn utilise des matériaux à gap DIRECT : le minimum de la bande de conduction et le maximum de la bande de valence sont au même vecteur d'onde, la recombinaison radiative ne demande pas de phonon et elle est efficace. Dans un gap indirect (silicium), elle est très peu probable."
+        },
+        {
+          "heading": "DEL",
+          "body": "La DEL émet par émission spontanée : spectre large (30 à 100 nm), lumière incohérente, puissance proportionnelle au courant, faible couplage dans la fibre. Puissance émise : P = η_int·η_ext·(hc/λ)·(I/q) ; le rendement interne baisse avec la température (recombinaisons non radiatives plus nombreuses) et le rendement d'extraction est limité par la réflexion totale à la surface du semi-conducteur."
+        },
+        {
+          "heading": "Laser à semi-conducteur : cavité, modes, seuil",
+          "body": "Les faces clivées forment une cavité de Fabry-Pérot (réflectivité R = ((n − 1)/(n + 1))² ≈ 0,31 pour n = 3,5). Modes longitudinaux espacés de Δλ = λ²/(2nL). Le laser oscille quand le gain compense les pertes : g_th = α_i + (1/(2L))·ln(1/(R1R2)), gain modal au seuil qui compense pertes internes et pertes par les miroirs.\n\nSous le seuil, l'émission spontanée domine (comme une DEL). Au-dessus, l'émission stimulée domine, le gain reste bloqué à g_th et la puissance croît linéairement : P = η_d·(I − I_th), η_d étant le rendement de pente (W/A). Une double hétérostructure confine à la fois les porteurs (barrières de gap) et la lumière (indice plus élevé de la couche active), ce qui abaisse le seuil. Un laser DFB (réseau de Bragg) ne garde qu'un mode : spectre très étroit, stabilité spectrale."
+        },
+        {
+          "heading": "Température",
+          "body": "Le courant de seuil croît exponentiellement avec la température : I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0), où T0 est la température caractéristique (≈ 50 à 70 K pour InGaAsP, plus pour GaAs). À courant constant, un laser qui chauffe émet donc moins ; la longueur d'onde dérive aussi (environ 0,1 nm/K pour un DFB). D'où la régulation thermique par module Peltier des lasers de transmission."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Énergie d'un photon",
+          "expression": "E = hc/λ ; λ(µm) ≈ 1,24/E(eV)",
+          "note": ""
+        },
+        {
+          "label": "Puissance d'une DEL",
+          "expression": "P = η_int·η_ext·(hc/λ)·I/q",
+          "note": ""
+        },
+        {
+          "label": "Réflectivité d'une face clivée",
+          "expression": "R = ((n − 1)/(n + 1))²",
+          "note": ""
+        },
+        {
+          "label": "Modes longitudinaux",
+          "expression": "Δλ = λ²/(2nL)",
+          "note": ""
+        },
+        {
+          "label": "Gain au seuil",
+          "expression": "g_th = α_i + (1/(2L))·ln(1/(R1R2))",
+          "note": ""
+        },
+        {
+          "label": "Courant de seuil",
+          "expression": "I_th(T) = I_ref·exp((T − T_ref)/T0)",
+          "note": ""
+        },
+        {
+          "label": "Puissance au-dessus du seuil",
+          "expression": "P = η_d·(I − I_th)",
+          "note": "η_d en W/A"
+        }
+      ],
+      "example": {
+        "statement": "Laser InGaAsP à 1310 nm, cavité de 250 µm, indice 3,5, faces clivées, pertes internes 20 cm⁻¹, bande de gain de 30 nm. Espacement des modes, nombre de modes et gain au seuil ?",
+        "steps": [
+          "Δλ = (1,31·10^-6)²/(2 × 3,5 × 250·10^-6) ≈ 0,98 nm.",
+          "Dans 30 nm de gain : environ 30/0,98 ≈ 30 modes.",
+          "R = (2,5/4,5)² ≈ 0,309 sur chaque face.",
+          "g_th = 20 + (1/(2 × 0,025 cm))·ln(1/0,309²) = 20 + 20 × 2,35 ≈ 67 cm⁻¹."
+        ],
+        "result": "Δλ ≈ 0,98 nm, une trentaine de modes (laser multimode longitudinal) et g_th ≈ 67 cm⁻¹, dont 47 cm⁻¹ de pertes par les miroirs."
+      }
+    },
+    {
+      "conceptId": "opt-detecteurs",
+      "intro": "Le photodétecteur convertit la puissance optique reçue en courant électrique. Il doit être sensible à la longueur d'onde utilisée, rapide et peu bruyant. Deux familles : la photodiode PIN, simple et rapide, et la photodiode à avalanche (APD), qui amplifie le courant à l'intérieur même du composant.",
+      "sections": [
+        {
+          "heading": "Efficacité quantique et sensibilité",
+          "body": "L'efficacité quantique η est le nombre d'électrons collectés par photon incident. La sensibilité (responsivité) vaut R = I_ph/P = η·q·λ/(hc), soit R ≈ η·λ(µm)/1,24 A/W : à η égal, une photodiode est plus sensible aux grandes longueurs d'onde (chaque watt contient plus de photons).\n\nUn photon n'est absorbé que si son énergie dépasse le gap : longueur d'onde de coupure λc = hc/Eg (1,24/Eg en µm). Le silicium (λc ≈ 1,1 µm) convient à 850 nm, le GaAs (λc ≈ 870 nm) aussi, l'InGaAs (λc ≈ 1,7 µm) est utilisé à 1310 et 1550 nm. Au-delà de λc, η ≈ 0."
+        },
+        {
+          "heading": "Rapidité",
+          "body": "Deux limites : le temps de transit des porteurs dans la zone intrinsèque (une zone épaisse absorbe mieux mais est plus lente) et la constante de temps RC : f_RC = 1/(2π·R_L·C_j). Pour C_j = 1 pF et R_L = 50 Ω, f_RC ≈ 3,2 GHz. Pour accélérer sans trop perdre en rendement : réduire la surface (donc C_j), amincir la zone intrinsèque avec une architecture à éclairement latéral ou guide d'onde, et utiliser un amplificateur transimpédance plutôt qu'une forte résistance de charge."
+        },
+        {
+          "heading": "Photodiode à avalanche (APD)",
+          "body": "Sous forte polarisation inverse, les porteurs créent d'autres paires par ionisation par impact : le photocourant est multiplié par M (typiquement 10 à 100). Mais la multiplication est aléatoire : elle ajoute un bruit en excès, décrit par F(M) = k·M + (1 − k)·(2 − 1/M), où k est le rapport des coefficients d'ionisation (≈ 0,02 pour le silicium, 0,3 à 0,5 pour l'InGaAs). L'APD est intéressante quand le bruit thermique du récepteur domine ; elle demande une tension de polarisation élevée et sensible à la température."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Efficacité quantique",
+          "expression": "η = (I_ph/q)/(P/(hν))",
+          "note": ""
+        },
+        {
+          "label": "Sensibilité",
+          "expression": "R = ηqλ/(hc) ≈ η·λ(µm)/1,24 A/W",
+          "note": ""
+        },
+        {
+          "label": "Coupure",
+          "expression": "λc = hc/Eg ≈ 1,24/Eg(eV) µm",
+          "note": ""
+        },
+        {
+          "label": "Bande RC",
+          "expression": "f_RC = 1/(2π R_L C_j)",
+          "note": ""
+        },
+        {
+          "label": "Courant d'une APD",
+          "expression": "I = M·R·P",
+          "note": ""
+        },
+        {
+          "label": "Facteur de bruit en excès",
+          "expression": "F(M) = kM + (1 − k)(2 − 1/M)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Photodiode PIN en GaAs (coupure 870 nm), η = 0,75 à 850 nm, puissance reçue 0,5 mW. Sensibilité, photocourant, et comportement à 950 nm ?",
+        "steps": [
+          "R = 0,75 × 0,85/1,24 ≈ 0,514 A/W.",
+          "I_ph = R·P ≈ 0,514 × 0,5 mW ≈ 0,257 mA.",
+          "À 950 nm > λc = 870 nm : l'énergie des photons (1,31 eV) est inférieure au gap (1,42 eV) : pas d'absorption, η ≈ 0."
+        ],
+        "result": "R ≈ 0,51 A/W et I_ph ≈ 0,26 mA à 850 nm ; la photodiode GaAs est aveugle à 950 nm."
+      }
+    },
+    {
+      "conceptId": "opt-bruit",
+      "intro": "La qualité d'une réception optique se mesure par le rapport signal à bruit (SNR) du photocourant, qui fixe la probabilité d'erreur. Deux bruits dominent : le bruit de grenaille, lié à la nature corpusculaire du courant, et le bruit thermique de la résistance de charge. Le choix entre PIN et APD en découle.",
+      "sections": [
+        {
+          "heading": "Bruit de grenaille et bruit thermique",
+          "body": "Bruit de grenaille : σ_s² = 2q·(I_ph + I_d)·B, proportionnel au courant (I_d : courant d'obscurité). Bruit thermique de la charge R_L : σ_T² = 4k_B·T·B/R_L, indépendant du signal. À 300 K, sur 50 Ω et 2,5 GHz, il vaut environ 0,91 µA efficaces : il domine dès que le signal est faible."
+        },
+        {
+          "heading": "SNR d'un récepteur PIN et d'un récepteur APD",
+          "body": "PIN : SNR = I_ph²/(2q·I_ph·B + 4k_B·T·B/R_L). Limité par le bruit thermique à faible puissance (SNR ∝ P²), par la grenaille à forte puissance (SNR ∝ P).\n\nAPD : le signal est multiplié par M, le bruit de grenaille par M²·F(M), le bruit thermique ne change pas : SNR = (M·I_ph)²/(2q·I_ph·M²·F(M)·B + 4k_B·T·B/R_L). Le gain améliore fortement le SNR tant que le bruit thermique domine ; au-delà d'un gain optimal, le bruit en excès l'emporte. Une température plus élevée augmente le bruit thermique et modifie le gain d'avalanche à tension fixe."
+        },
+        {
+          "heading": "Puissance minimale détectable",
+          "body": "La puissance équivalente de bruit (NEP) est la puissance qui donne un SNR de 1 : P_min = i_bruit/(M·R) pour un bruit en courant i_bruit ramené à l'entrée. Elle s'exprime souvent par √Hz. Pour atteindre une probabilité d'erreur de 10^-9 en NRZ, il faut un facteur Q d'environ 6 (rapport signal/bruit sur les niveaux de décision), d'où des sensibilités typiques de −30 à −40 dBm."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Grenaille",
+          "expression": "σ_s² = 2q(I_ph + I_d)B",
+          "note": ""
+        },
+        {
+          "label": "Thermique",
+          "expression": "σ_T² = 4k_B T B/R_L",
+          "note": ""
+        },
+        {
+          "label": "SNR PIN",
+          "expression": "SNR = I_ph²/(2qI_phB + 4k_BTB/R_L)",
+          "note": ""
+        },
+        {
+          "label": "SNR APD",
+          "expression": "SNR = (M I_ph)²/(2qI_ph M² F(M) B + 4k_BTB/R_L)",
+          "note": ""
+        },
+        {
+          "label": "Puissance minimale",
+          "expression": "P_min = i_bruit/(M·R)",
+          "note": "SNR = 1"
+        }
+      ],
+      "example": {
+        "statement": "APD InGaAs à 1550 nm : η = 0,85, M = 15, k = 0,3, puissance reçue 0,5 µW, R_L = 50 Ω, B = 2,5 GHz, T = 300 K. SNR de l'APD et de la même photodiode sans gain (PIN) ?",
+        "steps": [
+          "R = 0,85 × 1,55/1,24 ≈ 1,063 A/W ; I_ph ≈ 0,531 µA ; M·I_ph ≈ 7,97 µA.",
+          "F(15) = 0,3 × 15 + 0,7 × (2 − 1/15) ≈ 5,85.",
+          "Bruit thermique : 4k_BTB/R_L ≈ 8,28·10^-13 A² ; bruit APD : 2qI_phM²F·B ≈ 2,8·10^-13 A².",
+          "SNR APD ≈ (7,97·10^-6)²/(1,11·10^-12) ≈ 57, soit 16,6 dB ; PIN : ≈ 0,34, soit −4,7 dB."
+        ],
+        "result": "L'APD gagne plus de 21 dB sur la PIN : à 0,5 µW et 2,5 GHz, le bruit thermique écrase le signal d'une PIN."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "opt-fibre-1",
+      "conceptId": "opt-fibre",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Dans une fibre optique à saut d'indice, la lumière est guidée grâce :",
+      "choices": [
+        "à une gaine métallique réfléchissante",
+        "à la diffraction par la gaine",
+        "à l'absorption par la gaine",
+        "à la réflexion totale à l'interface cœur–gaine (n1 > n2)"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Que se passe-t-il au-delà de l'angle critique ?"
+      ],
+      "explanation": "Le cœur a un indice n1 légèrement supérieur à celui de la gaine n2 : au-delà de l'angle critique arcsin(n2/n1), la réflexion à l'interface est totale et la lumière reste piégée dans le cœur."
+    },
+    {
+      "id": "opt-fibre-2",
+      "conceptId": "opt-fibre",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Indice du cœur n1 = 1,48, indice de la gaine n2 = 1,46. Ouverture numérique de la fibre ?",
+      "answer": 0.2425,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "sqrt(1.48^2-1.46^2)",
+      "hints": [
+        "NA = √(n1² − n2²)."
+      ],
+      "explanation": "NA = √(1,48² − 1,46²) = √(2,1904 − 2,1316) = √0,0588 ≈ 0,2425."
+    },
+    {
+      "id": "opt-fibre-3",
+      "conceptId": "opt-fibre",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Même fibre (NA ≈ 0,2425), lumière injectée depuis l'air : demi-angle d'acceptance en degrés ?",
+      "answer": 14.03,
+      "tolerance": 0.01,
+      "unit": "°",
+      "calcul": "deg(asin(sqrt(1.48^2-1.46^2)))",
+      "hints": [
+        "sin θa = NA."
+      ],
+      "explanation": "θa = arcsin(0,2425) ≈ 14,0° : seuls les rayons inclinés de moins de 14° sur l'axe sont guidés."
+    },
+    {
+      "id": "opt-fibre-4",
+      "conceptId": "opt-fibre",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Angle critique (en degrés, mesuré par rapport à la normale) à l'interface cœur (1,48)–gaine (1,46) ?",
+      "answer": 80.57,
+      "tolerance": 0.005,
+      "unit": "°",
+      "calcul": "deg(asin(1.46/1.48))",
+      "hints": [
+        "θc = arcsin(n2/n1)."
+      ],
+      "explanation": "θc = arcsin(1,46/1,48) ≈ 80,6° : seuls les rayons rasants (plus de 80,6° par rapport à la normale, donc moins de 9,4° par rapport à l'axe dans le cœur) sont totalement réfléchis."
+    },
+    {
+      "id": "opt-fibre-5",
+      "conceptId": "opt-fibre",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Fibre de rayon de cœur a = 4,1 µm et d'ouverture numérique NA = 0,12.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Fréquence normalisée V à 1310 nm.",
+          "answer": 2.36,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2*pi*4.1/1.31*0.12"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Longueur d'onde de coupure (nm).",
+          "answer": 1285.4,
+          "tolerance": 0.005,
+          "unit": "nm",
+          "calcul": "2*pi*4.1*0.12/2.405*1000"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) À 850 nm, la fibre est :",
+          "choices": [
+            "monomode",
+            "coupée : aucun mode ne passe",
+            "multimode (V ≈ 3,64)"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "V = (2πa/λ)·NA ; monomode si V < 2,405."
+      ],
+      "explanation": "a) V = 2π × 4,1/1,31 × 0,12 ≈ 2,36 < 2,405 : monomode à 1310 nm. b) λc = 2πa·NA/2,405 ≈ 1285 nm. c) À 850 nm, V ≈ 3,64 : quelques modes se propagent (environ V²/2 ≈ 6 en ordre de grandeur). Le mode fondamental, lui, n'a pas de coupure."
+    },
+    {
+      "id": "opt-fibre-6",
+      "conceptId": "opt-fibre",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Fibre multimode à saut d'indice : rayon de cœur 25 µm, n1 = 1,48, n2 = 1,46, λ = 850 nm.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Fréquence normalisée V.",
+          "answer": 44.81,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2*pi*25/0.85*sqrt(1.48^2-1.46^2)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Nombre approximatif de modes guidés.",
+          "answer": 1004,
+          "tolerance": 0.02,
+          "unit": "",
+          "calcul": "(2*pi*25/0.85*sqrt(1.48^2-1.46^2))^2/2"
+        }
+      ],
+      "hints": [
+        "M ≈ V²/2 pour une fibre à saut d'indice."
+      ],
+      "explanation": "a) V = 2π × 25/0,85 × 0,2425 ≈ 44,8. b) M ≈ V²/2 ≈ 1000 modes : chacun a son propre temps de parcours, d'où une forte dispersion intermodale."
+    },
+    {
+      "id": "opt-fibre-7",
+      "conceptId": "opt-fibre",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : une fibre n'est monomode qu'au-delà de sa longueur d'onde de coupure (V < 2,405).",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "V diminue quand λ augmente."
+      ],
+      "explanation": "Vrai : V = 2πa·NA/λ diminue quand λ augmente ; pour λ > λc, V < 2,405 et seul le mode fondamental se propage."
+    },
+    {
+      "id": "opt-att-1",
+      "conceptId": "opt-attenuation",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Dans quelle fenêtre la silice présente-t-elle son atténuation minimale ?",
+      "choices": [
+        "850 nm",
+        "1550 nm (≈ 0,2 dB/km)",
+        "1310 nm",
+        "650 nm"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Rayleigh décroît en 1/λ⁴, l'absorption infrarouge augmente au-delà de 1,6 µm."
+      ],
+      "explanation": "Le minimum (≈ 0,2 dB/km) est vers 1550 nm, entre la diffusion Rayleigh qui décroît avec λ et l'absorption infrarouge. 1310 nm (≈ 0,35 dB/km) est la fenêtre de dispersion chromatique nulle."
+    },
+    {
+      "id": "opt-att-2",
+      "conceptId": "opt-attenuation",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "On injecte 1 mW dans 40 km de fibre à 0,25 dB/km. Puissance reçue (en µW) ?",
+      "answer": 100,
+      "tolerance": 0.01,
+      "unit": "µW",
+      "calcul": "1000*10^(-0.25*40/10)",
+      "hints": [
+        "Perte totale en dB, puis retour en linéaire."
+      ],
+      "explanation": "Perte : 0,25 × 40 = 10 dB, soit un facteur 10 : 1 mW devient 0,1 mW = 100 µW (0 dBm − 10 dB = −10 dBm)."
+    },
+    {
+      "id": "opt-att-3",
+      "conceptId": "opt-attenuation",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Combien de milliwatts représente une puissance de −3 dBm ?",
+      "answer": 0.5012,
+      "tolerance": 0.01,
+      "unit": "mW",
+      "calcul": "10^(-3/10)",
+      "hints": [
+        "P = 10^(dBm/10) mW."
+      ],
+      "explanation": "10^(−0,3) ≈ 0,501 mW : −3 dBm correspond à la moitié de 1 mW."
+    },
+    {
+      "id": "opt-att-4",
+      "conceptId": "opt-attenuation",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Bilan de liaison : émetteur 0 dBm, sensibilité −34 dBm, fibre à 0,22 dB/km, 2 connecteurs de 0,5 dB, une épissure de 0,1 dB tous les 4 km, marge 3 dB.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Budget optique disponible (dB).",
+          "answer": 34,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "0-(-34)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Pertes fixes (connecteurs + marge, en dB).",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "2*0.5+3"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Longueur maximale de la liaison (km).",
+          "answer": 122.4,
+          "tolerance": 0.01,
+          "unit": "km",
+          "calcul": "(0-(-34)-1-3)/(0.22+0.1/4)"
+        }
+      ],
+      "hints": [
+        "Les épissures ajoutent 0,1/4 dB par km."
+      ],
+      "explanation": "a) 0 − (−34) = 34 dB. b) 2 × 0,5 + 3 = 4 dB. c) Restent 30 dB pour 0,22 + 0,025 = 0,245 dB/km : L ≤ 30/0,245 ≈ 122 km."
+    },
+    {
+      "id": "opt-att-5",
+      "conceptId": "opt-attenuation",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Quels phénomènes contribuent à l'atténuation d'une fibre ?",
+      "choices": [
+        "La dispersion chromatique",
+        "Les courbures et micro-courbures",
+        "L'absorption par les ions OH⁻ (pic vers 1383 nm)",
+        "La diffusion Rayleigh (en 1/λ⁴)"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "La dispersion déforme les impulsions sans retirer de puissance."
+      ],
+      "explanation": "Rayleigh, absorptions (OH⁻, infrarouge, ultraviolet) et courbures retirent de la puissance. La dispersion chromatique élargit les impulsions mais ne les atténue pas."
+    },
+    {
+      "id": "opt-att-6",
+      "conceptId": "opt-attenuation",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Une fibre présente une atténuation de 2,5 dB/km à 850 nm, due uniquement à la diffusion Rayleigh.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Atténuation Rayleigh à 1310 nm (dB/km).",
+          "answer": 0.4431,
+          "tolerance": 0.01,
+          "unit": "dB/km",
+          "calcul": "2.5*(0.85/1.31)^4"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Atténuation Rayleigh à 1550 nm (dB/km).",
+          "answer": 0.2261,
+          "tolerance": 0.01,
+          "unit": "dB/km",
+          "calcul": "2.5*(0.85/1.55)^4"
+        }
+      ],
+      "hints": [
+        "α ∝ 1/λ⁴."
+      ],
+      "explanation": "a) 2,5 × (0,85/1,31)⁴ ≈ 0,443 dB/km. b) 2,5 × (0,85/1,55)⁴ ≈ 0,226 dB/km. Ces valeurs sont proches des atténuations réelles : à ces longueurs d'onde, la diffusion Rayleigh est la contribution principale."
+    },
+    {
+      "id": "opt-disp-1",
+      "conceptId": "opt-dispersion",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La dispersion intermodale existe :",
+      "choices": [
+        "dans les fibres multimodes",
+        "dans les fibres monomodes",
+        "dans les deux types de fibres",
+        "seulement dans le vide"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Il faut plusieurs modes pour avoir des temps de parcours différents."
+      ],
+      "explanation": "Elle vient des temps de parcours différents des modes : elle n'existe que si plusieurs modes se propagent. Une fibre monomode n'a que la dispersion chromatique (et de polarisation)."
+    },
+    {
+      "id": "opt-disp-2",
+      "conceptId": "opt-dispersion",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Fibre monomode, D = 17 ps/(nm·km), L = 80 km, largeur spectrale de la source Δλ = 0,1 nm. Élargissement des impulsions (ps) ?",
+      "answer": 136,
+      "tolerance": 0.01,
+      "unit": "ps",
+      "calcul": "17*80*0.1",
+      "hints": [
+        "Δτ = D·L·Δλ."
+      ],
+      "explanation": "Δτ = 17 × 80 × 0,1 = 136 ps : plus que la durée d'un bit à 10 Gbit/s (100 ps)."
+    },
+    {
+      "id": "opt-disp-3",
+      "conceptId": "opt-dispersion",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Fibre multimode, n1 = 1,48, Δ = 1 %, longueur 1 km.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Dispersion intermodale à saut d'indice (ns).",
+          "answer": 49.33,
+          "tolerance": 0.01,
+          "unit": "ns",
+          "calcul": "1000*1.48*0.01/3e8*1e9"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Débit maximal ≈ 1/(2Δτ) (Mbit/s).",
+          "answer": 10.14,
+          "tolerance": 0.01,
+          "unit": "Mbit/s",
+          "calcul": "1/(2*1000*1.48*0.01/3e8)/1e6"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Dispersion intermodale à gradient d'indice parabolique (ps).",
+          "answer": 61.67,
+          "tolerance": 0.01,
+          "unit": "ps",
+          "calcul": "1000*1.48*0.01^2/(8*3e8)*1e12"
+        }
+      ],
+      "hints": [
+        "Saut : L·n1·Δ/c ; gradient : L·n1·Δ²/(8c)."
+      ],
+      "explanation": "a) 1000 × 1,48 × 0,01/3·10^8 ≈ 49,3 ns. b) 1/(2 × 49,3 ns) ≈ 10 Mbit/s sur 1 km. c) 1000 × 1,48 × 10^-4/(8 × 3·10^8) ≈ 61,7 ps : 800 fois moins (facteur 8/Δ), ce qui justifie les fibres à gradient d'indice des réseaux locaux."
+    },
+    {
+      "id": "opt-disp-4",
+      "conceptId": "opt-dispersion",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Liaison NRZ sur fibre monomode à 1550 nm : D = 17 ps/(nm·km), Δλ = 0,1 nm. Critère : B·D·L·Δλ ≤ 1/4.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Distance maximale à 10 Gbit/s (km).",
+          "answer": 14.71,
+          "tolerance": 0.01,
+          "unit": "km",
+          "calcul": "0.25/(10e9*17e-12*0.1)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Distance maximale à 2,5 Gbit/s (km).",
+          "answer": 58.82,
+          "tolerance": 0.01,
+          "unit": "km",
+          "calcul": "0.25/(2.5e9*17e-12*0.1)"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pour allonger la liaison à 10 Gbit/s, on peut :",
+          "choices": [
+            "compenser la dispersion (fibre DCF, réseau de Bragg) ou travailler vers 1310 nm",
+            "augmenter la puissance émise",
+            "utiliser une fibre multimode"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "L = 0,25/(B·D·Δλ)."
+      ],
+      "explanation": "a) D·Δλ = 1,7 ps/km ; L ≤ 0,25/(10^10 × 1,7·10^-12) ≈ 14,7 km. b) Quatre fois plus loin à 2,5 Gbit/s : 58,8 km. c) Plus de puissance ne corrige pas l'élargissement ; il faut compenser la dispersion, réduire Δλ (laser DFB à modulation externe) ou se placer près du zéro de dispersion."
+    },
+    {
+      "id": "opt-disp-5",
+      "conceptId": "opt-dispersion",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes sur la dispersion.",
+      "choices": [
+        "La dispersion chromatique de la fibre monomode standard est quasi nulle vers 1310 nm",
+        "La dispersion limite le produit débit × distance",
+        "Elle vaut environ 17 ps/(nm·km) à 1550 nm",
+        "La dispersion augmente l'atténuation de la fibre"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Dispersion et atténuation sont deux phénomènes distincts."
+      ],
+      "explanation": "Zéro de dispersion vers 1310 nm, 17 ps/(nm·km) à 1550 nm, et une limite B·L : exact. La dispersion élargit les impulsions sans retirer de puissance."
+    },
+    {
+      "id": "opt-disp-6",
+      "conceptId": "opt-dispersion",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Une fibre multimode a un produit bande × longueur de 20 MHz·km. Bande disponible sur 5 km ?",
+      "choices": [
+        "100 MHz",
+        "20 MHz",
+        "0,25 MHz",
+        "4 MHz"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "La bande varie en raison inverse de la longueur."
+      ],
+      "explanation": "B = 20 MHz·km/5 km = 4 MHz (en supposant la dépendance linéaire en 1/L)."
+    },
+    {
+      "id": "opt-src-1",
+      "conceptId": "opt-sources",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Pourquoi fabrique-t-on les DEL et les lasers dans des matériaux à gap direct ?",
+      "choices": [
+        "Ils conduisent mieux le courant",
+        "La recombinaison radiative y est efficace, sans phonon",
+        "Ils sont transparents à leur propre émission",
+        "Ils ne chauffent pas"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Conservation de la quantité de mouvement."
+      ],
+      "explanation": "Dans un gap direct, électron et trou ont le même vecteur d'onde : la recombinaison émet un photon sans phonon, avec une forte probabilité. Dans un gap indirect (Si), il faut un phonon et la recombinaison non radiative l'emporte."
+    },
+    {
+      "id": "opt-src-2",
+      "conceptId": "opt-sources",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Énergie (en eV) d'un photon à 1550 nm ? (h = 6,626·10^-34 J·s, c = 3·10^8 m/s, q = 1,602·10^-19 C)",
+      "answer": 0.8005,
+      "tolerance": 0.01,
+      "unit": "eV",
+      "calcul": "6.62607e-34*3e8/1.55e-6/1.602177e-19",
+      "hints": [
+        "E = hc/λ, ou 1,24/λ(µm)."
+      ],
+      "explanation": "E = hc/λ = 1,28·10^-19 J ≈ 0,80 eV (soit 1,24/1,55). Il faut un matériau de gap d'environ 0,8 eV, comme InGaAsP ou InGaAs sur InP."
+    },
+    {
+      "id": "opt-src-3",
+      "conceptId": "opt-sources",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Longueur d'onde d'émission (en nm) d'une DEL en GaAs, de gap 1,424 eV ?",
+      "answer": 870.7,
+      "tolerance": 0.005,
+      "unit": "nm",
+      "calcul": "1239.84/1.424",
+      "hints": [
+        "λ(nm) ≈ 1239,84/E(eV)."
+      ],
+      "explanation": "λ = 1239,84/1,424 ≈ 871 nm, d'où la fenêtre à 850 nm des premières liaisons (GaAs/AlGaAs)."
+    },
+    {
+      "id": "opt-src-4",
+      "conceptId": "opt-sources",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Laser Fabry-Pérot InGaAsP : λ = 1310 nm, longueur de cavité L = 250 µm, indice n = 3,5, faces clivées, pertes internes α_i = 20 cm⁻¹, bande de gain de 30 nm.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Espacement des modes longitudinaux (nm).",
+          "answer": 0.9806,
+          "tolerance": 0.01,
+          "unit": "nm",
+          "calcul": "(1.31e-6)^2/(2*3.5*250e-6)*1e9"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Nombre de modes dans la bande de gain (partie entière).",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "",
+          "calcul": "floor(30/((1.31e-6)^2/(2*3.5*250e-6)*1e9))"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Réflectivité d'une face clivée.",
+          "answer": 0.3086,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "((3.5-1)/(3.5+1))^2"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Gain modal au seuil g_th (cm⁻¹).",
+          "answer": 67.02,
+          "tolerance": 0.01,
+          "unit": "cm⁻¹",
+          "calcul": "20+1/(2*0.025)*ln(1/((3.5-1)/(3.5+1))^4)"
+        }
+      ],
+      "hints": [
+        "Δλ = λ²/(2nL).",
+        "g_th = α_i + (1/(2L))·ln(1/(R1R2)), L en cm."
+      ],
+      "explanation": "a) (1,31·10^-6)²/(2 × 3,5 × 2,5·10^-4) ≈ 0,98 nm. b) 30/0,98 ≈ 30,6, soit 30 modes : laser multimode longitudinal. c) ((3,5 − 1)/(3,5 + 1))² ≈ 0,309. d) 1/(2L) = 20 cm⁻¹ et ln(1/0,309²) ≈ 2,35 : g_th ≈ 20 + 47 = 67 cm⁻¹. C'est le gain que le milieu doit fournir pour compenser pertes internes et pertes par les miroirs ; au-dessus du seuil, il reste bloqué à cette valeur."
+    },
+    {
+      "id": "opt-src-5",
+      "conceptId": "opt-sources",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Un laser a un courant de seuil de 15 mA à 25 °C, une température caractéristique T0 = 50 K et un rendement de pente de 0,25 W/A (supposé constant). Il est piloté à I = 50 mA.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Courant de seuil à 65 °C (mA).",
+          "answer": 33.38,
+          "tolerance": 0.01,
+          "unit": "mA",
+          "calcul": "15*exp((65-25)/50)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Puissance émise à 25 °C (mW).",
+          "answer": 8.75,
+          "tolerance": 0.01,
+          "unit": "mW",
+          "calcul": "0.25*(50-15)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Puissance émise à 65 °C (mW).",
+          "answer": 4.154,
+          "tolerance": 0.01,
+          "unit": "mW",
+          "calcul": "0.25*(50-15*exp((65-25)/50))"
+        }
+      ],
+      "hints": [
+        "I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
+        "P = η_d·(I − I_th)."
+      ],
+      "explanation": "a) 15·e^{40/50} = 15 × 2,226 ≈ 33,4 mA. b) 0,25 × (50 − 15) = 8,75 mW. c) 0,25 × (50 − 33,4) ≈ 4,15 mW : la puissance est divisée par plus de deux, d'où la régulation thermique (Peltier) ou le contrôle automatique de puissance."
+    },
+    {
+      "id": "opt-src-6",
+      "conceptId": "opt-sources",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "DEL et laser : cochez les affirmations exactes.",
+      "choices": [
+        "Sous le seuil, un laser émet surtout par émission spontanée, comme une DEL",
+        "Le laser a une raie spectrale beaucoup plus étroite que la DEL",
+        "La DEL est plus cohérente que le laser",
+        "Le laser présente un courant de seuil"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "Longueur de cohérence ≈ λ²/Δλ."
+      ],
+      "explanation": "La DEL a un spectre de plusieurs dizaines de nm et une très faible cohérence temporelle (longueur de cohérence ≈ λ²/Δλ, quelques µm). Le laser, au-dessus du seuil, émet par émission stimulée : raie étroite, grande cohérence."
+    },
+    {
+      "id": "opt-src-7",
+      "conceptId": "opt-sources",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "DEL bleue en GaN à 450 nm : rendement interne 50 %, rendement d'extraction 10 %, courant 20 mA. Puissance optique émise (mW) ?",
+      "answer": 2.755,
+      "tolerance": 0.01,
+      "unit": "mW",
+      "calcul": "0.5*0.1*(1239.84/450)*0.02*1000",
+      "hints": [
+        "P = η_int·η_ext·(hc/λ)·(I/q) ; hc/(qλ) en volts = E(eV)."
+      ],
+      "explanation": "Énergie d'un photon : 1239,84/450 ≈ 2,755 eV. P = 0,5 × 0,1 × 2,755 V × 0,02 A ≈ 2,76 mW. L'extraction (réflexion totale à la surface du semi-conducteur) est souvent le facteur limitant."
+    },
+    {
+      "id": "opt-det-1",
+      "conceptId": "opt-detecteurs",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La longueur d'onde de coupure d'un photodétecteur vaut :",
+      "choices": [
+        "λc = Eg/(hc)",
+        "la longueur d'onde du maximum de sensibilité",
+        "λc = hc/Eg (≈ 1,24/Eg µm, Eg en eV)",
+        "λc = 1,24·Eg µm"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Le photon doit apporter au moins l'énergie du gap."
+      ],
+      "explanation": "Un photon n'est absorbé que si hc/λ ≥ Eg, donc λ ≤ λc = hc/Eg. Au-delà, le matériau est transparent et η ≈ 0."
+    },
+    {
+      "id": "opt-det-2",
+      "conceptId": "opt-detecteurs",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Photodiode InGaAs d'efficacité quantique 0,8 à 1550 nm. Sensibilité (A/W) ?",
+      "answer": 1,
+      "tolerance": 0.01,
+      "unit": "A/W",
+      "calcul": "0.8*1.55/1.23984",
+      "hints": [
+        "R ≈ η·λ(µm)/1,24."
+      ],
+      "explanation": "R = 0,8 × 1,55/1,24 ≈ 1,00 A/W."
+    },
+    {
+      "id": "opt-det-3",
+      "conceptId": "opt-detecteurs",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Photodiode d'efficacité quantique 0,85 éclairée par 50 µW à 1310 nm. Photocourant (µA) ?",
+      "answer": 44.9,
+      "tolerance": 0.01,
+      "unit": "µA",
+      "calcul": "0.85*1.31/1.23984*50",
+      "hints": [
+        "I = R·P."
+      ],
+      "explanation": "R = 0,85 × 1,31/1,24 ≈ 0,898 A/W, donc I ≈ 0,898 × 50 µW ≈ 44,9 µA."
+    },
+    {
+      "id": "opt-det-4",
+      "conceptId": "opt-detecteurs",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Photodiode PIN en GaAs, longueur d'onde de coupure 870 nm, efficacité quantique 0,75 à 850 nm, puissance reçue 0,5 mW.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Sensibilité à 850 nm (A/W).",
+          "answer": 0.5142,
+          "tolerance": 0.01,
+          "unit": "A/W",
+          "calcul": "0.75*0.85/1.23984"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Photocourant (mA).",
+          "answer": 0.2571,
+          "tolerance": 0.01,
+          "unit": "mA",
+          "calcul": "0.75*0.85/1.23984*0.5"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Avec un signal à 950 nm, l'efficacité quantique devient :",
+          "choices": [
+            "plus grande, car le photon porte moins d'énergie",
+            "inchangée",
+            "quasi nulle, car 950 nm > λc"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "Comparez λ à λc."
+      ],
+      "explanation": "a) 0,75 × 0,85/1,24 ≈ 0,514 A/W. b) 0,514 × 0,5 mW ≈ 0,257 mA. c) À 950 nm, l'énergie du photon (1,31 eV) est inférieure au gap du GaAs (1,42 eV) : pas de création de paires, η ≈ 0."
+    },
+    {
+      "id": "opt-det-5",
+      "conceptId": "opt-detecteurs",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Photodiode de capacité de jonction C_j = 1 pF ; seule la constante RC limite la bande.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Bande passante avec R_L = 50 Ω (GHz).",
+          "answer": 3.183,
+          "tolerance": 0.01,
+          "unit": "GHz",
+          "calcul": "1/(2*pi*50*1e-12)/1e9"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Bande passante avec R_L = 1 kΩ (MHz).",
+          "answer": 159.2,
+          "tolerance": 0.01,
+          "unit": "MHz",
+          "calcul": "1/(2*pi*1000*1e-12)/1e6"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pour accélérer le détecteur sans trop perdre en rendement :",
+          "choices": [
+            "réduire la surface de la jonction et utiliser un amplificateur transimpédance",
+            "augmenter R_L",
+            "épaissir fortement la zone intrinsèque"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "f = 1/(2πR_LC_j)."
+      ],
+      "explanation": "a) 1/(2π × 50 × 10^-12) ≈ 3,18 GHz. b) 159 MHz : une grande résistance de charge réduit le bruit thermique mais ralentit le détecteur. c) Réduire la surface diminue C_j ; l'amplificateur transimpédance offre une faible impédance d'entrée tout en gardant un gain élevé. Une zone intrinsèque trop épaisse augmente le temps de transit."
+    },
+    {
+      "id": "opt-det-6",
+      "conceptId": "opt-detecteurs",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "PIN et APD : cochez les affirmations exactes.",
+      "choices": [
+        "L'APD a un gain interne M",
+        "La PIN demande une tension de polarisation plus élevée que l'APD",
+        "L'APD ajoute un bruit en excès F(M)",
+        "L'APD est intéressante quand le bruit thermique domine"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "L'avalanche demande un champ électrique intense."
+      ],
+      "explanation": "L'APD multiplie le courant par ionisation par impact, ce qui exige une forte tension inverse (dizaines de volts) et ajoute un bruit en excès. Elle est utile quand le bruit thermique du récepteur domine (faible puissance reçue)."
+    },
+    {
+      "id": "opt-det-7",
+      "conceptId": "opt-detecteurs",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Facteur de bruit en excès F(M) d'une APD avec k = 0,3 et M = 15 ?",
+      "answer": 5.853,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "0.3*15+0.7*(2-1/15)",
+      "hints": [
+        "F(M) = kM + (1 − k)(2 − 1/M)."
+      ],
+      "explanation": "F = 0,3 × 15 + 0,7 × (2 − 0,0667) = 4,5 + 1,353 ≈ 5,85 : la multiplication aléatoire multiplie le bruit de grenaille par M²·F."
+    },
+    {
+      "id": "opt-bruit-1",
+      "conceptId": "opt-bruit",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le bruit thermique d'un récepteur optique :",
+      "choices": [
+        "est proportionnel au photocourant",
+        "est multiplié par M² dans une APD",
+        "disparaît à forte puissance",
+        "vaut 4k_BTB/R_L et ne dépend pas du signal"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Il vient de la résistance de charge."
+      ],
+      "explanation": "Le bruit thermique (Johnson) de la résistance de charge vaut 4k_BTB/R_L : indépendant du signal, il n'est pas amplifié par le gain de l'APD. C'est ce qui rend l'APD utile."
+    },
+    {
+      "id": "opt-bruit-2",
+      "conceptId": "opt-bruit",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Courant efficace de bruit thermique (en nA) : T = 300 K, B = 2,5 GHz, R_L = 50 Ω. (k_B = 1,381·10^-23 J/K)",
+      "answer": 910.2,
+      "tolerance": 0.01,
+      "unit": "nA",
+      "calcul": "sqrt(4*1.380649e-23*300*2.5e9/50)*1e9",
+      "hints": [
+        "i_th = √(4k_BTB/R_L)."
+      ],
+      "explanation": "4k_BTB/R_L ≈ 8,28·10^-13 A², d'où i_th ≈ 0,91 µA = 910 nA : comparable à un photocourant de quelques centaines de nW."
+    },
+    {
+      "id": "opt-bruit-3",
+      "conceptId": "opt-bruit",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Courant efficace de bruit de grenaille (en nA) pour un photocourant de 10 µA et une bande de 1 GHz ?",
+      "answer": 56.61,
+      "tolerance": 0.01,
+      "unit": "nA",
+      "calcul": "sqrt(2*1.602177e-19*10e-6*1e9)*1e9",
+      "hints": [
+        "i_s = √(2qIB)."
+      ],
+      "explanation": "2qIB = 2 × 1,602·10^-19 × 10^-5 × 10^9 ≈ 3,2·10^-15 A², d'où i_s ≈ 56,6 nA."
+    },
+    {
+      "id": "opt-bruit-4",
+      "conceptId": "opt-bruit",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "APD InGaAs à 1550 nm : η = 0,85, M = 15, k = 0,3, puissance reçue 0,5 µW, R_L = 50 Ω, B = 2,5 GHz, T = 300 K. On néglige le courant d'obscurité.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Sensibilité (A/W).",
+          "answer": 1.063,
+          "tolerance": 0.01,
+          "unit": "A/W",
+          "calcul": "0.85*1.55/1.23984"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Photocourant après multiplication (µA).",
+          "answer": 7.97,
+          "tolerance": 0.01,
+          "unit": "µA",
+          "calcul": "15*(0.5e-6*(0.85*1.55/1.23984))*1e6"
+        },
+        {
+          "type": "numeric",
+          "text": "c) SNR de l'APD (dB).",
+          "answer": 16.6,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "10*log10((15*(0.5e-6*(0.85*1.55/1.23984)))^2/(2*1.602177e-19*(0.5e-6*(0.85*1.55/1.23984))*15^2*(0.3*15+0.7*(2-1/15))*2.5e9+(4*1.380649e-23*300*2.5e9/50)))"
+        },
+        {
+          "type": "numeric",
+          "text": "d) SNR de la même photodiode sans gain (PIN), en dB.",
+          "answer": -4.677,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "10*log10((0.5e-6*(0.85*1.55/1.23984))^2/(2*1.602177e-19*(0.5e-6*(0.85*1.55/1.23984))*2.5e9+(4*1.380649e-23*300*2.5e9/50)))"
+        }
+      ],
+      "hints": [
+        "SNR = (M I_ph)²/(2qI_phM²F·B + 4k_BTB/R_L).",
+        "F(15) ≈ 5,85."
+      ],
+      "explanation": "a) 0,85 × 1,55/1,24 ≈ 1,063 A/W ; I_ph ≈ 0,531 µA. b) × 15 ≈ 7,97 µA. c) Bruit d'avalanche ≈ 2,8·10^-13 A², bruit thermique ≈ 8,28·10^-13 A² : SNR ≈ 6,35·10^-11/1,11·10^-12 ≈ 57, soit 16,6 dB. d) Sans gain : SNR ≈ 2,82·10^-13/8,29·10^-13 ≈ 0,34, soit −4,7 dB. L'APD gagne plus de 21 dB, car le bruit thermique domine."
+    },
+    {
+      "id": "opt-bruit-5",
+      "conceptId": "opt-bruit",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Un récepteur PIN est limité par le bruit thermique. Que peut-on faire pour améliorer son SNR ?",
+      "choices": [
+        "Augmenter la bande B",
+        "Refroidir le récepteur",
+        "Augmenter R_L (au détriment de la bande)",
+        "Utiliser une APD"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "σ_T² = 4k_BTB/R_L."
+      ],
+      "explanation": "Le bruit thermique décroît avec R_L et T, et le gain M de l'APD élève le signal au-dessus de lui. Augmenter B augmente au contraire tous les bruits."
+    },
+    {
+      "id": "opt-bruit-6",
+      "conceptId": "opt-bruit",
+      "type": "numeric",
+      "difficulty": 3,
+      "text": "APD à 1550 nm : M = 20, η = 0,7, bruit équivalent en courant de 0,1 nA ramené à la sortie de la photodiode. Puissance optique minimale détectable (SNR = 1), en pW ?",
+      "answer": 5.714,
+      "tolerance": 0.01,
+      "unit": "pW",
+      "calcul": "0.1e-9/(20*0.7*1.55/1.23984)*1e12",
+      "hints": [
+        "P_min = i_bruit/(M·R)."
+      ],
+      "explanation": "R = 0,7 × 1,55/1,24 ≈ 0,875 A/W, M·R ≈ 17,5 A/W, P_min = 0,1·10^-9/17,5 ≈ 5,7·10^-12 W = 5,7 pW. Une PIN (M = 1) demanderait 20 fois plus : 114 pW."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-opt-indp2-1",
+      "title": "Examen blanc n°1 — Composants et systèmes de communications optiques",
+      "session": "INDP2 · type devoir surveillé",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Questions de cours puis deux exercices. Constantes : h = 6,626·10^-34 J·s, c = 3·10^8 m/s, q = 1,602·10^-19 C, k_B = 1,381·10^-23 J/K ; hc/q = 1,2398 µm·V. Donnez 3 ou 4 chiffres significatifs.",
+      "sections": [
+        {
+          "title": "Questions de cours (5 pts · 1 pt par question)",
+          "context": "Une ou plusieurs réponses peuvent être justes.",
+          "items": [
+            {
+              "id": "x-opt-1-c1",
+              "points": 1,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Quels facteurs déterminent la stabilité spectrale d'un laser à semi-conducteur ?",
+                "choices": [
+                  "La température (l'indice et le gain varient avec T)",
+                  "Le courant d'injection (échauffement, variation d'indice)",
+                  "La longueur de la fibre de sortie",
+                  "La sélectivité de la cavité (structure DFB, réseau de Bragg)"
+                ],
+                "correctIndexes": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "La longueur d'onde suit l'indice et le gain du matériau, qui dépendent de la température et du courant (chirp, dérive d'environ 0,1 nm/K). Une cavité sélective (DFB) impose un seul mode. La fibre de sortie n'y change rien."
+              }
+            },
+            {
+              "id": "x-opt-1-c2",
+              "points": 1,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Au-dessus du seuil, par rapport au fonctionnement sous le seuil :",
+                "choices": [
+                  "l'émission stimulée domine",
+                  "le gain modal continue d'augmenter avec le courant",
+                  "le spectre s'affine fortement",
+                  "la puissance croît linéairement avec I − I_th, avec une forte pente"
+                ],
+                "correctIndexes": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation": "Sous le seuil : émission spontanée, spectre large, faible puissance. Au-dessus : émission stimulée, raie étroite, P = η_d(I − I_th). Le gain reste bloqué à g_th (les porteurs injectés en plus deviennent des photons)."
+              }
+            },
+            {
+              "id": "x-opt-1-c3",
+              "points": 1,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "single-choice",
+                "text": "Dans une double hétérostructure, la couche active de petit gap entourée de matériaux de grand gap :",
+                "choices": [
+                  "augmente le gap de la zone active",
+                  "confine à la fois les porteurs et la lumière, ce qui abaisse le courant de seuil",
+                  "réduit l'indice de la zone active",
+                  "supprime le besoin d'injecter du courant"
+                ],
+                "correctIndex": 1,
+                "explanation": "Les barrières de grand gap piègent électrons et trous dans la couche active (confinement des porteurs) et l'indice plus élevé de la couche active guide la lumière (confinement optique) : recouvrement maximal, seuil réduit."
+              }
+            },
+            {
+              "id": "x-opt-1-c4",
+              "points": 1,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Comparaison d'un laser et d'une DEL :",
+                "choices": [
+                  "la longueur de cohérence varie comme λ²/Δλ",
+                  "la DEL a une largeur spectrale de plusieurs dizaines de nm",
+                  "le laser a une cohérence temporelle bien plus grande",
+                  "la DEL convient mieux au multiplexage en longueur d'onde dense"
+                ],
+                "correctIndexes": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Spectre large et incohérent pour la DEL (émission spontanée), raie étroite et cohérente pour le laser : L_c ≈ λ²/Δλ passe de quelques µm à des mètres. Le WDM dense exige des sources étroites et stables : des lasers."
+              }
+            },
+            {
+              "id": "x-opt-1-c5",
+              "points": 1,
+              "conceptId": "opt-detecteurs",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Bande passante d'un photodétecteur :",
+                "choices": [
+                  "augmenter R_L augmente la bande",
+                  "le temps de transit dans la zone intrinsèque la limite aussi",
+                  "la constante R_L·C_j la limite",
+                  "réduire la surface de la jonction diminue C_j"
+                ],
+                "correctIndexes": [
+                  1,
+                  2,
+                  3
+                ],
+                "explanation": "f_RC = 1/(2πR_LC_j) : une grande R_L réduit la bande. Une petite surface réduit C_j ; une zone intrinsèque mince réduit le transit mais absorbe moins (compromis rapidité/rendement)."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 1 : laser à semi-conducteur (7 pts)",
+          "context": "Un laser InGaAsP émet à λ = 1310 nm. Cavité de longueur L = 250 µm, indice n = 3,5, bande de gain de 30 nm, pertes internes α_i = 20 cm⁻¹, réflectivité R = 0,3 sur chaque face. Courant de seuil 12 mA à 20 °C, température caractéristique T0 = 60 K, rendement de pente 0,4 W/A.",
+          "items": [
+            {
+              "id": "x-opt-1-e1a",
+              "points": 1.5,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "numeric",
+                "text": "Espacement entre modes longitudinaux (nm).",
+                "answer": 0.9806,
+                "tolerance": 0.01,
+                "unit": "nm",
+                "calcul": "(1.31e-6)^2/(2*3.5*250e-6)*1e9",
+                "explanation": "Δλ = λ²/(2nL) = (1,31·10^-6)²/(2 × 3,5 × 250·10^-6) ≈ 0,981 nm."
+              }
+            },
+            {
+              "id": "x-opt-1-e1b",
+              "points": 1,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "numeric",
+                "text": "Nombre de modes longitudinaux dans la bande de gain (partie entière).",
+                "answer": 30,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "floor(30/((1.31e-6)^2/(2*3.5*250e-6)*1e9))",
+                "explanation": "30 nm/0,981 nm ≈ 30,6 : 30 modes peuvent osciller (laser Fabry-Pérot multimode longitudinal)."
+              }
+            },
+            {
+              "id": "x-opt-1-e1c",
+              "points": 1.5,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "numeric",
+                "text": "Gain modal au seuil g_th (cm⁻¹).",
+                "answer": 68.16,
+                "tolerance": 0.01,
+                "unit": "cm⁻¹",
+                "calcul": "20+1/(2*0.025)*ln(1/0.3^2)",
+                "explanation": "g_th = α_i + (1/(2L))·ln(1/(R1R2)) = 20 + 20 × ln(1/0,09) = 20 + 48,2 ≈ 68,2 cm⁻¹ : le gain que le milieu doit fournir pour compenser les pertes internes et les pertes par les miroirs. Au-dessus du seuil, il reste bloqué à cette valeur."
+              }
+            },
+            {
+              "id": "x-opt-1-e1d",
+              "points": 1.5,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "numeric",
+                "text": "Courant de seuil à 60 °C (mA), avec I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
+                "answer": 23.37,
+                "tolerance": 0.01,
+                "unit": "mA",
+                "calcul": "12*exp((60-20)/60)",
+                "explanation": "I_th(60 °C) = 12·exp(40/60) = 12 × 1,948 ≈ 23,4 mA : le seuil double presque pour 40 °C d'échauffement."
+              }
+            },
+            {
+              "id": "x-opt-1-e1e",
+              "points": 1.5,
+              "conceptId": "opt-sources",
+              "question": {
+                "type": "numeric",
+                "text": "Puissance émise à 20 °C quand le laser fonctionne à 150 % de son courant de seuil (mW).",
+                "answer": 2.4,
+                "tolerance": 0.01,
+                "unit": "mW",
+                "calcul": "0.4*(1.5*12-12)",
+                "explanation": "I = 1,5 × 12 = 18 mA ; P = 0,4 W/A × (18 − 12) mA = 2,4 mW."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 2 : photodiode à avalanche (8 pts)",
+          "context": "APD InGaAs à 1550 nm : efficacité quantique η = 0,8, gain M = 10, rapport des coefficients d'ionisation k = 0,5, puissance incidente 1 µW, R_L = 100 Ω, bande B = 1 GHz, T = 300 K. F(M) = kM + (1 − k)(2 − 1/M). On néglige le courant d'obscurité.",
+          "items": [
+            {
+              "id": "x-opt-1-e2a",
+              "points": 1,
+              "conceptId": "opt-detecteurs",
+              "question": {
+                "type": "numeric",
+                "text": "Sensibilité de la photodiode (A/W).",
+                "answer": 1,
+                "tolerance": 0.01,
+                "unit": "A/W",
+                "calcul": "0.8*1.55/1.23984",
+                "explanation": "R = ηqλ/(hc) = 0,8 × 1,55/1,2398 ≈ 1,00 A/W."
+              }
+            },
+            {
+              "id": "x-opt-1-e2b",
+              "points": 1,
+              "conceptId": "opt-detecteurs",
+              "question": {
+                "type": "numeric",
+                "text": "Photocourant après multiplication par avalanche (µA).",
+                "answer": 10,
+                "tolerance": 0.01,
+                "unit": "µA",
+                "calcul": "10*(1e-6*(0.8*1.55/1.23984))*1e6",
+                "explanation": "I_ph = R·P ≈ 1,00 µA avant multiplication, puis M·I_ph ≈ 10,0 µA."
+              }
+            },
+            {
+              "id": "x-opt-1-e2c",
+              "points": 1.5,
+              "conceptId": "opt-bruit",
+              "question": {
+                "type": "numeric",
+                "text": "Courant efficace de bruit thermique (µA).",
+                "answer": 0.407,
+                "tolerance": 0.01,
+                "unit": "µA",
+                "calcul": "sqrt((4*1.380649e-23*300*1e9/100))*1e6",
+                "explanation": "σ_T² = 4k_BTB/R_L = 4 × 1,381·10^-23 × 300 × 10^9/100 ≈ 1,657·10^-13 A², σ_T ≈ 0,407 µA."
+              }
+            },
+            {
+              "id": "x-opt-1-e2d",
+              "points": 1,
+              "conceptId": "opt-detecteurs",
+              "question": {
+                "type": "numeric",
+                "text": "Facteur de bruit en excès F(M).",
+                "answer": 5.95,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "(0.5*10+0.5*(2-1/10))",
+                "explanation": "F = 0,5 × 10 + 0,5 × (2 − 0,1) = 5 + 0,95 = 5,95."
+              }
+            },
+            {
+              "id": "x-opt-1-e2e",
+              "points": 2,
+              "conceptId": "opt-bruit",
+              "question": {
+                "type": "numeric",
+                "text": "SNR en sortie de l'APD (dB), bruit d'avalanche et bruit thermique compris.",
+                "answer": 24.48,
+                "tolerance": 0.01,
+                "unit": "dB",
+                "calcul": "10*log10((10*(1e-6*(0.8*1.55/1.23984)))^2/(2*1.602177e-19*(1e-6*(0.8*1.55/1.23984))*10^2*(0.5*10+0.5*(2-1/10))*1e9+(4*1.380649e-23*300*1e9/100)))",
+                "explanation": "Bruit d'avalanche : 2qI_phM²F·B = 2 × 1,602·10^-19 × 10^-6 × 100 × 5,95 × 10^9 ≈ 1,906·10^-13 A². Total avec le bruit thermique : 3,563·10^-13 A². SNR = (10^-5)²/3,563·10^-13 ≈ 281, soit 24,5 dB."
+              }
+            },
+            {
+              "id": "x-opt-1-e2f",
+              "points": 1.5,
+              "conceptId": "opt-bruit",
+              "question": {
+                "type": "numeric",
+                "text": "SNR d'une photodiode PIN de mêmes caractéristiques, sans gain (dB).",
+                "answer": 7.8,
+                "tolerance": 0.01,
+                "unit": "dB",
+                "calcul": "10*log10((1e-6*(0.8*1.55/1.23984))^2/(2*1.602177e-19*(1e-6*(0.8*1.55/1.23984))*1e9+(4*1.380649e-23*300*1e9/100)))",
+                "explanation": "Grenaille : 2qI_phB ≈ 3,2·10^-16 A², négligeable devant le bruit thermique (1,657·10^-13 A²). SNR = (10^-6)²/1,66·10^-13 ≈ 6,0, soit 7,8 dB. L'APD gagne près de 17 dB : à 1 µW, le récepteur PIN est limité par le bruit thermique."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

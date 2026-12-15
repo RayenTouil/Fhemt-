@@ -545,6 +545,9 @@ fieldset {
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4) var(--space-4);
   margin: 0 0 var(--space-4);
+  /* Par défaut, un fieldset est au moins aussi large que son contenu : sur téléphone, il
+     dépassait de l'écran. */
+  min-width: 0;
 }
 legend {
   font-weight: 600;
@@ -860,34 +863,6 @@ legend {
   color: var(--white);
   font-weight: 800;
 }
-.team__avatar--alt {
-  background: var(--red);
-}
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 var(--space-6);
-  border-left: 3px solid var(--line);
-  display: grid;
-  gap: var(--space-4);
-}
-.timeline__item {
-  position: relative;
-}
-.timeline__item::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--space-6) - 9px);
-  top: 0.3rem;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 3px solid var(--cream);
-}
-.timeline__item p {
-  margin: 0;
-}
 .stack {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1035,6 +1010,7 @@ legend {
 }
 .choice-rows {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* les lignes de choix rétrécissent sur téléphone */
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
@@ -1655,4 +1631,397 @@ fieldset.field--invalid {
 :root[data-motion='reduce']::view-transition-old(*),
 :root[data-motion='reduce']::view-transition-new(*) {
   animation: none !important;
+}
+
+/* ---- Cours, leçons, exercices et IA (plateforme multi-cours) ---------------------- */
+.course-grid {
+  margin-bottom: var(--space-6);
+}
+.course-card,
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.course-card h3,
+.chapter__title {
+  margin: 0;
+}
+.course-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.chapters {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.chapter__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lesson-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1100px) {
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+  }
+  .lesson-layout .tutor {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+.lesson h2 {
+  margin-top: var(--space-6);
+}
+.formulas {
+  display: grid;
+  gap: var(--space-2);
+}
+.formula {
+  display: grid;
+  gap: var(--space-1);
+}
+.formula dt {
+  font-weight: 600;
+}
+.formula dd {
+  margin: 0;
+}
+.formula code,
+.lesson code {
+  font-size: 1rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--surface-alt, rgba(0, 0, 0, 0.05));
+}
+.example {
+  border-left: 4px solid var(--gold, #c9a227);
+  padding-left: var(--space-4);
+}
+.example__result {
+  font-weight: 600;
+}
+.pre-line {
+  white-space: pre-line;
+}
+.numeric {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.numeric input {
+  max-width: 14rem;
+  font-size: 1.1rem;
+}
+.numeric__unit {
+  font-weight: 600;
+}
+.ordering {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-6);
+}
+.ordering__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  border-radius: var(--radius, 8px);
+}
+.ordering__actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.part {
+  border: 1px dashed var(--border, rgba(0, 0, 0, 0.2));
+  border-radius: var(--radius, 8px);
+  padding: var(--space-3);
+  margin: var(--space-3) 0;
+}
+.part__text {
+  font-weight: 600;
+}
+.qfields {
+  display: grid;
+  /* Une seule colonne qui peut rétrécir : la liste « Type » (options longues) ne force plus
+     une largeur plus grande que l'écran. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.hints {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.badge[data-difficulty='3'] {
+  background: var(--red, #b3261e);
+  color: #fff;
+}
+.ai-panel {
+  border-left: 4px solid var(--navy, #1d2b53);
+  margin-bottom: var(--space-6);
+}
+.priorities {
+  display: grid;
+  gap: var(--space-2);
+}
+.tutor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.tutor__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 26rem;
+  overflow-y: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius, 8px);
+  background: var(--surface-alt, rgba(0, 0, 0, 0.03));
+}
+.tutor__msg {
+  white-space: pre-line;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #fff);
+  max-width: 90%;
+}
+.tutor__msg--me {
+  align-self: flex-end;
+  background: var(--navy, #1d2b53);
+  color: #fff;
+}
+.tutor__form {
+  display: flex;
+  gap: var(--space-2);
+}
+.tutor__form input {
+  flex: 1;
+}
+.tutor-note {
+  margin: var(--space-3) 0;
+}
+.lesson-form h2 {
+  margin-top: var(--space-6);
+}
+
+/* ---- Assistant IA (panneau commun à tout le site) --------------------------------- */
+.assistant__fab {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 50;
+  padding: var(--space-3) var(--space-5, 1.25rem);
+  border: none;
+  border-radius: 999px;
+  background: var(--navy, #1d2b53);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.assistant__fab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.assistant {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + 3.5rem);
+  z-index: 50;
+  width: min(26rem, calc(100vw - 2 * var(--space-4)));
+  max-height: min(36rem, calc(100vh - 7rem));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #fff);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+.assistant__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.assistant__head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.assistant__head p {
+  margin: 0;
+}
+.assistant__tools {
+  display: flex;
+  gap: var(--space-1);
+}
+.assistant__log {
+  flex: 1;
+  min-height: 8rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius, 8px);
+  background: var(--surface-alt, rgba(0, 0, 0, 0.03));
+}
+.assistant__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.assistant__starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.assistant__starters .chip {
+  cursor: pointer;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+}
+/* Réponse en cours : ce que fait l'assistant, puis le texte qui arrive (curseur clignotant). */
+.assistant__status {
+  color: var(--muted);
+  font-style: italic;
+}
+.assistant__text {
+  white-space: pre-line;
+}
+.assistant__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--navy);
+  animation: assistant-caret 1s steps(2) infinite;
+}
+@keyframes assistant-caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* Sources : « [1] Chapitre › Section », un clic ouvre la leçon à la bonne section. */
+.assistant__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.assistant__source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-2) 2px 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+.assistant__source:hover {
+  border-color: var(--navy);
+}
+.assistant__source:focus-visible,
+.assistant__rate-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.assistant__source-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  border-radius: var(--radius-pill);
+  background: var(--surface-blue);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.assistant__rate {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+.assistant__rate-btn {
+  padding: 0 var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.assistant__rate-btn:hover,
+.assistant__rate-btn[aria-pressed='true'] {
+  opacity: 1;
+}
+.assistant__rate-btn[aria-pressed='true'] {
+  border-color: var(--line);
+  background: var(--card);
+}
+/* ---- Examens blancs (la page de l'examen a ses styles dans pages/exam/exam.css) ----- */
+.badge--warn {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+.exams {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+.exam-card__facts {
+  margin: 0 0 var(--space-2);
+}
+
+/* Exercices générés : la vérification des réponses numériques. */
+.draft-checks {
+  margin: var(--space-1) 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  border-radius: var(--radius-xs);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.draft-checks--warn {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+/* Une section de leçon ouverte depuis une source : repérée un instant. */
+.lesson-anchor:target {
+  animation: lesson-target 2s ease-out;
+  scroll-margin-top: 5rem;
+}
+@keyframes lesson-target {
+  from {
+    background: var(--info-bg);
+  }
+}
+@media print {
+  .assistant,
+  .assistant__fab {
+    display: none;
+  }
 }

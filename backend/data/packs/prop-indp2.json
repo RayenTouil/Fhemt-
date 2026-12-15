@@ -1,0 +1,1478 @@
+{
+  "course": {
+    "id": "c-prop-indp2",
+    "code": "PROP-INDP2",
+    "title": "Propagation multitrajets et diversité",
+    "description": "INDP2, période 2. Chaîne radio, bruit et bilan de liaison, affaiblissement et masquage, évanouissements de Rayleigh et de Rice, dispersion des retards et sélectivité en fréquence, effet Doppler et temps de cohérence, diversité (sélection, MRC) et probabilité de coupure. Problèmes au niveau de l'examen de l'école.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "prop-bilan",
+      "title": "Chaîne radio, bruit et bilan de liaison",
+      "short": "Bilan de liaison",
+      "summary": "Bruit thermique kT0B, −174 dBm/Hz, facteur de bruit, sensibilité, affaiblissement en espace libre, puissance reçue et rapport signal à bruit.",
+      "prerequisites": []
+    },
+    {
+      "id": "prop-masquage",
+      "title": "Affaiblissement moyen et masquage",
+      "short": "Masquage",
+      "summary": "Modèle log-distance, exposant d'affaiblissement, masquage log-normal, probabilité de couverture en bordure de cellule et marge de masquage.",
+      "prerequisites": [
+        "prop-bilan"
+      ]
+    },
+    {
+      "id": "prop-fading",
+      "title": "Évanouissements multitrajets : Rayleigh et Rice",
+      "short": "Évanouissements",
+      "summary": "Somme de trajets et coefficient complexe h, loi de Rayleigh de l'enveloppe, loi exponentielle du SNR, facteur de Rice, probabilité de coupure, taux d'erreur moyen en canal évanouissant.",
+      "prerequisites": [
+        "prop-bilan"
+      ]
+    },
+    {
+      "id": "prop-selectivite",
+      "title": "Dispersion des retards et sélectivité en fréquence",
+      "short": "Sélectivité",
+      "summary": "Profil de puissance des retards, étalement efficace des retards, bande de cohérence, canaux plats et sélectifs, interférence entre symboles, égalisation et OFDM.",
+      "prerequisites": [
+        "prop-fading"
+      ]
+    },
+    {
+      "id": "prop-doppler",
+      "title": "Effet Doppler et temps de cohérence",
+      "short": "Doppler",
+      "summary": "Décalage Doppler maximal, étalement Doppler, temps de cohérence, évanouissements lents et rapides.",
+      "prerequisites": [
+        "prop-fading"
+      ]
+    },
+    {
+      "id": "prop-diversite",
+      "title": "Techniques de diversité",
+      "short": "Diversité",
+      "summary": "Diversité d'espace (corrélation et espacement des antennes), combinaison par sélection et par rapport maximal, fonction de répartition du SNR combiné, coupure, SNR moyen, taux d'erreur et ordre de diversité.",
+      "prerequisites": [
+        "prop-fading"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "prop-bilan",
+      "intro": "Concevoir une liaison radio, c'est vérifier qu'à la distance visée, la puissance reçue dépasse assez le bruit du récepteur pour atteindre la qualité voulue. Le bilan de liaison additionne en décibels tout ce qui se passe entre l'émetteur et le démodulateur : puissance, gains d'antennes, affaiblissement de propagation, bruit et marges.",
+      "sections": [
+        {
+          "heading": "Bruit thermique et facteur de bruit",
+          "body": "Un récepteur à la température de référence T0 = 290 K reçoit un bruit thermique de densité kT0, soit −174 dBm/Hz. Dans la bande B, la puissance de bruit vaut N = kT0·B·F, où F est le facteur de bruit du récepteur, déterminé surtout par son premier étage (amplificateur faible bruit, LNA). En dBm : N = −174 + 10·log10(B) + NF(dB). Exemple : B = 1 MHz, NF = 6 dB : N ≈ −108 dBm."
+        },
+        {
+          "heading": "Sensibilité et SNR",
+          "body": "Le démodulateur exige un rapport signal à bruit minimal SNR_min pour atteindre la probabilité d'erreur visée. La sensibilité du récepteur, plus petite puissance reçue utilisable, vaut S = −174 + 10·log10(B) + NF + SNR_min (en dBm). Élargir la bande (débit plus élevé) dégrade la sensibilité de 10·log10 du rapport des bandes."
+        },
+        {
+          "heading": "Espace libre et bilan",
+          "body": "En espace libre, la puissance reçue suit la formule de Friis : Pr = Pt·Gt·Gr·(λ/(4πd))². L'affaiblissement L_fs = (4πd/λ)² s'écrit en dB : L_fs = 20·log10(4πd/λ) = 32,45 + 20·log10(f en MHz) + 20·log10(d en km). Doubler la distance ajoute 6 dB, doubler la fréquence aussi (à antennes de gain fixé).\n\nBilan en dB : Pr = Pt + Gt + Gr − L − pertes diverses, puis SNR = Pr − N. La liaison est bonne si SNR ≥ SNR_min plus les marges de masquage et d'évanouissement (chapitres suivants). En milieu réel, la propagation est bien plus pénalisante que l'espace libre."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Bruit thermique",
+          "expression": "N = kT0·B·F ; N(dBm) = −174 + 10log10(B) + NF",
+          "note": "T0 = 290 K"
+        },
+        {
+          "label": "Sensibilité",
+          "expression": "S = −174 + 10log10(B) + NF + SNR_min",
+          "note": "dBm"
+        },
+        {
+          "label": "Friis",
+          "expression": "Pr = Pt·Gt·Gr·(λ/(4πd))²",
+          "note": ""
+        },
+        {
+          "label": "Espace libre en dB",
+          "expression": "L_fs = 32,45 + 20log10(f_MHz) + 20log10(d_km)",
+          "note": ""
+        },
+        {
+          "label": "Bilan",
+          "expression": "Pr = Pt + Gt + Gr − L ; SNR = Pr − N",
+          "note": "dB et dBm"
+        }
+      ],
+      "example": {
+        "statement": "Émetteur 30 dBm, antenne d'émission 12 dBi, réception 0 dBi, f = 1,8 GHz, d = 2 km en espace libre, B = 200 kHz, NF = 8 dB. SNR reçu ?",
+        "steps": [
+          "λ = 3·10^8/1,8·10^9 ≈ 0,167 m ; L_fs = 20·log10(4π × 2000/0,167) ≈ 103,6 dB.",
+          "Pr = 30 + 12 + 0 − 103,6 ≈ −61,6 dBm.",
+          "N = −174 + 10·log10(2·10^5) + 8 ≈ −113,0 dBm.",
+          "SNR = −61,6 − (−113,0) ≈ 51,4 dB."
+        ],
+        "result": "SNR ≈ 51 dB en espace libre : une marge énorme, qui fondra avec la propagation urbaine, le masquage et les évanouissements."
+      }
+    },
+    {
+      "conceptId": "prop-masquage",
+      "intro": "Entre l'espace libre et la réalité, deux effets à grande échelle s'ajoutent : un affaiblissement moyen qui croît plus vite que d², et des variations lentes dues aux obstacles (bâtiments, relief) qui masquent l'émetteur. Le masquage se traite statistiquement, par une marge choisie pour garantir un taux de couverture.",
+      "sections": [
+        {
+          "heading": "Modèle log-distance",
+          "body": "L'affaiblissement moyen suit L(d) = L(d0) + 10·n·log10(d/d0), où d0 est une distance de référence et n l'exposant d'affaiblissement : n = 2 en espace libre, 2,7 à 3,5 en milieu urbain, jusqu'à 4 à 6 en présence de nombreux obstacles. Les modèles empiriques (Okumura–Hata, COST 231) en sont des versions calées sur des mesures."
+        },
+        {
+          "heading": "Masquage log-normal",
+          "body": "Autour de cette moyenne, la puissance reçue en dB fluctue selon une loi gaussienne d'écart-type σ (6 à 10 dB en ville) : c'est le masquage log-normal, gaussien en dB parce qu'il résulte du produit de nombreuses atténuations indépendantes (une somme en dB). Il varie à l'échelle de la taille des obstacles (dizaines de mètres), bien plus lentement que les évanouissements multitrajets (échelle de la longueur d'onde)."
+        },
+        {
+          "heading": "Couverture et marge",
+          "body": "Si la puissance moyenne reçue en bordure de cellule est P̄ et le seuil S, la probabilité d'être couvert vaut P(Pr > S) = Q((S − P̄)/σ). Pour garantir une couverture de 90 % en bordure, il faut une marge de masquage M = σ·Q⁻¹(0,1) ≈ 1,28σ ; pour 95 %, M ≈ 1,64σ. Cette marge réduit le rayon de cellule : à budget fixé, R = 10^((budget − marge − L0)/(10n))."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Log-distance",
+          "expression": "L(d) = L(d0) + 10n·log10(d/d0) + X_σ",
+          "note": "X_σ ~ N(0, σ²) en dB"
+        },
+        {
+          "label": "Couverture en bordure",
+          "expression": "P(Pr > S) = Q((S − P̄)/σ)",
+          "note": ""
+        },
+        {
+          "label": "Marge de masquage",
+          "expression": "M = σ·Q⁻¹(1 − P_couverture)",
+          "note": "1,28σ à 90 %, 1,64σ à 95 %"
+        }
+      ],
+      "example": {
+        "statement": "En bordure de cellule, la puissance moyenne reçue vaut −95 dBm, la sensibilité −100 dBm et le masquage a un écart-type de 8 dB. Probabilité de couverture, et marge nécessaire pour 90 % ?",
+        "steps": [
+          "P(Pr > −100) = Q((−100 + 95)/8) = Q(−0,625) = 1 − Q(0,625) ≈ 0,734.",
+          "Marge pour 90 % : M = 8 × Q⁻¹(0,1) = 8 × 1,2816 ≈ 10,3 dB.",
+          "Puissance moyenne requise en bordure : −100 + 10,3 ≈ −89,7 dBm."
+        ],
+        "result": "73 % seulement de couverture en bordure avec 5 dB de marge ; il en faut 10,3 dB pour 90 %."
+      }
+    },
+    {
+      "conceptId": "prop-fading",
+      "intro": "En milieu urbain, le signal arrive par de nombreux trajets (réflexions, diffractions, diffusions) qui s'additionnent avec des phases quasi aléatoires. Selon que ces contributions s'ajoutent ou s'annulent, la puissance reçue varie de plusieurs dizaines de dB sur une demi-longueur d'onde : ce sont les évanouissements multitrajets, le défi central des communications mobiles.",
+      "sections": [
+        {
+          "heading": "Le coefficient h et la loi de Rayleigh",
+          "body": "En bande étroite, le signal reçu s'écrit y = h·x + n, avec h = Σ a_k·e^{jφ_k}. Avec de nombreux trajets sans trajet dominant, h est gaussien complexe centré (théorème central limite) : son module R = |h| suit la loi de Rayleigh p(r) = (r/σ²)·e^{−r²/(2σ²)} et sa phase est uniforme. La puissance R² et le SNR instantané γ suivent alors une loi exponentielle : p(γ) = (1/γ̄)·e^{−γ/γ̄}, où γ̄ est le SNR moyen."
+        },
+        {
+          "heading": "Coupure et marge d'évanouissement",
+          "body": "La probabilité de coupure (outage) est la probabilité que le SNR passe sous le seuil γth : P_out = P(γ < γth) = 1 − e^{−γth/γ̄}. Pour une coupure de 1 %, il faut γ̄/γth ≈ 100, soit une marge d'évanouissement d'environ 20 dB : le prix d'un canal de Rayleigh sans diversité."
+        },
+        {
+          "heading": "Taux d'erreur moyen",
+          "body": "Le taux d'erreur moyen s'obtient en moyennant le taux d'erreur conditionnel sur la loi de γ. DPSK : Pb(γ) = (1/2)·e^{−γ} donne P̄b = 1/(2(γ̄ + 1)) ≈ 1/(2γ̄). BPSK cohérente : P̄b = (1/2)(1 − √(γ̄/(1 + γ̄))) ≈ 1/(4γ̄). La décroissance n'est plus exponentielle mais en 1/γ̄ : pour 10^-6, il faut environ 57 dB en DPSK, contre 11 dB sans évanouissement. C'est pourquoi les liaisons mobiles ont besoin de diversité, de codage et d'entrelacement."
+        },
+        {
+          "heading": "Canal de Rice",
+          "body": "S'il existe un trajet direct (ou dominant) d'amplitude A en plus de la composante diffuse de puissance 2σ², l'enveloppe suit la loi de Rice, de facteur K = A²/(2σ²). K = 0 redonne Rayleigh ; quand K augmente, les évanouissements profonds se raréfient et le canal tend vers un canal gaussien sans évanouissement."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Rayleigh (enveloppe)",
+          "expression": "p(r) = (r/σ²)·exp(−r²/(2σ²))",
+          "note": ""
+        },
+        {
+          "label": "SNR exponentiel",
+          "expression": "p(γ) = (1/γ̄)·exp(−γ/γ̄)",
+          "note": ""
+        },
+        {
+          "label": "Coupure",
+          "expression": "P_out = 1 − exp(−γth/γ̄)",
+          "note": ""
+        },
+        {
+          "label": "DPSK en Rayleigh",
+          "expression": "P̄b = 1/(2(γ̄ + 1))",
+          "note": ""
+        },
+        {
+          "label": "BPSK en Rayleigh",
+          "expression": "P̄b = (1/2)(1 − √(γ̄/(1 + γ̄))) ≈ 1/(4γ̄)",
+          "note": ""
+        },
+        {
+          "label": "Facteur de Rice",
+          "expression": "K = A²/(2σ²)",
+          "note": "K = 0 : Rayleigh"
+        }
+      ],
+      "example": {
+        "statement": "Une liaison sur canal de Rayleigh a un SNR moyen de 20 dB. Probabilité que le SNR tombe 10 dB sous sa moyenne, et taux d'erreur moyen en DPSK ?",
+        "steps": [
+          "γ̄ = 100 et γth = 10.",
+          "P_out = 1 − e^{−10/100} ≈ 0,095 : près de 10 % du temps.",
+          "DPSK : P̄b = 1/(2 × 101) ≈ 4,95·10^-3."
+        ],
+        "result": "Coupure ≈ 9,5 % et taux d'erreur ≈ 5·10^-3 : avec 20 dB de SNR moyen, un canal de Rayleigh reste médiocre."
+      }
+    },
+    {
+      "conceptId": "prop-selectivite",
+      "intro": "Les trajets n'arrivent pas en même temps : leurs retards s'étalent sur quelques dizaines de nanosecondes à l'intérieur d'un bâtiment, et jusqu'à des dizaines de microsecondes en zone montagneuse. Si cet étalement n'est pas négligeable devant la durée d'un symbole, les symboles se mélangent et le canal filtre le signal : il devient sélectif en fréquence.",
+      "sections": [
+        {
+          "heading": "Profil de puissance des retards",
+          "body": "Le profil P(τ) donne la puissance reçue selon le retard. Ses moments : retard moyen τ̄ = ∫τP(τ)dτ/∫P(τ)dτ et étalement efficace στ = √(E[τ²] − τ̄²). Pour un profil uniforme sur [0, τmax] : τ̄ = τmax/2 et στ = τmax/√12 ≈ 0,289·τmax."
+        },
+        {
+          "heading": "Bande de cohérence",
+          "body": "La bande de cohérence Bc est l'écart de fréquence au-delà duquel deux composantes du signal subissent des évanouissements peu corrélés. Elle est inversement proportionnelle à l'étalement : Bc ≈ 1/(5στ) (corrélation d'environ 0,5). Le canal est plat (non sélectif) si la bande du signal Bs est petite devant Bc : tout le signal évanouit en bloc. Si Bs ≥ Bc, il est sélectif : de l'interférence entre symboles apparaît. Critère temporel équivalent : on néglige l'IES quand Ts ≥ 10·στ."
+        },
+        {
+          "heading": "Deux trajets et parades",
+          "body": "Avec deux trajets séparés de τ, la réponse en fréquence présente des creux espacés de 1/τ. Un signal de bande Bs ≪ 1/τ ne « voit » qu'une valeur de la réponse : canal plat (les deux trajets ne sont pas résolus) ; si Bs est de l'ordre de 1/τ ou plus, le canal est sélectif.\n\nParades : égalisation (filtre inverse du canal, estimé grâce à des séquences d'apprentissage), étalement de spectre avec récepteur RAKE (qui exploite les trajets résolus comme une diversité), ou OFDM, qui découpe la bande en sous-porteuses assez étroites pour que chacune voie un canal plat, avec un préfixe cyclique plus long que l'étalement des retards."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Étalement efficace",
+          "expression": "στ = √(E[τ²] − τ̄²)",
+          "note": "profil uniforme : τmax/√12"
+        },
+        {
+          "label": "Bande de cohérence",
+          "expression": "Bc ≈ 1/(5στ)",
+          "note": ""
+        },
+        {
+          "label": "Canal plat",
+          "expression": "Bs ≪ Bc, ou Ts ≥ 10στ",
+          "note": ""
+        },
+        {
+          "label": "Creux d'un canal à deux trajets",
+          "expression": "espacement 1/τ",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Étalement des retards : 50 ns en intérieur, 30 µs en extérieur montagneux. Débit symbole maximal sans IES (critère Ts ≥ 10στ) ?",
+        "steps": [
+          "Intérieur : Ts ≥ 0,5 µs, soit au plus 2 Msymb/s.",
+          "Extérieur : Ts ≥ 300 µs, soit au plus 3,3 ksymb/s.",
+          "Les systèmes réels (Wi-Fi, LTE) dépassent largement ces débits : ils utilisent l'OFDM (sous-porteuses de 15 à 312,5 kHz) et un préfixe cyclique."
+        ],
+        "result": "2 Msymb/s en intérieur et 3,3 ksymb/s en extérieur : au-delà, il faut égaliser ou passer en OFDM."
+      }
+    },
+    {
+      "conceptId": "prop-doppler",
+      "intro": "Quand le mobile se déplace, chaque trajet subit un décalage de fréquence Doppler qui dépend de son angle d'arrivée. Le signal reçu n'est plus une raie mais un spectre étalé, et le canal varie dans le temps : on passe d'un évanouissement à l'autre en quelques millisecondes à vitesse urbaine.",
+      "sections": [
+        {
+          "heading": "Décalage et étalement Doppler",
+          "body": "Un trajet qui arrive sous l'angle α par rapport au déplacement subit un décalage fD·cos α, avec fD = v·fc/c le décalage Doppler maximal. Avec des trajets venant de toutes les directions, le spectre reçu s'étale sur [fc − fD, fc + fD] (spectre de Jakes, en forme de « U »). À 54 km/h (15 m/s) et 1 GHz : fD = 50 Hz."
+        },
+        {
+          "heading": "Temps de cohérence",
+          "body": "Le temps de cohérence Tc est la durée pendant laquelle le canal reste à peu près constant ; il est inversement proportionnel à fD. Une approximation courante : Tc ≈ 9/(16π·fD) ≈ 0,179/fD (d'autres définitions donnent 0,423/fD ou 1/fD ; il faut préciser la convention). À fD = 50 Hz : Tc ≈ 3,6 ms."
+        },
+        {
+          "heading": "Évanouissements lents et rapides",
+          "body": "Si la durée d'un symbole est très inférieure à Tc, le canal est constant sur de nombreux symboles : évanouissement lent (le cas usuel à fort débit) ; on peut estimer le canal et le suivre. Si Ts est de l'ordre de Tc ou plus, le canal varie pendant le symbole : évanouissement rapide, qui dégrade l'estimation et la démodulation cohérente. Le temps de cohérence fixe aussi la taille utile d'un entrelaceur : il doit étaler les bits d'un mot de code sur plusieurs Tc pour que le codage corrige les erreurs groupées."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Doppler maximal",
+          "expression": "fD = v·fc/c",
+          "note": ""
+        },
+        {
+          "label": "Temps de cohérence",
+          "expression": "Tc ≈ 9/(16π·fD)",
+          "note": "convention à préciser"
+        },
+        {
+          "label": "Évanouissement lent",
+          "expression": "Ts ≪ Tc",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Mobile à 120 km/h, porteuse à 2,6 GHz, 1 Msymb/s. Doppler maximal, temps de cohérence, nombre de symboles par temps de cohérence ?",
+        "steps": [
+          "v = 120/3,6 ≈ 33,3 m/s ; fD = 33,3 × 2,6·10^9/3·10^8 ≈ 289 Hz.",
+          "Tc ≈ 9/(16π × 289) ≈ 0,62 ms.",
+          "Ts = 1 µs : environ 620 symboles par temps de cohérence."
+        ],
+        "result": "fD ≈ 289 Hz et Tc ≈ 0,62 ms : évanouissement lent, mais le canal doit être réestimé toutes les quelques centaines de symboles."
+      }
+    },
+    {
+      "conceptId": "prop-diversite",
+      "intro": "Il est peu probable que plusieurs versions indépendantes d'un même signal soient en évanouissement profond au même instant. La diversité exploite cette idée : on reçoit le signal par plusieurs branches (antennes, fréquences, instants) et on les combine. Le gain est spectaculaire : avec L branches indépendantes, la probabilité d'erreur décroît en 1/γ̄^L.",
+      "sections": [
+        {
+          "heading": "Diversité d'espace et corrélation",
+          "body": "Deux antennes voient des évanouissements d'autant moins corrélés qu'elles sont éloignées. Avec des trajets uniformément répartis, le coefficient de corrélation des enveloppes suit approximativement ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)², qui s'annule pour la première fois en 2πd/λ = π, soit d = λ/2 : 15 cm à 1 GHz. Sur un mobile, λ/2 suffit ; à la station de base, peu entourée d'obstacles, il faut une dizaine de λ."
+        },
+        {
+          "heading": "Combinaison par sélection (SC)",
+          "body": "Le récepteur garde la branche de plus fort SNR : γ_SC = max(γ1, …, γL). Pour des branches indépendantes de Rayleigh, de SNR moyens γ̄i, la fonction de répartition est le produit des fonctions de répartition : F_SC(γ) = Π (1 − e^{−γ/γ̄i}), et la probabilité de coupure P_out(γth) = F_SC(γth). Pour deux branches : SNR moyen E[γ_SC] = γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2), soit 1,5γ̄ si elles sont identiques ; et, en DPSK, P̄b = 1/((γ̄ + 1)(γ̄ + 2)) ≈ 1/γ̄² contre 1/(2γ̄) pour une seule branche."
+        },
+        {
+          "heading": "Combinaison par rapport maximal (MRC) et ordre de diversité",
+          "body": "La MRC pondère chaque branche par le conjugué de son coefficient et additionne : le SNR combiné est la somme des SNR, γ_MRC = Σγi, de moyenne L·γ̄. C'est la combinaison qui maximise le SNR instantané. Pour deux branches identiques : P_out = 1 − e^{−x}(1 + x) avec x = γth/γ̄, meilleure que la sélection.\n\nL'ordre de diversité est la pente de la probabilité d'erreur en fonction du SNR moyen (en échelle log-log) : L pour L branches indépendantes, quelle que soit la combinaison. La diversité peut aussi venir de l'émission (code d'Alamouti : 2 antennes d'émission, ordre 2 avec une antenne de réception), de la fréquence ou du temps (codage et entrelacement)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Corrélation spatiale",
+          "expression": "ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)²",
+          "note": "nulle en d = λ/2"
+        },
+        {
+          "label": "Sélection : répartition",
+          "expression": "F_SC(γ) = Π (1 − e^{−γ/γ̄i})",
+          "note": "branches indépendantes"
+        },
+        {
+          "label": "Sélection : SNR moyen (2 branches)",
+          "expression": "γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2)",
+          "note": "1,5γ̄ si identiques"
+        },
+        {
+          "label": "Sélection + DPSK (2 branches identiques)",
+          "expression": "P̄b = 1/((γ̄ + 1)(γ̄ + 2))",
+          "note": ""
+        },
+        {
+          "label": "MRC",
+          "expression": "γ_MRC = Σγi ; E = Lγ̄",
+          "note": ""
+        },
+        {
+          "label": "MRC, 2 branches : coupure",
+          "expression": "P_out = 1 − e^{−x}(1 + x), x = γth/γ̄",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Deux branches de Rayleigh indépendantes de SNR moyen 10 dB, seuil 0 dB. Coupure et taux d'erreur DPSK, sans diversité et avec sélection ?",
+        "steps": [
+          "Sans diversité : P_out = 1 − e^{−1/10} ≈ 0,095 ; P̄b = 1/(2 × 11) ≈ 0,045.",
+          "Sélection : P_out = (1 − e^{−0,1})² ≈ 0,0091 ; P̄b = 1/(11 × 12) ≈ 0,0076.",
+          "SNR moyen de la sélection : 1,5 × 10 = 15 (11,8 dB), soit seulement 1,8 dB de gain en moyenne…",
+          "… mais la coupure est divisée par 10 : la diversité agit surtout sur les évanouissements profonds."
+        ],
+        "result": "La sélection d'ordre 2 divise la coupure par 10,5 et le taux d'erreur par 6 à 10 dB ; l'écart grandit avec le SNR (1/γ̄² contre 1/γ̄)."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "prop-bilan-1",
+      "conceptId": "prop-bilan",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La densité spectrale de bruit thermique à T0 = 290 K vaut :",
+      "choices": [
+        "−114 dBm/Hz",
+        "−204 dBm/Hz",
+        "−174 dBm/Hz",
+        "−90 dBm/Hz"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "kT0 avec k = 1,38·10^-23 J/K."
+      ],
+      "explanation": "kT0 = 1,38·10^-23 × 290 ≈ 4·10^-21 W/Hz, soit −204 dBW/Hz = −174 dBm/Hz. −114 dBm est le bruit dans 1 MHz."
+    },
+    {
+      "id": "prop-bilan-2",
+      "conceptId": "prop-bilan",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Puissance de bruit (dBm) d'un récepteur de bande 1 MHz et de facteur de bruit 6 dB ?",
+      "answer": -107.98,
+      "tolerance": 0.002,
+      "unit": "dBm",
+      "calcul": "10*log10(1.380649e-23*290/1e-3)+10*log10(1e6)+6",
+      "hints": [
+        "N = −174 + 10log10(B) + NF."
+      ],
+      "explanation": "−174 + 60 + 6 = −108 dBm (−107,98 avec kT0 exact)."
+    },
+    {
+      "id": "prop-bilan-3",
+      "conceptId": "prop-bilan",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Affaiblissement en espace libre (dB) à 1 GHz sur 1 km ?",
+      "answer": 92.44,
+      "tolerance": 0.002,
+      "unit": "dB",
+      "calcul": "20*log10(4*pi*1000/(3e8/1e9))",
+      "hints": [
+        "20log10(4πd/λ), λ = 0,3 m."
+      ],
+      "explanation": "20·log10(4π × 1000/0,3) ≈ 92,4 dB (ou 32,45 + 20log10(1000) + 20log10(1) = 92,45 dB)."
+    },
+    {
+      "id": "prop-bilan-4",
+      "conceptId": "prop-bilan",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Émetteur 30 dBm, gain d'antenne d'émission 12 dBi, de réception 0 dBi, f = 1,8 GHz, d = 2 km en espace libre, B = 200 kHz, NF = 8 dB.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Affaiblissement en espace libre (dB).",
+          "answer": 103.57,
+          "tolerance": 0.002,
+          "unit": "dB",
+          "calcul": "20*log10(4*pi*2000/(3e8/1.8e9))"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Puissance reçue (dBm).",
+          "answer": -61.57,
+          "tolerance": 0.002,
+          "unit": "dBm",
+          "calcul": "30+12+0-20*log10(4*pi*2000/(3e8/1.8e9))"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Puissance de bruit (dBm).",
+          "answer": -112.97,
+          "tolerance": 0.002,
+          "unit": "dBm",
+          "calcul": "10*log10(1.380649e-23*290/1e-3)+10*log10(200e3)+8"
+        },
+        {
+          "type": "numeric",
+          "text": "d) SNR reçu (dB).",
+          "answer": 51.4,
+          "tolerance": 0.003,
+          "unit": "dB",
+          "calcul": "(30+12-20*log10(4*pi*2000/(3e8/1.8e9)))-(10*log10(1.380649e-23*290/1e-3)+10*log10(200e3)+8)"
+        }
+      ],
+      "hints": [
+        "λ = c/f ≈ 0,167 m.",
+        "SNR = Pr − N en dB."
+      ],
+      "explanation": "a) 20log10(4π × 2000/0,1667) ≈ 103,6 dB. b) 30 + 12 − 103,6 ≈ −61,6 dBm. c) −174 + 53,0 + 8 ≈ −113,0 dBm. d) SNR ≈ 51,4 dB : une marge confortable en espace libre, mais le milieu urbain coûte souvent 30 à 40 dB de plus."
+    },
+    {
+      "id": "prop-bilan-5",
+      "conceptId": "prop-bilan",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Sensibilité (dBm) d'un récepteur de bande 5 MHz, facteur de bruit 7 dB, qui exige un SNR de 10 dB ?",
+      "answer": -89.99,
+      "tolerance": 0.002,
+      "unit": "dBm",
+      "calcul": "10*log10(1.380649e-23*290/1e-3)+10*log10(5e6)+7+10",
+      "hints": [
+        "S = −174 + 10log10(B) + NF + SNR_min."
+      ],
+      "explanation": "−174 + 67,0 + 7 + 10 ≈ −90 dBm."
+    },
+    {
+      "id": "prop-bilan-6",
+      "conceptId": "prop-bilan",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : en espace libre, doubler la distance ajoute 6 dB d'affaiblissement.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "L ∝ d²."
+      ],
+      "explanation": "Vrai : 20·log10(2) ≈ 6 dB. En milieu urbain (n ≈ 3,5), doubler la distance coûte 10n·log10(2) ≈ 10,5 dB."
+    },
+    {
+      "id": "prop-masq-1",
+      "conceptId": "prop-masquage",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le masquage (shadowing) est modélisé par une loi :",
+      "choices": [
+        "log-normale (gaussienne en dB)",
+        "de Rayleigh",
+        "uniforme",
+        "exponentielle"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Produit de nombreuses atténuations indépendantes."
+      ],
+      "explanation": "Le masquage résulte du produit d'atténuations dues aux obstacles : en dB, c'est une somme, donc gaussienne (théorème central limite) ; en linéaire, une loi log-normale."
+    },
+    {
+      "id": "prop-masq-2",
+      "conceptId": "prop-masquage",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Modèle log-distance : L(d0 = 100 m) = 80 dB, exposant n = 3,5. Affaiblissement moyen à 2 km (dB) ?",
+      "answer": 125.54,
+      "tolerance": 0.002,
+      "unit": "dB",
+      "calcul": "80+35*log10(2000/100)",
+      "hints": [
+        "L(d) = L(d0) + 10n·log10(d/d0)."
+      ],
+      "explanation": "80 + 35 × log10(20) = 80 + 45,5 ≈ 125,5 dB."
+    },
+    {
+      "id": "prop-masq-3",
+      "conceptId": "prop-masquage",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "En bordure de cellule, la puissance moyenne reçue vaut −95 dBm ; la sensibilité est de −100 dBm ; le masquage a un écart-type σ = 8 dB.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Probabilité de couverture en bordure.",
+          "answer": 0.734,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1-Q(5/8)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Marge de masquage pour 90 % de couverture en bordure (dB).",
+          "answer": 10.25,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "8*qinv(0.1)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Puissance moyenne requise en bordure (dBm).",
+          "answer": -89.75,
+          "tolerance": 0.002,
+          "unit": "dBm",
+          "calcul": "-100+8*qinv(0.1)"
+        }
+      ],
+      "hints": [
+        "P(Pr > S) = Q((S − P̄)/σ).",
+        "Q⁻¹(0,1) ≈ 1,2816."
+      ],
+      "explanation": "a) Q((−100 + 95)/8) = Q(−0,625) = 1 − Q(0,625) ≈ 0,734. b) M = 8 × 1,2816 ≈ 10,25 dB. c) −100 + 10,25 ≈ −89,75 dBm : il faut 5,25 dB de plus que la situation actuelle, donc réduire le rayon de cellule ou augmenter la puissance."
+    },
+    {
+      "id": "prop-masq-4",
+      "conceptId": "prop-masquage",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Affaiblissement et masquage : cochez les affirmations exactes.",
+      "choices": [
+        "Le masquage varie à l'échelle de la longueur d'onde",
+        "n est typiquement compris entre 3 et 5 en milieu urbain",
+        "L'exposant n vaut 2 en espace libre",
+        "Le masquage est dû aux obstacles (bâtiments, relief)"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Quel phénomène varie sur une demi-longueur d'onde ?"
+      ],
+      "explanation": "Le masquage varie lentement, à l'échelle des obstacles (dizaines de mètres). Ce sont les évanouissements multitrajets qui varient à l'échelle de λ/2."
+    },
+    {
+      "id": "prop-masq-5",
+      "conceptId": "prop-masquage",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Marge de masquage (dB) pour 95 % de couverture en bordure de cellule, avec σ = 6 dB ?",
+      "answer": 9.869,
+      "tolerance": 0.01,
+      "unit": "dB",
+      "calcul": "6*qinv(0.05)",
+      "hints": [
+        "M = σ·Q⁻¹(0,05)."
+      ],
+      "explanation": "Q⁻¹(0,05) ≈ 1,645, d'où M ≈ 6 × 1,645 ≈ 9,87 dB."
+    },
+    {
+      "id": "prop-masq-6",
+      "conceptId": "prop-masquage",
+      "type": "numeric",
+      "difficulty": 3,
+      "text": "Bilan maximal admissible 140 dB, affaiblissement moyen L(d) = 128 + 35·log10(d en km), marge de masquage 10 dB. Rayon de cellule (km) ?",
+      "answer": 1.141,
+      "tolerance": 0.01,
+      "unit": "km",
+      "calcul": "10^((140-10-128)/35)",
+      "hints": [
+        "128 + 35·log10(d) = 140 − 10."
+      ],
+      "explanation": "35·log10(d) = 2, d = 10^(2/35) ≈ 1,14 km. Sans marge, on aurait 10^(12/35) ≈ 2,2 km : la marge de masquage divise presque le rayon par deux, donc la surface par quatre."
+    },
+    {
+      "id": "prop-fading-1",
+      "conceptId": "prop-fading",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "En évanouissement de Rayleigh, le SNR instantané suit une loi :",
+      "choices": [
+        "gaussienne",
+        "exponentielle de moyenne γ̄",
+        "uniforme",
+        "de Rayleigh"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "C'est l'enveloppe qui suit la loi de Rayleigh."
+      ],
+      "explanation": "L'enveloppe |h| suit Rayleigh ; sa puissance |h|², donc le SNR, suit une loi exponentielle p(γ) = (1/γ̄)e^{−γ/γ̄}."
+    },
+    {
+      "id": "prop-fading-2",
+      "conceptId": "prop-fading",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Canal de Rayleigh de SNR moyen 20 dB : probabilité que le SNR passe sous 10 dB ?",
+      "answer": 0.09516,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "1-exp(-10/100)",
+      "hints": [
+        "P_out = 1 − e^{−γth/γ̄}, en linéaire."
+      ],
+      "explanation": "1 − e^{−10/100} ≈ 0,095 : le signal passe 10 dB sous sa moyenne près de 10 % du temps."
+    },
+    {
+      "id": "prop-fading-3",
+      "conceptId": "prop-fading",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Taux d'erreur moyen d'une DPSK sur canal de Rayleigh de SNR moyen 20 dB (ex. 4,95e-3) ?",
+      "answer": 0.00495,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "1/(2*(100+1))",
+      "hints": [
+        "P̄b = 1/(2(γ̄ + 1))."
+      ],
+      "explanation": "1/(2 × 101) ≈ 4,95·10^-3, à comparer à (1/2)e^{−100} ≈ 10^-44 sans évanouissement."
+    },
+    {
+      "id": "prop-fading-4",
+      "conceptId": "prop-fading",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Comparaison filaire/sans fil en DPSK : P_b(γ) = (1/2)e^{−γ} sans évanouissement, et P̄b ≈ 1/(2γ̄) sur canal de Rayleigh (γ̄ ≫ 1). Objectif : Pb = 10^-6.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) SNR moyen nécessaire sur canal de Rayleigh (dB).",
+          "answer": 56.99,
+          "tolerance": 0.002,
+          "unit": "dB",
+          "calcul": "10*log10(1/(2*1e-6))"
+        },
+        {
+          "type": "numeric",
+          "text": "b) SNR nécessaire sans évanouissement (dB).",
+          "answer": 11.18,
+          "tolerance": 0.003,
+          "unit": "dB",
+          "calcul": "10*log10(ln(1/(2*1e-6)))"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Pénalité due aux évanouissements (dB).",
+          "answer": 45.81,
+          "tolerance": 0.002,
+          "unit": "dB",
+          "calcul": "10*log10(1/(2*1e-6))-10*log10(ln(1/(2*1e-6)))"
+        }
+      ],
+      "hints": [
+        "Rayleigh : γ̄ = 1/(2Pb).",
+        "Sans évanouissement : γ = ln(1/(2Pb))."
+      ],
+      "explanation": "a) γ̄ = 5·10^5, soit 57 dB : irréaliste pour un mobile. b) γ = ln(5·10^5) ≈ 13,1, soit 11,2 dB. c) ≈ 46 dB de pénalité : sans diversité ni codage, une liaison mobile ne peut pas viser les taux d'erreur d'une fibre."
+    },
+    {
+      "id": "prop-fading-5",
+      "conceptId": "prop-fading",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "BPSK cohérente, SNR moyen 10 dB.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) P̄b exact sur canal de Rayleigh, (1/2)(1 − √(γ̄/(1 + γ̄))).",
+          "answer": 0.02327,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "0.5*(1-sqrt(10/11))"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Approximation 1/(4γ̄).",
+          "answer": 0.025,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1/(4*10)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Pb sans évanouissement, Q(√(2γ)) (ex. 3,9e-6).",
+          "answer": 0.000003872,
+          "tolerance": 0.02,
+          "unit": "",
+          "calcul": "Q(sqrt(20))"
+        }
+      ],
+      "hints": [
+        "γ̄ = 10 en linéaire."
+      ],
+      "explanation": "a) (1/2)(1 − √(10/11)) ≈ 0,0233. b) 1/40 = 0,025 : l'approximation est déjà bonne à 10 dB. c) Q(√20) ≈ 3,9·10^-6 : à SNR moyen égal, l'évanouissement multiplie le taux d'erreur par 6000."
+    },
+    {
+      "id": "prop-fading-6",
+      "conceptId": "prop-fading",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Canal de Rice : cochez les affirmations exactes.",
+      "choices": [
+        "Le facteur K est le rapport entre la puissance du trajet direct et celle de la composante diffuse",
+        "Le modèle de Rice suppose l'absence de trajet direct",
+        "Plus K est grand, moins les évanouissements sont profonds",
+        "K = 0 redonne le canal de Rayleigh"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Rice = trajet dominant + diffus."
+      ],
+      "explanation": "Rice modélise un trajet direct (ou dominant) plus une composante diffuse : K = A²/(2σ²). Sans trajet direct (K = 0), on retrouve Rayleigh ; pour K → ∞, le canal devient non évanouissant."
+    },
+    {
+      "id": "prop-fading-7",
+      "conceptId": "prop-fading",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Marge d'évanouissement (dB) nécessaire sur un canal de Rayleigh pour une probabilité de coupure de 1 % ?",
+      "answer": 19.98,
+      "tolerance": 0.002,
+      "unit": "dB",
+      "calcul": "10*log10(-1/ln(1-0.01))",
+      "hints": [
+        "1 − e^{−γth/γ̄} = 0,01."
+      ],
+      "explanation": "γth/γ̄ = −ln(0,99) ≈ 0,01005, donc γ̄/γth ≈ 99,5, soit environ 20 dB de marge."
+    },
+    {
+      "id": "prop-sel-1",
+      "conceptId": "prop-selectivite",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Un canal est non sélectif en fréquence (plat) si :",
+      "choices": [
+        "la bande du signal est grande devant la bande de cohérence",
+        "le temps de cohérence est court",
+        "le Doppler est nul",
+        "la bande du signal est petite devant la bande de cohérence"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Tout le spectre du signal doit évanouir « en bloc »."
+      ],
+      "explanation": "Si Bs ≪ Bc, toutes les fréquences du signal subissent le même coefficient : le canal est plat. Le temps de cohérence et le Doppler concernent la variation temporelle, pas la sélectivité en fréquence."
+    },
+    {
+      "id": "prop-sel-2",
+      "conceptId": "prop-selectivite",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Profil de puissance des retards uniforme sur [0, 1 µs]. Étalement efficace des retards στ (µs) ?",
+      "answer": 0.2887,
+      "tolerance": 0.01,
+      "unit": "µs",
+      "calcul": "1/sqrt(12)",
+      "hints": [
+        "Variance d'une loi uniforme sur [0, a] : a²/12."
+      ],
+      "explanation": "τ̄ = 0,5 µs et E[τ²] = 1/3 µs², d'où στ = √(1/3 − 1/4) = 1/√12 ≈ 0,289 µs."
+    },
+    {
+      "id": "prop-sel-3",
+      "conceptId": "prop-selectivite",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Avec στ ≈ 0,2887 µs et Bc ≈ 1/(5στ), bande de cohérence (kHz) ?",
+      "answer": 692.8,
+      "tolerance": 0.01,
+      "unit": "kHz",
+      "calcul": "1/(5*1e-6/sqrt(12))/1e3",
+      "hints": [
+        "1/(5 × 0,2887·10^-6)."
+      ],
+      "explanation": "Bc ≈ 1/(1,443·10^-6) ≈ 693 kHz : un signal de 200 kHz y est plat, un signal de 5 MHz y est sélectif."
+    },
+    {
+      "id": "prop-sel-4",
+      "conceptId": "prop-selectivite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Étalement des retards : 50 ns en intérieur, 30 µs en extérieur montagneux. On néglige l'IES si Ts ≥ 10·στ.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Débit symbole maximal en intérieur (Msymb/s).",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "Msymb/s",
+          "calcul": "1/(10*50e-9)/1e6"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Débit symbole maximal en extérieur (ksymb/s).",
+          "answer": 3.333,
+          "tolerance": 0.01,
+          "unit": "ksymb/s",
+          "calcul": "1/(10*30e-6)/1e3"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pour transmettre 20 Mbit/s en extérieur, il faut :",
+          "choices": [
+            "égaliser, ou utiliser l'OFDM avec un préfixe cyclique plus long que l'étalement",
+            "augmenter la puissance d'émission",
+            "réduire la fréquence porteuse"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "Ts ≥ 10στ donne Rs ≤ 1/(10στ)."
+      ],
+      "explanation": "a) 1/(10 × 50 ns) = 2 Msymb/s. b) 1/(10 × 30 µs) ≈ 3,3 ksymb/s. c) L'IES ne dépend pas de la puissance : il faut un égaliseur ou découper la bande en sous-porteuses étroites (OFDM), chacune vue comme un canal plat."
+    },
+    {
+      "id": "prop-sel-5",
+      "conceptId": "prop-selectivite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Liaison avion–avion : un trajet direct et un trajet réfléchi par le sol, retardé de τ = 10 µs.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Espacement des creux de la réponse en fréquence (kHz).",
+          "answer": 100,
+          "tolerance": 0.01,
+          "unit": "kHz",
+          "calcul": "1/10e-6/1e3"
+        },
+        {
+          "type": "single-choice",
+          "text": "b) Pour un signal de bande Bs = 100 kHz, le canal est :",
+          "choices": [
+            "plat",
+            "sans évanouissement",
+            "sélectif en fréquence (deux trajets résolus)"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pour Bs = 10 kHz, le canal est :",
+          "choices": [
+            "sélectif",
+            "plat : un seul coefficient h, éventuellement évanouissant",
+            "un canal à deux trajets résolus"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "Comparez Bs à 1/τ."
+      ],
+      "explanation": "a) H(f) = 1 + a·e^{−j2πfτ} présente des creux tous les 1/τ = 100 kHz. b) Bs ≈ 1/τ : le spectre contient un creux, les deux trajets sont résolus, il faut un modèle à deux trajets (filtre). c) Bs ≪ 1/τ : y = h·x, avec h = 1 + a·e^{−jφ} qui dépend de la fréquence porteuse : un canal plat (de Rice si le trajet direct domine)."
+    },
+    {
+      "id": "prop-sel-6",
+      "conceptId": "prop-selectivite",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "OFDM : bande totale 20 MHz, bande de cohérence 200 kHz. On veut un espacement entre sous-porteuses au plus Bc/10. Nombre minimal de sous-porteuses ?",
+      "answer": 1000,
+      "tolerance": 0,
+      "unit": "",
+      "calcul": "20e6/(200e3/10)",
+      "hints": [
+        "Espacement ≤ 20 kHz."
+      ],
+      "explanation": "Espacement ≤ 20 kHz, donc N ≥ 20 MHz/20 kHz = 1000 sous-porteuses, chacune vue comme un canal plat (le LTE utilise 15 kHz)."
+    },
+    {
+      "id": "prop-dop-1",
+      "conceptId": "prop-doppler",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le décalage Doppler maximal vaut :",
+      "choices": [
+        "fD = c/(v·fc)",
+        "fD = v/fc",
+        "fD = fc/v",
+        "fD = v·fc/c"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Vérifiez l'homogénéité : des hertz."
+      ],
+      "explanation": "fD = v/λ = v·fc/c : il croît avec la vitesse et la fréquence porteuse."
+    },
+    {
+      "id": "prop-dop-2",
+      "conceptId": "prop-doppler",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Doppler maximal (Hz) pour un mobile à 54 km/h avec une porteuse à 1 GHz ?",
+      "answer": 50,
+      "tolerance": 0.01,
+      "unit": "Hz",
+      "calcul": "54/3.6*1e9/3e8",
+      "hints": [
+        "54 km/h = 15 m/s."
+      ],
+      "explanation": "fD = 15 × 10^9/3·10^8 = 50 Hz."
+    },
+    {
+      "id": "prop-dop-3",
+      "conceptId": "prop-doppler",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Temps de cohérence (ms) pour fD = 50 Hz, avec Tc ≈ 9/(16π·fD) ?",
+      "answer": 3.581,
+      "tolerance": 0.01,
+      "unit": "ms",
+      "calcul": "9/(16*pi*50)*1000",
+      "hints": [
+        "9/(16π × 50)."
+      ],
+      "explanation": "Tc ≈ 9/(16π × 50) ≈ 3,58 ms : le canal change d'état plusieurs centaines de fois par seconde."
+    },
+    {
+      "id": "prop-dop-4",
+      "conceptId": "prop-doppler",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Mobile à 120 km/h, porteuse à 2,6 GHz, transmission à 1 Msymb/s. On prend Tc ≈ 9/(16π·fD).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Doppler maximal (Hz).",
+          "answer": 288.9,
+          "tolerance": 0.01,
+          "unit": "Hz",
+          "calcul": "120/3.6*2.6e9/3e8"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Temps de cohérence (ms).",
+          "answer": 0.6198,
+          "tolerance": 0.01,
+          "unit": "ms",
+          "calcul": "9/(16*pi*(120/3.6*2.6e9/3e8))*1000"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Le canal est-il à évanouissement lent ou rapide ?",
+          "choices": [
+            "Rapide : Ts > Tc",
+            "Lent : Ts = 1 µs ≪ Tc",
+            "On ne peut pas conclure"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "type": "numeric",
+          "text": "d) Nombre de symboles par temps de cohérence.",
+          "answer": 620,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "9/(16*pi*(120/3.6*2.6e9/3e8))/1e-6"
+        }
+      ],
+      "hints": [
+        "v = 33,3 m/s."
+      ],
+      "explanation": "a) 33,3 × 2,6·10^9/3·10^8 ≈ 289 Hz. b) 9/(16π × 289) ≈ 0,62 ms. c) Ts = 1 µs ≪ 0,62 ms : évanouissement lent. d) Environ 620 symboles : l'estimation de canal (symboles pilotes) doit être rafraîchie bien plus souvent."
+    },
+    {
+      "id": "prop-dop-5",
+      "conceptId": "prop-doppler",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "Un évanouissement est lent si Ts ≪ Tc",
+        "L'étalement Doppler élargit le spectre du signal reçu",
+        "Le temps de cohérence dépend de l'étalement des retards",
+        "Tc est inversement proportionnel à fD"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "Dualités : retards ↔ bande de cohérence, Doppler ↔ temps de cohérence."
+      ],
+      "explanation": "Le temps de cohérence dépend du Doppler (mouvement), pas de l'étalement des retards, qui fixe la bande de cohérence."
+    },
+    {
+      "id": "prop-dop-6",
+      "conceptId": "prop-doppler",
+      "type": "numeric",
+      "difficulty": 3,
+      "text": "Temps de cohérence minimal (ms) d'un système à 1,8 GHz pour des mobiles roulant jusqu'à 72 km/h, avec Tc ≈ 9/(16π·fD) ?",
+      "answer": 1.492,
+      "tolerance": 0.01,
+      "unit": "ms",
+      "calcul": "9/(16*pi*(72/3.6*1.8e9/3e8))*1000",
+      "hints": [
+        "Le minimum de Tc correspond au maximum de fD."
+      ],
+      "explanation": "fD max = 20 × 1,8·10^9/3·10^8 = 120 Hz, d'où Tc min ≈ 9/(16π × 120) ≈ 1,49 ms."
+    },
+    {
+      "id": "prop-div-1",
+      "conceptId": "prop-diversite",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Avec la corrélation ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)², quel est l'espacement minimal de deux antennes pour des signaux décorrélés ?",
+      "choices": [
+        "λ/4",
+        "λ",
+        "2λ",
+        "λ/2"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Premier zéro de sin(x)/x."
+      ],
+      "explanation": "ρ = 0 pour la première fois quand 2πd/λ = π, soit d = λ/2."
+    },
+    {
+      "id": "prop-div-2",
+      "conceptId": "prop-diversite",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Espacement minimal (cm) de deux antennes de diversité à 1 GHz ?",
+      "answer": 15,
+      "tolerance": 0.01,
+      "unit": "cm",
+      "calcul": "3e8/1e9/2*100",
+      "hints": [
+        "λ/2 avec λ = 30 cm."
+      ],
+      "explanation": "λ = 30 cm, d = λ/2 = 15 cm : réalisable sur un ordinateur portable, difficile sur un petit téléphone."
+    },
+    {
+      "id": "prop-div-3",
+      "conceptId": "prop-diversite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Deux branches de Rayleigh indépendantes de SNR moyen γ̄ = 10 dB chacune, combinaison par sélection, seuil γth = 0 dB, modulation DPSK.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Probabilité de coupure avec sélection.",
+          "answer": 0.009056,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(1-exp(-1/10))^2"
+        },
+        {
+          "type": "numeric",
+          "text": "b) SNR moyen en sortie de sélection (dB).",
+          "answer": 11.76,
+          "tolerance": 0.002,
+          "unit": "dB",
+          "calcul": "10*log10(15)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Taux d'erreur moyen DPSK avec sélection.",
+          "answer": 0.007576,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1/((10+1)*(10+2))"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Taux d'erreur moyen DPSK avec une seule branche.",
+          "answer": 0.04545,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1/(2*(10+1))"
+        }
+      ],
+      "hints": [
+        "F_SC = (1 − e^{−γ/γ̄})².",
+        "P̄b = 1/((γ̄ + 1)(γ̄ + 2))."
+      ],
+      "explanation": "a) (1 − e^{−0,1})² ≈ 0,0091, contre 0,095 sans diversité. b) 1,5 × 10 = 15, soit 11,76 dB (+1,76 dB seulement). c) 1/(11 × 12) ≈ 7,6·10^-3. d) 1/22 ≈ 4,5·10^-2 : le taux d'erreur est divisé par 6 dès 10 dB, et l'écart grandit avec le SNR (1/γ̄² contre 1/(2γ̄))."
+    },
+    {
+      "id": "prop-div-4",
+      "conceptId": "prop-diversite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Combinaison par rapport maximal (MRC) de deux branches de Rayleigh indépendantes de SNR moyen 10 dB, seuil 0 dB.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) SNR moyen en sortie (dB).",
+          "answer": 13.01,
+          "tolerance": 0.002,
+          "unit": "dB",
+          "calcul": "10*log10(20)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Probabilité de coupure, 1 − e^{−x}(1 + x).",
+          "answer": 0.004679,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1-exp(-0.1)*(1+0.1)"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Comparée à la sélection (coupure 0,0091) :",
+          "choices": [
+            "la sélection est meilleure",
+            "elles sont équivalentes",
+            "la MRC est meilleure, au prix de l'estimation des deux canaux"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "γ_MRC = γ1 + γ2 suit une loi de Gamma d'ordre 2."
+      ],
+      "explanation": "a) E[γ1 + γ2] = 20, soit 13,0 dB. b) x = 0,1 : 1 − e^{−0,1} × 1,1 ≈ 0,0047. c) La MRC maximise le SNR instantané et divise encore la coupure par 2, mais elle exige l'estimation de l'amplitude et de la phase de chaque branche et une chaîne de réception par antenne."
+    },
+    {
+      "id": "prop-div-5",
+      "conceptId": "prop-diversite",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Diversité : cochez les affirmations exactes.",
+      "choices": [
+        "Avec L branches indépendantes, le taux d'erreur décroît en 1/γ̄^L",
+        "Les branches doivent être faiblement corrélées",
+        "Le code d'Alamouti offre une diversité d'ordre 2 avec 2 antennes d'émission et 1 de réception",
+        "La combinaison par sélection maximise le SNR instantané parmi toutes les combinaisons"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Quelle combinaison additionne les SNR ?"
+      ],
+      "explanation": "C'est la MRC qui maximise le SNR instantané (somme des SNR) ; la sélection ne garde que la meilleure branche. L'ordre de diversité L, la décorrélation nécessaire et l'Alamouti sont exacts."
+    },
+    {
+      "id": "prop-div-6",
+      "conceptId": "prop-diversite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Sélection entre deux branches indépendantes NON identiques : γ̄1 = 10 et γ̄2 = 20 (linéaires), seuil γth = 1.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) SNR moyen en sortie, γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2).",
+          "answer": 23.33,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "10+20-10*20/(10+20)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Probabilité de coupure.",
+          "answer": 0.004641,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(1-exp(-1/10))*(1-exp(-1/20))"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Coupure pour deux branches identiques de même SNR total (γ̄1 = γ̄2 = 15).",
+          "answer": 0.004159,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(1-exp(-1/15))^2"
+        }
+      ],
+      "hints": [
+        "F_SC(γ) = (1 − e^{−γ/γ̄1})(1 − e^{−γ/γ̄2})."
+      ],
+      "explanation": "a) 30 − 200/30 ≈ 23,3 (contre 22,5 pour deux branches de 15). b) (1 − e^{−0,1})(1 − e^{−0,05}) ≈ 0,0046. c) (1 − e^{−1/15})² ≈ 0,0042 : à SNR total égal, des branches équilibrées protègent mieux contre la coupure, même si le SNR moyen est un peu plus faible."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-prop-indp2-1",
+      "title": "Examen blanc n°1 — Propagation multitrajets et diversité",
+      "session": "INDP2 · type session principale",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Vous concevez un système radio mobile limité en puissance pour un milieu urbain. Vitesse des mobiles : au plus v = 72 km/h. Débit Rb = 500 kbit/s, fréquence porteuse fc = 1,8 GHz, modulation DPSK de bande Bs = 500 kHz, diversité d'antennes d'ordre 2 avec combinaison par sélection. Mesures : évanouissements de Rayleigh, p(γ) = (1/γ̄)e^{−γ/γ̄} ; corrélation de deux antennes distantes de d : ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)² ; profil de puissance des retards uniforme sur [0, τmax] avec τmax = 0,5 µs. Conventions : Tc ≈ 9/(16π·fD) ; Bc ≈ 1/(5στ) ; DPSK : Pb(γ) = (1/2)e^{−γ}.",
+      "sections": [
+        {
+          "title": "Partie A — Caractérisation du canal (8 pts)",
+          "context": "Utilisez les données de l'énoncé (c = 3·10^8 m/s).",
+          "items": [
+            {
+              "id": "x-prop-1-a1",
+              "points": 1.5,
+              "conceptId": "prop-doppler",
+              "question": {
+                "type": "numeric",
+                "text": "Décalage Doppler maximal fD (Hz).",
+                "answer": 120,
+                "tolerance": 0.01,
+                "unit": "Hz",
+                "calcul": "72/3.6*1.8e9/3e8",
+                "explanation": "v = 72/3,6 = 20 m/s, fD = v·fc/c = 20 × 1,8·10^9/3·10^8 = 120 Hz."
+              }
+            },
+            {
+              "id": "x-prop-1-a2",
+              "points": 1.5,
+              "conceptId": "prop-doppler",
+              "question": {
+                "type": "numeric",
+                "text": "Durée minimale du temps de cohérence Tc (ms).",
+                "answer": 1.492,
+                "tolerance": 0.01,
+                "unit": "ms",
+                "calcul": "9/(16*pi*(72/3.6*1.8e9/3e8))*1000",
+                "explanation": "Le temps de cohérence est minimal à la vitesse maximale : Tc ≈ 9/(16π × 120) ≈ 1,49 ms."
+              }
+            },
+            {
+              "id": "x-prop-1-a3",
+              "points": 1,
+              "conceptId": "prop-doppler",
+              "question": {
+                "type": "single-choice",
+                "text": "Les évanouissements sont-ils lents ?",
+                "choices": [
+                  "Oui : Ts = 2 µs ≪ Tc ≈ 1,5 ms",
+                  "Non : Ts > Tc",
+                  "Seulement à l'arrêt"
+                ],
+                "correctIndex": 0,
+                "explanation": "En DPSK binaire, Ts = 1/Rb = 2 µs, environ 750 fois moins que Tc : le canal est quasi constant sur des centaines de symboles (évanouissement lent), ce qui convient à la DPSK, qui compare deux symboles consécutifs."
+              }
+            },
+            {
+              "id": "x-prop-1-a4",
+              "points": 1.5,
+              "conceptId": "prop-selectivite",
+              "question": {
+                "type": "numeric",
+                "text": "Étalement efficace des retards στ (µs).",
+                "answer": 0.1443,
+                "tolerance": 0.01,
+                "unit": "µs",
+                "calcul": "0.5/sqrt(12)",
+                "explanation": "Profil uniforme sur [0, τmax] : στ = τmax/√12 = 0,5/3,464 ≈ 0,144 µs."
+              }
+            },
+            {
+              "id": "x-prop-1-a5",
+              "points": 1.5,
+              "conceptId": "prop-selectivite",
+              "question": {
+                "type": "numeric",
+                "text": "Bande de cohérence Bc (kHz).",
+                "answer": 1385.6,
+                "tolerance": 0.01,
+                "unit": "kHz",
+                "calcul": "1/(5*0.5e-6/sqrt(12))/1e3",
+                "explanation": "Bc ≈ 1/(5στ) = 1/(5 × 0,1443·10^-6) ≈ 1,39 MHz."
+              }
+            },
+            {
+              "id": "x-prop-1-a6",
+              "points": 1,
+              "conceptId": "prop-selectivite",
+              "question": {
+                "type": "single-choice",
+                "text": "Le canal est-il sélectif en fréquence pour ce signal ?",
+                "choices": [
+                  "Non : Bs = 500 kHz < Bc ≈ 1,39 MHz, les évanouissements sont plats",
+                  "Oui : Bs > Bc",
+                  "Oui, car le Doppler est non nul"
+                ],
+                "correctIndex": 0,
+                "explanation": "Bs ≈ Bc/2,8 : tout le spectre du signal évanouit en bloc, le modèle y = h·x + n s'applique sans égaliseur (de façon équivalente, Ts = 2 µs ≈ 14στ ≥ 10στ)."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Partie B — Diversité par sélection (12 pts)",
+          "context": "Les deux branches de diversité sont indépendantes, de SNR moyens γ̄1 et γ̄2 (pas nécessairement égaux). Pour les applications numériques : SNR moyen total de référence γ̄ = 15 dB et seuil γth = 5 dB.",
+          "items": [
+            {
+              "id": "x-prop-1-b1",
+              "points": 1.5,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "numeric",
+                "text": "Espacement minimal des deux antennes pour des évanouissements décorrélés (cm).",
+                "answer": 8.333,
+                "tolerance": 0.01,
+                "unit": "cm",
+                "calcul": "3e8/1.8e9/2*100",
+                "explanation": "ρ(d) s'annule pour la première fois en 2πd/λ = π, soit d = λ/2 = (3·10^8/1,8·10^9)/2 ≈ 8,33 cm."
+              }
+            },
+            {
+              "id": "x-prop-1-b2",
+              "points": 1,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "ordering",
+                "text": "Remettez dans l'ordre les blocs de la chaîne de réception descendante.",
+                "items": [
+                  "Deux antennes espacées d'au moins λ/2",
+                  "Amplificateurs faible bruit et conversion de fréquence (une chaîne par branche)",
+                  "Mesure du SNR de chaque branche",
+                  "Sélecteur de la branche de plus fort SNR",
+                  "Démodulateur DPSK et décision"
+                ],
+                "explanation": "Chaque antenne a sa chaîne radio (LNA, conversion) ; on estime le SNR de chaque branche, le sélecteur garde la meilleure, puis le démodulateur DPSK compare la phase de deux symboles consécutifs."
+              }
+            },
+            {
+              "id": "x-prop-1-b3",
+              "points": 2,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "numeric",
+                "text": "Avec γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, probabilité de coupure P_out(γth).",
+                "answer": 0.0361,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "(1-exp(-10^(5/10)/(10^(15/10)/3)))*(1-exp(-10^(5/10)/(2*10^(15/10)/3)))",
+                "explanation": "F_SC(γ) = P(γ1 < γ, γ2 < γ) = (1 − e^{−γ/γ̄1})(1 − e^{−γ/γ̄2}) par indépendance. Avec γ̄ = 31,6 et γth = 3,16 : γth/γ̄1 = 0,3 et γth/γ̄2 = 0,15, d'où P_out = (1 − e^{−0,3})(1 − e^{−0,15}) ≈ 0,259 × 0,139 ≈ 0,036. En marges M1 = γ̄1/γth et M2 = γ̄2/γth : P_out = (1 − e^{−1/M1})(1 − e^{−1/M2})."
+              }
+            },
+            {
+              "id": "x-prop-1-b4",
+              "points": 2,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "numeric",
+                "text": "SNR moyen en sortie de sélection pour γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, en multiple de γ̄.",
+                "answer": 0.7778,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "1/3+2/3-(1/3*2/3)/(1/3+2/3)",
+                "explanation": "La densité de γ_SC est la dérivée de F_SC : p(γ) = (1/γ̄1)e^{−γ/γ̄1} + (1/γ̄2)e^{−γ/γ̄2} − (1/γ̄1 + 1/γ̄2)e^{−γ(1/γ̄1+1/γ̄2)}. Sa moyenne vaut γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2) = γ̄(1/3 + 2/3 − (2/9)/1) = 7γ̄/9 ≈ 0,778γ̄."
+              }
+            },
+            {
+              "id": "x-prop-1-b5",
+              "points": 1.5,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "numeric",
+                "text": "SNR moyen en sortie si γ̄1 = γ̄2 = γ̄, en multiple de γ̄.",
+                "answer": 1.5,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "1+1-1*1/(1+1)",
+                "explanation": "γ̄ + γ̄ − γ̄²/(2γ̄) = 1,5γ̄ : la sélection n'apporte que 1,76 dB en moyenne ; son vrai bénéfice est la réduction des évanouissements profonds (coupure et taux d'erreur)."
+              }
+            },
+            {
+              "id": "x-prop-1-b6",
+              "points": 1.5,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "numeric",
+                "text": "Taux d'erreur moyen DPSK avec sélection si γ̄1 = γ̄2 = γ̄ = 15 dB (ex. 9,1e-4).",
+                "answer": 0.000912,
+                "tolerance": 0.02,
+                "unit": "",
+                "calcul": "1/((10^(15/10)+1)*(10^(15/10)+2))",
+                "explanation": "P̄b = ∫(1/2)e^{−γ}p_SC(γ)dγ avec p_SC(γ) = (2/γ̄)(e^{−γ/γ̄} − e^{−2γ/γ̄}), soit P̄b = 1/(γ̄ + 1) − 1/(γ̄ + 2) = 1/((γ̄ + 1)(γ̄ + 2)). Pour γ̄ = 31,6 : 1/(32,6 × 33,6) ≈ 9,1·10^-4."
+              }
+            },
+            {
+              "id": "x-prop-1-b7",
+              "points": 1.5,
+              "conceptId": "prop-fading",
+              "question": {
+                "type": "numeric",
+                "text": "Taux d'erreur moyen DPSK avec une seule antenne au même γ̄ = 15 dB.",
+                "answer": 0.01533,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "1/(2*(10^(15/10)+1))",
+                "explanation": "P̄b = ∫(1/2)e^{−γ}(1/γ̄)e^{−γ/γ̄}dγ = 1/(2(γ̄ + 1)) = 1/(2 × 32,6) ≈ 1,53·10^-2."
+              }
+            },
+            {
+              "id": "x-prop-1-b8",
+              "points": 1,
+              "conceptId": "prop-diversite",
+              "question": {
+                "type": "single-choice",
+                "text": "Conclusion sur l'apport de la diversité :",
+                "choices": [
+                  "Le gain vient surtout de l'augmentation du SNR moyen",
+                  "La diversité n'est utile qu'en canal sélectif",
+                  "Le taux d'erreur est divisé par environ 17 et décroît en 1/γ̄² au lieu de 1/γ̄"
+                ],
+                "correctIndex": 2,
+                "explanation": "1,53·10^-2/9,1·10^-4 ≈ 17 à 15 dB, et l'écart grandit avec le SNR (ordre de diversité 2). Le SNR moyen n'augmente que de 1,76 dB : le gain vient de la quasi-disparition des évanouissements profonds simultanés."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

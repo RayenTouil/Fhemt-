@@ -89,14 +89,23 @@ async function journey(page, width) {
     if (!(await text('h1')).includes('Amira')) throw new Error('bonjour Amira absent');
     if ((await page.$$('.concept')).length !== 8) throw new Error('8 concepts attendus');
   });
-  await step('quiz (3 questions)', async () => {
+  await step('quiz (tout le chapitre)', async () => {
     await page.click('.concept a[href="/quiz/linecodes"]');
     await expectPath('/quiz/linecodes');
-    await page.waitForSelector('.choice', { timeout: 5000 });
-    for (let i = 0; i < 10 && !(await page.$('.quiz--done')); i++) {
-      await page.click('.choice');
-      await page.waitForSelector('.feedback button', { timeout: 5000 });
-      await page.click('.feedback button');
+    await page.waitForSelector('.quiz .form-actions .btn--primary', { timeout: 5000 });
+    for (let i = 0; i < 20 && !(await page.$('.quiz--done')); i++) {
+      // Le quiz mélange plusieurs types d'exercices : on remplit ce qui est affiché (le premier
+      // choix de chaque groupe, une valeur dans chaque champ numérique ; une remise en ordre
+      // est déjà complète), puis on valide et on passe à la question suivante.
+      await page.evaluate(() => {
+        for (const group of document.querySelectorAll('.quiz .choices')) {
+          group.querySelector('.choice')?.click();
+        }
+      });
+      for (const input of await page.$$('.quiz .numeric input')) await input.type('1');
+      await page.click('.quiz .form-actions .btn--primary');
+      await page.waitForSelector('.feedback .btn--primary', { timeout: 5000 });
+      await page.click('.feedback .btn--primary');
       await wait(200);
     }
     if (!(await text('.quiz--done h2')).startsWith('Quiz terminé')) throw new Error('fin du quiz');
@@ -124,18 +133,14 @@ async function journey(page, width) {
     await navClick('.nav a[href="/teacher/questions"]');
     await expectPath('/teacher/questions');
     await page.waitForSelector('.qlist__item', { timeout: 5000 });
-    await page.type(
-      'textarea[formcontrolname=text]',
-      'Le code Manchester a-t-il une composante continue ?',
-    );
-    const choices = await page.$$('.choice-row input[type=text]');
-    await choices[0].type('Oui');
-    await choices[1].type('Non');
-    await (await page.$$('.choice-row input[type=radio]'))[1].click();
-    await page.type(
-      'textarea[formcontrolname=explanation]',
-      'Chaque bit contient une transition : moyenne nulle.',
-    );
+    // Type par défaut : choix unique. L'énoncé est le champ de texte du bloc .qfields.
+    await page.type('.qfields textarea', 'Le code Manchester a-t-il une composante continue ?');
+    // Le formulaire propose 3 choix vides : chacun doit être rempli.
+    const choices = await page.$$('.qfields .choice-row input[type=text]');
+    const labels = ['Oui', 'Non', 'Seulement pour une longue suite de 1'];
+    for (const [i, input] of choices.entries()) await input.type(labels[i] ?? `Choix ${i + 1}`);
+    await (await page.$$('.qfields .choice-row input[type=radio]'))[1].click();
+    await page.type('#q-expl', 'Chaque bit contient une transition : moyenne nulle.');
     await page.click('.editor__form button[type=submit]');
     await page.waitForSelector('.editor__form .alert--success', { timeout: 5000 });
   });

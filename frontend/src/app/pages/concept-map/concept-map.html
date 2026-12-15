@@ -1,56 +1,66 @@
 <app-page-header
   eyebrow="Carte des concepts"
   heading="Le cours sous forme de graphe"
-  subtitle="Une flèche signifie « à voir avant ». Les couleurs montrent ta maîtrise. Clique sur un concept (ou utilise les flèches du clavier)."
-/>
-
-<div [attr.aria-busy]="mastery.isLoading()">
-  @if (mastery.error()) {
-    <app-error-state [message]="errorMessage(mastery.error())" (retry)="mastery.reload()" />
-  } @else if (!mastery.hasValue()) {
-    <app-skeleton variant="graph" label="Chargement de la carte…" />
-  } @else {
-    <section class="map">
-      <div class="card map__canvas">
-        <!-- Pas de @defer ici, après mesure : il ajoutait ~10 kB au bundle initial (le code
+  subtitle="Une flèche signifie « à voir avant ». Les couleurs montrent ta maîtrise. Clique sur un chapitre (ou utilise les flèches du clavier)."
+>
+  <app-course-switcher />
+</app-page-header>
+@if (!context.courseId()) {
+  <app-empty-state
+    heading="Choisis un cours"
+    message="Inscris-toi à un cours pour suivre ta progression."
+  >
+    <a class="btn btn--primary" routerLink="/courses">Voir les cours</a>
+  </app-empty-state>
+} @else {
+  <div [attr.aria-busy]="mastery.isLoading()">
+    @if (mastery.error()) {
+      <app-error-state [message]="errorMessage(mastery.error())" (retry)="mastery.reload()" />
+    } @else if (!mastery.hasValue()) {
+      <app-skeleton variant="graph" label="Chargement de la carte…" />
+    } @else {
+      <section class="map">
+        <div class="card map__canvas">
+          <!-- Pas de @defer ici, après mesure : il ajoutait ~10 kB au bundle initial (le code
              d'Angular qui gère les blocs différés) pour différer seulement 5,7 kB, alors que
              cette page est déjà chargée à la demande (loadComponent). Voir le README. -->
-        <app-concept-graph
-          [concepts]="concepts()"
-          [selectedId]="selectedId()"
-          [fiche]="ui.fiche()"
-          (selectedChange)="toggle($event)"
-        />
-        <app-mastery-legend />
-      </div>
+          <app-concept-graph
+            [concepts]="concepts()"
+            [selectedId]="selectedId()"
+            [fiche]="ui.fiche()"
+            (selectedChange)="toggle($event)"
+          />
+          <app-mastery-legend />
+        </div>
 
-      <aside class="card map__side" aria-live="polite">
-        @if (selected(); as c) {
-          <p class="eyebrow">Concept sélectionné</p>
-          <h2>{{ c.title }}</h2>
-          <app-status-badge [status]="c.status" />
-          <p class="muted map__summary">{{ c.summary }}</p>
-          <p>
-            Niveau : <strong>{{ levelText(c.level) }}</strong>
-          </p>
-          @if (c.prerequisites.length) {
-            <p class="small muted">À voir d'abord : {{ prerequisiteTitles(c) }}</p>
+        <aside class="card map__side" aria-live="polite">
+          @if (selected(); as c) {
+            <p class="eyebrow">Concept sélectionné</p>
+            <h2>{{ c.title }}</h2>
+            <app-status-badge [status]="c.status" />
+            <p class="muted map__summary">{{ c.summary }}</p>
+            <p>
+              Niveau : <strong>{{ levelText(c.level) }}</strong>
+            </p>
+            @if (c.prerequisites.length) {
+              <p class="small muted">À voir d'abord : {{ prerequisiteTitles(c) }}</p>
+            } @else {
+              <p class="small muted">Aucun prérequis : un bon point de départ.</p>
+            }
+            <button class="btn btn--primary" type="button" (click)="practise(c)">
+              {{ actionLabel(c.level) }}
+            </button>
           } @else {
-            <p class="small muted">Aucun prérequis : un bon point de départ.</p>
+            <p class="eyebrow">Astuce</p>
+            <h2>Commence par le haut</h2>
+            <p class="muted">
+              Les concepts du haut n'ont aucun prérequis. Un concept rouge plus bas vient souvent
+              d'un concept faible au-dessus de lui. Ton <a routerLink="/path">parcours</a> utilise
+              exactement cette logique.
+            </p>
           }
-          <button class="btn btn--primary" type="button" (click)="practise(c)">
-            {{ actionLabel(c.level) }}
-          </button>
-        } @else {
-          <p class="eyebrow">Astuce</p>
-          <h2>Commence par le haut</h2>
-          <p class="muted">
-            Les concepts du haut n'ont aucun prérequis. Un concept rouge plus bas vient souvent d'un
-            concept faible au-dessus de lui. Ton <a routerLink="/path">parcours</a> utilise
-            exactement cette logique.
-          </p>
-        }
-      </aside>
-    </section>
-  }
-</div>
+        </aside>
+      </section>
+    }
+  </div>
+}

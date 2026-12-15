@@ -1,0 +1,1568 @@
+{
+  "course": {
+    "id": "c-fin-indp2",
+    "code": "FIN-INDP2",
+    "title": "Finance d'entreprise",
+    "description": "INDP2, période 2. Comptabilité financière (bilan selon le système comptable tunisien, état de résultat, amortissements), analyse de l'équilibre financier (FR, BFR, trésorerie), rentabilité et risque (effet de levier, portefeuille), choix d'investissement (cash-flows, VAN, TRI, IP) et choix de financement (emprunt, coût du capital). Exercices chiffrés au niveau des TD et de l'examen.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "fin-bilan",
+      "title": "Le bilan comptable",
+      "short": "Bilan",
+      "summary": "Actifs non courants et courants, capitaux propres, passifs non courants et courants (présentation du système comptable tunisien), résultat de l'exercice, situation nette comptable, apports et fonds commercial.",
+      "prerequisites": []
+    },
+    {
+      "id": "fin-resultat",
+      "title": "L'état de résultat et les amortissements",
+      "short": "État de résultat",
+      "summary": "Produits et charges, résultat d'exploitation, résultat financier, impôt, résultat net, capacité d'autofinancement, amortissements linéaire et dégressif, seuil de rentabilité.",
+      "prerequisites": [
+        "fin-bilan"
+      ]
+    },
+    {
+      "id": "fin-equilibre",
+      "title": "Analyse de l'équilibre financier",
+      "short": "Équilibre financier",
+      "summary": "Fonds de roulement, besoin en fonds de roulement, trésorerie nette, délais clients, stocks et fournisseurs, ratios de structure.",
+      "prerequisites": [
+        "fin-bilan"
+      ]
+    },
+    {
+      "id": "fin-rentabilite",
+      "title": "Rentabilité et risque",
+      "short": "Rentabilité & risque",
+      "summary": "Rentabilité économique et financière, effet de levier de l'endettement, espérance et écart-type de rendement, diversification d'un portefeuille de deux titres.",
+      "prerequisites": [
+        "fin-resultat"
+      ]
+    },
+    {
+      "id": "fin-investissement",
+      "title": "Choix d'investissement",
+      "short": "Investissement",
+      "summary": "Cash-flows nets d'un projet, actualisation, valeur actuelle nette, taux de rentabilité interne, indice de profitabilité, délai de récupération, conflits de critères.",
+      "prerequisites": [
+        "fin-resultat"
+      ]
+    },
+    {
+      "id": "fin-financement",
+      "title": "Choix de financement et coût du capital",
+      "short": "Financement",
+      "summary": "Autofinancement, emprunt à annuités constantes et tableau d'amortissement, coût de la dette après impôt, coût des capitaux propres (MEDAF), coût moyen pondéré du capital.",
+      "prerequisites": [
+        "fin-investissement"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "fin-bilan",
+      "intro": "Le bilan est une photographie du patrimoine de l'entreprise à une date donnée : à gauche ce qu'elle possède et ce qu'on lui doit (les emplois, ou actifs), à droite l'origine des ressources qui les financent (capitaux propres et dettes). Il est toujours équilibré, et c'est cet équilibre qui permet de déterminer le résultat de l'exercice.",
+      "sections": [
+        {
+          "heading": "Les actifs",
+          "body": "Actifs non courants, destinés à rester durablement dans l'entreprise : immobilisations incorporelles (licences d'exploitation, logiciels, fonds commercial, brevets), immobilisations corporelles (antennes et équipements réseau, matériel informatique, matériel de transport, mobilier, bâtiments), immobilisations financières (titres de participation, prêts à plus d'un an, dépôts et cautionnements versés), et autres actifs non courants (frais préliminaires).\n\nActifs courants, liés au cycle d'exploitation : stocks (marchandises destinées à la vente, cartes SIM, consommables), créances clients (y compris les effets à recevoir), autres actifs courants (avances au personnel), et liquidités (caisse, banque)."
+        },
+        {
+          "heading": "Capitaux propres et passifs",
+          "body": "Capitaux propres : capital social, réserves, subventions d'investissement, résultat de l'exercice. Passifs non courants : emprunts et dettes à plus d'un an (emprunt bancaire à long terme, fournisseurs d'immobilisations à plus d'un an). Passifs courants : dettes à moins d'un an (fournisseurs d'exploitation, dettes fiscales et sociales, fournisseurs d'immobilisations à moins d'un an, concours bancaires courants).\n\nLe critère de classement est la destination (durable ou cycle d'exploitation) et l'échéance (plus ou moins d'un an). Ainsi un prêt accordé à un salarié, remboursable dans deux ans, est une immobilisation financière ; une avance sur salaire est un actif courant."
+        },
+        {
+          "heading": "Résultat et situation nette comptable",
+          "body": "L'égalité Total actif = Total capitaux propres et passifs permet de déterminer le résultat quand il manque : Résultat = Total actif − (capitaux propres hors résultat + passifs). Un résultat positif est un bénéfice, négatif une perte.\n\nLa situation nette comptable (SNC) est la valeur de ce qui revient aux associés : SNC = Total actif − Total des dettes (passifs) = capitaux propres. Lors d'un apport en nature d'un commerce, le fonds commercial se déduit de la valeur d'apport convenue : Fonds commercial = valeur d'apport − (actifs apportés − dettes reprises)."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Équilibre du bilan",
+          "expression": "Actif = Capitaux propres + Passifs",
+          "note": ""
+        },
+        {
+          "label": "Résultat déduit du bilan",
+          "expression": "Résultat = Actif − (CP hors résultat + Passifs)",
+          "note": ""
+        },
+        {
+          "label": "Situation nette comptable",
+          "expression": "SNC = Actif − Dettes = Capitaux propres",
+          "note": ""
+        },
+        {
+          "label": "Fonds commercial",
+          "expression": "FC = Valeur d'apport − (Actifs apportés − Dettes)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Une entreprise de télécoms présente : licence 60 000, équipements réseau 90 000, matériel de transport 25 000, titres de participation 20 000, stocks 40 000, créances clients 35 000, liquidités 30 000 ; capital 200 000, réserves 15 000, emprunt à long terme 50 000, fournisseurs d'exploitation 25 000 (en DT). Bilan, résultat et SNC ?",
+        "steps": [
+          "Actifs non courants : 60 000 + 90 000 + 25 000 + 20 000 = 195 000 DT.",
+          "Actifs courants : 40 000 + 35 000 + 30 000 = 105 000 DT ; total actif 300 000 DT.",
+          "Ressources hors résultat : 200 000 + 15 000 + 50 000 + 25 000 = 290 000 DT.",
+          "Résultat = 300 000 − 290 000 = 10 000 DT (bénéfice).",
+          "SNC = 200 000 + 15 000 + 10 000 = 225 000 DT (= 300 000 − 75 000 de dettes)."
+        ],
+        "result": "Bénéfice de 10 000 DT et situation nette comptable de 225 000 DT."
+      }
+    },
+    {
+      "conceptId": "fin-resultat",
+      "intro": "Le bilan dit ce que l'entreprise possède ; l'état de résultat dit ce qu'elle a gagné ou perdu pendant l'exercice. Il oppose les produits (ventes, produits financiers) aux charges (achats, personnel, amortissements, intérêts, impôt) et fait apparaître des résultats intermédiaires qui permettent de comprendre d'où vient la performance.",
+      "sections": [
+        {
+          "heading": "Du chiffre d'affaires au résultat net",
+          "body": "Résultat d'exploitation = produits d'exploitation (chiffre d'affaires…) − charges d'exploitation (achats consommés, charges de personnel, autres charges d'exploitation, dotations aux amortissements et provisions). On ajoute le résultat financier (produits financiers − charges financières, dont les intérêts d'emprunt) pour obtenir le résultat avant impôt, sur lequel on calcule l'impôt sur les bénéfices : Résultat net = Résultat avant impôt × (1 − τ).\n\nUn achat de machine n'est pas une charge de l'exercice : c'est une immobilisation, dont la consommation est étalée par les amortissements."
+        },
+        {
+          "heading": "Amortissements",
+          "body": "L'amortissement constate la dépréciation d'une immobilisation sur sa durée d'utilisation. Linéaire : annuité = valeur d'origine/durée. Dégressif : taux = taux linéaire × coefficient, appliqué à la valeur nette comptable (VNC) restante. La dotation est une charge NON DÉCAISSÉE : elle réduit le résultat (donc l'impôt) sans sortie d'argent."
+        },
+        {
+          "heading": "Capacité d'autofinancement et seuil de rentabilité",
+          "body": "La capacité d'autofinancement (CAF) mesure les ressources internes dégagées : CAF = résultat net + dotations aux amortissements et provisions − reprises (méthode additive simplifiée). Elle finance investissements, remboursements et dividendes.\n\nSeuil de rentabilité : la marge sur coût variable unitaire (prix − coût variable unitaire) doit couvrir les charges fixes, amortissements compris. Quantité seuil = charges fixes totales/marge unitaire. Au-delà, chaque unité vendue rapporte sa marge."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Résultat d'exploitation",
+          "expression": "RE = Produits d'exploitation − Charges d'exploitation",
+          "note": ""
+        },
+        {
+          "label": "Résultat net",
+          "expression": "RN = (RE + produits financiers − charges financières)(1 − τ)",
+          "note": ""
+        },
+        {
+          "label": "Amortissement linéaire",
+          "expression": "Annuité = Valeur d'origine/Durée",
+          "note": ""
+        },
+        {
+          "label": "Amortissement dégressif",
+          "expression": "Annuité = VNC × taux linéaire × coefficient",
+          "note": ""
+        },
+        {
+          "label": "CAF (additive simplifiée)",
+          "expression": "CAF = RN + Dotations − Reprises",
+          "note": ""
+        },
+        {
+          "label": "Seuil de rentabilité",
+          "expression": "Q* = Charges fixes/(Prix − CV unitaire)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Chiffre d'affaires 800 000 DT, achats consommés 300 000, charges de personnel 200 000, autres charges d'exploitation 80 000, dotations aux amortissements 60 000, charges financières 20 000, produits financiers 5 000, impôt 30 %. Résultats et CAF ?",
+        "steps": [
+          "RE = 800 000 − 300 000 − 200 000 − 80 000 − 60 000 = 160 000 DT.",
+          "Résultat avant impôt = 160 000 − 20 000 + 5 000 = 145 000 DT.",
+          "Résultat net = 145 000 × 0,7 = 101 500 DT.",
+          "CAF = 101 500 + 60 000 = 161 500 DT."
+        ],
+        "result": "Résultat net 101 500 DT ; CAF 161 500 DT : l'amortissement, non décaissé, s'ajoute aux ressources internes."
+      }
+    },
+    {
+      "conceptId": "fin-equilibre",
+      "intro": "Une entreprise rentable peut faire faillite si elle manque de trésorerie. L'analyse de l'équilibre financier vérifie que les emplois durables sont financés par des ressources durables, et que le cycle d'exploitation (stocks, crédit aux clients, crédit des fournisseurs) ne crée pas un besoin que l'entreprise ne sait pas couvrir.",
+      "sections": [
+        {
+          "heading": "Fonds de roulement",
+          "body": "Fonds de roulement : FR = capitaux permanents − actifs non courants, avec capitaux permanents = capitaux propres + passifs non courants. Un FR positif signifie que les ressources durables financent tous les emplois durables et qu'il en reste pour financer le cycle d'exploitation : c'est la règle de l'équilibre financier minimum."
+        },
+        {
+          "heading": "Besoin en fonds de roulement et trésorerie",
+          "body": "BFR = (stocks + créances d'exploitation) − dettes d'exploitation. Il naît du décalage entre les décaissements (achats, salaires) et les encaissements (clients). Trésorerie nette : TN = FR − BFR = liquidités − concours bancaires courants.\n\nTN > 0 : le FR finance tout le BFR, avec un excédent placé ou disponible. TN < 0 : une partie du BFR est financée par des crédits bancaires à court terme, coûteux et fragiles. Le BFR s'exprime aussi en jours de chiffre d'affaires, à partir des délais clients, fournisseurs et de la rotation des stocks."
+        },
+        {
+          "heading": "Délais et ratios",
+          "body": "Délai clients (jours) = créances clients/CA × 360 ; délai fournisseurs = dettes fournisseurs/achats × 360 ; rotation des stocks = stock moyen/coût des achats (ou des ventes) × 360. Ratios de structure : autonomie financière = capitaux propres/total du passif ; endettement = dettes financières/capitaux propres ; liquidité générale = actif courant/passif courant. Réduire le délai clients ou allonger le délai fournisseurs réduit le BFR et améliore la trésorerie."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Fonds de roulement",
+          "expression": "FR = (CP + Passifs non courants) − Actifs non courants",
+          "note": ""
+        },
+        {
+          "label": "Besoin en fonds de roulement",
+          "expression": "BFR = Stocks + Créances d'exploitation − Dettes d'exploitation",
+          "note": ""
+        },
+        {
+          "label": "Trésorerie nette",
+          "expression": "TN = FR − BFR = Liquidités − Concours bancaires",
+          "note": ""
+        },
+        {
+          "label": "Délai clients",
+          "expression": "Créances clients/CA × 360 jours",
+          "note": ""
+        },
+        {
+          "label": "Autonomie financière",
+          "expression": "Capitaux propres/Total passif",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Capitaux propres 250 000, dettes à long terme 150 000, actifs non courants 320 000, stocks 60 000, créances clients 90 000, fournisseurs 60 000, liquidités 15 000, concours bancaires 25 000 (DT). FR, BFR, TN ?",
+        "steps": [
+          "FR = 250 000 + 150 000 − 320 000 = 80 000 DT.",
+          "BFR = 60 000 + 90 000 − 60 000 = 90 000 DT.",
+          "TN = 80 000 − 90 000 = −10 000 DT, vérification : 15 000 − 25 000 = −10 000 DT."
+        ],
+        "result": "Le FR ne couvre pas tout le BFR : 10 000 DT sont financés par des concours bancaires. Piste : réduire le délai clients (45 jours de CA)."
+      }
+    },
+    {
+      "conceptId": "fin-rentabilite",
+      "intro": "Une entreprise ou un placement se jugent sur deux dimensions : ce qu'ils rapportent (la rentabilité) et l'incertitude de ce rendement (le risque). L'endettement et la diversification sont les deux leviers classiques qui modifient cet équilibre.",
+      "sections": [
+        {
+          "heading": "Rentabilités économique et financière",
+          "body": "Rentabilité économique (après impôt) : Re = résultat d'exploitation × (1 − τ)/actif économique. Elle mesure la performance de l'outil, indépendamment de son financement. Rentabilité financière : Rf = résultat net/capitaux propres, ce que gagnent les actionnaires."
+        },
+        {
+          "heading": "L'effet de levier",
+          "body": "Avec des dettes D au taux i et des capitaux propres CP : Rf = Re + (Re − i(1 − τ))·D/CP. Tant que la rentabilité économique dépasse le coût de la dette après impôt, s'endetter augmente la rentabilité des capitaux propres ; dans le cas contraire (effet de massue), l'endettement la détruit. Le levier amplifie aussi la variabilité de Rf : plus de dettes, plus de risque pour l'actionnaire."
+        },
+        {
+          "heading": "Risque et diversification",
+          "body": "Le rendement d'un titre est une variable aléatoire : espérance E(R) = Σ p_s·R_s et risque mesuré par l'écart-type σ. Pour un portefeuille de deux titres de poids w et 1 − w : E = w·E1 + (1 − w)·E2 et σ² = w²σ1² + (1 − w)²σ2² + 2w(1 − w)ρσ1σ2. Si la corrélation ρ est inférieure à 1, l'écart-type du portefeuille est inférieur à la moyenne pondérée des écarts-types : c'est le gain de diversification, d'autant plus fort que ρ est faible."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Rentabilité économique",
+          "expression": "Re = RE(1 − τ)/Actif économique",
+          "note": ""
+        },
+        {
+          "label": "Rentabilité financière",
+          "expression": "Rf = RN/CP",
+          "note": ""
+        },
+        {
+          "label": "Effet de levier",
+          "expression": "Rf = Re + (Re − i(1 − τ))·D/CP",
+          "note": ""
+        },
+        {
+          "label": "Espérance",
+          "expression": "E(R) = Σ p_s R_s",
+          "note": ""
+        },
+        {
+          "label": "Variance d'un portefeuille",
+          "expression": "σ² = w²σ1² + (1−w)²σ2² + 2w(1−w)ρσ1σ2",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Actif économique 1 000 000 DT, résultat d'exploitation 150 000, impôt 30 %, financé par 600 000 de capitaux propres et 400 000 de dettes à 8 %. Rentabilités économique et financière ?",
+        "steps": [
+          "Re = 150 000 × 0,7/1 000 000 = 10,5 %.",
+          "Intérêts : 0,08 × 400 000 = 32 000 ; résultat net = (150 000 − 32 000) × 0,7 = 82 600 DT.",
+          "Rf = 82 600/600 000 ≈ 13,77 %.",
+          "Vérification : 10,5 + (10,5 − 5,6) × 400/600 ≈ 13,77 %."
+        ],
+        "result": "Levier positif : le coût de la dette après impôt (5,6 %) est inférieur à Re (10,5 %), la rentabilité financière monte à 13,8 %."
+      }
+    },
+    {
+      "conceptId": "fin-investissement",
+      "intro": "Investir, c'est dépenser aujourd'hui pour encaisser demain. Pour comparer des montants perçus à des dates différentes, on les actualise : un dinar dans un an vaut moins qu'un dinar aujourd'hui. Les critères de choix (VAN, TRI, indice de profitabilité, délai de récupération) reposent tous sur les cash-flows nets du projet.",
+      "sections": [
+        {
+          "heading": "Les cash-flows nets d'un projet",
+          "body": "Chaque année : CF = (recettes − dépenses décaissées − amortissements)(1 − τ) + amortissements, soit le résultat net additionnel plus l'amortissement (charge non décaissée, qui ne joue que par l'économie d'impôt qu'elle procure). On ajoute la valeur résiduelle nette d'impôt la dernière année, et la récupération éventuelle du BFR. L'investissement initial est un flux négatif en t = 0."
+        },
+        {
+          "heading": "VAN, TRI, IP",
+          "body": "Valeur actuelle nette au taux d'actualisation i : VAN = −I0 + Σ CF_t/(1 + i)^t. Un projet crée de la valeur si VAN > 0. Le taux de rentabilité interne (TRI) est le taux qui annule la VAN : on accepte le projet si TRI > i ; on le trouve par essais et interpolation linéaire entre deux taux qui encadrent le zéro. Indice de profitabilité : IP = (Σ CF actualisés)/I0 = 1 + VAN/I0 : création de valeur par dinar investi, acceptable si IP > 1.\n\nPour des flux constants pendant n ans : Σ CF/(1 + i)^t = CF·(1 − (1 + i)^−n)/i."
+        },
+        {
+          "heading": "Conflits de critères et délai de récupération",
+          "body": "Pour un projet isolé, VAN, TRI et IP donnent la même décision. Pour des projets exclusifs de tailles différentes, ils peuvent diverger : la VAN favorise le projet qui crée le plus de valeur en dinars, l'IP celui qui en crée le plus par dinar investi (utile si le capital est rationné). Sans contrainte de capital, on retient la VAN.\n\nLe délai de récupération (années nécessaires pour récupérer l'investissement par les cash-flows) mesure le risque de liquidité mais ignore les flux postérieurs : c'est un critère d'appoint."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Cash-flow net",
+          "expression": "CF = (R − D − Amort)(1 − τ) + Amort",
+          "note": ""
+        },
+        {
+          "label": "VAN",
+          "expression": "VAN = −I0 + Σ CF_t/(1 + i)^t",
+          "note": ""
+        },
+        {
+          "label": "Annuité actualisée",
+          "expression": "Σ_{t=1..n} CF/(1+i)^t = CF·(1 − (1+i)^−n)/i",
+          "note": "flux constants"
+        },
+        {
+          "label": "TRI",
+          "expression": "VAN(TRI) = 0",
+          "note": ""
+        },
+        {
+          "label": "Indice de profitabilité",
+          "expression": "IP = Σ CF actualisés/I0 = 1 + VAN/I0",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Machine de 30 000 DT amortie linéairement sur 5 ans (VR nulle) ; 6 000 unités/an vendues 20 DT, coût variable 12 DT/unité ; charges fixes décaissées 36 000 DT/an ; impôt 30 % ; taux 10 %. Cash-flows, VAN, IP, TRI ?",
+        "steps": [
+          "Amortissement : 6 000 DT/an. Résultat avant impôt : 120 000 − 72 000 − 36 000 − 6 000 = 6 000 DT.",
+          "CF = 6 000 × 0,7 + 6 000 = 10 200 DT/an.",
+          "VAN = −30 000 + 10 200 × (1 − 1,1^−5)/0,1 = −30 000 + 38 666 ≈ 8 666 DT.",
+          "IP = 38 666/30 000 ≈ 1,29 ; TRI ≈ 20,8 % (VAN nulle)."
+        ],
+        "result": "VAN > 0, IP > 1 et TRI > 10 % : le projet est rentable selon les trois critères."
+      }
+    },
+    {
+      "conceptId": "fin-financement",
+      "intro": "Une fois l'investissement décidé, il faut le financer : par les ressources internes (autofinancement), par emprunt, par augmentation de capital ou par crédit-bail. Chaque source a un coût, et le coût moyen pondéré du capital sert de taux d'actualisation pour juger les projets.",
+      "sections": [
+        {
+          "heading": "Emprunt à annuités constantes",
+          "body": "Un emprunt C au taux i sur n ans se rembourse par annuités constantes a = C·i/(1 − (1 + i)^−n). Chaque annuité comprend les intérêts de l'année (capital restant dû × i) et un amortissement du capital (a − intérêts) : les intérêts diminuent et l'amortissement augmente au fil du temps. Le tableau d'amortissement suit le capital restant dû année par année."
+        },
+        {
+          "heading": "Coût des ressources",
+          "body": "Coût de la dette après impôt : k_d(1 − τ), car les intérêts sont déductibles du résultat imposable. Coût des capitaux propres : rentabilité exigée par les actionnaires, souvent estimée par le MEDAF : k_e = r_f + β·(E(R_m) − r_f), où β mesure la sensibilité du titre au marché. Le coût moyen pondéré du capital : CMPC = k_e·E/(E + D) + k_d(1 − τ)·D/(E + D), en valeurs de marché."
+        },
+        {
+          "heading": "Choisir un mode de financement",
+          "body": "Autofinancement (à partir de la CAF) : indépendance, mais ressources limitées et coût d'opportunité. Emprunt : levier et économie d'impôt, mais risque financier et remboursements. Augmentation de capital : renforce l'autonomie, dilue le contrôle si de nouveaux associés souscrivent. Crédit-bail : pas de décaissement initial, loyers déductibles. On compare les modes en actualisant leurs flux nets d'impôt au coût de la dette après impôt."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Annuité constante",
+          "expression": "a = C·i/(1 − (1 + i)^−n)",
+          "note": ""
+        },
+        {
+          "label": "Intérêts de l'année t",
+          "expression": "I_t = Capital restant dû × i",
+          "note": ""
+        },
+        {
+          "label": "Coût de la dette après impôt",
+          "expression": "k_d(1 − τ)",
+          "note": ""
+        },
+        {
+          "label": "MEDAF",
+          "expression": "k_e = r_f + β(E(R_m) − r_f)",
+          "note": ""
+        },
+        {
+          "label": "CMPC",
+          "expression": "CMPC = k_e·E/V + k_d(1 − τ)·D/V",
+          "note": "V = E + D"
+        }
+      ],
+      "example": {
+        "statement": "Emprunt de 100 000 DT à 8 % sur 5 ans, remboursé par annuités constantes. Annuité et première ligne du tableau d'amortissement ?",
+        "steps": [
+          "a = 100 000 × 0,08/(1 − 1,08^−5) ≈ 25 045,65 DT.",
+          "Intérêts de l'année 1 : 100 000 × 8 % = 8 000 DT.",
+          "Amortissement du capital : 25 045,65 − 8 000 = 17 045,65 DT.",
+          "Capital restant dû fin d'année 1 : 82 954,35 DT."
+        ],
+        "result": "Annuité 25 045,65 DT, dont 8 000 d'intérêts la première année ; coût total des intérêts : 5 × 25 045,65 − 100 000 ≈ 25 228 DT."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "fin-bilan-1",
+      "conceptId": "fin-bilan",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Dans le bilan d'un opérateur, la licence d'exploitation télécom est :",
+      "choices": [
+        "un actif non courant (immobilisation incorporelle)",
+        "un actif courant",
+        "une charge de l'exercice",
+        "un passif"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Elle sert durablement à l'activité et n'a pas de substance physique."
+      ],
+      "explanation": "La licence est utilisée sur plusieurs années : immobilisation incorporelle, donc actif non courant (amortie sur sa durée)."
+    },
+    {
+      "id": "fin-bilan-2",
+      "conceptId": "fin-bilan",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Classement au bilan : cochez les affirmations exactes.",
+      "choices": [
+        "Une subvention d'investissement figure dans les capitaux propres",
+        "Un prêt accordé à un salarié, remboursable dans 2 ans, est une immobilisation financière",
+        "Une dette envers un fournisseur d'immobilisations à plus d'un an est un passif courant",
+        "Un stock de smartphones destinés à la vente est un actif courant"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "Le critère : destination et échéance d'un an."
+      ],
+      "explanation": "Une dette à plus d'un an est un passif NON courant. Les trois autres classements sont exacts (stocks du cycle d'exploitation, prêt durable, subvention parmi les capitaux propres)."
+    },
+    {
+      "id": "fin-bilan-3",
+      "conceptId": "fin-bilan",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Éléments du bilan (DT) : licence 60 000 ; équipements réseau 90 000 ; matériel de transport 25 000 ; titres de participation 20 000 ; stocks 40 000 ; créances clients 35 000 ; liquidités 30 000 ; capital 200 000 ; réserves 15 000 ; emprunt à long terme 50 000 ; fournisseurs d'exploitation 25 000.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Total des actifs non courants (DT).",
+          "answer": 195000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "60000+90000+25000+20000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Total des actifs courants (DT).",
+          "answer": 105000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "40000+35000+30000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Résultat de l'exercice (DT, négatif si perte).",
+          "answer": 10000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "(60000+90000+25000+20000+40000+35000+30000)-(200000+15000+50000+25000)"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Situation nette comptable (DT).",
+          "answer": 225000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "200000+15000+10000"
+        }
+      ],
+      "hints": [
+        "Résultat = Actif − (capitaux propres hors résultat + passifs)."
+      ],
+      "explanation": "a) 195 000 DT. b) 105 000 DT, total actif 300 000 DT. c) 300 000 − (200 000 + 15 000 + 50 000 + 25 000) = 10 000 DT de bénéfice. d) SNC = capitaux propres = 225 000 DT = actif − dettes (300 000 − 75 000)."
+    },
+    {
+      "id": "fin-bilan-4",
+      "conceptId": "fin-bilan",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Une entreprise a un actif total de 500 000 DT et des dettes (passifs courants et non courants) de 320 000 DT. Situation nette comptable (DT) ?",
+      "answer": 180000,
+      "tolerance": 0.001,
+      "unit": "DT",
+      "calcul": "500000-320000",
+      "hints": [
+        "SNC = Actif − Dettes."
+      ],
+      "explanation": "SNC = 500 000 − 320 000 = 180 000 DT : la part du patrimoine qui revient aux associés."
+    },
+    {
+      "id": "fin-bilan-5",
+      "conceptId": "fin-bilan",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : le résultat de l'exercice figure au passif du bilan, parmi les capitaux propres.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "À qui revient le bénéfice ?"
+      ],
+      "explanation": "Vrai : le résultat appartient aux associés, il augmente (ou, en cas de perte, diminue) les capitaux propres en attendant son affectation (réserves, dividendes)."
+    },
+    {
+      "id": "fin-bilan-6",
+      "conceptId": "fin-bilan",
+      "type": "numeric",
+      "difficulty": 3,
+      "text": "Un associé apporte son commerce : actifs apportés (hors fonds commercial) 400 000 DT, dettes reprises par la société 150 000 DT, valeur d'apport convenue 300 000 DT. Valeur du fonds commercial (DT) ?",
+      "answer": 50000,
+      "tolerance": 0.001,
+      "unit": "DT",
+      "calcul": "300000-(400000-150000)",
+      "hints": [
+        "Valeur d'apport = actif net apporté + fonds commercial."
+      ],
+      "explanation": "Actif net apporté hors fonds : 400 000 − 150 000 = 250 000 DT. La valeur convenue étant de 300 000 DT, le fonds commercial (clientèle, nom, emplacement) vaut 50 000 DT : une immobilisation incorporelle."
+    },
+    {
+      "id": "fin-res-1",
+      "conceptId": "fin-resultat",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Une dotation aux amortissements est :",
+      "choices": [
+        "une charge décaissée",
+        "un produit",
+        "un élément du bilan seulement",
+        "une charge non décaissée"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Y a-t-il une sortie d'argent ?"
+      ],
+      "explanation": "La dotation constate la dépréciation d'une immobilisation : c'est une charge (elle réduit le résultat et l'impôt) sans décaissement, d'où son ajout dans le calcul de la CAF et des cash-flows."
+    },
+    {
+      "id": "fin-res-2",
+      "conceptId": "fin-resultat",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Chiffre d'affaires 800 000 DT ; achats consommés 300 000 ; charges de personnel 200 000 ; autres charges d'exploitation 80 000 ; dotations aux amortissements 60 000 ; charges financières 20 000 ; produits financiers 5 000 ; impôt sur les bénéfices 30 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Résultat d'exploitation (DT).",
+          "answer": 160000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "800000-300000-200000-80000-60000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Résultat avant impôt (DT).",
+          "answer": 145000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "800000-300000-200000-80000-60000-20000+5000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Résultat net (DT).",
+          "answer": 101500,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "(800000-300000-200000-80000-60000-20000+5000)*0.7"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Capacité d'autofinancement (DT).",
+          "answer": 161500,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "(800000-300000-200000-80000-60000-20000+5000)*0.7+60000"
+        }
+      ],
+      "hints": [
+        "CAF = RN + dotations."
+      ],
+      "explanation": "a) 800 − 300 − 200 − 80 − 60 = 160 000 DT. b) 160 000 − 20 000 + 5 000 = 145 000 DT. c) × 0,7 = 101 500 DT. d) 101 500 + 60 000 = 161 500 DT."
+    },
+    {
+      "id": "fin-res-3",
+      "conceptId": "fin-resultat",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "L'impôt sur les bénéfices se calcule sur le résultat avant impôt",
+        "La CAF ajoute au résultat net les charges non décaissées",
+        "Les charges financières n'entrent pas dans le résultat d'exploitation",
+        "L'achat d'une machine est une charge de l'exercice"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Une machine est une immobilisation."
+      ],
+      "explanation": "Une machine s'immobilise (actif non courant) ; seule sa dotation annuelle aux amortissements passe en charge. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "fin-res-4",
+      "conceptId": "fin-resultat",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Matériel acquis 100 000 DT, durée d'utilisation 5 ans, valeur résiduelle nulle.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Annuité d'amortissement linéaire (DT).",
+          "answer": 20000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000/5"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Première annuité dégressive au coefficient 2 (taux 40 %) (DT).",
+          "answer": 40000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000*0.4"
+        },
+        {
+          "type": "numeric",
+          "text": "c) VNC après 2 ans en linéaire (DT).",
+          "answer": 60000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000-2*20000"
+        },
+        {
+          "type": "numeric",
+          "text": "d) VNC après 2 ans en dégressif (DT).",
+          "answer": 36000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000*0.6^2"
+        }
+      ],
+      "hints": [
+        "Dégressif : le taux s'applique à la VNC restante."
+      ],
+      "explanation": "a) 100 000/5 = 20 000 DT. b) 20 % × 2 = 40 % de 100 000 = 40 000 DT. c) 100 000 − 40 000 = 60 000 DT. d) Année 2 : 40 % de 60 000 = 24 000 DT, VNC = 36 000 DT. Le dégressif amortit plus vite au début : plus d'économie d'impôt les premières années."
+    },
+    {
+      "id": "fin-res-5",
+      "conceptId": "fin-resultat",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Produit vendu 25 DT HT, coût variable 14,700 DT par unité ; charges fixes décaissées 42 000 DT/an ; machine de 28 000 DT amortie linéairement sur 5 ans.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Marge sur coût variable unitaire (DT).",
+          "answer": 10.3,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "25-14.7"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Seuil de rentabilité en quantité (amortissement compris).",
+          "answer": 4621.4,
+          "tolerance": 0.002,
+          "unit": "unités",
+          "calcul": "(42000+28000/5)/(25-14.7)"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Avec 5 000 unités vendues par an, l'entreprise est :",
+          "choices": [
+            "déficitaire",
+            "exactement à l'équilibre",
+            "bénéficiaire"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "Charges fixes totales = 42 000 + 5 600."
+      ],
+      "explanation": "a) 25 − 14,7 = 10,3 DT. b) (42 000 + 5 600)/10,3 ≈ 4 621 unités. c) 5 000 > 4 621 : bénéfice avant impôt de (5 000 − 4 621,4) × 10,3 ≈ 3 900 DT."
+    },
+    {
+      "id": "fin-res-6",
+      "conceptId": "fin-resultat",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le chiffre d'affaires apparaît :",
+      "choices": [
+        "à l'actif du bilan",
+        "parmi les produits d'exploitation de l'état de résultat",
+        "dans les capitaux propres",
+        "dans les charges financières"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "C'est un flux de l'exercice."
+      ],
+      "explanation": "Le chiffre d'affaires est le principal produit d'exploitation ; le bilan, lui, ne contient que des stocks de valeurs à la clôture."
+    },
+    {
+      "id": "fin-eq-1",
+      "conceptId": "fin-equilibre",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le fonds de roulement est égal à :",
+      "choices": [
+        "capitaux permanents − actifs non courants",
+        "capitaux propres − dettes",
+        "stocks + créances − fournisseurs",
+        "trésorerie − BFR"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Capitaux permanents = CP + passifs non courants."
+      ],
+      "explanation": "FR = (CP + passifs non courants) − actifs non courants : l'excédent de ressources durables sur les emplois durables. « Stocks + créances − fournisseurs » est le BFR."
+    },
+    {
+      "id": "fin-eq-2",
+      "conceptId": "fin-equilibre",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Capitaux propres 250 000 ; dettes à long terme 150 000 ; actifs non courants 320 000 ; stocks 60 000 ; créances clients 90 000 ; fournisseurs 60 000 ; liquidités 15 000 ; concours bancaires 25 000 (DT).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Fonds de roulement (DT).",
+          "answer": 80000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "250000+150000-320000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Besoin en fonds de roulement (DT).",
+          "answer": 90000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "60000+90000-60000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Trésorerie nette (DT, négative si besoin).",
+          "answer": -10000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "(250000+150000-320000)-(60000+90000-60000)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Interprétation :",
+          "choices": [
+            "L'entreprise est en excédent de trésorerie",
+            "Le FR est négatif",
+            "Le FR ne couvre pas tout le BFR : des concours bancaires financent le reste"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "TN = FR − BFR = liquidités − concours bancaires."
+      ],
+      "explanation": "a) 400 000 − 320 000 = 80 000 DT. b) 150 000 − 60 000 = 90 000 DT. c) 80 000 − 90 000 = −10 000 DT, et 15 000 − 25 000 = −10 000 DT. d) L'entreprise dépend de 10 000 DT de crédits à court terme pour son exploitation."
+    },
+    {
+      "id": "fin-eq-3",
+      "conceptId": "fin-equilibre",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Capitaux propres 250 000 DT, total du passif 485 000 DT. Ratio d'autonomie financière (entre 0 et 1) ?",
+      "answer": 0.5155,
+      "tolerance": 0.005,
+      "unit": "",
+      "calcul": "250000/485000",
+      "hints": [
+        "CP/total passif."
+      ],
+      "explanation": "250 000/485 000 ≈ 0,52 : les capitaux propres financent un peu plus de la moitié de l'actif."
+    },
+    {
+      "id": "fin-eq-4",
+      "conceptId": "fin-equilibre",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "Le BFR se calcule à partir des actifs non courants",
+        "Une trésorerie nette négative signifie que des concours bancaires financent une partie du BFR",
+        "Le FR doit en principe être positif",
+        "Un BFR positif est un besoin de financement du cycle d'exploitation"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Le BFR concerne le cycle d'exploitation."
+      ],
+      "explanation": "Le BFR ne fait intervenir que stocks, créances et dettes d'exploitation. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "fin-eq-5",
+      "conceptId": "fin-equilibre",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Chiffre d'affaires annuel HT 720 000 DT, achats annuels HT 480 000 DT ; créances clients 90 000 ; stocks 60 000 ; dettes fournisseurs 60 000 (DT). Année de 360 jours.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Délai clients (jours).",
+          "answer": 45,
+          "tolerance": 0.005,
+          "unit": "jours",
+          "calcul": "90000/720000*360"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Durée d'écoulement des stocks, rapportée aux achats (jours).",
+          "answer": 45,
+          "tolerance": 0.005,
+          "unit": "jours",
+          "calcul": "60000/480000*360"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Délai fournisseurs (jours).",
+          "answer": 45,
+          "tolerance": 0.005,
+          "unit": "jours",
+          "calcul": "60000/480000*360"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Pour réduire le BFR, l'entreprise peut :",
+          "choices": [
+            "augmenter ses stocks",
+            "réduire le délai clients ou négocier des délais fournisseurs plus longs",
+            "accorder plus de crédit aux clients"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "Délai = encours/flux annuel × 360."
+      ],
+      "explanation": "a) 90/720 × 360 = 45 jours. b) 60/480 × 360 = 45 jours. c) 60/480 × 360 = 45 jours. d) Encaisser plus vite ou payer plus tard libère de la trésorerie ; ce sont les leviers classiques de gestion du BFR (relances, escompte, affacturage)."
+    },
+    {
+      "id": "fin-eq-6",
+      "conceptId": "fin-equilibre",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : la trésorerie nette est égale au fonds de roulement moins le besoin en fonds de roulement.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "C'est l'équation fondamentale de l'équilibre financier."
+      ],
+      "explanation": "Vrai : TN = FR − BFR, et elle se vérifie par TN = liquidités − concours bancaires courants."
+    },
+    {
+      "id": "fin-rent-1",
+      "conceptId": "fin-rentabilite",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La rentabilité financière rapporte le résultat net :",
+      "choices": [
+        "au chiffre d'affaires",
+        "à l'actif total",
+        "aux dettes",
+        "aux capitaux propres"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "C'est la rentabilité pour les actionnaires."
+      ],
+      "explanation": "Rf = RN/CP. Le rapport au chiffre d'affaires est la marge nette ; à l'actif économique, la rentabilité économique."
+    },
+    {
+      "id": "fin-rent-2",
+      "conceptId": "fin-rentabilite",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Actif économique 1 000 000 DT, résultat d'exploitation 150 000 DT, impôt 30 %, financement : 600 000 de capitaux propres et 400 000 de dettes à 8 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Rentabilité économique après impôt (%).",
+          "answer": 10.5,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "150000*0.7/1000000*100"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Rentabilité financière (%).",
+          "answer": 13.77,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "(150000-0.08*400000)*0.7/600000*100"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) L'effet de levier est :",
+          "choices": [
+            "positif : Re dépasse le coût de la dette après impôt (5,6 %)",
+            "négatif",
+            "nul"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "Rf = Re + (Re − i(1 − τ))·D/CP."
+      ],
+      "explanation": "a) 150 000 × 0,7/1 000 000 = 10,5 %. b) RN = (150 000 − 32 000) × 0,7 = 82 600 ; Rf = 82 600/600 000 ≈ 13,77 %, ou 10,5 + (10,5 − 5,6) × 2/3. c) Levier positif : chaque dinar emprunté coûte 5,6 % et rapporte 10,5 %."
+    },
+    {
+      "id": "fin-rent-3",
+      "conceptId": "fin-rentabilite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Rendement d'une action selon la conjoncture : récession (probabilité 0,25) −5 % ; normale (0,5) +10 % ; expansion (0,25) +25 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Espérance de rendement (%).",
+          "answer": 10,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "0.25*(-5)+0.5*10+0.25*25"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Écart-type du rendement (%).",
+          "answer": 10.61,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "sqrt(0.25*(-5-10)^2+0.5*(10-10)^2+0.25*(25-10)^2)"
+        }
+      ],
+      "hints": [
+        "σ² = Σ p_s (R_s − E)²."
+      ],
+      "explanation": "a) −1,25 + 5 + 6,25 = 10 %. b) Variance = 0,25 × 225 + 0 + 0,25 × 225 = 112,5, d'où σ ≈ 10,6 %."
+    },
+    {
+      "id": "fin-rent-4",
+      "conceptId": "fin-rentabilite",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Portefeuille de deux titres : E1 = 8 %, σ1 = 10 % ; E2 = 14 %, σ2 = 20 % ; corrélation ρ = 0,2 ; poids w1 = 0,6 et w2 = 0,4.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Rendement espéré du portefeuille (%).",
+          "answer": 10.4,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "0.6*8+0.4*14"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Écart-type du portefeuille (%).",
+          "answer": 10.92,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "sqrt(0.36*100+0.16*400+2*0.6*0.4*0.2*10*20)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Écart-type si les titres étaient parfaitement corrélés (ρ = 1) (%).",
+          "answer": 14,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "0.6*10+0.4*20"
+        }
+      ],
+      "hints": [
+        "σ² = w1²σ1² + w2²σ2² + 2w1w2ρσ1σ2."
+      ],
+      "explanation": "a) 0,6 × 8 + 0,4 × 14 = 10,4 %. b) 36 + 64 + 19,2 = 119,2, σ ≈ 10,9 %. c) Avec ρ = 1, σ = 0,6 × 10 + 0,4 × 20 = 14 % : la faible corrélation retire plus de 3 points de risque à rendement égal (gain de diversification)."
+    },
+    {
+      "id": "fin-rent-5",
+      "conceptId": "fin-rentabilite",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "La diversification réduit le risque dès que la corrélation est inférieure à 1",
+        "Un levier positif augmente la rentabilité financière sans augmenter le risque",
+        "L'effet de levier joue tant que la rentabilité économique dépasse le coût de la dette après impôt",
+        "L'écart-type mesure le risque total d'un placement"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "L'endettement amplifie aussi les mauvaises années."
+      ],
+      "explanation": "Le levier augmente l'espérance de Rf mais aussi sa variabilité (risque financier) : l'affirmation « sans augmenter le risque » est fausse. Les trois autres sont exactes."
+    },
+    {
+      "id": "fin-rent-6",
+      "conceptId": "fin-rentabilite",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : si la rentabilité économique est inférieure au coût de la dette après impôt, s'endetter davantage diminue la rentabilité financière.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Signe de (Re − i(1 − τ))."
+      ],
+      "explanation": "Vrai : le terme (Re − i(1 − τ))·D/CP devient négatif et croît en valeur absolue avec D/CP : c'est l'effet de massue."
+    },
+    {
+      "id": "fin-inv-1",
+      "conceptId": "fin-investissement",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Un projet d'investissement est acceptable selon le critère de la VAN si :",
+      "choices": [
+        "sa VAN est négative",
+        "son TRI est inférieur au taux d'actualisation",
+        "sa VAN est positive au taux d'actualisation retenu",
+        "son indice de profitabilité est inférieur à 1"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Créer de la valeur, en dinars d'aujourd'hui."
+      ],
+      "explanation": "VAN > 0 : les cash-flows actualisés dépassent l'investissement, le projet crée de la valeur. Les trois autres conditions signalent au contraire un projet à rejeter."
+    },
+    {
+      "id": "fin-inv-2",
+      "conceptId": "fin-investissement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Investissement de 100 000 DT, cash-flows de 30 000 DT par an pendant 5 ans, taux d'actualisation 10 %. VAN (DT) ?",
+      "answer": 13723.6,
+      "tolerance": 0.002,
+      "unit": "DT",
+      "calcul": "-100000+30000*(1-1.1^-5)/0.1",
+      "hints": [
+        "Annuité actualisée : CF·(1 − 1,1^−5)/0,1."
+      ],
+      "explanation": "(1 − 1,1^−5)/0,1 ≈ 3,7908 ; 30 000 × 3,7908 ≈ 113 724 DT, VAN ≈ 13 724 DT > 0."
+    },
+    {
+      "id": "fin-inv-3",
+      "conceptId": "fin-investissement",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Machine de 30 000 DT amortie linéairement sur 5 ans (valeur résiduelle nulle) ; 6 000 unités/an vendues 20 DT HT, coût variable 12 DT/unité ; charges fixes décaissées 36 000 DT/an ; impôt 30 % ; taux d'actualisation 10 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Cash-flow net annuel (DT).",
+          "answer": 10200,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "(6000*20-6000*12-36000-30000/5)*0.7+30000/5"
+        },
+        {
+          "type": "numeric",
+          "text": "b) VAN (DT).",
+          "answer": 8666,
+          "tolerance": 0.002,
+          "unit": "DT",
+          "calcul": "npv(0.1; -30000; 10200; 10200; 10200; 10200; 10200)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Indice de profitabilité.",
+          "answer": 1.289,
+          "tolerance": 0.005,
+          "unit": "",
+          "calcul": "10200*(1-1.1^-5)/0.1/30000"
+        },
+        {
+          "type": "numeric",
+          "text": "d) TRI (%).",
+          "answer": 20.76,
+          "tolerance": 0.01,
+          "unit": "%",
+          "calcul": "irr(-30000; 10200; 10200; 10200; 10200; 10200)*100"
+        }
+      ],
+      "hints": [
+        "CF = (R − D − Amort)(1 − τ) + Amort.",
+        "TRI : VAN(t) = 0, par essais et interpolation."
+      ],
+      "explanation": "a) Résultat avant impôt : 120 000 − 72 000 − 36 000 − 6 000 = 6 000 DT ; CF = 4 200 + 6 000 = 10 200 DT. b) 10 200 × 3,7908 − 30 000 ≈ 8 666 DT. c) 38 666/30 000 ≈ 1,29. d) Facteur d'annuité 30 000/10 200 ≈ 2,941 sur 5 ans : TRI ≈ 20,8 % (VAN(20 %) ≈ +503, VAN(21 %) ≈ −160). Les trois critères concluent à l'acceptation."
+    },
+    {
+      "id": "fin-inv-4",
+      "conceptId": "fin-investissement",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Deux projets exclusifs : A (investissement 100 000 DT, VAN 25 000 DT) et B (investissement 300 000 DT, VAN 45 000 DT).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Indice de profitabilité de A.",
+          "answer": 1.25,
+          "tolerance": 0.005,
+          "unit": "",
+          "calcul": "1+25000/100000"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Indice de profitabilité de B.",
+          "answer": 1.15,
+          "tolerance": 0.005,
+          "unit": "",
+          "calcul": "1+45000/300000"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Sans rationnement du capital, on retient :",
+          "choices": [
+            "A, qui a le meilleur IP",
+            "B, qui crée le plus de valeur (VAN la plus élevée)",
+            "aucun des deux"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "IP = 1 + VAN/I0."
+      ],
+      "explanation": "a) 1,25. b) 1,15. c) Les critères divergent à cause des tailles différentes : la VAN (45 000 > 25 000) mesure la richesse créée, c'est le critère de référence ; l'IP n'est décisif que si le capital disponible est limité."
+    },
+    {
+      "id": "fin-inv-5",
+      "conceptId": "fin-investissement",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "La VAN mesure la création de valeur en dinars d'aujourd'hui",
+        "L'IP rapporte la valeur actuelle des cash-flows à l'investissement",
+        "Le TRI est le taux d'actualisation qui annule la VAN",
+        "Le délai de récupération tient compte de tous les cash-flows du projet"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Que se passe-t-il après la récupération ?"
+      ],
+      "explanation": "Le délai de récupération ignore les cash-flows postérieurs à la récupération : c'est un critère de liquidité, pas de rentabilité."
+    },
+    {
+      "id": "fin-inv-6",
+      "conceptId": "fin-investissement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Valeur actuelle (DT) de 50 000 DT reçus dans 3 ans, au taux de 8 % ?",
+      "answer": 39691.6,
+      "tolerance": 0.002,
+      "unit": "DT",
+      "calcul": "50000/1.08^3",
+      "hints": [
+        "VA = C/(1 + i)^n."
+      ],
+      "explanation": "50 000/1,08³ = 50 000/1,2597 ≈ 39 692 DT."
+    },
+    {
+      "id": "fin-inv-7",
+      "conceptId": "fin-investissement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Délai de récupération simple (années) d'un investissement de 30 000 DT qui rapporte 10 200 DT par an ?",
+      "answer": 2.941,
+      "tolerance": 0.005,
+      "unit": "ans",
+      "calcul": "30000/10200",
+      "hints": [
+        "Flux constants : I0/CF."
+      ],
+      "explanation": "30 000/10 200 ≈ 2,94 ans, soit environ 2 ans et 11 mois (non actualisé)."
+    },
+    {
+      "id": "fin-fin-1",
+      "conceptId": "fin-financement",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Le coût de la dette après impôt vaut :",
+      "choices": [
+        "k_d(1 + τ)",
+        "k_d/τ",
+        "k_d",
+        "k_d(1 − τ)"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Les intérêts sont déductibles."
+      ],
+      "explanation": "Chaque dinar d'intérêts réduit l'impôt de τ dinars : le coût effectif est k_d(1 − τ)."
+    },
+    {
+      "id": "fin-fin-2",
+      "conceptId": "fin-financement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Emprunt de 100 000 DT à 8 % sur 5 ans, remboursé par annuités constantes. Montant de l'annuité (DT) ?",
+      "answer": 25045.65,
+      "tolerance": 0.001,
+      "unit": "DT",
+      "calcul": "100000*0.08/(1-1.08^-5)",
+      "hints": [
+        "a = C·i/(1 − (1 + i)^−n)."
+      ],
+      "explanation": "a = 100 000 × 0,08/(1 − 1,08^−5) ≈ 25 045,65 DT."
+    },
+    {
+      "id": "fin-fin-3",
+      "conceptId": "fin-financement",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Même emprunt (100 000 DT, 8 %, 5 ans, annuités constantes de 25 045,65 DT) : première ligne du tableau d'amortissement.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Intérêts de l'année 1 (DT).",
+          "answer": 8000,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000*0.08"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Amortissement du capital de l'année 1 (DT).",
+          "answer": 17045.65,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000*0.08/(1-1.08^-5)-8000"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Capital restant dû à la fin de l'année 1 (DT).",
+          "answer": 82954.35,
+          "tolerance": 0.001,
+          "unit": "DT",
+          "calcul": "100000-(100000*0.08/(1-1.08^-5)-8000)"
+        }
+      ],
+      "hints": [
+        "Intérêts = capital restant dû × taux."
+      ],
+      "explanation": "a) 100 000 × 8 % = 8 000 DT. b) 25 045,65 − 8 000 = 17 045,65 DT. c) 100 000 − 17 045,65 = 82 954,35 DT. Les intérêts de l'année 2 seront calculés sur ce capital (6 636,35 DT)."
+    },
+    {
+      "id": "fin-fin-4",
+      "conceptId": "fin-financement",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Capitaux propres 60 % (coût 12 %), dettes 40 % (coût avant impôt 8 %), impôt 30 %. Coût moyen pondéré du capital (%) ?",
+      "answer": 9.44,
+      "tolerance": 0.005,
+      "unit": "%",
+      "calcul": "0.6*12+0.4*8*0.7",
+      "hints": [
+        "CMPC = k_e·E/V + k_d(1 − τ)·D/V."
+      ],
+      "explanation": "0,6 × 12 + 0,4 × 8 × 0,7 = 7,2 + 2,24 = 9,44 % : le taux minimal de rentabilité des projets de même risque."
+    },
+    {
+      "id": "fin-fin-5",
+      "conceptId": "fin-financement",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Taux sans risque 4 %, rendement espéré du marché 10 %, bêta de l'action 1,2. L'entreprise est financée à 70 % par capitaux propres et 30 % par dettes à 7 % ; impôt 30 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Coût des capitaux propres par le MEDAF (%).",
+          "answer": 11.2,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "4+1.2*(10-4)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Coût moyen pondéré du capital (%).",
+          "answer": 9.31,
+          "tolerance": 0.005,
+          "unit": "%",
+          "calcul": "0.7*(4+1.2*(10-4))+0.3*7*0.7"
+        }
+      ],
+      "hints": [
+        "k_e = r_f + β(E(R_m) − r_f)."
+      ],
+      "explanation": "a) 4 + 1,2 × 6 = 11,2 %. b) 0,7 × 11,2 + 0,3 × 7 × 0,7 = 7,84 + 1,47 = 9,31 %."
+    },
+    {
+      "id": "fin-fin-6",
+      "conceptId": "fin-financement",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Modes de financement : cochez les affirmations exactes.",
+      "choices": [
+        "L'autofinancement provient de la capacité d'autofinancement",
+        "Le crédit-bail n'entraîne aucune charge pour l'entreprise",
+        "Les intérêts d'emprunt sont déductibles du résultat imposable",
+        "Une augmentation de capital souscrite par de nouveaux associés dilue le contrôle des anciens"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Le crédit-bail donne lieu à des loyers."
+      ],
+      "explanation": "Le crédit-bail génère des loyers, charges déductibles. Les trois autres affirmations sont exactes."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-fin-indp2-1",
+      "title": "Examen blanc n°1 — Finance d'entreprise",
+      "session": "INDP2 · type session principale",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Trois exercices indépendants. Montants en dinars tunisiens (DT). Donnez les montants à l'unité près et les taux avec deux décimales.",
+      "sections": [
+        {
+          "title": "Exercice 1 : bilan et équilibre financier (6 pts)",
+          "context": "La société MobiNet présente au 31/12 (en DT) : logiciels 30 000 ; équipements réseau 150 000 ; matériel de transport 40 000 ; titres de participation 30 000 ; stocks 50 000 ; créances clients 70 000 ; liquidités 20 000 ; capital social 200 000 ; réserves 20 000 ; emprunt bancaire à long terme 80 000 ; fournisseurs d'exploitation 45 000 ; concours bancaires courants 15 000. Le résultat de l'exercice est à déterminer.",
+          "items": [
+            {
+              "id": "x-fin-1-e1a",
+              "points": 1.5,
+              "conceptId": "fin-bilan",
+              "question": {
+                "type": "numeric",
+                "text": "Résultat de l'exercice (DT, négatif en cas de perte).",
+                "answer": 30000,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "(30000+150000+40000+30000+50000+70000+20000)-(200000+20000+80000+45000+15000)",
+                "explanation": "Total actif : 250 000 (non courant) + 140 000 (courant) = 390 000 DT. Ressources hors résultat : 200 000 + 20 000 + 80 000 + 45 000 + 15 000 = 360 000 DT. Résultat = 30 000 DT (bénéfice)."
+              }
+            },
+            {
+              "id": "x-fin-1-e1b",
+              "points": 1.5,
+              "conceptId": "fin-equilibre",
+              "question": {
+                "type": "numeric",
+                "text": "Fonds de roulement (DT).",
+                "answer": 80000,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "(200000+20000+30000+80000)-(30000+150000+40000+30000)",
+                "explanation": "Capitaux permanents : 200 000 + 20 000 + 30 000 (résultat) + 80 000 = 330 000 DT ; actifs non courants 250 000 DT ; FR = 80 000 DT."
+              }
+            },
+            {
+              "id": "x-fin-1-e1c",
+              "points": 1.5,
+              "conceptId": "fin-equilibre",
+              "question": {
+                "type": "numeric",
+                "text": "Besoin en fonds de roulement (DT).",
+                "answer": 75000,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "50000+70000-45000",
+                "explanation": "BFR = stocks + créances clients − fournisseurs d'exploitation = 50 000 + 70 000 − 45 000 = 75 000 DT."
+              }
+            },
+            {
+              "id": "x-fin-1-e1d",
+              "points": 1.5,
+              "conceptId": "fin-equilibre",
+              "question": {
+                "type": "numeric",
+                "text": "Trésorerie nette (DT).",
+                "answer": 5000,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "80000-75000",
+                "explanation": "TN = FR − BFR = 5 000 DT, vérifiée par liquidités − concours bancaires = 20 000 − 15 000. L'équilibre est atteint, avec une faible marge."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 2 : choix d'investissement (8 pts)",
+          "context": "MobiNet envisage une machine de 40 000 DT HT, amortie linéairement sur 4 ans, valeur résiduelle nulle. Elle permettrait de vendre 8 000 unités par an à 15 DT HT, pour un coût variable de 9 DT par unité ; charges fixes décaissées (hors amortissement) : 30 000 DT par an. Impôt sur les bénéfices : 30 % ; taux d'actualisation : 12 %. On donne : VAN au taux de 20 % ≈ +384 DT ; VAN au taux de 21 % ≈ −369 DT.",
+          "items": [
+            {
+              "id": "x-fin-1-e2a",
+              "points": 2,
+              "conceptId": "fin-investissement",
+              "question": {
+                "type": "numeric",
+                "text": "Cash-flow net annuel (DT).",
+                "answer": 15600,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "(8000*15-8000*9-30000-40000/4)*0.7+40000/4",
+                "explanation": "Amortissement : 10 000 DT/an. Résultat avant impôt : 120 000 − 72 000 − 30 000 − 10 000 = 8 000 DT ; résultat net 5 600 DT ; CF = 5 600 + 10 000 = 15 600 DT."
+              }
+            },
+            {
+              "id": "x-fin-1-e2b",
+              "points": 2,
+              "conceptId": "fin-investissement",
+              "question": {
+                "type": "numeric",
+                "text": "VAN du projet au taux de 12 % (DT).",
+                "answer": 7382.65,
+                "tolerance": 0.002,
+                "unit": "DT",
+                "calcul": "npv(0.12; -40000; 15600; 15600; 15600; 15600)",
+                "explanation": "(1 − 1,12^−4)/0,12 ≈ 3,0373 ; 15 600 × 3,0373 ≈ 47 383 DT ; VAN ≈ 47 383 − 40 000 ≈ 7 383 DT > 0."
+              }
+            },
+            {
+              "id": "x-fin-1-e2c",
+              "points": 1.5,
+              "conceptId": "fin-investissement",
+              "question": {
+                "type": "numeric",
+                "text": "Indice de profitabilité.",
+                "answer": 1.1846,
+                "tolerance": 0.005,
+                "unit": "",
+                "calcul": "15600*(1-1.12^-4)/0.12/40000",
+                "explanation": "IP = 47 383/40 000 ≈ 1,18 : chaque dinar investi rapporte 1,18 DT actualisé."
+              }
+            },
+            {
+              "id": "x-fin-1-e2d",
+              "points": 1.5,
+              "conceptId": "fin-investissement",
+              "question": {
+                "type": "numeric",
+                "text": "TRI du projet par interpolation linéaire (%).",
+                "answer": 20.51,
+                "tolerance": 0.01,
+                "unit": "%",
+                "calcul": "irr(-40000; 15600; 15600; 15600; 15600)*100",
+                "explanation": "Interpolation entre 20 % (VAN ≈ +384) et 21 % (VAN ≈ −369) : TRI ≈ 20 + 384/(384 + 369) ≈ 20,51 %."
+              }
+            },
+            {
+              "id": "x-fin-1-e2e",
+              "points": 1,
+              "conceptId": "fin-investissement",
+              "question": {
+                "type": "single-choice",
+                "text": "Décision :",
+                "choices": [
+                  "Refuser : le TRI est trop élevé",
+                  "Accepter : VAN > 0, IP > 1 et TRI > 12 %, les trois critères concordent",
+                  "Les critères se contredisent"
+                ],
+                "correctIndex": 1,
+                "explanation": "Pour un projet isolé, VAN, IP et TRI conduisent toujours à la même décision : ici, accepter."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 3 : rentabilité et financement (6 pts)",
+          "context": "L'actif économique de MobiNet vaut 2 000 000 DT pour un résultat d'exploitation de 300 000 DT ; il est financé par 1 200 000 DT de capitaux propres et 800 000 DT de dettes au taux de 9 %. Impôt : 30 %. Coût des capitaux propres : 13 %.",
+          "items": [
+            {
+              "id": "x-fin-1-e3a",
+              "points": 1.5,
+              "conceptId": "fin-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Rentabilité économique après impôt (%).",
+                "answer": 10.5,
+                "tolerance": 0.005,
+                "unit": "%",
+                "calcul": "300000*0.7/2000000*100",
+                "explanation": "300 000 × 0,7/2 000 000 = 10,5 %."
+              }
+            },
+            {
+              "id": "x-fin-1-e3b",
+              "points": 1.5,
+              "conceptId": "fin-rentabilite",
+              "question": {
+                "type": "numeric",
+                "text": "Rentabilité financière (%).",
+                "answer": 13.3,
+                "tolerance": 0.005,
+                "unit": "%",
+                "calcul": "(300000-0.09*800000)*0.7/1200000*100",
+                "explanation": "Intérêts : 72 000 DT ; résultat net : (300 000 − 72 000) × 0,7 = 159 600 DT ; Rf = 159 600/1 200 000 = 13,3 %. Levier positif : Re = 10,5 % > 9 % × 0,7 = 6,3 %."
+              }
+            },
+            {
+              "id": "x-fin-1-e3c",
+              "points": 1.5,
+              "conceptId": "fin-financement",
+              "question": {
+                "type": "numeric",
+                "text": "La dette de 800 000 DT est remboursée par annuités constantes sur 7 ans au taux de 9 %. Montant de l'annuité (DT).",
+                "answer": 158952.4,
+                "tolerance": 0.001,
+                "unit": "DT",
+                "calcul": "800000*0.09/(1-1.09^-7)",
+                "explanation": "a = 800 000 × 0,09/(1 − 1,09^−7) ≈ 158 952 DT, dont 72 000 DT d'intérêts la première année."
+              }
+            },
+            {
+              "id": "x-fin-1-e3d",
+              "points": 1.5,
+              "conceptId": "fin-financement",
+              "question": {
+                "type": "numeric",
+                "text": "Coût moyen pondéré du capital (%).",
+                "answer": 10.32,
+                "tolerance": 0.005,
+                "unit": "%",
+                "calcul": "0.6*13+0.4*9*0.7",
+                "explanation": "Poids : 60 % de capitaux propres, 40 % de dettes. CMPC = 0,6 × 13 + 0,4 × 9 × 0,7 = 7,8 + 2,52 = 10,32 %. Le projet de l'exercice 2, de TRI 20,5 %, reste rentable à ce taux."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

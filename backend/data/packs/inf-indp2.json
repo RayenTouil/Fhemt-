@@ -1,0 +1,1622 @@
+{
+  "course": {
+    "id": "c-inf-indp2",
+    "code": "INF-INDP2",
+    "title": "Inférence statistique",
+    "description": "INDP2, période 2. Régression et moindres carrés, propriétés des estimateurs, maximum de vraisemblance, borne de Cramér–Rao et efficacité, estimation bayésienne (MMSE, MAP, LMMSE), intervalles de confiance et détection de Neyman–Pearson. Calculs guidés et démonstrations au niveau du DS et de l'examen.",
+    "ownerId": "u-teacher",
+    "published": true,
+    "createdAt": "2026-12-12T08:00:00.000Z"
+  },
+  "enroll": [
+    "u-amira",
+    "u-youssef",
+    "u-yasmine"
+  ],
+  "concepts": [
+    {
+      "id": "inf-regression",
+      "title": "Régression et moindres carrés",
+      "short": "Régression",
+      "summary": "Régression linéaire simple et multiple, moindres carrés ordinaires, point moyen, coefficient de détermination, linéarité par rapport aux paramètres, modèles séparables.",
+      "prerequisites": []
+    },
+    {
+      "id": "inf-estimateurs",
+      "title": "Estimateurs : biais, variance, erreur quadratique",
+      "short": "Estimateurs",
+      "summary": "Estimateur et estimation, biais, variance, erreur quadratique moyenne, convergence ; moyenne et variance empiriques.",
+      "prerequisites": []
+    },
+    {
+      "id": "inf-mv",
+      "title": "Maximum de vraisemblance",
+      "short": "Vraisemblance",
+      "summary": "Loi conjointe de l'échantillon, vraisemblance et log-vraisemblance, équation de vraisemblance, EMV des lois usuelles, invariance.",
+      "prerequisites": [
+        "inf-estimateurs"
+      ]
+    },
+    {
+      "id": "inf-crb",
+      "title": "Borne de Cramér–Rao et efficacité",
+      "short": "Cramér–Rao",
+      "summary": "Condition de régularité, information de Fisher, borne de Cramér–Rao, estimateur efficace et critère de factorisation, comportement asymptotique.",
+      "prerequisites": [
+        "inf-mv"
+      ]
+    },
+    {
+      "id": "inf-bayes",
+      "title": "Estimation bayésienne",
+      "short": "Bayésien",
+      "summary": "Lois a priori et a posteriori, risque bayésien, estimateur MMSE (moyenne a posteriori), MAP, lois conjuguées, estimateur linéaire optimal (LMMSE).",
+      "prerequisites": [
+        "inf-mv"
+      ]
+    },
+    {
+      "id": "inf-ic",
+      "title": "Intervalles de confiance et détection",
+      "short": "IC & détection",
+      "summary": "Intervalles de confiance (variance connue, loi de Student), taille d'échantillon, tests et détection de Neyman–Pearson, probabilités de fausse alarme et de détection.",
+      "prerequisites": [
+        "inf-estimateurs"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "inf-regression",
+      "intro": "La régression cherche à expliquer une variable Y (variable de sortie, à expliquer) par une ou plusieurs variables explicatives X, à partir de N observations. Le critère des moindres carrés ordinaires (MCO) choisit les paramètres qui minimisent la somme des carrés des écarts entre les observations et le modèle. C'est le premier estimateur du cours, et le plus utilisé.",
+      "sections": [
+        {
+          "heading": "Régression linéaire simple",
+          "body": "Modèle Ŷ = β0 + β1·X. Les MCO minimisent S(β0, β1) = Σ(y_n − β0 − β1x_n)². En annulant les dérivées partielles (équations normales) :\n\nβ̂1 = Sxy/Sxx = Σ(x_n − x̄)(y_n − ȳ)/Σ(x_n − x̄)² et β̂0 = ȳ − β̂1·x̄.\n\nConséquences : la droite passe toujours par le point moyen (x̄, ȳ) ; le signe de la pente est celui de la covariance empirique (un nuage qui « monte » donne β̂1 > 0) ; la somme des résidus est nulle."
+        },
+        {
+          "heading": "Qualité de l'ajustement",
+          "body": "La variance totale se décompose : SST = Σ(y_n − ȳ)² = SSR + SSE, avec SSR = β̂1²·Sxx (part expliquée) et SSE = Σ(y_n − ŷ_n)² (résidus). Le coefficient de détermination R² = SSR/SST ∈ [0, 1] mesure la part de variance expliquée. L'erreur quadratique moyenne des résidus, SSE/N, permet de comparer deux modèles sur les mêmes données : le modèle de plus faible EQM est le plus précis."
+        },
+        {
+          "heading": "Régression multiple et linéarité",
+          "body": "Avec plusieurs variables explicatives, la régression est MULTIPLE ; avec une seule, elle est SIMPLE. Forme matricielle : y = Xβ + e, et les MCO donnent β̂ = (XᵀX)⁻¹Xᵀy (XᵀX inversible : au moins autant d'observations que de paramètres, colonnes indépendantes).\n\nUn modèle est dit linéaire s'il est linéaire par rapport aux PARAMÈTRES, même s'il ne l'est pas par rapport aux variables : Ŷ = β0 + β1·log(X + 2) + β2·e^{−3B} est linéaire en β, non linéaire en X et B. On pose u = log(X + 2), v = e^{−3B} et l'on retrouve une régression linéaire multiple. Un modèle séparable (linéaire en certains paramètres seulement) s'estime en résolvant d'abord les paramètres linéaires à paramètres non linéaires fixés."
+        },
+        {
+          "heading": "Régression sans constante",
+          "body": "Pour le modèle Ŷ = β·X (passant par l'origine), β̂ = Σx_n·y_n/Σx_n². La droite passe alors par l'origine, PAS nécessairement par le point moyen, et la somme des résidus n'est plus nulle. Prédire hors du domaine observé (extrapolation) reste risqué dans tous les cas."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Pente MCO",
+          "expression": "β̂1 = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²",
+          "note": ""
+        },
+        {
+          "label": "Ordonnée à l'origine",
+          "expression": "β̂0 = ȳ − β̂1·x̄",
+          "note": "la droite passe par (x̄, ȳ)"
+        },
+        {
+          "label": "Forme matricielle",
+          "expression": "β̂ = (XᵀX)⁻¹Xᵀy",
+          "note": ""
+        },
+        {
+          "label": "Coefficient de détermination",
+          "expression": "R² = SSR/SST = β̂1²·Sxx/Σ(y − ȳ)²",
+          "note": ""
+        },
+        {
+          "label": "Sans constante",
+          "expression": "β̂ = Σxy/Σx²",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Données : x = (1, 2, 3, 4, 5), y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). Droite des MCO et prédiction en x = 7 ?",
+        "steps": [
+          "x̄ = 3 et ȳ = 35,1/5 = 7,02 ; Sxx = 4 + 1 + 0 + 1 + 4 = 10.",
+          "Sxy = (−2)(−3,92) + (−1)(−2,12) + 0 + (1)(1,78) + (2)(4,08) = 19,9.",
+          "β̂1 = 19,9/10 = 1,99 et β̂0 = 7,02 − 1,99 × 3 = 1,05.",
+          "Prédiction : ŷ(7) = 1,05 + 1,99 × 7 = 14,98 (extrapolation : à prendre avec prudence)."
+        ],
+        "result": "Ŷ = 1,05 + 1,99·X, avec R² ≈ 0,997 ; ŷ(7) ≈ 14,98."
+      }
+    },
+    {
+      "conceptId": "inf-estimateurs",
+      "intro": "Un estimateur est une fonction des observations aléatoires (une variable aléatoire) ; l'estimation est sa valeur sur un échantillon donné. On juge un estimateur par son biais, sa variance et son erreur quadratique moyenne (EQM), et par son comportement quand la taille N de l'échantillon augmente.",
+      "sections": [
+        {
+          "heading": "Biais, variance, EQM",
+          "body": "Biais : b(θ̂) = E[θ̂] − θ. Variance : Var(θ̂) = E[(θ̂ − E[θ̂])²]. Erreur quadratique moyenne : EQM = E[(θ̂ − θ)²] = Var(θ̂) + b². Un estimateur sans biais a une EQM égale à sa variance.\n\nUn estimateur biaisé peut avoir une EQM plus faible qu'un estimateur sans biais (par exemple en « rétrécissant » l'estimation vers 0), mais le gain dépend souvent de la valeur inconnue de θ : on ne peut pas en profiter sans information supplémentaire."
+        },
+        {
+          "heading": "Moyenne et variance empiriques",
+          "body": "Pour N observations i.i.d. de moyenne μ et de variance σ² : la moyenne empirique x̄ est sans biais et Var(x̄) = σ²/N. La variance empirique (1/N)·Σ(x_n − x̄)² est biaisée : son espérance vaut (N − 1)σ²/N, d'où le biais −σ²/N. L'estimateur corrigé S² = (1/(N − 1))·Σ(x_n − x̄)² est sans biais."
+        },
+        {
+          "heading": "Convergence",
+          "body": "Un estimateur est convergent (consistant) s'il tend vers θ quand N → ∞. Une condition suffisante : biais et variance tendent vers 0 (convergence en moyenne quadratique). x̄ est convergent puisque Var(x̄) = σ²/N → 0 ; la variance empirique biaisée aussi, car son biais −σ²/N tend vers 0."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Biais",
+          "expression": "b = E[θ̂] − θ",
+          "note": ""
+        },
+        {
+          "label": "Erreur quadratique moyenne",
+          "expression": "EQM = Var(θ̂) + b²",
+          "note": ""
+        },
+        {
+          "label": "Variance de la moyenne",
+          "expression": "Var(x̄) = σ²/N",
+          "note": "i.i.d."
+        },
+        {
+          "label": "Variance sans biais",
+          "expression": "S² = Σ(x − x̄)²/(N − 1)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "x_n = A + w_n, w_n i.i.d. N(0, 1), N = 10. On compare Â1 = x̄ et Â3 = 0,9·x̄ (rétréci). EQM de chacun pour A = 1 et A = 2 ?",
+        "steps": [
+          "Â1 : sans biais, EQM = Var = 1/10 = 0,1 quel que soit A.",
+          "Â3 : biais = −0,1A, variance = 0,81 × 0,1 = 0,081.",
+          "A = 1 : EQM(Â3) = 0,081 + 0,01 = 0,091 < 0,1.",
+          "A = 2 : EQM(Â3) = 0,081 + 0,04 = 0,121 > 0,1."
+        ],
+        "result": "L'estimateur rétréci est meilleur si A est petit, moins bon sinon : sans connaissance de A, on garde x̄, sans biais."
+      }
+    },
+    {
+      "conceptId": "inf-mv",
+      "intro": "Le maximum de vraisemblance (MV) choisit la valeur du paramètre qui rend les observations les plus probables. C'est une méthode générale, qui donne souvent les estimateurs « naturels » (moyenne, proportion) et qui possède de très bonnes propriétés asymptotiques.",
+      "sections": [
+        {
+          "heading": "Vraisemblance et log-vraisemblance",
+          "body": "Pour des observations indépendantes, la loi conjointe de X = (X1, …, XN) est le produit des densités : f(x; θ) = Π f(x_n; θ), définie sur le domaine de la loi (attention au support, par exemple R+ pour une loi exponentielle). Vue comme fonction de θ à x fixé, c'est la vraisemblance L(θ).\n\nLe logarithme transforme le produit en somme et a le même maximum : on résout l'équation de vraisemblance ∂ln L/∂θ = 0, puis on vérifie qu'il s'agit d'un maximum (dérivée seconde négative) ou du bord du domaine."
+        },
+        {
+          "heading": "Estimateurs usuels",
+          "body": "Gaussienne N(μ, σ²) : μ̂ = x̄ ; σ̂² = (1/N)Σ(x_n − x̄)² (biaisé). Si la moyenne est connue et nulle : σ̂² = (1/N)Σx_n². Exponentielle f(x) = λe^{−λx} : λ̂ = N/Σx_n = 1/x̄. Bernoulli : p̂ = proportion de succès. Uniforme U[0, θ] : L(θ) = θ^{−N} pour θ ≥ max(x_n), décroissante : θ̂ = max(x_n), un cas où l'équation de vraisemblance ne sert pas (maximum au bord)."
+        },
+        {
+          "heading": "Invariance et propriétés",
+          "body": "Invariance : si θ̂ est l'EMV de θ, l'EMV de g(θ) est g(θ̂). Par exemple, l'EMV de l'écart-type est √σ̂².\n\nSous des conditions de régularité, l'EMV est asymptotiquement sans biais, convergent, gaussien et efficace (sa variance tend vers la borne de Cramér–Rao). À taille finie, il peut être biaisé (σ̂², θ̂ = max) : on le corrige si nécessaire, par exemple (N + 1)/N·max(x_n) pour l'uniforme."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Vraisemblance (i.i.d.)",
+          "expression": "L(θ) = Π f(x_n; θ)",
+          "note": ""
+        },
+        {
+          "label": "Équation de vraisemblance",
+          "expression": "∂ln L(θ)/∂θ = 0",
+          "note": "puis vérifier le maximum"
+        },
+        {
+          "label": "Exponentielle",
+          "expression": "λ̂ = N/Σx_n",
+          "note": ""
+        },
+        {
+          "label": "Uniforme U[0, θ]",
+          "expression": "θ̂ = max(x_n)",
+          "note": "biais : E = Nθ/(N + 1)"
+        },
+        {
+          "label": "Invariance",
+          "expression": "EMV(g(θ)) = g(θ̂)",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "x_n = A + w_n, n = 1…N, w_n i.i.d. N(0, σ²) avec σ² connu. Loi conjointe et EMV de A.",
+        "steps": [
+          "f(x; A) = Π (2πσ²)^{−1/2}·exp(−(x_n − A)²/(2σ²)), définie sur R^N.",
+          "ln L(A) = −(N/2)·ln(2πσ²) − Σ(x_n − A)²/(2σ²).",
+          "∂ln L/∂A = Σ(x_n − A)/σ² = 0 donne Â = (1/N)Σx_n = x̄.",
+          "∂²ln L/∂A² = −N/σ² < 0 : c'est bien un maximum."
+        ],
+        "result": "Â_MV = x̄, sans biais, de variance σ²/N."
+      }
+    },
+    {
+      "conceptId": "inf-crb",
+      "intro": "Quelle précision peut-on espérer au mieux ? La borne de Cramér–Rao (BCR) donne la plus petite variance possible pour un estimateur sans biais. Elle sert d'étalon : un estimateur qui l'atteint est dit efficace, et l'on ne peut pas faire mieux sans biais.",
+      "sections": [
+        {
+          "heading": "Régularité et information de Fisher",
+          "body": "Condition de régularité : E[∂ln f(X; θ)/∂θ] = 0 pour tout θ (vérifiée quand le support de la loi ne dépend pas de θ ; elle échoue pour U[0, θ]). L'information de Fisher vaut I(θ) = −E[∂²ln f(X; θ)/∂θ²] = E[(∂ln f/∂θ)²]. Pour N observations i.i.d., elle est N fois celle d'une observation."
+        },
+        {
+          "heading": "La borne et l'efficacité",
+          "body": "Pour tout estimateur sans biais : Var(θ̂) ≥ BCR = 1/I(θ). La borne diminue en 1/N : asymptotiquement, plus on observe, plus on peut être précis.\n\nUn estimateur efficace existe si et seulement si le score se factorise : ∂ln f(x; θ)/∂θ = I(θ)·(g(x) − θ). Alors θ̂ = g(x) est efficace (sans biais, de variance 1/I(θ)), et c'est l'EMV. Exemple : pour x_n = A + w_n, ∂ln f/∂A = (N/σ²)(x̄ − A) : x̄ est efficace, de variance σ²/N."
+        },
+        {
+          "heading": "Paramétrage et absence d'efficacité",
+          "body": "L'efficacité dépend du paramétrage. Loi exponentielle de paramètre λ : ∂ln f/∂λ = N/λ − Σx_n ne se met pas sous la forme I(λ)(g(x) − λ) : aucun estimateur sans biais de λ n'atteint la borne λ²/N. Mais pour θ = 1/λ (la moyenne), ∂ln f/∂θ = (N/θ²)(x̄ − θ) : x̄ est efficace, de variance θ²/N.\n\nPour un signal sinusoïdal d'amplitude A connu en fréquence, x_n = A·cos(2πf0n) + w_n : BCR(A) = σ²/Σcos²(2πf0n) ≈ 2σ²/N."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Condition de régularité",
+          "expression": "E[∂ln f(X; θ)/∂θ] = 0",
+          "note": ""
+        },
+        {
+          "label": "Information de Fisher",
+          "expression": "I(θ) = −E[∂²ln f/∂θ²]",
+          "note": "N fois l'information d'une observation"
+        },
+        {
+          "label": "Borne de Cramér–Rao",
+          "expression": "Var(θ̂) ≥ 1/I(θ)",
+          "note": "estimateurs sans biais"
+        },
+        {
+          "label": "Factorisation (efficacité)",
+          "expression": "∂ln f/∂θ = I(θ)·(g(x) − θ)",
+          "note": ""
+        },
+        {
+          "label": "Niveau continu dans un bruit blanc gaussien",
+          "expression": "BCR(A) = σ²/N",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "Loi exponentielle f(x; λ) = λe^{−λx}, x ≥ 0, N = 50 observations, λ = 2. Calculer la BCR pour λ et pour la moyenne θ = 1/λ.",
+        "steps": [
+          "ln f = ln λ − λx ; ∂²ln f/∂λ² = −1/λ², donc I1(λ) = 1/λ² et I(λ) = N/λ².",
+          "BCR(λ) = λ²/N = 4/50 = 0,08.",
+          "Pour θ = 1/λ : I(θ) = N/θ², BCR(θ) = θ²/N = 0,25/50 = 0,005.",
+          "Le score en θ se factorise : (N/θ²)(x̄ − θ), donc x̄ est efficace pour θ ; pas d'estimateur efficace sans biais pour λ."
+        ],
+        "result": "BCR(λ) = 0,08 et BCR(1/λ) = 0,005 ; seule la moyenne admet un estimateur efficace (x̄)."
+      }
+    },
+    {
+      "conceptId": "inf-bayes",
+      "intro": "En estimation bayésienne, le paramètre θ est lui-même une variable aléatoire, de loi a priori connue. Les observations mettent à jour cette loi : la loi a posteriori résume tout ce que l'on sait de θ après les mesures. L'estimateur dépend alors du coût choisi.",
+      "sections": [
+        {
+          "heading": "Lois a priori, marginale et a posteriori",
+          "body": "À partir de la loi conjointe f(x, θ), on obtient la loi a priori f(θ) = ∫f(x, θ)dx, la loi conditionnelle f(x|θ) = f(x, θ)/f(θ), la loi marginale f(x) = ∫f(x|θ)f(θ)dθ, puis la loi a posteriori par la formule de Bayes :\n\nf(θ|x) = f(x|θ)·f(θ)/f(x) ∝ vraisemblance × a priori.\n\nPour un échantillon i.i.d., f(x|θ) = Π f(x_k|θ). Le dénominateur f(x) ne dépend pas de θ : il ne sert qu'à normaliser."
+        },
+        {
+          "heading": "MMSE et MAP",
+          "body": "Avec un coût quadratique, le risque bayésien est minimisé par la moyenne a posteriori : θ̂_MMSE = E[θ|x] = ∫θ·f(θ|x)dθ. Avec un coût « tout ou rien », par le mode a posteriori : θ̂_MAP = argmax f(θ|x) = argmax [ln f(x|θ) + ln f(θ)], qui ne demande pas de calculer f(x). Avec un a priori uniforme, le MAP coïncide avec l'EMV. Pour une loi a posteriori gaussienne (symétrique et unimodale), MMSE et MAP coïncident."
+        },
+        {
+          "heading": "Lois conjuguées",
+          "body": "Gaussien–gaussien : θ ~ N(μ0, σ0²) et x_n = θ + w_n, w_n ~ N(0, σ²). Alors θ|x ~ N(μ_N, σ_N²) avec μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²) et σ_N² = σ²σ0²/(σ² + Nσ0²) : une moyenne pondérée entre l'a priori et la mesure.\n\nGamma–exponentielle : λ ~ Gamma(α, β), de densité ∝ λ^{α−1}e^{−βλ}, et x_k|λ ~ Exp(λ). Alors λ|x ~ Gamma(α + N, β + Σx_k) : MMSE = (α + N)/(β + Σx_k), MAP = (α + N − 1)/(β + Σx_k). Quand N grandit, l'a priori compte de moins en moins et les deux tendent vers l'EMV N/Σx_k."
+        },
+        {
+          "heading": "Estimateur linéaire optimal (LMMSE)",
+          "body": "Si l'on se limite aux estimateurs affines θ̂ = a·x + b, l'optimum ne demande que les moments d'ordre 1 et 2 : θ̂_LMMSE = E[θ] + Cov(θ, x)·Var(x)⁻¹·(x − E[x]), avec une erreur minimale Var(θ) − Cov(θ, x)²/Var(x). Pour x = θ + w (θ et w indépendants) : Cov = σθ² et Var(x) = σθ² + σw². Pour des variables conjointement gaussiennes, le LMMSE est l'estimateur MMSE."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "Bayes",
+          "expression": "f(θ|x) = f(x|θ)f(θ)/f(x)",
+          "note": ""
+        },
+        {
+          "label": "MMSE",
+          "expression": "θ̂ = E[θ|x] = ∫θ f(θ|x)dθ",
+          "note": "coût quadratique"
+        },
+        {
+          "label": "MAP",
+          "expression": "θ̂ = argmax_θ [ln f(x|θ) + ln f(θ)]",
+          "note": ""
+        },
+        {
+          "label": "Gaussien–gaussien",
+          "expression": "μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²)",
+          "note": "σ_N² = σ²σ0²/(σ² + Nσ0²)"
+        },
+        {
+          "label": "Gamma–exponentielle",
+          "expression": "λ|x ~ Gamma(α + N, β + Σx)",
+          "note": "MMSE (α+N)/(β+Σx), MAP (α+N−1)/(β+Σx)"
+        },
+        {
+          "label": "LMMSE",
+          "expression": "θ̂ = E[θ] + Cov(θ,x)Var(x)⁻¹(x − E[x])",
+          "note": ""
+        }
+      ],
+      "example": {
+        "statement": "θ ~ N(10, 4), x_n = θ + w_n avec w_n ~ N(0, 9), N = 9 mesures de moyenne x̄ = 12. Loi a posteriori, MMSE et MAP ?",
+        "steps": [
+          "Poids : σ² = 9 pour l'a priori, Nσ0² = 36 pour la mesure.",
+          "μ_N = (9 × 10 + 36 × 12)/(9 + 36) = 522/45 = 11,6.",
+          "σ_N² = 9 × 4/45 = 0,8 (plus petit que σ0² = 4 et que σ²/N = 1).",
+          "Loi a posteriori gaussienne : θ̂_MMSE = θ̂_MAP = 11,6."
+        ],
+        "result": "θ|x ~ N(11,6 ; 0,8) : l'estimation se place entre l'a priori (10) et la mesure (12), plus près de la mesure, qui est plus précise."
+      }
+    },
+    {
+      "conceptId": "inf-ic",
+      "intro": "Une estimation ponctuelle ne dit rien de sa précision. Un intervalle de confiance donne une plage de valeurs plausibles avec un niveau garanti, et la théorie de la détection décide entre deux hypothèses en contrôlant le risque de fausse alarme. Les deux reposent sur les mêmes lois d'échantillonnage.",
+      "sections": [
+        {
+          "heading": "Intervalle de confiance d'une moyenne",
+          "body": "Variance σ² connue : x̄ ~ N(μ, σ²/N), d'où l'intervalle x̄ ± z·σ/√N, avec z = 1,96 à 95 % et z = 2,576 à 99 %. Interprétation fréquentiste : 95 % des intervalles construits ainsi contiennent μ ; un intervalle donné contient μ ou non.\n\nVariance inconnue : on la remplace par S et la loi normale par la loi de Student à N − 1 degrés de liberté : x̄ ± t_{N−1}·S/√N (t > z pour de petits N). Taille d'échantillon pour une demi-largeur e : N ≥ (z·σ/e)²."
+        },
+        {
+          "heading": "Détection : test de Neyman–Pearson",
+          "body": "On décide entre H0 (bruit seul) et H1 (signal présent). Deux erreurs : fausse alarme (décider H1 sous H0), de probabilité Pfa, et non-détection (1 − Pd). Le lemme de Neyman–Pearson : à Pfa fixée, le test qui maximise Pd compare le rapport de vraisemblance L(x) = f(x; H1)/f(x; H0) à un seuil fixé par la Pfa visée (les multiplicateurs de Lagrange donnent ce résultat).\n\nNiveau continu A dans un bruit blanc gaussien de variance σ² : le test se ramène à x̄ > γ, avec Pfa = Q(γ√N/σ) et Pd = Q((γ − A)√N/σ). Pour une Pfa donnée, Pd = Q(Q⁻¹(Pfa) − √(N·A²/σ²)) : la détectabilité ne dépend que du rapport signal à bruit N·A²/σ²."
+        },
+        {
+          "heading": "Approche bayésienne de la décision",
+          "body": "Si l'on connaît les probabilités a priori des hypothèses, on minimise plutôt la probabilité d'erreur moyenne : on décide H1 si L(x) > P(H0)/P(H1) (test MAP). Neyman–Pearson est utilisé quand ces probabilités sont inconnues ou que les deux erreurs n'ont pas le même coût, comme en radar."
+        }
+      ],
+      "formulas": [
+        {
+          "label": "IC, σ connu",
+          "expression": "x̄ ± z·σ/√N",
+          "note": "z = 1,96 à 95 %"
+        },
+        {
+          "label": "IC, σ inconnu",
+          "expression": "x̄ ± t_{N−1}·S/√N",
+          "note": "loi de Student"
+        },
+        {
+          "label": "Taille d'échantillon",
+          "expression": "N ≥ (z·σ/e)²",
+          "note": "e : demi-largeur"
+        },
+        {
+          "label": "Fausse alarme",
+          "expression": "Pfa = Q(γ√N/σ)",
+          "note": "test x̄ > γ"
+        },
+        {
+          "label": "Détection",
+          "expression": "Pd = Q(Q⁻¹(Pfa) − √(N A²/σ²))",
+          "note": "niveau A dans un BBG"
+        }
+      ],
+      "example": {
+        "statement": "H0 : x_n = w_n, H1 : x_n = 1 + w_n, w_n ~ N(0, 1), N = 4. Seuil pour Pfa = 1 % et probabilité de détection ?",
+        "steps": [
+          "Sous H0, x̄ ~ N(0, 1/4) : écart-type 0,5.",
+          "Pfa = Q(γ/0,5) = 0,01 donne γ = 0,5 × Q⁻¹(0,01) = 0,5 × 2,326 ≈ 1,163.",
+          "Sous H1, x̄ ~ N(1, 1/4) : Pd = Q((1,163 − 1)/0,5) = Q(0,326) ≈ 0,372.",
+          "Avec N = 16 : γ ≈ 0,582 et Pd = Q((0,582 − 1)/0,25) = Q(−1,674) ≈ 0,953."
+        ],
+        "result": "γ ≈ 1,163 et Pd ≈ 0,37 pour N = 4 ; quadrupler N fait passer Pd à 0,95."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "inf-regression-1",
+      "conceptId": "inf-regression",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La droite des moindres carrés ordinaires Ŷ = β0 + β1X (avec constante) passe toujours par :",
+      "choices": [
+        "l'origine",
+        "le point moyen (x̄, ȳ)",
+        "le premier point du nuage",
+        "le point d'ordonnée maximale"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Écrivez β̂0 en fonction de β̂1."
+      ],
+      "explanation": "β̂0 = ȳ − β̂1x̄ entraîne ŷ(x̄) = ȳ : la droite passe par le point moyen. C'est la conséquence de l'équation normale en β0 (somme des résidus nulle)."
+    },
+    {
+      "id": "inf-regression-2",
+      "conceptId": "inf-regression",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : le modèle Y = β0 + β1X + β2X² est un modèle de régression linéaire.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Linéaire par rapport à quoi ?"
+      ],
+      "explanation": "Vrai : il est linéaire par rapport aux PARAMÈTRES β0, β1, β2 (non linéaire en X). En posant X2 = X², c'est une régression linéaire multiple estimable par les MCO."
+    },
+    {
+      "id": "inf-regression-3",
+      "conceptId": "inf-regression",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "Données : x = (1, 2, 3, 4, 5) et y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). Régression Ŷ = β0 + β1X par les moindres carrés ordinaires.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Pente β̂1.",
+          "answer": 1.99,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "((-2)*(3.1-7.02)+(-1)*(4.9-7.02)+(1)*(8.8-7.02)+2*(11.1-7.02))/10"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Ordonnée à l'origine β̂0.",
+          "answer": 1.05,
+          "tolerance": 0.02,
+          "unit": "",
+          "calcul": "7.02-1.99*3"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Prédiction en x = 7.",
+          "answer": 14.98,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1.05+1.99*7"
+        },
+        {
+          "type": "numeric",
+          "text": "d) Coefficient de détermination R².",
+          "answer": 0.9973,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "1.99^2*10/((3.1-7.02)^2+(4.9-7.02)^2+(7.2-7.02)^2+(8.8-7.02)^2+(11.1-7.02)^2)"
+        }
+      ],
+      "hints": [
+        "β̂1 = Sxy/Sxx avec x̄ = 3.",
+        "R² = β̂1²·Sxx/SST."
+      ],
+      "explanation": "x̄ = 3, ȳ = 7,02, Sxx = 10, Sxy = 19,9. a) β̂1 = 1,99. b) β̂0 = 7,02 − 5,97 = 1,05. c) ŷ(7) = 1,05 + 13,93 = 14,98. d) SST = 39,708 et SSR = 1,99² × 10 = 39,601, d'où R² ≈ 0,9973 : 99,7 % de la variance de Y est expliquée par X."
+    },
+    {
+      "id": "inf-regression-4",
+      "conceptId": "inf-regression",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Modèle Ŷ = β0 + β1·√A + β2·e^{−3B}. Cochez les affirmations exactes.",
+      "choices": [
+        "C'est un modèle de régression multiple",
+        "Il est linéaire par rapport aux variables explicatives",
+        "Y est la variable à expliquer, A et B les variables explicatives",
+        "Il est linéaire par rapport aux paramètres"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Combien de variables explicatives ? Comment interviennent les β ?"
+      ],
+      "explanation": "Deux variables explicatives : régression multiple. Les β interviennent linéairement (on pose u = √A, v = e^{−3B}) : MCO directement applicables. En revanche, le modèle n'est pas linéaire en A et en B."
+    },
+    {
+      "id": "inf-regression-5",
+      "conceptId": "inf-regression",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Modèle sans constante Ŷ = β·X. Données : x = (1, 2, 3), y = (2 ; 3,9 ; 6,2).",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Estimation β̂ par les moindres carrés.",
+          "answer": 2.029,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(1*2+2*3.9+3*6.2)/(1+4+9)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Somme des carrés des résidus.",
+          "answer": 0.03857,
+          "tolerance": 0.02,
+          "unit": "",
+          "calcul": "(2-28.4/14*1)^2+(3.9-28.4/14*2)^2+(6.2-28.4/14*3)^2"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Cette droite passe-t-elle par le point moyen (x̄, ȳ) ?",
+          "choices": [
+            "Oui, toujours",
+            "Seulement si β̂ > 0",
+            "Pas nécessairement : elle passe par l'origine"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "Minimisez Σ(y − βx)² : β̂ = Σxy/Σx²."
+      ],
+      "explanation": "a) Σxy = 2 + 7,8 + 18,6 = 28,4 et Σx² = 14, d'où β̂ ≈ 2,029. b) Résidus : −0,029 ; −0,157 ; +0,114 : somme des carrés ≈ 0,0386 (et somme des résidus non nulle). c) Sans constante, il n'y a pas d'équation normale en β0 : la droite passe par l'origine, pas forcément par (x̄, ȳ) = (2 ; 4,03) ; ici ŷ(2) = 4,06."
+    },
+    {
+      "id": "inf-regression-6",
+      "conceptId": "inf-regression",
+      "type": "multiple-answer",
+      "difficulty": 3,
+      "text": "On veut estimer θ1 et θ2 dans Ŷ = θ1·log(A³ + 2) + θ2·e^{−B} par les moindres carrés ordinaires. Cochez les affirmations exactes.",
+      "choices": [
+        "Il faut disposer d'au moins deux observations (A_n, B_n, Y_n) indépendantes",
+        "En posant u = log(A³ + 2) et v = e^{−B}, on se ramène à une régression linéaire multiple sans constante",
+        "Un algorithme itératif (Gauss–Newton) est indispensable",
+        "Les équations normales sont linéaires en θ1 et θ2"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        3
+      ],
+      "hints": [
+        "Le modèle est-il linéaire en θ1, θ2 ?"
+      ],
+      "explanation": "Le modèle est linéaire en θ : avec la matrice Z de colonnes u_n et v_n, θ̂ = (ZᵀZ)⁻¹Zᵀy, à condition que ZᵀZ soit inversible (au moins deux observations, colonnes non proportionnelles). Aucun algorithme itératif n'est nécessaire, contrairement à un modèle non linéaire en ses paramètres."
+    },
+    {
+      "id": "inf-regression-7",
+      "conceptId": "inf-regression",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "La droite de régression de la température (°C) en fonction de l'altitude h (km) est T̂ = 20 − 6,5·h. Prédiction de la température à 1700 m (°C) ?",
+      "answer": 8.95,
+      "tolerance": 0.01,
+      "unit": "°C",
+      "calcul": "20-6.5*1.7",
+      "hints": [
+        "Attention aux unités : h en km."
+      ],
+      "explanation": "T̂(1,7) = 20 − 6,5 × 1,7 = 20 − 11,05 = 8,95 °C (le gradient de −6,5 °C/km est celui de l'atmosphère standard)."
+    },
+    {
+      "id": "inf-estimateurs-1",
+      "conceptId": "inf-estimateurs",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "L'erreur quadratique moyenne d'un estimateur vaut :",
+      "choices": [
+        "variance − biais²",
+        "biais²",
+        "variance/biais",
+        "variance + biais²"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Développez E[(θ̂ − E[θ̂] + E[θ̂] − θ)²]."
+      ],
+      "explanation": "EQM = E[(θ̂ − θ)²] = Var(θ̂) + (E[θ̂] − θ)² : le terme croisé s'annule. Pour un estimateur sans biais, EQM = variance."
+    },
+    {
+      "id": "inf-estimateurs-2",
+      "conceptId": "inf-estimateurs",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Échantillon : 2, 4, 4, 5, 7, 8. Variance empirique sans biais S² ?",
+      "answer": 4.8,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "((2-5)^2+(4-5)^2+(4-5)^2+(5-5)^2+(7-5)^2+(8-5)^2)/5",
+      "hints": [
+        "Divisez par N − 1."
+      ],
+      "explanation": "x̄ = 30/6 = 5 ; Σ(x − x̄)² = 9 + 1 + 1 + 0 + 4 + 9 = 24 ; S² = 24/5 = 4,8 (l'estimateur biaisé donnerait 24/6 = 4)."
+    },
+    {
+      "id": "inf-estimateurs-3",
+      "conceptId": "inf-estimateurs",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "On estime σ² par σ̂² = (1/N)·Σ(x_n − x̄)² sur N = 10 observations i.i.d. de variance σ² = 4.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Biais de σ̂².",
+          "answer": -0.4,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "-4/10"
+        },
+        {
+          "type": "single-choice",
+          "text": "b) Cet estimateur est-il convergent ?",
+          "choices": [
+            "Oui : biais et variance tendent vers 0",
+            "Non, à cause du biais",
+            "On ne peut pas savoir"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "E[σ̂²] = (N − 1)σ²/N."
+      ],
+      "explanation": "a) E[σ̂²] = 9 × 4/10 = 3,6 : biais = −σ²/N = −0,4. b) Le biais −σ²/N et la variance tendent vers 0 quand N → ∞ : l'estimateur est convergent, bien que biaisé à taille finie."
+    },
+    {
+      "id": "inf-estimateurs-4",
+      "conceptId": "inf-estimateurs",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "x_n = A + w_n, w_n i.i.d. N(0, 1), N = 10. On compare Â1 = x̄, Â2 = (x1 + x2)/2 et Â3 = 0,9·x̄.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Variance de Â2.",
+          "answer": 0.5,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2*1/4"
+        },
+        {
+          "type": "numeric",
+          "text": "b) EQM de Â3 pour A = 2.",
+          "answer": 0.121,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "0.81*0.1+(0.1*2)^2"
+        },
+        {
+          "type": "numeric",
+          "text": "c) EQM de Â3 pour A = 1.",
+          "answer": 0.091,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "0.81*0.1+(0.1*1)^2"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Conclusion :",
+          "choices": [
+            "Â3 est toujours meilleur",
+            "Â3 peut battre Â1 en EQM, mais cela dépend de A, inconnu",
+            "Â2 est le meilleur car il utilise moins de données"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "EQM = variance + biais², et Var(x̄) = 1/10."
+      ],
+      "explanation": "a) Var((x1 + x2)/2) = 2/4 = 0,5 : n'utiliser que 2 observations sur 10 multiplie la variance par 5. b) Â3 : biais −0,1A, variance 0,81 × 0,1 = 0,081 ; pour A = 2 : 0,081 + 0,04 = 0,121 > 0,1. c) Pour A = 1 : 0,081 + 0,01 = 0,091 < 0,1. d) Le rétrécissement ne paie que si A est petit, ce que l'on ignore."
+    },
+    {
+      "id": "inf-estimateurs-5",
+      "conceptId": "inf-estimateurs",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "Si biais et variance tendent vers 0, l'estimateur est convergent",
+        "Un estimateur sans biais a une EQM égale à sa variance",
+        "La moyenne empirique est un estimateur sans biais de la moyenne",
+        "(1/N)·Σ(x_n − x̄)² est un estimateur sans biais de la variance"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "Que vaut E[(1/N)Σ(x − x̄)²] ?"
+      ],
+      "explanation": "(1/N)Σ(x − x̄)² a pour espérance (N − 1)σ²/N : il est biaisé, l'estimateur sans biais divise par N − 1. Les trois autres affirmations sont exactes (biais et variance qui tendent vers 0 : c'est la convergence en moyenne quadratique)."
+    },
+    {
+      "id": "inf-estimateurs-6",
+      "conceptId": "inf-estimateurs",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Vrai ou faux : pour un échantillon i.i.d. de variance σ², la variance de la moyenne empirique vaut σ²/N.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Variance d'une somme de variables indépendantes."
+      ],
+      "explanation": "Vrai : Var(x̄) = (1/N²)·Σ Var(x_n) = Nσ²/N² = σ²/N. L'écart-type décroît en 1/√N : il faut 4 fois plus de mesures pour diviser l'erreur par 2."
+    },
+    {
+      "id": "inf-mv-1",
+      "conceptId": "inf-mv",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "L'estimateur du maximum de vraisemblance de la moyenne μ d'un échantillon N(μ, σ²), σ connu, est :",
+      "choices": [
+        "la médiane",
+        "le maximum de l'échantillon",
+        "la moyenne empirique",
+        "(max + min)/2"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Annulez la dérivée de Σ(x_n − μ)²."
+      ],
+      "explanation": "∂ln L/∂μ = Σ(x_n − μ)/σ² = 0 donne μ̂ = x̄ ; la dérivée seconde −N/σ² < 0 confirme le maximum."
+    },
+    {
+      "id": "inf-mv-2",
+      "conceptId": "inf-mv",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Durées (en s) supposées exponentielles f(x) = λe^{−λx} : 0,4 ; 1,3 ; 0,9 ; 2,2 ; 0,6. EMV de λ (en s⁻¹) ?",
+      "answer": 0.9259,
+      "tolerance": 0.01,
+      "unit": "s⁻¹",
+      "calcul": "5/(0.4+1.3+0.9+2.2+0.6)",
+      "hints": [
+        "ln L = N·ln λ − λΣx_n."
+      ],
+      "explanation": "∂ln L/∂λ = N/λ − Σx_n = 0 donne λ̂ = N/Σx_n = 5/5,4 ≈ 0,926 s⁻¹, soit l'inverse de la durée moyenne (1,08 s)."
+    },
+    {
+      "id": "inf-mv-3",
+      "conceptId": "inf-mv",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Sur 120 paquets transmis, 37 sont erronés (essais de Bernoulli indépendants). EMV de la probabilité d'erreur p ?",
+      "answer": 0.3083,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "37/120",
+      "hints": [
+        "L(p) = p^k(1 − p)^{N−k}."
+      ],
+      "explanation": "ln L = k·ln p + (N − k)·ln(1 − p) ; la dérivée s'annule pour p̂ = k/N = 37/120 ≈ 0,308."
+    },
+    {
+      "id": "inf-mv-4",
+      "conceptId": "inf-mv",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Loi uniforme U[0, θ], échantillon : 1,2 ; 3,7 ; 2,9 ; 0,4 ; 3,1.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) EMV de θ.",
+          "answer": 3.7,
+          "tolerance": 0.001,
+          "unit": "",
+          "calcul": "3.7"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Estimateur sans biais (N + 1)/N·max(x_n).",
+          "answer": 4.44,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(5+1)/5*3.7"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pourquoi l'équation de vraisemblance ne donne-t-elle pas l'EMV ?",
+          "choices": [
+            "L(θ) = θ^{−N} sur [max x_n, ∞[ est décroissante : le maximum est au bord",
+            "Parce que la loi est discrète",
+            "Parce que l'EMV n'existe pas"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "L(θ) est nulle si θ < max(x_n)."
+      ],
+      "explanation": "a) L(θ) = θ^{−N} si θ ≥ max(x_n), 0 sinon : décroissante, donc maximale en θ̂ = max = 3,7. b) E[max] = Nθ/(N + 1) : θ̂ sous-estime ; la correction (6/5) × 3,7 = 4,44 est sans biais. c) La dérivée de θ^{−N} ne s'annule jamais : le maximum est au bord du domaine. C'est aussi un cas où la condition de régularité échoue (le support dépend de θ)."
+    },
+    {
+      "id": "inf-mv-5",
+      "conceptId": "inf-mv",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Bruit gaussien centré de variance σ² inconnue ; observations : 1,0 ; −2,0 ; 0,5 ; 1,5 ; −1,0.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) EMV de σ².",
+          "answer": 1.7,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(1+4+0.25+2.25+1)/5"
+        },
+        {
+          "type": "numeric",
+          "text": "b) EMV de l'écart-type σ.",
+          "answer": 1.304,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "sqrt(1.7)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) EMV de la puissance du bruit en dB, 10·log10(σ²).",
+          "answer": 2.304,
+          "tolerance": 0.01,
+          "unit": "dB",
+          "calcul": "10*log10(1.7)"
+        }
+      ],
+      "hints": [
+        "Moyenne connue (nulle) : σ̂² = (1/N)Σx_n².",
+        "Invariance de l'EMV."
+      ],
+      "explanation": "a) ∂ln L/∂σ² = −N/(2σ²) + Σx_n²/(2σ⁴) = 0 donne σ̂² = Σx_n²/N = 8,5/5 = 1,7. b) Par invariance, σ̂ = √1,7 ≈ 1,304. c) De même, 10·log10(1,7) ≈ 2,30 dB."
+    },
+    {
+      "id": "inf-mv-6",
+      "conceptId": "inf-mv",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "La log-vraisemblance d'un échantillon i.i.d. :",
+      "choices": [
+        "est toujours concave",
+        "conduit à l'équation de vraisemblance ∂ln L/∂θ = 0",
+        "transforme le produit des densités en somme",
+        "a le même maximum que la vraisemblance"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "Le logarithme est strictement croissant."
+      ],
+      "explanation": "Le logarithme, croissant, conserve le maximum et transforme Π en Σ. La concavité n'est pas garantie (plusieurs maxima locaux possibles, maximum au bord comme pour l'uniforme)."
+    },
+    {
+      "id": "inf-crb-1",
+      "conceptId": "inf-crb",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "La borne de Cramér–Rao est :",
+      "choices": [
+        "une borne supérieure de la variance",
+        "toujours égale à la variance de l'EMV",
+        "une borne sur le biais",
+        "une borne inférieure de la variance de tout estimateur sans biais"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Elle dit ce que l'on ne peut pas faire mieux."
+      ],
+      "explanation": "Pour tout estimateur sans biais, Var(θ̂) ≥ 1/I(θ). L'EMV ne l'atteint qu'asymptotiquement en général, ou exactement s'il est efficace."
+    },
+    {
+      "id": "inf-crb-2",
+      "conceptId": "inf-crb",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "x_n = A + w_n, w_n i.i.d. N(0, σ²) avec σ² = 4 et N = 25. Borne de Cramér–Rao pour A ?",
+      "answer": 0.16,
+      "tolerance": 0.01,
+      "unit": "",
+      "calcul": "4/25",
+      "hints": [
+        "I(A) = N/σ²."
+      ],
+      "explanation": "∂²ln f/∂A² = −N/σ², donc I(A) = N/σ² = 25/4 et BCR = σ²/N = 0,16 (écart-type minimal 0,4)."
+    },
+    {
+      "id": "inf-crb-3",
+      "conceptId": "inf-crb",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "Vrai ou faux : dans le modèle x_n = A + w_n (bruit blanc gaussien), la moyenne empirique est un estimateur efficace de A.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Le score se met-il sous la forme I(A)(g(x) − A) ?"
+      ],
+      "explanation": "Vrai : ∂ln f/∂A = (N/σ²)(x̄ − A) = I(A)(x̄ − A). x̄ est sans biais et Var(x̄) = σ²/N = BCR : il est efficace (et c'est l'EMV)."
+    },
+    {
+      "id": "inf-crb-4",
+      "conceptId": "inf-crb",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Loi exponentielle f(x; λ) = λe^{−λx}, x ≥ 0, λ = 2, N = 50 observations i.i.d.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Information de Fisher d'UNE observation.",
+          "answer": 0.25,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1/2^2"
+        },
+        {
+          "type": "numeric",
+          "text": "b) BCR pour λ avec N = 50.",
+          "answer": 0.08,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2^2/50"
+        },
+        {
+          "type": "numeric",
+          "text": "c) BCR pour la moyenne θ = 1/λ.",
+          "answer": 0.005,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "1/(50*2^2)"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Quel paramètre admet un estimateur efficace ?",
+          "choices": [
+            "θ = 1/λ, estimé par x̄",
+            "λ, estimé par 1/x̄",
+            "Aucun des deux"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "hints": [
+        "ln f = ln λ − λx.",
+        "Pour θ = 1/λ : f = (1/θ)e^{−x/θ}."
+      ],
+      "explanation": "a) ∂²ln f/∂λ² = −1/λ², I1 = 1/λ² = 0,25. b) BCR(λ) = λ²/N = 0,08. c) En θ : I(θ) = N/θ², BCR = θ²/N = 0,25/50 = 0,005. d) Le score en θ vaut (N/θ²)(x̄ − θ) : x̄ est efficace pour θ. Celui en λ, N/λ − Σx, ne se factorise pas : aucun estimateur sans biais de λ n'atteint λ²/N (1/x̄ est d'ailleurs biaisé)."
+    },
+    {
+      "id": "inf-crb-5",
+      "conceptId": "inf-crb",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Amplitude d'une sinusoïde de fréquence connue : x_n = A·cos(2πf0n) + w_n, bruit blanc gaussien de variance σ² = 1. On admet BCR(A) ≈ 2σ²/N.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) BCR(A) pour N = 100.",
+          "answer": 0.02,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2*1/100"
+        },
+        {
+          "type": "numeric",
+          "text": "b) N minimal pour un écart-type de Â au plus 0,05 (si un estimateur efficace est utilisé).",
+          "answer": 800,
+          "tolerance": 0.001,
+          "unit": "",
+          "calcul": "2*1/0.05^2"
+        }
+      ],
+      "hints": [
+        "Σcos²(2πf0n) ≈ N/2."
+      ],
+      "explanation": "a) BCR = σ²/Σcos² ≈ 2σ²/N = 0,02. b) Il faut 2/N ≤ 0,05² = 0,0025, soit N ≥ 800 : diviser l'écart-type par 2 demande 4 fois plus d'échantillons."
+    },
+    {
+      "id": "inf-crb-6",
+      "conceptId": "inf-crb",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes.",
+      "choices": [
+        "L'information de N observations i.i.d. vaut N fois celle d'une observation",
+        "Un estimateur efficace atteint la borne de Cramér–Rao",
+        "La condition de régularité s'écrit E[∂ln f(X; θ)/∂θ] = 0",
+        "La borne augmente avec N"
+      ],
+      "correctIndexes": [
+        0,
+        1,
+        2
+      ],
+      "hints": [
+        "I(θ) est additive pour des observations indépendantes."
+      ],
+      "explanation": "L'information s'additionne, donc la borne 1/I(θ) DIMINUE en 1/N. Les trois autres affirmations sont exactes."
+    },
+    {
+      "id": "inf-bayes-1",
+      "conceptId": "inf-bayes",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "L'estimateur bayésien qui minimise le risque pour un coût quadratique est :",
+      "choices": [
+        "le mode a posteriori",
+        "la médiane a priori",
+        "l'estimateur du maximum de vraisemblance",
+        "la moyenne a posteriori"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Minimisez E[(θ − θ̂)²|x] en θ̂."
+      ],
+      "explanation": "E[(θ − θ̂)²|x] est minimal pour θ̂ = E[θ|x] = ∫θ·f(θ|x)dθ (estimateur MMSE). Le mode a posteriori (MAP) minimise le risque du coût « tout ou rien »."
+    },
+    {
+      "id": "inf-bayes-2",
+      "conceptId": "inf-bayes",
+      "type": "single-choice",
+      "difficulty": 2,
+      "text": "La loi a posteriori f(θ|x) est proportionnelle à :",
+      "choices": [
+        "f(x|θ)/f(θ)",
+        "f(θ) seule",
+        "f(x|θ)·f(θ)",
+        "f(x)·f(x|θ)"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Formule de Bayes."
+      ],
+      "explanation": "f(θ|x) = f(x|θ)f(θ)/f(x) : vraisemblance × a priori, le dénominateur f(x) ne dépendant pas de θ (constante de normalisation)."
+    },
+    {
+      "id": "inf-bayes-3",
+      "conceptId": "inf-bayes",
+      "type": "multi-part",
+      "difficulty": 2,
+      "text": "θ ~ N(μ0 = 10, σ0² = 4) ; x_n = θ + w_n avec w_n i.i.d. N(0, σ² = 9) ; N = 9 mesures de moyenne x̄ = 12.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Moyenne a posteriori.",
+          "answer": 11.6,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(9*10+9*4*12)/(9+9*4)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Variance a posteriori.",
+          "answer": 0.8,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "9*4/(9+9*4)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Estimateur MAP.",
+          "answer": 11.6,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(9*10+9*4*12)/(9+9*4)"
+        }
+      ],
+      "hints": [
+        "μ_N = (σ²μ0 + Nσ0²x̄)/(σ² + Nσ0²)."
+      ],
+      "explanation": "a) (9 × 10 + 36 × 12)/45 = 11,6. b) 9 × 4/45 = 0,8, plus petite que l'a priori (4) et que la variance de la mesure seule (σ²/N = 1). c) La loi a posteriori est gaussienne : son mode est sa moyenne, MAP = MMSE = 11,6."
+    },
+    {
+      "id": "inf-bayes-4",
+      "conceptId": "inf-bayes",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "λ ~ Gamma(α = 2, β = 1) (densité ∝ λ^{α−1}e^{−βλ}) et, conditionnellement à λ, x_1…x_5 i.i.d. Exp(λ). On observe Σx_k = 4.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Estimateur MMSE de λ.",
+          "answer": 1.4,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(2+5)/(1+4)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Estimateur MAP de λ.",
+          "answer": 1.2,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "(2+5-1)/(1+4)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Estimateur du maximum de vraisemblance.",
+          "answer": 1.25,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "5/4"
+        },
+        {
+          "type": "single-choice",
+          "text": "d) Quand N → ∞ (avec Σx_k/N fixé) :",
+          "choices": [
+            "le MAP tend vers 0",
+            "les trois estimateurs tendent vers la même valeur",
+            "le MMSE reste égal à α/β"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "Postérieure ∝ λ^N e^{−λΣx} · λ^{α−1}e^{−βλ}.",
+        "Moyenne de Gamma(a, b) : a/b ; mode : (a − 1)/b."
+      ],
+      "explanation": "Postérieure ∝ λ^{α+N−1}e^{−(β+Σx)λ} : Gamma(7, 5). a) Moyenne 7/5 = 1,4. b) Mode 6/5 = 1,2. c) EMV N/Σx = 5/4 = 1,25. d) α et β deviennent négligeables devant N et Σx : MMSE, MAP et EMV tendent vers N/Σx ; l'a priori ne compte que pour de petits échantillons."
+    },
+    {
+      "id": "inf-bayes-5",
+      "conceptId": "inf-bayes",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Estimateur linéaire optimal : x = θ + w, avec E[θ] = 0, Var(θ) = 4, w de moyenne nulle et de variance 1, indépendant de θ. On observe x = 2,5.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Estimation LMMSE de θ.",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "4/5*2.5"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Erreur quadratique moyenne minimale.",
+          "answer": 0.8,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "4-4^2/5"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Si θ et w sont gaussiens, le LMMSE est :",
+          "choices": [
+            "moins bon que le MAP",
+            "égal à l'estimateur MMSE",
+            "égal à l'EMV"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "hints": [
+        "Cov(θ, x) = Var(θ) ; Var(x) = Var(θ) + Var(w)."
+      ],
+      "explanation": "a) θ̂ = 0 + (4/5)(2,5 − 0) = 2. b) 4 − 4²/5 = 0,8. c) Pour des variables conjointement gaussiennes, E[θ|x] est affine en x : le LMMSE est l'estimateur MMSE (et aussi le MAP)."
+    },
+    {
+      "id": "inf-bayes-6",
+      "conceptId": "inf-bayes",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Cochez les affirmations exactes sur l'estimateur MAP.",
+      "choices": [
+        "Il est toujours égal à l'estimateur MMSE",
+        "Avec un a priori uniforme, il coïncide avec l'EMV",
+        "Il maximise la densité a posteriori f(θ|x)",
+        "Il ne demande pas de calculer la loi marginale f(x)"
+      ],
+      "correctIndexes": [
+        1,
+        2,
+        3
+      ],
+      "hints": [
+        "argmax de f(x|θ)f(θ)."
+      ],
+      "explanation": "MAP = argmax [ln f(x|θ) + ln f(θ)] : f(x) n'intervient pas, et un a priori uniforme laisse la seule vraisemblance. Il diffère du MMSE dès que la loi a posteriori est dissymétrique (exemple Gamma : 1,2 contre 1,4)."
+    },
+    {
+      "id": "inf-ic-1",
+      "conceptId": "inf-ic",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "Un intervalle de confiance à 95 % pour μ signifie que :",
+      "choices": [
+        "μ a 95 % de chances d'être dans cet intervalle précis",
+        "95 % des observations sont dans l'intervalle",
+        "l'erreur de mesure est inférieure à 5 %",
+        "95 % des intervalles construits de cette façon contiennent μ"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "En statistique fréquentiste, μ n'est pas aléatoire."
+      ],
+      "explanation": "C'est l'intervalle qui est aléatoire : la procédure capture μ dans 95 % des répétitions. Une fois calculé, un intervalle contient μ ou non ; la lecture « 95 % de chances pour μ » est bayésienne (intervalle de crédibilité)."
+    },
+    {
+      "id": "inf-ic-2",
+      "conceptId": "inf-ic",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "σ = 2 connu, N = 25 mesures, x̄ = 10,4. Borne supérieure de l'intervalle de confiance à 95 % (z = 1,96) ?",
+      "answer": 11.184,
+      "tolerance": 0.005,
+      "unit": "",
+      "calcul": "10.4+1.96*2/5",
+      "hints": [
+        "x̄ + z·σ/√N."
+      ],
+      "explanation": "Demi-largeur 1,96 × 2/√25 = 0,784 : intervalle [9,616 ; 11,184]."
+    },
+    {
+      "id": "inf-ic-3",
+      "conceptId": "inf-ic",
+      "type": "numeric",
+      "difficulty": 2,
+      "text": "Combien de mesures faut-il pour une demi-largeur au plus 0,5 à 95 %, avec σ = 2 ?",
+      "answer": 62,
+      "tolerance": 0,
+      "unit": "",
+      "calcul": "ceil((1.96*2/0.5)^2)",
+      "hints": [
+        "N ≥ (zσ/e)², arrondi à l'entier supérieur."
+      ],
+      "explanation": "(1,96 × 2/0,5)² = 7,84² ≈ 61,5 : il faut N = 62 mesures."
+    },
+    {
+      "id": "inf-ic-4",
+      "conceptId": "inf-ic",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "N = 10 mesures, x̄ = 52,3, écart-type empirique S = 4,1 (variance inconnue). On donne t_{9 ; 0,975} = 2,262.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Demi-largeur de l'intervalle à 95 %.",
+          "answer": 2.933,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "2.262*4.1/sqrt(10)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Borne inférieure de l'intervalle.",
+          "answer": 49.37,
+          "tolerance": 0.002,
+          "unit": "",
+          "calcul": "52.3-2.262*4.1/sqrt(10)"
+        },
+        {
+          "type": "single-choice",
+          "text": "c) Pourquoi la loi de Student et non la loi normale ?",
+          "choices": [
+            "Parce que N est grand",
+            "Parce que la loi des données est uniforme",
+            "σ est estimé par S, ce qui ajoute de l'incertitude (petit N)"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "hints": [
+        "x̄ ± t·S/√N."
+      ],
+      "explanation": "a) 2,262 × 4,1/√10 ≈ 2,933. b) 52,3 − 2,933 ≈ 49,37. c) (x̄ − μ)/(S/√N) suit une loi de Student à N − 1 = 9 degrés de liberté, plus étalée que la normale (2,262 > 1,96) ; pour N grand, les deux se confondent."
+    },
+    {
+      "id": "inf-ic-5",
+      "conceptId": "inf-ic",
+      "type": "multi-part",
+      "difficulty": 3,
+      "text": "Détection : H0 : x_n = w_n contre H1 : x_n = A + w_n, avec A = 1, w_n i.i.d. N(0, 1), N = 4. Test x̄ > γ, Pfa visée = 1 %.",
+      "parts": [
+        {
+          "type": "numeric",
+          "text": "a) Seuil γ.",
+          "answer": 1.163,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "0.5*qinv(0.01)"
+        },
+        {
+          "type": "numeric",
+          "text": "b) Probabilité de détection Pd.",
+          "answer": 0.3721,
+          "tolerance": 0.02,
+          "unit": "",
+          "calcul": "Q((0.5*qinv(0.01)-1)/0.5)"
+        },
+        {
+          "type": "numeric",
+          "text": "c) Pd avec N = 16 à la même Pfa.",
+          "answer": 0.9529,
+          "tolerance": 0.01,
+          "unit": "",
+          "calcul": "Q((0.25*qinv(0.01)-1)/0.25)"
+        }
+      ],
+      "hints": [
+        "Sous H0, x̄ ~ N(0, σ²/N).",
+        "Q⁻¹(0,01) ≈ 2,326."
+      ],
+      "explanation": "a) Pfa = Q(γ/0,5) = 0,01, donc γ = 0,5 × 2,326 ≈ 1,163. b) Sous H1, x̄ ~ N(1 ; 0,25) : Pd = Q((1,163 − 1)/0,5) = Q(0,326) ≈ 0,372. c) N = 16 : écart-type 0,25, γ ≈ 0,582, Pd = Q(−1,674) ≈ 0,953. Le rapport signal à bruit NA²/σ² passe de 4 à 16."
+    },
+    {
+      "id": "inf-ic-6",
+      "conceptId": "inf-ic",
+      "type": "multiple-answer",
+      "difficulty": 2,
+      "text": "Le test de Neyman–Pearson :",
+      "choices": [
+        "maximise Pd sous la contrainte Pfa ≤ α",
+        "minimise la probabilité d'erreur moyenne à partir des probabilités a priori",
+        "fixe son seuil à partir de la Pfa visée",
+        "compare le rapport de vraisemblance à un seuil"
+      ],
+      "correctIndexes": [
+        0,
+        2,
+        3
+      ],
+      "hints": [
+        "Pas d'a priori sur les hypothèses."
+      ],
+      "explanation": "Neyman–Pearson : rapport de vraisemblance comparé à un seuil choisi pour obtenir Pfa = α, ce qui maximise Pd (Lagrange). Minimiser l'erreur moyenne avec des a priori est le test bayésien (MAP)."
+    },
+    {
+      "id": "inf-ic-7",
+      "conceptId": "inf-ic",
+      "type": "single-choice",
+      "difficulty": 1,
+      "text": "À N fixé, passer d'un niveau de confiance de 95 % à 99 % :",
+      "choices": [
+        "élargit l'intervalle",
+        "rétrécit l'intervalle",
+        "ne change pas l'intervalle",
+        "change la moyenne"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "z = 1,96 contre z = 2,576."
+      ],
+      "explanation": "Plus de confiance exige un intervalle plus large : z passe de 1,96 à 2,576, la demi-largeur augmente de 31 %."
+    }
+  ],
+  "exams": [
+    {
+      "id": "x-inf-indp2-1",
+      "title": "Examen blanc n°1 — Inférence statistique",
+      "session": "INDP2 · type DS/examen",
+      "durationMinutes": 90,
+      "documents": "Documents non autorisés · calculatrice autorisée",
+      "instructions": "Trois exercices indépendants. Donnez les valeurs numériques avec 3 ou 4 chiffres significatifs. Rappels : densité de Gamma(a, b) ∝ λ^{a−1}e^{−bλ}, de moyenne a/b et de mode (a − 1)/b.",
+      "sections": [
+        {
+          "title": "Exercice 1 : régression (5 pts)",
+          "context": "On observe N = 5 couples : x = (1, 2, 3, 4, 5) et y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). On ajuste Ŷ = β0 + β1X par les moindres carrés ordinaires.",
+          "items": [
+            {
+              "id": "x-inf-1-e1a",
+              "points": 1.25,
+              "conceptId": "inf-regression",
+              "question": {
+                "type": "numeric",
+                "text": "Calculer la pente β̂1.",
+                "answer": 1.99,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "((-2)*(3.1-7.02)+(-1)*(4.9-7.02)+(1)*(8.8-7.02)+2*(11.1-7.02))/10",
+                "explanation": "x̄ = 3, ȳ = 7,02, Sxx = Σ(x − x̄)² = 10, Sxy = Σ(x − x̄)(y − ȳ) = 19,9 : β̂1 = Sxy/Sxx = 1,99 (positive : le nuage est croissant)."
+              }
+            },
+            {
+              "id": "x-inf-1-e1b",
+              "points": 1.25,
+              "conceptId": "inf-regression",
+              "question": {
+                "type": "numeric",
+                "text": "Calculer l'ordonnée à l'origine β̂0.",
+                "answer": 1.05,
+                "tolerance": 0.02,
+                "unit": "",
+                "calcul": "7.02-1.99*3",
+                "explanation": "β̂0 = ȳ − β̂1x̄ = 7,02 − 1,99 × 3 = 1,05 : la droite passe par le point moyen (3 ; 7,02)."
+              }
+            },
+            {
+              "id": "x-inf-1-e1c",
+              "points": 1.25,
+              "conceptId": "inf-regression",
+              "question": {
+                "type": "numeric",
+                "text": "Prédire Y pour X = 7.",
+                "answer": 14.98,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "1.05+1.99*7",
+                "explanation": "ŷ(7) = 1,05 + 1,99 × 7 = 14,98. C'est une extrapolation (X = 7 est hors du domaine observé [1, 5]) : à utiliser avec prudence."
+              }
+            },
+            {
+              "id": "x-inf-1-e1d",
+              "points": 1.25,
+              "conceptId": "inf-regression",
+              "question": {
+                "type": "multiple-answer",
+                "text": "On envisage un second modèle Ỹ = γ0 + γ1·log(X + 2). Cochez les affirmations exactes.",
+                "choices": [
+                  "Il n'est pas linéaire par rapport à X",
+                  "Il est linéaire par rapport aux paramètres",
+                  "Son estimation exige un algorithme itératif (Gauss–Newton)",
+                  "On l'estime par les MCO en posant u = log(X + 2)"
+                ],
+                "correctIndexes": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "γ0 et γ1 interviennent linéairement : c'est une régression linéaire simple de Y sur u = log(X + 2), non linéaire en X, résolue directement par les MCO (aucun algorithme itératif). Pour comparer les deux modèles, on calcule l'erreur quadratique moyenne des résidus de chacun sur les mêmes données ; ici le nuage est quasi rectiligne (R² ≈ 0,997) : le modèle logarithmique, concave, sera moins précis."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 2 : maximum de vraisemblance et Cramér–Rao (7 pts)",
+          "context": "On observe x_n = A + w_n, n = 1…N, où les w_n sont i.i.d. gaussiens centrés de variance σ² = 2 connue et A est inconnu. Échantillon (N = 8) : 1,8 ; 2,6 ; 2,1 ; 3,0 ; 1,5 ; 2,4 ; 2,9 ; 2,1.",
+          "items": [
+            {
+              "id": "x-inf-1-e2a",
+              "points": 1.5,
+              "conceptId": "inf-mv",
+              "question": {
+                "type": "numeric",
+                "text": "Valeur de l'estimateur du maximum de vraisemblance de A.",
+                "answer": 2.3,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "(1.8+2.6+2.1+3.0+1.5+2.4+2.9+2.1)/8",
+                "explanation": "f(x; A) = Π (4π)^{−1/2}exp(−(x_n − A)²/4) sur R^8 ; ∂ln L/∂A = Σ(x_n − A)/σ² = 0 donne Â = x̄ = 18,4/8 = 2,3 (dérivée seconde −N/σ² < 0 : maximum)."
+              }
+            },
+            {
+              "id": "x-inf-1-e2b",
+              "points": 1.5,
+              "conceptId": "inf-crb",
+              "question": {
+                "type": "numeric",
+                "text": "Borne de Cramér–Rao pour A.",
+                "answer": 0.25,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "2/8",
+                "explanation": "I(A) = −E[∂²ln f/∂A²] = N/σ² = 4, donc BCR = 1/I(A) = σ²/N = 2/8 = 0,25."
+              }
+            },
+            {
+              "id": "x-inf-1-e2c",
+              "points": 2,
+              "conceptId": "inf-crb",
+              "question": {
+                "type": "multiple-answer",
+                "text": "Cochez les affirmations exactes.",
+                "choices": [
+                  "Â est biaisé",
+                  "Â = x̄ est un estimateur efficace",
+                  "La condition de régularité E[∂ln f/∂A] = 0 est vérifiée",
+                  "La borne tend vers 0 quand N → ∞"
+                ],
+                "correctIndexes": [
+                  1,
+                  2,
+                  3
+                ],
+                "explanation": "E[∂ln f/∂A] = Σ E[x_n − A]/σ² = 0 : régularité vérifiée (le support R ne dépend pas de A). Le score (N/σ²)(x̄ − A) se factorise : x̄ est sans biais et de variance σ²/N = BCR, donc efficace. La borne σ²/N tend vers 0."
+              }
+            },
+            {
+              "id": "x-inf-1-e2d",
+              "points": 2,
+              "conceptId": "inf-crb",
+              "question": {
+                "type": "numeric",
+                "text": "Nombre minimal d'observations pour que l'écart-type de Â soit au plus 0,2.",
+                "answer": 50,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "ceil(2/0.2^2)",
+                "explanation": "Var(Â) = σ²/N ≤ 0,2² = 0,04 impose N ≥ 2/0,04 = 50 observations."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Exercice 3 : estimation bayésienne (8 pts)",
+          "context": "Le paramètre λ > 0 suit a priori la loi Gamma(α = 3, β = 2). Conditionnellement à λ, les observations x_1…x_6 sont i.i.d. exponentielles : f(x|λ) = λe^{−λx}, x ≥ 0. On observe Σx_k = 5.",
+          "items": [
+            {
+              "id": "x-inf-1-e3a",
+              "points": 1,
+              "conceptId": "inf-bayes",
+              "question": {
+                "type": "numeric",
+                "text": "La loi a posteriori est une loi Gamma(a, b). Que vaut a ?",
+                "answer": 9,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "3+6",
+                "explanation": "f(λ|x) ∝ Π λe^{−λx_k} · λ^{α−1}e^{−βλ} = λ^{α+N−1}e^{−(β+Σx)λ} : Gamma(α + N, β + Σx), soit a = 3 + 6 = 9."
+              }
+            },
+            {
+              "id": "x-inf-1-e3b",
+              "points": 1,
+              "conceptId": "inf-bayes",
+              "question": {
+                "type": "numeric",
+                "text": "Que vaut b ?",
+                "answer": 7,
+                "tolerance": 0,
+                "unit": "",
+                "calcul": "2+5",
+                "explanation": "b = β + Σx_k = 2 + 5 = 7."
+              }
+            },
+            {
+              "id": "x-inf-1-e3c",
+              "points": 2,
+              "conceptId": "inf-bayes",
+              "question": {
+                "type": "numeric",
+                "text": "Estimateur bayésien de λ pour un coût quadratique (MMSE).",
+                "answer": 1.2857,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "(3+6)/(2+5)",
+                "explanation": "λ̂_MMSE = E[λ|x] = ∫λ f(λ|x)dλ = a/b = 9/7 ≈ 1,286."
+              }
+            },
+            {
+              "id": "x-inf-1-e3d",
+              "points": 2,
+              "conceptId": "inf-bayes",
+              "question": {
+                "type": "numeric",
+                "text": "Estimateur du maximum a posteriori (MAP).",
+                "answer": 1.1429,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "(3+6-1)/(2+5)",
+                "explanation": "ln f(λ|x) = (a − 1)ln λ − bλ + cte, maximal pour λ = (a − 1)/b = 8/7 ≈ 1,143."
+              }
+            },
+            {
+              "id": "x-inf-1-e3e",
+              "points": 1,
+              "conceptId": "inf-mv",
+              "question": {
+                "type": "numeric",
+                "text": "Estimateur du maximum de vraisemblance de λ (sans a priori).",
+                "answer": 1.2,
+                "tolerance": 0.01,
+                "unit": "",
+                "calcul": "6/5",
+                "explanation": "ln L = N ln λ − λΣx, maximal pour λ̂ = N/Σx = 6/5 = 1,2."
+              }
+            },
+            {
+              "id": "x-inf-1-e3f",
+              "points": 1,
+              "conceptId": "inf-bayes",
+              "question": {
+                "type": "single-choice",
+                "text": "Quand N devient grand (avec Σx/N fixé), les trois estimateurs :",
+                "choices": [
+                  "s'écartent de plus en plus",
+                  "tendent vers α/β",
+                  "tendent vers 0",
+                  "tendent vers la même valeur"
+                ],
+                "correctIndex": 3,
+                "explanation": "a/b = (α + N)/(β + Σx) et (a − 1)/b tendent vers N/Σx : l'information des données domine l'a priori, et MMSE, MAP et EMV se rejoignent."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

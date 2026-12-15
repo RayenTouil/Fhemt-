@@ -1,0 +1,2159 @@
+[
+  {
+    "id": "x-data-indp2-1",
+    "courseId": "c-data-indp2",
+    "title": "Examen blanc n°1 — Ingénierie des données",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Trois parties indépendantes. Pour les quantiles, appliquez la convention de Pandas (interpolation linéaire, position (n − 1)·p dans la série triée, en comptant à partir de 0).",
+    "sections": [
+      {
+        "title": "Partie A — QCM (6 pts · 1 pt par question)",
+        "context": "Une ou plusieurs réponses peuvent être justes.",
+        "items": [
+          {
+            "id": "x-data-1-a1",
+            "points": 1,
+            "conceptId": "de-intro",
+            "question": {
+              "type": "single-choice",
+              "text": "Quelle phase de CRISP-DM représente en général la plus grande part de l'effort ?",
+              "explanation": "Nettoyage, intégration et transformation représentent souvent 60 à 80 % de l'effort d'un projet.",
+              "choices": [
+                "La modélisation",
+                "Le déploiement",
+                "La compréhension du métier",
+                "La préparation des données"
+              ],
+              "correctIndex": 3
+            }
+          },
+          {
+            "id": "x-data-1-a2",
+            "points": 1,
+            "conceptId": "de-types",
+            "question": {
+              "type": "single-choice",
+              "text": "La classe énergétique d'un bâtiment (A, B, C, D, E) est une variable :",
+              "explanation": "Les classes sont ordonnées (A meilleure que B…) sans écart mesurable entre elles : variable ordinale.",
+              "choices": [
+                "catégorielle nominale",
+                "catégorielle ordinale",
+                "numérique discrète",
+                "numérique continue"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-data-1-a3",
+            "points": 1,
+            "conceptId": "de-types",
+            "question": {
+              "type": "single-choice",
+              "text": "Des journaux d'événements au format JSON, aux champs variables, sont des données :",
+              "explanation": "Structure auto-décrite (clés, imbrication) sans schéma fixe commun : semi-structurées.",
+              "choices": [
+                "semi-structurées",
+                "structurées",
+                "non structurées",
+                "ordinales"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-data-1-a4",
+            "points": 1,
+            "conceptId": "de-pipelines",
+            "question": {
+              "type": "multiple-answer",
+              "text": "ETL, ELT et stockage :",
+              "explanation": "L'entrepôt contient des données structurées et modélisées pour l'analyse ; les données brutes non structurées vont dans le lac.",
+              "choices": [
+                "En ELT, les données brutes sont chargées puis transformées dans la cible",
+                "En ETL, les données sont transformées avant le chargement",
+                "Un entrepôt de données stocke surtout des fichiers vidéo bruts",
+                "Un lac de données accepte des données brutes de tout format"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-data-1-a5",
+            "points": 1,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Quelles sont des dimensions de la qualité des données ?",
+              "explanation": "La variété est un « V » des données massives, pas un critère de qualité.",
+              "choices": [
+                "Unicité",
+                "Variété",
+                "Cohérence",
+                "Complétude"
+              ],
+              "correctIndexes": [
+                0,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-data-1-a6",
+            "points": 1,
+            "conceptId": "de-nettoyage",
+            "question": {
+              "type": "single-choice",
+              "text": "Les abonnés aux plus gros revenus ne renseignent pas leur revenu. Les données manquantes sont :",
+              "explanation": "L'absence dépend de la valeur elle-même (revenu élevé) : MNAR. Supprimer ces lignes ou imputer par la moyenne sous-estimerait les revenus.",
+              "choices": [
+                "MCAR",
+                "MAR",
+                "inexistantes",
+                "MNAR (dépendantes de la valeur manquante)"
+              ],
+              "correctIndex": 3
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie B — Exploration et nettoyage (7 pts)",
+        "context": "On étudie la colonne 'duree' (minutes) d'un échantillon de sessions : 12, 15, 15, 18, 20, 22, 25, 90.",
+        "items": [
+          {
+            "id": "x-data-1-b1",
+            "points": 1,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "numeric",
+              "text": "Moyenne de la colonne.",
+              "explanation": "217/8 = 27,125 minutes.",
+              "answer": 27.125,
+              "tolerance": 0.002,
+              "unit": "min"
+            }
+          },
+          {
+            "id": "x-data-1-b2",
+            "points": 1,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "numeric",
+              "text": "Médiane de la colonne.",
+              "explanation": "8 valeurs : moyenne des 4e et 5e valeurs triées, (18 + 20)/2 = 19 minutes.",
+              "answer": 19,
+              "tolerance": 0.002,
+              "unit": "min"
+            }
+          },
+          {
+            "id": "x-data-1-b3",
+            "points": 1.5,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "numeric",
+              "text": "Troisième quartile Q3 (convention Pandas).",
+              "explanation": "Position (8 − 1) × 0,75 = 5,25 : entre la 6e valeur (22, position 5) et la 7e (25) : 22 + 0,25 × 3 = 22,75.",
+              "answer": 22.75,
+              "tolerance": 0.002,
+              "unit": "min"
+            }
+          },
+          {
+            "id": "x-data-1-b4",
+            "points": 1.5,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "numeric",
+              "text": "Borne haute de Tukey, Q3 + 1,5·IQR (Q1 = 15).",
+              "explanation": "IQR = 22,75 − 15 = 7,75 ; borne haute = 22,75 + 11,625 = 34,375 minutes.",
+              "answer": 34.375,
+              "tolerance": 0.002,
+              "unit": "min"
+            }
+          },
+          {
+            "id": "x-data-1-b5",
+            "points": 1,
+            "conceptId": "de-nettoyage",
+            "question": {
+              "type": "single-choice",
+              "text": "Que faire de la valeur 90 ?",
+              "explanation": "90 > 34,375 : aberrante selon Tukey. Mais une valeur aberrante n'est pas forcément une erreur (utilisateur resté connecté) : on remonte à la source, on documente la décision, et l'on préfère des statistiques robustes (médiane).",
+              "choices": [
+                "La supprimer systématiquement",
+                "La remplacer par 0",
+                "L'investiguer (erreur ou cas réel) avant de décider : la garder, la corriger ou l'écrêter",
+                "Supprimer toute la colonne"
+              ],
+              "correctIndex": 2
+            }
+          },
+          {
+            "id": "x-data-1-b6",
+            "points": 1,
+            "conceptId": "de-eda",
+            "question": {
+              "type": "numeric",
+              "text": "Moyenne si l'on exclut la valeur 90.",
+              "explanation": "127/7 ≈ 18,14 : proche de la médiane (19) ; la valeur 90 tirait la moyenne de 9 minutes.",
+              "answer": 18.143,
+              "tolerance": 0.002,
+              "unit": "min"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie C — Intégration et transformation (7 pts)",
+        "context": "La table clients contient les identifiants 1, 2, 3, 4 (une ligne chacun) ; la table contrats contient une ligne pour chacun des clients 3, 4 et 5. La colonne 'ville' a 5 modalités. Une colonne 'debit' va de 20 à 120 Mbit/s, de moyenne 60 et d'écart-type 8.",
+        "items": [
+          {
+            "id": "x-data-1-c1",
+            "points": 1,
+            "conceptId": "de-transformation",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre de lignes de pd.merge(clients, contrats, on='id', how='inner').",
+              "explanation": "Seules les clés présentes des deux côtés, {3, 4}, sont gardées : 2 lignes.",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-data-1-c2",
+            "points": 1,
+            "conceptId": "de-transformation",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre de lignes avec how='outer'.",
+              "explanation": "Union des clés {1, 2, 3, 4, 5} : 5 lignes, avec des NaN pour les informations absentes d'un côté.",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-data-1-c3",
+            "points": 1,
+            "conceptId": "de-transformation",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre de colonnes créées par pd.get_dummies(df, columns=['ville']) (sans drop_first).",
+              "explanation": "Une colonne binaire par modalité : 5 colonnes (4 avec drop_first=True).",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-data-1-c4",
+            "points": 1,
+            "conceptId": "de-transformation",
+            "question": {
+              "type": "numeric",
+              "text": "Valeur normalisée min-max d'un débit de 70 Mbit/s.",
+              "explanation": "(70 − 20)/(120 − 20) = 0,5.",
+              "answer": 0.5,
+              "tolerance": 0.002,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-data-1-c5",
+            "points": 1,
+            "conceptId": "de-transformation",
+            "question": {
+              "type": "numeric",
+              "text": "Z-score d'un débit de 70 Mbit/s.",
+              "explanation": "(70 − 60)/8 = 1,25 écart-type au-dessus de la moyenne.",
+              "answer": 1.25,
+              "tolerance": 0.002,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-data-1-c6",
+            "points": 2,
+            "conceptId": "de-pipelines",
+            "question": {
+              "type": "ordering",
+              "text": "Remettez dans l'ordre les étapes d'un script de préparation sous Pandas.",
+              "explanation": "Lecture, puis nettoyage (doublons avant imputation, pour ne pas fausser la médiane), intégration (jointure à gauche pour ne perdre aucune vente), transformation (encodage), et écriture dans un format typé et compressé.",
+              "items": [
+                "Lire les données : df = pd.read_csv('ventes.csv')",
+                "Supprimer les doublons : df = df.drop_duplicates()",
+                "Imputer les prix manquants par la médiane : df['prix'] = df['prix'].fillna(df['prix'].median())",
+                "Joindre les clients : df = df.merge(clients, on='client_id', how='left')",
+                "Encoder la ville : df = pd.get_dummies(df, columns=['ville'])",
+                "Écrire le résultat : df.to_parquet('ventes_propres.parquet')"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-ent-indp2-1",
+    "courseId": "c-ent-indp2",
+    "title": "Examen blanc n°1 — Culture entrepreneuriale",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Étude de cas en trois parties. Irrigo, startup fondée par quatre élèves ingénieurs, commercialise des capteurs d'humidité du sol connectés en LoRaWAN et un abonnement à une application qui pilote l'irrigation des serres. Montants en dinars tunisiens (DT).",
+    "sections": [
+      {
+        "title": "Partie A — Démarche, modèle d'affaires et pitch (5 pts · 1 pt par question)",
+        "context": "Une ou plusieurs réponses peuvent être justes.",
+        "items": [
+          {
+            "id": "x-ent-1-a1",
+            "points": 1,
+            "conceptId": "ent-bmc",
+            "question": {
+              "type": "single-choice",
+              "text": "Dans le Business Model Canvas d'Irrigo, l'opérateur qui fournit la connectivité LoRaWAN est :",
+              "explanation": "Il fournit une ressource indispensable sans payer pour la proposition de valeur : partenaire clé.",
+              "choices": [
+                "un segment de clientèle",
+                "un canal de distribution",
+                "un partenaire clé",
+                "un flux de revenus"
+              ],
+              "correctIndex": 2
+            }
+          },
+          {
+            "id": "x-ent-1-a2",
+            "points": 1,
+            "conceptId": "ent-esprit",
+            "question": {
+              "type": "single-choice",
+              "text": "Quelle hypothèse Irrigo peut-elle réellement tester avant sa création ?",
+              "explanation": "Seule l'hypothèse des 10 maraîchers sur 40 fixe un échantillon, un critère chiffré, une échéance et un engagement payant.",
+              "choices": [
+                "Au moins 10 des 40 maraîchers rencontrés d'ici mars acceptent un pilote payant de trois mois",
+                "Les agriculteurs veulent économiser l'eau",
+                "Notre application sera la plus simple du marché",
+                "Le marché agricole tunisien est très grand"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-ent-1-a3",
+            "points": 1,
+            "conceptId": "ent-marche",
+            "question": {
+              "type": "single-choice",
+              "text": "Les serres en goutte-à-goutte du Sahel, joignables via les coopératives avec lesquelles Irrigo a des contacts, constituent :",
+              "explanation": "C'est la part du marché total atteignable avec l'offre, la zone et les canaux d'Irrigo. Le SOM serait la part de ce marché visée à un horizon donné.",
+              "choices": [
+                "le marché total (TAM)",
+                "le marché accessible (SAM)",
+                "le marché objectif (SOM)",
+                "un concurrent indirect"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-ent-1-a4",
+            "points": 1,
+            "conceptId": "ent-financement",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Financement d'Irrigo : cochez les affirmations exactes.",
+              "explanation": "Une subvention n'est pas remboursable si ses conditions sont respectées. Le prêt d'honneur est une dette personnelle du fondateur, sans dilution.",
+              "choices": [
+                "L'entrée d'un business angel au capital dilue les fondateurs",
+                "La subvention de l'incubateur devra être remboursée avec intérêts",
+                "La valorisation post-money est égale à la pré-money augmentée du montant levé",
+                "Un prêt d'honneur ne fait pas entrer de nouvel associé au capital"
+              ],
+              "correctIndexes": [
+                0,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-ent-1-a5",
+            "points": 1,
+            "conceptId": "ent-financement",
+            "question": {
+              "type": "single-choice",
+              "text": "Le jury demande : « Et si vos clients refusent votre prix ? » La meilleure réponse est :",
+              "explanation": "On répond par la sensibilité chiffrée et par le test qui lèvera le doute : c'est ce qui montre que l'équipe maîtrise ses hypothèses.",
+              "choices": [
+                "Affirmer que le prix ne sera pas un problème",
+                "Promettre de baisser le prix autant que nécessaire",
+                "Répondre que la question sort du cadre de la présentation",
+                "Donner l'effet chiffré d'une baisse de prix sur le résultat et le test prévu pour valider le prix"
+              ],
+              "correctIndex": 3
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie B — Plan financier de démarrage (8 pts)",
+        "context": "Besoin de démarrage : prototypes et capteurs de démonstration 14 000 ; passerelles LoRaWAN et serveur 9 000 ; développement de l'application 12 000 ; homologation et dépôt de marque 3 000 ; stock initial de capteurs 6 000 ; trésorerie de démarrage 16 000. Financement : capital de 4 associés à 5 000 chacun ; subvention d'investissement d'un programme d'incubation 8 000 ; emprunt bancaire 30 000 sur 5 ans à 8 % ; crédit fournisseur 2 000. Prévisions de l'an 1 : 400 capteurs vendus 180 DT (coût variable 70 DT par capteur) ; en moyenne 100 abonnements actifs à 30 DT par mois (coût de connectivité et d'hébergement 5 DT par abonnement et par mois) ; charges fixes décaissées 56 000 DT ; prototypes, passerelles et serveur amortis sur 5 ans, application et homologation sur 3 ans ; intérêts de l'année 2 400 DT ; impôt sur les sociétés 15 %.",
+        "items": [
+          {
+            "id": "x-ent-1-b1",
+            "points": 1,
+            "conceptId": "ent-previsionnel",
+            "question": {
+              "type": "numeric",
+              "text": "Total des actifs non courants du bilan d'ouverture (DT).",
+              "explanation": "Prototypes 14 000 + passerelles et serveur 9 000 + application 12 000 + homologation 3 000 = 38 000 DT.",
+              "answer": 38000,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-b2",
+            "points": 1.5,
+            "conceptId": "ent-previsionnel",
+            "question": {
+              "type": "numeric",
+              "text": "Fonds de roulement d'ouverture (DT).",
+              "explanation": "Capitaux permanents : capital 20 000 + subvention 8 000 + emprunt 30 000 = 58 000 DT ; FR = 58 000 − 38 000 = 20 000 DT.",
+              "answer": 20000,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-b3",
+            "points": 1,
+            "conceptId": "ent-previsionnel",
+            "question": {
+              "type": "numeric",
+              "text": "Besoin en fonds de roulement d'ouverture (DT).",
+              "explanation": "Stock 6 000 − crédit fournisseur 2 000 = 4 000 DT ; trésorerie = 20 000 − 4 000 = 16 000 DT, conforme au plan.",
+              "answer": 4000,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-b4",
+            "points": 2,
+            "conceptId": "ent-previsionnel",
+            "question": {
+              "type": "numeric",
+              "text": "Résultat net prévisionnel de l'an 1 (DT).",
+              "explanation": "CA : 72 000 + 36 000 = 108 000 DT. Charges variables : 28 000 + 6 000 = 34 000 DT. Amortissements : 23 000/5 + 15 000/3 = 4 600 + 5 000 = 9 600 DT. Résultat avant impôt : 108 000 − 34 000 − 56 000 − 9 600 − 2 400 = 6 000 DT ; résultat net : 6 000 × 0,85 = 5 100 DT.",
+              "answer": 5100,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-b5",
+            "points": 1.5,
+            "conceptId": "ent-previsionnel",
+            "question": {
+              "type": "numeric",
+              "text": "Capacité d'autofinancement de l'an 1 (DT).",
+              "explanation": "CAF = résultat net + dotations = 5 100 + 9 600 = 14 700 DT.",
+              "answer": 14700,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-b6",
+            "points": 1,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Taux de marge sur coût variable de l'an 1 (%).",
+              "explanation": "(108 000 − 34 000)/108 000 ≈ 68,5 %.",
+              "answer": 68.52,
+              "tolerance": 0.005,
+              "unit": "%"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie C — Rentabilité, valeur et levée de fonds (7 pts)",
+        "context": "Mêmes données que la partie B ; les charges fixes de l'an 1 comprennent les charges décaissées, les amortissements et les intérêts. Ventes supposées régulières sur l'année. Pour la VAN : investissement et BFR initial 42 000 DT en an 0 ; CAF de 14 700, 26 000 et 32 000 DT pour les années 1 à 3 ; le BFR augmente de 9 000 DT en an 1, 2 000 en an 2 et 1 000 en an 3 et, par prudence, n'est pas récupéré en fin d'horizon ; coût moyen pondéré du capital retenu : 13,4 %. En fin d'an 1, un business angel propose d'investir 60 000 DT sur une valorisation pré-money de 240 000 DT.",
+        "items": [
+          {
+            "id": "x-ent-1-c1",
+            "points": 1.5,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Seuil de rentabilité de l'an 1 (DT).",
+              "explanation": "Charges fixes : 56 000 + 9 600 + 2 400 = 68 000 DT ; SR = 68 000/0,6852 ≈ 99 243 DT.",
+              "answer": 99243,
+              "tolerance": 0.005,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-c2",
+            "points": 1,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Point mort de l'an 1 (mois).",
+              "explanation": "99 243/108 000 × 12 ≈ 11,0 mois : le seuil n'est atteint que début décembre.",
+              "answer": 11.03,
+              "tolerance": 0.01,
+              "unit": "mois"
+            }
+          },
+          {
+            "id": "x-ent-1-c3",
+            "points": 1,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Marge de sécurité de l'an 1 (%).",
+              "explanation": "(108 000 − 99 243)/108 000 ≈ 8,1 % : une baisse des ventes d'environ 8 % suffit à créer une perte.",
+              "answer": 8.11,
+              "tolerance": 0.01,
+              "unit": "%"
+            }
+          },
+          {
+            "id": "x-ent-1-c4",
+            "points": 1.5,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "VAN du projet sur 3 ans au CMPC (DT).",
+              "explanation": "Flux : 14 700 − 9 000 = 5 700 ; 26 000 − 2 000 = 24 000 ; 32 000 − 1 000 = 31 000 DT. VAN = − 42 000 + 5 700/1,134 + 24 000/1,134² + 31 000/1,134³ ≈ − 42 000 + 5 026 + 18 663 + 21 258 ≈ + 2 948 DT. Si le BFR (16 000 DT au total) était récupéré en fin d'an 3, la VAN atteindrait environ + 13 900 DT.",
+              "answer": 2947.6,
+              "tolerance": 0.01,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-ent-1-c5",
+            "points": 1,
+            "conceptId": "ent-financement",
+            "question": {
+              "type": "numeric",
+              "text": "Part du capital que détiendrait le business angel (%).",
+              "explanation": "Post-money : 240 000 + 60 000 = 300 000 DT ; part : 60 000/300 000 = 20 %. Chaque fondateur passe de 25 % à 20 %.",
+              "answer": 20,
+              "tolerance": 0.002,
+              "unit": "%"
+            }
+          },
+          {
+            "id": "x-ent-1-c6",
+            "points": 1,
+            "conceptId": "ent-rentabilite",
+            "question": {
+              "type": "single-choice",
+              "text": "Quelle synthèse présenter au jury ?",
+              "explanation": "Résultat net positif (5 100 DT) et VAN positive (≈ 2 900 DT), mais une baisse des ventes de 8 % suffirait à créer une perte : l'équipe doit présenter ces limites et le pilote qui validera les hypothèses de volume et de prix.",
+              "choices": [
+                "Projet sans risque : le résultat est positif dès la première année",
+                "Projet à abandonner : la VAN est négative",
+                "Projet rentable dès l'an 1 mais fragile : marge de sécurité d'environ 8 % et VAN positive mais modeste ; volumes et prix sont à valider par le pilote avant la levée",
+                "Le point mort tardif prouve une erreur dans le prévisionnel"
+              ],
+              "correctIndex": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-fin-indp2-1",
+    "courseId": "c-fin-indp2",
+    "title": "Examen blanc n°1 — Finance d'entreprise",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Trois exercices indépendants. Montants en dinars tunisiens (DT). Donnez les montants à l'unité près et les taux avec deux décimales.",
+    "sections": [
+      {
+        "title": "Exercice 1 : bilan et équilibre financier (6 pts)",
+        "context": "La société MobiNet présente au 31/12 (en DT) : logiciels 30 000 ; équipements réseau 150 000 ; matériel de transport 40 000 ; titres de participation 30 000 ; stocks 50 000 ; créances clients 70 000 ; liquidités 20 000 ; capital social 200 000 ; réserves 20 000 ; emprunt bancaire à long terme 80 000 ; fournisseurs d'exploitation 45 000 ; concours bancaires courants 15 000. Le résultat de l'exercice est à déterminer.",
+        "items": [
+          {
+            "id": "x-fin-1-e1a",
+            "points": 1.5,
+            "conceptId": "fin-bilan",
+            "question": {
+              "type": "numeric",
+              "text": "Résultat de l'exercice (DT, négatif en cas de perte).",
+              "explanation": "Total actif : 250 000 (non courant) + 140 000 (courant) = 390 000 DT. Ressources hors résultat : 200 000 + 20 000 + 80 000 + 45 000 + 15 000 = 360 000 DT. Résultat = 30 000 DT (bénéfice).",
+              "answer": 30000,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e1b",
+            "points": 1.5,
+            "conceptId": "fin-equilibre",
+            "question": {
+              "type": "numeric",
+              "text": "Fonds de roulement (DT).",
+              "explanation": "Capitaux permanents : 200 000 + 20 000 + 30 000 (résultat) + 80 000 = 330 000 DT ; actifs non courants 250 000 DT ; FR = 80 000 DT.",
+              "answer": 80000,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e1c",
+            "points": 1.5,
+            "conceptId": "fin-equilibre",
+            "question": {
+              "type": "numeric",
+              "text": "Besoin en fonds de roulement (DT).",
+              "explanation": "BFR = stocks + créances clients − fournisseurs d'exploitation = 50 000 + 70 000 − 45 000 = 75 000 DT.",
+              "answer": 75000,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e1d",
+            "points": 1.5,
+            "conceptId": "fin-equilibre",
+            "question": {
+              "type": "numeric",
+              "text": "Trésorerie nette (DT).",
+              "explanation": "TN = FR − BFR = 5 000 DT, vérifiée par liquidités − concours bancaires = 20 000 − 15 000. L'équilibre est atteint, avec une faible marge.",
+              "answer": 5000,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 2 : choix d'investissement (8 pts)",
+        "context": "MobiNet envisage une machine de 40 000 DT HT, amortie linéairement sur 4 ans, valeur résiduelle nulle. Elle permettrait de vendre 8 000 unités par an à 15 DT HT, pour un coût variable de 9 DT par unité ; charges fixes décaissées (hors amortissement) : 30 000 DT par an. Impôt sur les bénéfices : 30 % ; taux d'actualisation : 12 %. On donne : VAN au taux de 20 % ≈ +384 DT ; VAN au taux de 21 % ≈ −369 DT.",
+        "items": [
+          {
+            "id": "x-fin-1-e2a",
+            "points": 2,
+            "conceptId": "fin-investissement",
+            "question": {
+              "type": "numeric",
+              "text": "Cash-flow net annuel (DT).",
+              "explanation": "Amortissement : 10 000 DT/an. Résultat avant impôt : 120 000 − 72 000 − 30 000 − 10 000 = 8 000 DT ; résultat net 5 600 DT ; CF = 5 600 + 10 000 = 15 600 DT.",
+              "answer": 15600,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e2b",
+            "points": 2,
+            "conceptId": "fin-investissement",
+            "question": {
+              "type": "numeric",
+              "text": "VAN du projet au taux de 12 % (DT).",
+              "explanation": "(1 − 1,12^−4)/0,12 ≈ 3,0373 ; 15 600 × 3,0373 ≈ 47 383 DT ; VAN ≈ 47 383 − 40 000 ≈ 7 383 DT > 0.",
+              "answer": 7382.65,
+              "tolerance": 0.002,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e2c",
+            "points": 1.5,
+            "conceptId": "fin-investissement",
+            "question": {
+              "type": "numeric",
+              "text": "Indice de profitabilité.",
+              "explanation": "IP = 47 383/40 000 ≈ 1,18 : chaque dinar investi rapporte 1,18 DT actualisé.",
+              "answer": 1.1846,
+              "tolerance": 0.005,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-fin-1-e2d",
+            "points": 1.5,
+            "conceptId": "fin-investissement",
+            "question": {
+              "type": "numeric",
+              "text": "TRI du projet par interpolation linéaire (%).",
+              "explanation": "Interpolation entre 20 % (VAN ≈ +384) et 21 % (VAN ≈ −369) : TRI ≈ 20 + 384/(384 + 369) ≈ 20,51 %.",
+              "answer": 20.51,
+              "tolerance": 0.01,
+              "unit": "%"
+            }
+          },
+          {
+            "id": "x-fin-1-e2e",
+            "points": 1,
+            "conceptId": "fin-investissement",
+            "question": {
+              "type": "single-choice",
+              "text": "Décision :",
+              "explanation": "Pour un projet isolé, VAN, IP et TRI conduisent toujours à la même décision : ici, accepter.",
+              "choices": [
+                "Refuser : le TRI est trop élevé",
+                "Accepter : VAN > 0, IP > 1 et TRI > 12 %, les trois critères concordent",
+                "Les critères se contredisent"
+              ],
+              "correctIndex": 1
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 3 : rentabilité et financement (6 pts)",
+        "context": "L'actif économique de MobiNet vaut 2 000 000 DT pour un résultat d'exploitation de 300 000 DT ; il est financé par 1 200 000 DT de capitaux propres et 800 000 DT de dettes au taux de 9 %. Impôt : 30 %. Coût des capitaux propres : 13 %.",
+        "items": [
+          {
+            "id": "x-fin-1-e3a",
+            "points": 1.5,
+            "conceptId": "fin-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Rentabilité économique après impôt (%).",
+              "explanation": "300 000 × 0,7/2 000 000 = 10,5 %.",
+              "answer": 10.5,
+              "tolerance": 0.005,
+              "unit": "%"
+            }
+          },
+          {
+            "id": "x-fin-1-e3b",
+            "points": 1.5,
+            "conceptId": "fin-rentabilite",
+            "question": {
+              "type": "numeric",
+              "text": "Rentabilité financière (%).",
+              "explanation": "Intérêts : 72 000 DT ; résultat net : (300 000 − 72 000) × 0,7 = 159 600 DT ; Rf = 159 600/1 200 000 = 13,3 %. Levier positif : Re = 10,5 % > 9 % × 0,7 = 6,3 %.",
+              "answer": 13.3,
+              "tolerance": 0.005,
+              "unit": "%"
+            }
+          },
+          {
+            "id": "x-fin-1-e3c",
+            "points": 1.5,
+            "conceptId": "fin-financement",
+            "question": {
+              "type": "numeric",
+              "text": "La dette de 800 000 DT est remboursée par annuités constantes sur 7 ans au taux de 9 %. Montant de l'annuité (DT).",
+              "explanation": "a = 800 000 × 0,09/(1 − 1,09^−7) ≈ 158 952 DT, dont 72 000 DT d'intérêts la première année.",
+              "answer": 158952.4,
+              "tolerance": 0.001,
+              "unit": "DT"
+            }
+          },
+          {
+            "id": "x-fin-1-e3d",
+            "points": 1.5,
+            "conceptId": "fin-financement",
+            "question": {
+              "type": "numeric",
+              "text": "Coût moyen pondéré du capital (%).",
+              "explanation": "Poids : 60 % de capitaux propres, 40 % de dettes. CMPC = 0,6 × 13 + 0,4 × 9 × 0,7 = 7,8 + 2,52 = 10,32 %. Le projet de l'exercice 2, de TRI 20,5 %, reste rentable à ce taux.",
+              "answer": 10.32,
+              "tolerance": 0.005,
+              "unit": "%"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-inf-indp2-1",
+    "courseId": "c-inf-indp2",
+    "title": "Examen blanc n°1 — Inférence statistique",
+    "session": "INDP2 · type DS/examen",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Trois exercices indépendants. Donnez les valeurs numériques avec 3 ou 4 chiffres significatifs. Rappels : densité de Gamma(a, b) ∝ λ^{a−1}e^{−bλ}, de moyenne a/b et de mode (a − 1)/b.",
+    "sections": [
+      {
+        "title": "Exercice 1 : régression (5 pts)",
+        "context": "On observe N = 5 couples : x = (1, 2, 3, 4, 5) et y = (3,1 ; 4,9 ; 7,2 ; 8,8 ; 11,1). On ajuste Ŷ = β0 + β1X par les moindres carrés ordinaires.",
+        "items": [
+          {
+            "id": "x-inf-1-e1a",
+            "points": 1.25,
+            "conceptId": "inf-regression",
+            "question": {
+              "type": "numeric",
+              "text": "Calculer la pente β̂1.",
+              "explanation": "x̄ = 3, ȳ = 7,02, Sxx = Σ(x − x̄)² = 10, Sxy = Σ(x − x̄)(y − ȳ) = 19,9 : β̂1 = Sxy/Sxx = 1,99 (positive : le nuage est croissant).",
+              "answer": 1.99,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e1b",
+            "points": 1.25,
+            "conceptId": "inf-regression",
+            "question": {
+              "type": "numeric",
+              "text": "Calculer l'ordonnée à l'origine β̂0.",
+              "explanation": "β̂0 = ȳ − β̂1x̄ = 7,02 − 1,99 × 3 = 1,05 : la droite passe par le point moyen (3 ; 7,02).",
+              "answer": 1.05,
+              "tolerance": 0.02,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e1c",
+            "points": 1.25,
+            "conceptId": "inf-regression",
+            "question": {
+              "type": "numeric",
+              "text": "Prédire Y pour X = 7.",
+              "explanation": "ŷ(7) = 1,05 + 1,99 × 7 = 14,98. C'est une extrapolation (X = 7 est hors du domaine observé [1, 5]) : à utiliser avec prudence.",
+              "answer": 14.98,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e1d",
+            "points": 1.25,
+            "conceptId": "inf-regression",
+            "question": {
+              "type": "multiple-answer",
+              "text": "On envisage un second modèle Ỹ = γ0 + γ1·log(X + 2). Cochez les affirmations exactes.",
+              "explanation": "γ0 et γ1 interviennent linéairement : c'est une régression linéaire simple de Y sur u = log(X + 2), non linéaire en X, résolue directement par les MCO (aucun algorithme itératif). Pour comparer les deux modèles, on calcule l'erreur quadratique moyenne des résidus de chacun sur les mêmes données ; ici le nuage est quasi rectiligne (R² ≈ 0,997) : le modèle logarithmique, concave, sera moins précis.",
+              "choices": [
+                "Il n'est pas linéaire par rapport à X",
+                "Il est linéaire par rapport aux paramètres",
+                "Son estimation exige un algorithme itératif (Gauss–Newton)",
+                "On l'estime par les MCO en posant u = log(X + 2)"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 2 : maximum de vraisemblance et Cramér–Rao (7 pts)",
+        "context": "On observe x_n = A + w_n, n = 1…N, où les w_n sont i.i.d. gaussiens centrés de variance σ² = 2 connue et A est inconnu. Échantillon (N = 8) : 1,8 ; 2,6 ; 2,1 ; 3,0 ; 1,5 ; 2,4 ; 2,9 ; 2,1.",
+        "items": [
+          {
+            "id": "x-inf-1-e2a",
+            "points": 1.5,
+            "conceptId": "inf-mv",
+            "question": {
+              "type": "numeric",
+              "text": "Valeur de l'estimateur du maximum de vraisemblance de A.",
+              "explanation": "f(x; A) = Π (4π)^{−1/2}exp(−(x_n − A)²/4) sur R^8 ; ∂ln L/∂A = Σ(x_n − A)/σ² = 0 donne Â = x̄ = 18,4/8 = 2,3 (dérivée seconde −N/σ² < 0 : maximum).",
+              "answer": 2.3,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e2b",
+            "points": 1.5,
+            "conceptId": "inf-crb",
+            "question": {
+              "type": "numeric",
+              "text": "Borne de Cramér–Rao pour A.",
+              "explanation": "I(A) = −E[∂²ln f/∂A²] = N/σ² = 4, donc BCR = 1/I(A) = σ²/N = 2/8 = 0,25.",
+              "answer": 0.25,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e2c",
+            "points": 2,
+            "conceptId": "inf-crb",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Cochez les affirmations exactes.",
+              "explanation": "E[∂ln f/∂A] = Σ E[x_n − A]/σ² = 0 : régularité vérifiée (le support R ne dépend pas de A). Le score (N/σ²)(x̄ − A) se factorise : x̄ est sans biais et de variance σ²/N = BCR, donc efficace. La borne σ²/N tend vers 0.",
+              "choices": [
+                "Â est biaisé",
+                "Â = x̄ est un estimateur efficace",
+                "La condition de régularité E[∂ln f/∂A] = 0 est vérifiée",
+                "La borne tend vers 0 quand N → ∞"
+              ],
+              "correctIndexes": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-inf-1-e2d",
+            "points": 2,
+            "conceptId": "inf-crb",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre minimal d'observations pour que l'écart-type de Â soit au plus 0,2.",
+              "explanation": "Var(Â) = σ²/N ≤ 0,2² = 0,04 impose N ≥ 2/0,04 = 50 observations.",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 3 : estimation bayésienne (8 pts)",
+        "context": "Le paramètre λ > 0 suit a priori la loi Gamma(α = 3, β = 2). Conditionnellement à λ, les observations x_1…x_6 sont i.i.d. exponentielles : f(x|λ) = λe^{−λx}, x ≥ 0. On observe Σx_k = 5.",
+        "items": [
+          {
+            "id": "x-inf-1-e3a",
+            "points": 1,
+            "conceptId": "inf-bayes",
+            "question": {
+              "type": "numeric",
+              "text": "La loi a posteriori est une loi Gamma(a, b). Que vaut a ?",
+              "explanation": "f(λ|x) ∝ Π λe^{−λx_k} · λ^{α−1}e^{−βλ} = λ^{α+N−1}e^{−(β+Σx)λ} : Gamma(α + N, β + Σx), soit a = 3 + 6 = 9.",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e3b",
+            "points": 1,
+            "conceptId": "inf-bayes",
+            "question": {
+              "type": "numeric",
+              "text": "Que vaut b ?",
+              "explanation": "b = β + Σx_k = 2 + 5 = 7.",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e3c",
+            "points": 2,
+            "conceptId": "inf-bayes",
+            "question": {
+              "type": "numeric",
+              "text": "Estimateur bayésien de λ pour un coût quadratique (MMSE).",
+              "explanation": "λ̂_MMSE = E[λ|x] = ∫λ f(λ|x)dλ = a/b = 9/7 ≈ 1,286.",
+              "answer": 1.2857,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e3d",
+            "points": 2,
+            "conceptId": "inf-bayes",
+            "question": {
+              "type": "numeric",
+              "text": "Estimateur du maximum a posteriori (MAP).",
+              "explanation": "ln f(λ|x) = (a − 1)ln λ − bλ + cte, maximal pour λ = (a − 1)/b = 8/7 ≈ 1,143.",
+              "answer": 1.1429,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e3e",
+            "points": 1,
+            "conceptId": "inf-mv",
+            "question": {
+              "type": "numeric",
+              "text": "Estimateur du maximum de vraisemblance de λ (sans a priori).",
+              "explanation": "ln L = N ln λ − λΣx, maximal pour λ̂ = N/Σx = 6/5 = 1,2.",
+              "answer": 1.2,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-inf-1-e3f",
+            "points": 1,
+            "conceptId": "inf-bayes",
+            "question": {
+              "type": "single-choice",
+              "text": "Quand N devient grand (avec Σx/N fixé), les trois estimateurs :",
+              "explanation": "a/b = (α + N)/(β + Σx) et (a − 1)/b tendent vers N/Σx : l'information des données domine l'a priori, et MMSE, MAP et EMV se rejoignent.",
+              "choices": [
+                "s'écartent de plus en plus",
+                "tendent vers α/β",
+                "tendent vers 0",
+                "tendent vers la même valeur"
+              ],
+              "correctIndex": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-opt-indp2-1",
+    "courseId": "c-opt-indp2",
+    "title": "Examen blanc n°1 — Composants et systèmes de communications optiques",
+    "session": "INDP2 · type devoir surveillé",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Questions de cours puis deux exercices. Constantes : h = 6,626·10^-34 J·s, c = 3·10^8 m/s, q = 1,602·10^-19 C, k_B = 1,381·10^-23 J/K ; hc/q = 1,2398 µm·V. Donnez 3 ou 4 chiffres significatifs.",
+    "sections": [
+      {
+        "title": "Questions de cours (5 pts · 1 pt par question)",
+        "context": "Une ou plusieurs réponses peuvent être justes.",
+        "items": [
+          {
+            "id": "x-opt-1-c1",
+            "points": 1,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Quels facteurs déterminent la stabilité spectrale d'un laser à semi-conducteur ?",
+              "explanation": "La longueur d'onde suit l'indice et le gain du matériau, qui dépendent de la température et du courant (chirp, dérive d'environ 0,1 nm/K). Une cavité sélective (DFB) impose un seul mode. La fibre de sortie n'y change rien.",
+              "choices": [
+                "La température (l'indice et le gain varient avec T)",
+                "Le courant d'injection (échauffement, variation d'indice)",
+                "La longueur de la fibre de sortie",
+                "La sélectivité de la cavité (structure DFB, réseau de Bragg)"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-opt-1-c2",
+            "points": 1,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Au-dessus du seuil, par rapport au fonctionnement sous le seuil :",
+              "explanation": "Sous le seuil : émission spontanée, spectre large, faible puissance. Au-dessus : émission stimulée, raie étroite, P = η_d(I − I_th). Le gain reste bloqué à g_th (les porteurs injectés en plus deviennent des photons).",
+              "choices": [
+                "l'émission stimulée domine",
+                "le gain modal continue d'augmenter avec le courant",
+                "le spectre s'affine fortement",
+                "la puissance croît linéairement avec I − I_th, avec une forte pente"
+              ],
+              "correctIndexes": [
+                0,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-opt-1-c3",
+            "points": 1,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "single-choice",
+              "text": "Dans une double hétérostructure, la couche active de petit gap entourée de matériaux de grand gap :",
+              "explanation": "Les barrières de grand gap piègent électrons et trous dans la couche active (confinement des porteurs) et l'indice plus élevé de la couche active guide la lumière (confinement optique) : recouvrement maximal, seuil réduit.",
+              "choices": [
+                "augmente le gap de la zone active",
+                "confine à la fois les porteurs et la lumière, ce qui abaisse le courant de seuil",
+                "réduit l'indice de la zone active",
+                "supprime le besoin d'injecter du courant"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-opt-1-c4",
+            "points": 1,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Comparaison d'un laser et d'une DEL :",
+              "explanation": "Spectre large et incohérent pour la DEL (émission spontanée), raie étroite et cohérente pour le laser : L_c ≈ λ²/Δλ passe de quelques µm à des mètres. Le WDM dense exige des sources étroites et stables : des lasers.",
+              "choices": [
+                "la longueur de cohérence varie comme λ²/Δλ",
+                "la DEL a une largeur spectrale de plusieurs dizaines de nm",
+                "le laser a une cohérence temporelle bien plus grande",
+                "la DEL convient mieux au multiplexage en longueur d'onde dense"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "id": "x-opt-1-c5",
+            "points": 1,
+            "conceptId": "opt-detecteurs",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Bande passante d'un photodétecteur :",
+              "explanation": "f_RC = 1/(2πR_LC_j) : une grande R_L réduit la bande. Une petite surface réduit C_j ; une zone intrinsèque mince réduit le transit mais absorbe moins (compromis rapidité/rendement).",
+              "choices": [
+                "augmenter R_L augmente la bande",
+                "le temps de transit dans la zone intrinsèque la limite aussi",
+                "la constante R_L·C_j la limite",
+                "réduire la surface de la jonction diminue C_j"
+              ],
+              "correctIndexes": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 1 : laser à semi-conducteur (7 pts)",
+        "context": "Un laser InGaAsP émet à λ = 1310 nm. Cavité de longueur L = 250 µm, indice n = 3,5, bande de gain de 30 nm, pertes internes α_i = 20 cm⁻¹, réflectivité R = 0,3 sur chaque face. Courant de seuil 12 mA à 20 °C, température caractéristique T0 = 60 K, rendement de pente 0,4 W/A.",
+        "items": [
+          {
+            "id": "x-opt-1-e1a",
+            "points": 1.5,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "numeric",
+              "text": "Espacement entre modes longitudinaux (nm).",
+              "explanation": "Δλ = λ²/(2nL) = (1,31·10^-6)²/(2 × 3,5 × 250·10^-6) ≈ 0,981 nm.",
+              "answer": 0.9806,
+              "tolerance": 0.01,
+              "unit": "nm"
+            }
+          },
+          {
+            "id": "x-opt-1-e1b",
+            "points": 1,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre de modes longitudinaux dans la bande de gain (partie entière).",
+              "explanation": "30 nm/0,981 nm ≈ 30,6 : 30 modes peuvent osciller (laser Fabry-Pérot multimode longitudinal).",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-opt-1-e1c",
+            "points": 1.5,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "numeric",
+              "text": "Gain modal au seuil g_th (cm⁻¹).",
+              "explanation": "g_th = α_i + (1/(2L))·ln(1/(R1R2)) = 20 + 20 × ln(1/0,09) = 20 + 48,2 ≈ 68,2 cm⁻¹ : le gain que le milieu doit fournir pour compenser les pertes internes et les pertes par les miroirs. Au-dessus du seuil, il reste bloqué à cette valeur.",
+              "answer": 68.16,
+              "tolerance": 0.01,
+              "unit": "cm⁻¹"
+            }
+          },
+          {
+            "id": "x-opt-1-e1d",
+            "points": 1.5,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "numeric",
+              "text": "Courant de seuil à 60 °C (mA), avec I_th(T) = I_th(T_ref)·exp((T − T_ref)/T0).",
+              "explanation": "I_th(60 °C) = 12·exp(40/60) = 12 × 1,948 ≈ 23,4 mA : le seuil double presque pour 40 °C d'échauffement.",
+              "answer": 23.37,
+              "tolerance": 0.01,
+              "unit": "mA"
+            }
+          },
+          {
+            "id": "x-opt-1-e1e",
+            "points": 1.5,
+            "conceptId": "opt-sources",
+            "question": {
+              "type": "numeric",
+              "text": "Puissance émise à 20 °C quand le laser fonctionne à 150 % de son courant de seuil (mW).",
+              "explanation": "I = 1,5 × 12 = 18 mA ; P = 0,4 W/A × (18 − 12) mA = 2,4 mW.",
+              "answer": 2.4,
+              "tolerance": 0.01,
+              "unit": "mW"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 2 : photodiode à avalanche (8 pts)",
+        "context": "APD InGaAs à 1550 nm : efficacité quantique η = 0,8, gain M = 10, rapport des coefficients d'ionisation k = 0,5, puissance incidente 1 µW, R_L = 100 Ω, bande B = 1 GHz, T = 300 K. F(M) = kM + (1 − k)(2 − 1/M). On néglige le courant d'obscurité.",
+        "items": [
+          {
+            "id": "x-opt-1-e2a",
+            "points": 1,
+            "conceptId": "opt-detecteurs",
+            "question": {
+              "type": "numeric",
+              "text": "Sensibilité de la photodiode (A/W).",
+              "explanation": "R = ηqλ/(hc) = 0,8 × 1,55/1,2398 ≈ 1,00 A/W.",
+              "answer": 1,
+              "tolerance": 0.01,
+              "unit": "A/W"
+            }
+          },
+          {
+            "id": "x-opt-1-e2b",
+            "points": 1,
+            "conceptId": "opt-detecteurs",
+            "question": {
+              "type": "numeric",
+              "text": "Photocourant après multiplication par avalanche (µA).",
+              "explanation": "I_ph = R·P ≈ 1,00 µA avant multiplication, puis M·I_ph ≈ 10,0 µA.",
+              "answer": 10,
+              "tolerance": 0.01,
+              "unit": "µA"
+            }
+          },
+          {
+            "id": "x-opt-1-e2c",
+            "points": 1.5,
+            "conceptId": "opt-bruit",
+            "question": {
+              "type": "numeric",
+              "text": "Courant efficace de bruit thermique (µA).",
+              "explanation": "σ_T² = 4k_BTB/R_L = 4 × 1,381·10^-23 × 300 × 10^9/100 ≈ 1,657·10^-13 A², σ_T ≈ 0,407 µA.",
+              "answer": 0.407,
+              "tolerance": 0.01,
+              "unit": "µA"
+            }
+          },
+          {
+            "id": "x-opt-1-e2d",
+            "points": 1,
+            "conceptId": "opt-detecteurs",
+            "question": {
+              "type": "numeric",
+              "text": "Facteur de bruit en excès F(M).",
+              "explanation": "F = 0,5 × 10 + 0,5 × (2 − 0,1) = 5 + 0,95 = 5,95.",
+              "answer": 5.95,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-opt-1-e2e",
+            "points": 2,
+            "conceptId": "opt-bruit",
+            "question": {
+              "type": "numeric",
+              "text": "SNR en sortie de l'APD (dB), bruit d'avalanche et bruit thermique compris.",
+              "explanation": "Bruit d'avalanche : 2qI_phM²F·B = 2 × 1,602·10^-19 × 10^-6 × 100 × 5,95 × 10^9 ≈ 1,906·10^-13 A². Total avec le bruit thermique : 3,563·10^-13 A². SNR = (10^-5)²/3,563·10^-13 ≈ 281, soit 24,5 dB.",
+              "answer": 24.48,
+              "tolerance": 0.01,
+              "unit": "dB"
+            }
+          },
+          {
+            "id": "x-opt-1-e2f",
+            "points": 1.5,
+            "conceptId": "opt-bruit",
+            "question": {
+              "type": "numeric",
+              "text": "SNR d'une photodiode PIN de mêmes caractéristiques, sans gain (dB).",
+              "explanation": "Grenaille : 2qI_phB ≈ 3,2·10^-16 A², négligeable devant le bruit thermique (1,657·10^-13 A²). SNR = (10^-6)²/1,66·10^-13 ≈ 6,0, soit 7,8 dB. L'APD gagne près de 17 dB : à 1 µW, le récepteur PIN est limité par le bruit thermique.",
+              "answer": 7.8,
+              "tolerance": 0.01,
+              "unit": "dB"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-prop-indp2-1",
+    "courseId": "c-prop-indp2",
+    "title": "Examen blanc n°1 — Propagation multitrajets et diversité",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Vous concevez un système radio mobile limité en puissance pour un milieu urbain. Vitesse des mobiles : au plus v = 72 km/h. Débit Rb = 500 kbit/s, fréquence porteuse fc = 1,8 GHz, modulation DPSK de bande Bs = 500 kHz, diversité d'antennes d'ordre 2 avec combinaison par sélection. Mesures : évanouissements de Rayleigh, p(γ) = (1/γ̄)e^{−γ/γ̄} ; corrélation de deux antennes distantes de d : ρ(d) ≈ sin²(2πd/λ)/(2πd/λ)² ; profil de puissance des retards uniforme sur [0, τmax] avec τmax = 0,5 µs. Conventions : Tc ≈ 9/(16π·fD) ; Bc ≈ 1/(5στ) ; DPSK : Pb(γ) = (1/2)e^{−γ}.",
+    "sections": [
+      {
+        "title": "Partie A — Caractérisation du canal (8 pts)",
+        "context": "Utilisez les données de l'énoncé (c = 3·10^8 m/s).",
+        "items": [
+          {
+            "id": "x-prop-1-a1",
+            "points": 1.5,
+            "conceptId": "prop-doppler",
+            "question": {
+              "type": "numeric",
+              "text": "Décalage Doppler maximal fD (Hz).",
+              "explanation": "v = 72/3,6 = 20 m/s, fD = v·fc/c = 20 × 1,8·10^9/3·10^8 = 120 Hz.",
+              "answer": 120,
+              "tolerance": 0.01,
+              "unit": "Hz"
+            }
+          },
+          {
+            "id": "x-prop-1-a2",
+            "points": 1.5,
+            "conceptId": "prop-doppler",
+            "question": {
+              "type": "numeric",
+              "text": "Durée minimale du temps de cohérence Tc (ms).",
+              "explanation": "Le temps de cohérence est minimal à la vitesse maximale : Tc ≈ 9/(16π × 120) ≈ 1,49 ms.",
+              "answer": 1.492,
+              "tolerance": 0.01,
+              "unit": "ms"
+            }
+          },
+          {
+            "id": "x-prop-1-a3",
+            "points": 1,
+            "conceptId": "prop-doppler",
+            "question": {
+              "type": "single-choice",
+              "text": "Les évanouissements sont-ils lents ?",
+              "explanation": "En DPSK binaire, Ts = 1/Rb = 2 µs, environ 750 fois moins que Tc : le canal est quasi constant sur des centaines de symboles (évanouissement lent), ce qui convient à la DPSK, qui compare deux symboles consécutifs.",
+              "choices": [
+                "Oui : Ts = 2 µs ≪ Tc ≈ 1,5 ms",
+                "Non : Ts > Tc",
+                "Seulement à l'arrêt"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-prop-1-a4",
+            "points": 1.5,
+            "conceptId": "prop-selectivite",
+            "question": {
+              "type": "numeric",
+              "text": "Étalement efficace des retards στ (µs).",
+              "explanation": "Profil uniforme sur [0, τmax] : στ = τmax/√12 = 0,5/3,464 ≈ 0,144 µs.",
+              "answer": 0.1443,
+              "tolerance": 0.01,
+              "unit": "µs"
+            }
+          },
+          {
+            "id": "x-prop-1-a5",
+            "points": 1.5,
+            "conceptId": "prop-selectivite",
+            "question": {
+              "type": "numeric",
+              "text": "Bande de cohérence Bc (kHz).",
+              "explanation": "Bc ≈ 1/(5στ) = 1/(5 × 0,1443·10^-6) ≈ 1,39 MHz.",
+              "answer": 1385.6,
+              "tolerance": 0.01,
+              "unit": "kHz"
+            }
+          },
+          {
+            "id": "x-prop-1-a6",
+            "points": 1,
+            "conceptId": "prop-selectivite",
+            "question": {
+              "type": "single-choice",
+              "text": "Le canal est-il sélectif en fréquence pour ce signal ?",
+              "explanation": "Bs ≈ Bc/2,8 : tout le spectre du signal évanouit en bloc, le modèle y = h·x + n s'applique sans égaliseur (de façon équivalente, Ts = 2 µs ≈ 14στ ≥ 10στ).",
+              "choices": [
+                "Non : Bs = 500 kHz < Bc ≈ 1,39 MHz, les évanouissements sont plats",
+                "Oui : Bs > Bc",
+                "Oui, car le Doppler est non nul"
+              ],
+              "correctIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie B — Diversité par sélection (12 pts)",
+        "context": "Les deux branches de diversité sont indépendantes, de SNR moyens γ̄1 et γ̄2 (pas nécessairement égaux). Pour les applications numériques : SNR moyen total de référence γ̄ = 15 dB et seuil γth = 5 dB.",
+        "items": [
+          {
+            "id": "x-prop-1-b1",
+            "points": 1.5,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "numeric",
+              "text": "Espacement minimal des deux antennes pour des évanouissements décorrélés (cm).",
+              "explanation": "ρ(d) s'annule pour la première fois en 2πd/λ = π, soit d = λ/2 = (3·10^8/1,8·10^9)/2 ≈ 8,33 cm.",
+              "answer": 8.333,
+              "tolerance": 0.01,
+              "unit": "cm"
+            }
+          },
+          {
+            "id": "x-prop-1-b2",
+            "points": 1,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "ordering",
+              "text": "Remettez dans l'ordre les blocs de la chaîne de réception descendante.",
+              "explanation": "Chaque antenne a sa chaîne radio (LNA, conversion) ; on estime le SNR de chaque branche, le sélecteur garde la meilleure, puis le démodulateur DPSK compare la phase de deux symboles consécutifs.",
+              "items": [
+                "Deux antennes espacées d'au moins λ/2",
+                "Amplificateurs faible bruit et conversion de fréquence (une chaîne par branche)",
+                "Mesure du SNR de chaque branche",
+                "Sélecteur de la branche de plus fort SNR",
+                "Démodulateur DPSK et décision"
+              ]
+            }
+          },
+          {
+            "id": "x-prop-1-b3",
+            "points": 2,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "numeric",
+              "text": "Avec γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, probabilité de coupure P_out(γth).",
+              "explanation": "F_SC(γ) = P(γ1 < γ, γ2 < γ) = (1 − e^{−γ/γ̄1})(1 − e^{−γ/γ̄2}) par indépendance. Avec γ̄ = 31,6 et γth = 3,16 : γth/γ̄1 = 0,3 et γth/γ̄2 = 0,15, d'où P_out = (1 − e^{−0,3})(1 − e^{−0,15}) ≈ 0,259 × 0,139 ≈ 0,036. En marges M1 = γ̄1/γth et M2 = γ̄2/γth : P_out = (1 − e^{−1/M1})(1 − e^{−1/M2}).",
+              "answer": 0.0361,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-prop-1-b4",
+            "points": 2,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "numeric",
+              "text": "SNR moyen en sortie de sélection pour γ̄1 = γ̄/3 et γ̄2 = 2γ̄/3, en multiple de γ̄.",
+              "explanation": "La densité de γ_SC est la dérivée de F_SC : p(γ) = (1/γ̄1)e^{−γ/γ̄1} + (1/γ̄2)e^{−γ/γ̄2} − (1/γ̄1 + 1/γ̄2)e^{−γ(1/γ̄1+1/γ̄2)}. Sa moyenne vaut γ̄1 + γ̄2 − γ̄1γ̄2/(γ̄1 + γ̄2) = γ̄(1/3 + 2/3 − (2/9)/1) = 7γ̄/9 ≈ 0,778γ̄.",
+              "answer": 0.7778,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-prop-1-b5",
+            "points": 1.5,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "numeric",
+              "text": "SNR moyen en sortie si γ̄1 = γ̄2 = γ̄, en multiple de γ̄.",
+              "explanation": "γ̄ + γ̄ − γ̄²/(2γ̄) = 1,5γ̄ : la sélection n'apporte que 1,76 dB en moyenne ; son vrai bénéfice est la réduction des évanouissements profonds (coupure et taux d'erreur).",
+              "answer": 1.5,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-prop-1-b6",
+            "points": 1.5,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "numeric",
+              "text": "Taux d'erreur moyen DPSK avec sélection si γ̄1 = γ̄2 = γ̄ = 15 dB (ex. 9,1e-4).",
+              "explanation": "P̄b = ∫(1/2)e^{−γ}p_SC(γ)dγ avec p_SC(γ) = (2/γ̄)(e^{−γ/γ̄} − e^{−2γ/γ̄}), soit P̄b = 1/(γ̄ + 1) − 1/(γ̄ + 2) = 1/((γ̄ + 1)(γ̄ + 2)). Pour γ̄ = 31,6 : 1/(32,6 × 33,6) ≈ 9,1·10^-4.",
+              "answer": 0.000912,
+              "tolerance": 0.02,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-prop-1-b7",
+            "points": 1.5,
+            "conceptId": "prop-fading",
+            "question": {
+              "type": "numeric",
+              "text": "Taux d'erreur moyen DPSK avec une seule antenne au même γ̄ = 15 dB.",
+              "explanation": "P̄b = ∫(1/2)e^{−γ}(1/γ̄)e^{−γ/γ̄}dγ = 1/(2(γ̄ + 1)) = 1/(2 × 32,6) ≈ 1,53·10^-2.",
+              "answer": 0.01533,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-prop-1-b8",
+            "points": 1,
+            "conceptId": "prop-diversite",
+            "question": {
+              "type": "single-choice",
+              "text": "Conclusion sur l'apport de la diversité :",
+              "explanation": "1,53·10^-2/9,1·10^-4 ≈ 17 à 15 dB, et l'écart grandit avec le SNR (ordre de diversité 2). Le SNR moyen n'augmente que de 1,76 dB : le gain vient de la quasi-disparition des évanouissements profonds simultanés.",
+              "choices": [
+                "Le gain vient surtout de l'augmentation du SNR moyen",
+                "La diversité n'est utile qu'en canal sélectif",
+                "Le taux d'erreur est divisé par environ 17 et décroît en 1/γ̄² au lieu de 1/γ̄"
+              ],
+              "correctIndex": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-rc-indp2-1",
+    "courseId": "c-rc-indp2",
+    "title": "Examen blanc n°1 — Fondements et architectures des réseaux cellulaires",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Pour les questions à choix, une ou plusieurs réponses peuvent être justes : une réponse n'est comptée juste que si toutes les cases cochées sont exactes (crédit partiel par case). Les valeurs numériques demandent 3 chiffres significatifs. On donne, pour Erlang B à 2 % de blocage : 22 circuits → 14,90 Erl.",
+    "sections": [
+      {
+        "title": "Partie A — QCM : une ou plusieurs bonnes réponses (8 pts)",
+        "context": "Cochez toutes les réponses exactes.",
+        "items": [
+          {
+            "id": "x-rc-1-a1",
+            "points": 1,
+            "conceptId": "rc-concept",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Dans un système cellulaire, le concept de réutilisation de fréquence permet :",
+              "explanation": "Réutiliser les mêmes fréquences dans des cellules éloignées multiplie le nombre de communications simultanées et optimise le spectre. L'interférence co-canal n'est pas supprimée : elle est maîtrisée par la distance de réutilisation.",
+              "choices": [
+                "le changement dynamique de fréquences",
+                "l'augmentation du nombre de communications simultanées dans le réseau",
+                "l'optimisation de l'utilisation des ressources radio",
+                "de supprimer l'interférence"
+              ],
+              "correctIndexes": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a2",
+            "points": 1,
+            "conceptId": "rc-concept",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Un système cellulaire peut couvrir de très grandes zones malgré un spectre limité car :",
+              "explanation": "Le découpage en cellules et la réutilisation des fréquences à distance D = R√(3N) permettent de couvrir n'importe quel territoire. Deux cellules VOISINES n'utilisent jamais la même fréquence en GSM (elles s'interféreraient).",
+              "choices": [
+                "le découpage en cellules permet de couvrir un territoire",
+                "chaque abonné a sa propre fréquence",
+                "une même fréquence est utilisée dans deux cellules voisines",
+                "une même fréquence peut être réutilisée dans des cellules suffisamment éloignées"
+              ],
+              "correctIndexes": [
+                0,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a3",
+            "points": 1,
+            "conceptId": "rc-mobilite",
+            "question": {
+              "type": "multiple-answer",
+              "text": "La procédure de handover peut avoir un impact sur :",
+              "explanation": "Le handover déplace la charge entre cellules (handover de trafic), change le niveau d'interférence (un mobile mal servi émet plus fort) et conditionne la qualité du lien. Il n'a pas d'effet sur le stockage des bases de données.",
+              "choices": [
+                "la qualité du lien radio",
+                "la capacité de stockage des bases de données",
+                "la répartition du trafic entre cellules",
+                "le niveau d'interférence global"
+              ],
+              "correctIndexes": [
+                0,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a4",
+            "points": 1,
+            "conceptId": "rc-mobilite",
+            "question": {
+              "type": "multiple-answer",
+              "text": "La mise à jour de localisation périodique :",
+              "explanation": "Le mobile se signale à intervalles fixes, qu'il bouge ou non : simple, mais coûteux indépendamment de la mobilité. La mise à jour à chaque nouvelle zone est l'autre mécanisme (sur changement de zone).",
+              "choices": [
+                "exige du mobile une mise à jour à chaque visite d'une nouvelle zone",
+                "provoque une consommation de ressources indépendante de la mobilité",
+                "minimise le coût de mise à jour",
+                "est une technique simple"
+              ],
+              "correctIndexes": [
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a5",
+            "points": 1,
+            "conceptId": "rc-lte5g",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Parmi les objectifs des systèmes 5G :",
+              "explanation": "La 5G vise tous les trafics (eMBB, URLLC, mMTC) sur un réseau tout IP. L'accès circuit n'existe plus depuis le LTE.",
+              "choices": [
+                "le multimédia haut débit",
+                "le tout IP",
+                "le trafic de voix, de données, de vidéo et d'objets connectés",
+                "l'accès circuit et paquet"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a6",
+            "points": 1,
+            "conceptId": "rc-umts",
+            "question": {
+              "type": "multiple-answer",
+              "text": "L'UMTS TDD offre :",
+              "explanation": "En TDD, montant et descendant se partagent la même bande dans le temps : on adapte la répartition au trafic (efficacité spectrale), avec de bons débits sur de courtes distances (les temps de garde limitent la portée).",
+              "choices": [
+                "un meilleur débit sur une courte distance",
+                "un meilleur débit sur une longue distance",
+                "un débit toujours supérieur à celui de l'UMTS FDD",
+                "une meilleure efficacité spectrale pour le trafic asymétrique"
+              ],
+              "correctIndexes": [
+                0,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a7",
+            "points": 1,
+            "conceptId": "rc-umts",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Les objectifs de l'UMTS sont :",
+              "explanation": "UMTS = Universal Mobile Telecommunications System : mobilité universelle et services multimédia, avec 2 Mbit/s en R99. La latence de l'ordre de la milliseconde et le Gbit/s sont des objectifs 4G/5G.",
+              "choices": [
+                "assurer une latence inférieure à 1 ms",
+                "assurer une mobilité universelle",
+                "supporter les applications multimédia",
+                "atteindre 1 Gbit/s"
+              ],
+              "correctIndexes": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-a8",
+            "points": 1,
+            "conceptId": "rc-concept",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Dans un réseau cellulaire, le modèle hexagonal :",
+              "explanation": "L'hexagone pave le plan sans trou ni recouvrement, et c'est la forme qui couvre une surface avec le moins de sites pour un rayon donné. Ce n'est pas la forme réelle des cellules, et il n'impose aucun type d'antenne.",
+              "choices": [
+                "est la forme idéale et réelle des cellules",
+                "impose des antennes omnidirectionnelles",
+                "permet un pavage facile et un recouvrement régulier",
+                "permet de minimiser le coût en sites radio"
+              ],
+              "correctIndexes": [
+                2,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie B — Architectures et procédures (6 pts)",
+        "context": "On considère l'évolution d'un réseau GSM/GPRS vers un réseau LTE-A, et l'établissement d'un appel vers un mobile GSM.",
+        "items": [
+          {
+            "id": "x-rc-1-b1",
+            "points": 2,
+            "conceptId": "rc-lte5g",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Pour passer d'un réseau GSM/GPRS à un réseau LTE-A, quelles modifications sont exactes ?",
+              "explanation": "Accès : eNodeB (fonctions BTS + BSC). Cœur tout IP : MME (contrôle, mobilité), HSS (successeur du HLR), S-GW et P-GW (plan usager), PCRF (politiques). Radio : OFDMA en descendant, SC-FDMA en montant. Le RNC est une entité UMTS.",
+              "choices": [
+                "Le cœur MSC/VLR, HLR, SGSN, GGSN est remplacé par MME, HSS, S-GW, P-GW et PCRF",
+                "L'accès BTS/BSC est remplacé par des eNodeB",
+                "Le HLR est remplacé par le RNC",
+                "L'accès TDMA est remplacé par l'OFDMA (descendant)"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                3
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-b2",
+            "points": 2,
+            "conceptId": "rc-gsm",
+            "question": {
+              "type": "ordering",
+              "text": "Appel vers un mobile GSM : remettez dans l'ordre les échanges entre le poste appelant, le GMSC, le HLR et le MSC/VLR.",
+              "explanation": "MSISDN → GMSC → HLR ; le HLR, qui connaît le VLR courant, lui transmet l'IMSI ; le VLR attribue un MSRN renvoyé au GMSC via le HLR ; le GMSC route l'appel vers le MSC/VLR, qui recherche le mobile par paging (identité temporaire TMSI pour la confidentialité).",
+              "items": [
+                "Le poste appelant envoie le MSISDN au GMSC",
+                "Le GMSC transmet le MSISDN au HLR",
+                "Le HLR transmet l'IMSI au MSC/VLR et demande un MSRN",
+                "Le MSC/VLR renvoie le MSRN au HLR, qui le transmet au GMSC",
+                "Le GMSC établit l'appel vers le MSC/VLR avec le MSRN",
+                "Le MSC/VLR lance le paging du mobile (avec son TMSI)"
+              ]
+            }
+          },
+          {
+            "id": "x-rc-1-b3",
+            "points": 2,
+            "conceptId": "rc-gsm",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Fonctions d'un réseau cellulaire et entités qui les réalisent : cochez les associations exactes.",
+              "explanation": "Trois blocs fonctionnels : mobilité (bases de localisation et entités de contrôle), sessions (passerelles paquet et politiques) et ressources radio (réseau d'accès). Le HLR et l'AuC gèrent abonnés et sécurité, pas la radio.",
+              "choices": [
+                "Gestion des sessions (routage des paquets, adresse IP, QoS, taxation) : SGSN, GGSN ; S-GW, P-GW, PCRF",
+                "Gestion de la mobilité (localisation, paging, sécurité) : MSC/VLR, HLR, SGSN en 2G/3G ; MME, HSS en 4G",
+                "Gestion des ressources radio (allocation, handover, puissance) : BTS, BSC, Node B, RNC, eNodeB",
+                "Gestion des ressources radio : HLR et AuC"
+              ],
+              "correctIndexes": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Partie C — Dimensionnement (6 pts)",
+        "context": "Affaiblissement en d^−4 (γ = 4) ; interférence des cellules co-canal du premier anneau. Une cellule offre 22 canaux de trafic ; GoS = 2 % ; Erlang B : 22 circuits → 14,90 Erl à 2 %.",
+        "items": [
+          {
+            "id": "x-rc-1-c1",
+            "points": 1.5,
+            "conceptId": "rc-concept",
+            "question": {
+              "type": "numeric",
+              "text": "C/I (en dB) d'un motif N = 7 en omnidirectionnel.",
+              "explanation": "C/I ≈ (√(3N))^γ/6 = (√21)^4/6 = 441/6 = 73,5, soit 18,66 dB.",
+              "answer": 18.66,
+              "tolerance": 0.01,
+              "unit": "dB"
+            }
+          },
+          {
+            "id": "x-rc-1-c2",
+            "points": 1.5,
+            "conceptId": "rc-concept",
+            "question": {
+              "type": "numeric",
+              "text": "C/I (en dB) d'un motif N = 4 avec trois secteurs de 120°.",
+              "explanation": "Avec trois secteurs, 2 interféreurs au premier anneau : (√12)^4/2 = 144/2 = 72, soit 18,57 dB : le motif 4 sectorisé fait aussi bien que le motif 7 omnidirectionnel, avec 7/4 = 1,75 fois plus de canaux par cellule.",
+              "answer": 18.57,
+              "tolerance": 0.01,
+              "unit": "dB"
+            }
+          },
+          {
+            "id": "x-rc-1-c3",
+            "points": 1.5,
+            "conceptId": "rc-trafic",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre maximal d'abonnés à 30 mErl que peut servir la cellule de 22 canaux.",
+              "explanation": "Trafic maximal à 2 % : 14,90 Erl. Nombre d'abonnés : 14,90/0,030 ≈ 496,5, soit 496 abonnés.",
+              "answer": 496,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-rc-1-c4",
+            "points": 1.5,
+            "conceptId": "rc-trafic",
+            "question": {
+              "type": "multiple-answer",
+              "text": "Si l'on découpe cette cellule en 3 secteurs de 7 à 8 canaux sans changer le motif, quelles affirmations sont exactes ?",
+              "explanation": "De petits faisceaux ont un rendement plus faible : le trafic accepté baisse à canaux égaux. Les antennes directives réduisent l'interférence (C/I meilleur) et les changements de secteur ajoutent des handovers. La sectorisation n'augmente la capacité que si elle permet de réduire le motif.",
+              "choices": [
+                "Le trafic total accepté augmente car il y a 3 fois plus de secteurs",
+                "Le nombre de handovers augmente",
+                "Le C/I s'améliore",
+                "Le trafic total accepté à 2 % diminue (perte d'efficacité de trafic)"
+              ],
+              "correctIndexes": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "x-tn-indp2-1",
+    "courseId": "c-tn-indp2",
+    "title": "Examen blanc n°1 — Transmission numérique",
+    "session": "INDP2 · type session principale",
+    "durationMinutes": 90,
+    "documents": "Documents non autorisés · calculatrice autorisée",
+    "instructions": "Traitez les questions de cours puis les trois exercices, dans l'ordre de votre choix. Les valeurs numériques sont acceptées dans la tolérance indiquée par le corrigé : donnez 3 chiffres significatifs. Rappels : Q(x) = P(X > x) pour X gaussienne centrée réduite ; ln(4) ≈ 1,386.",
+    "sections": [
+      {
+        "title": "Questions de compréhension de cours (4 pts · 0,5 pt par question)",
+        "context": "Indiquez si chaque affirmation est vraie ou fausse. Sur une copie papier, la justification serait exigée : vérifiez la vôtre dans le corrigé.",
+        "items": [
+          {
+            "id": "x-tn-1-c1",
+            "points": 0.5,
+            "conceptId": "tn-nyquist",
+            "question": {
+              "type": "single-choice",
+              "text": "Un filtre de Nyquist a une réponse impulsionnelle nulle partout sauf en t = 0.",
+              "explanation": "Faux. Elle doit seulement s'annuler aux instants d'échantillonnage t0 + kT, k ≠ 0. Entre ces instants elle est non nulle (le cosinus surélevé oscille).",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-tn-1-c2",
+            "points": 0.5,
+            "conceptId": "tn-filtre",
+            "question": {
+              "type": "single-choice",
+              "text": "Le filtre adapté est le filtre inverse du filtre d'émission.",
+              "explanation": "Faux. Le filtre adapté vaut g(t) = h(t0 − t), soit G(f) = H*(f)e^{−j2πft0} : c'est la version retournée et retardée de l'impulsion, pas l'inverse 1/H(f) (qui amplifierait le bruit là où H est faible).",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-tn-1-c3",
+            "points": 0.5,
+            "conceptId": "tn-filtre",
+            "question": {
+              "type": "single-choice",
+              "text": "Avec un filtrage racine de Nyquist adapté, les échantillons de bruit pris aux instants t0 + nT sont décorrélés.",
+              "explanation": "Vrai. Leur autocorrélation vaut (N0/2)·r(kT), où r est le filtre global de Nyquist : elle est nulle pour k ≠ 0. Gaussiens et décorrélés, ils sont indépendants.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-tn-1-c4",
+            "points": 0.5,
+            "conceptId": "tn-chaine",
+            "question": {
+              "type": "single-choice",
+              "text": "À rapidité de modulation égale, une MDA-8 transmet trois fois plus de bits par seconde qu'une MDA-2.",
+              "explanation": "Vrai. Db = R·log2(M) : log2(8)/log2(2) = 3.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-tn-1-c5",
+            "points": 0.5,
+            "conceptId": "tn-codes",
+            "question": {
+              "type": "single-choice",
+              "text": "La DSP du code Manchester présente une raie en f = 0.",
+              "explanation": "Faux. Les symboles sont centrés (m_a = 0) donc il n'y a aucune raie, et H(0) = 0 annule même la partie continue en 0 : pas de composante continue.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "id": "x-tn-1-c6",
+            "points": 0.5,
+            "conceptId": "tn-nyquist",
+            "question": {
+              "type": "single-choice",
+              "text": "Un cosinus surélevé de facteur α = 1 occupe la bande 1/T en bande de base.",
+              "explanation": "Vrai. B = (1 + α)/(2T) = 2/(2T) = 1/T, le double de la bande minimale de Nyquist.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-tn-1-c7",
+            "points": 0.5,
+            "conceptId": "tn-erreur",
+            "question": {
+              "type": "single-choice",
+              "text": "Avec un codage de Gray, une erreur symbole vers un niveau voisin ne coûte qu'un bit faux.",
+              "explanation": "Vrai. Deux étiquettes voisines ne diffèrent que d'un bit, d'où Pb ≈ Ps/log2(M) à fort RSB.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 0
+            }
+          },
+          {
+            "id": "x-tn-1-c8",
+            "points": 0.5,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "single-choice",
+              "text": "En MDP-4 avec codage de Gray, Pb en fonction de Eb/N0 est la même qu'en MDP-2.",
+              "explanation": "Vrai. Les voies I et Q sont deux MDP-2 indépendantes de même Eb : Pb = Q(√(2Eb/N0)) dans les deux cas.",
+              "choices": [
+                "Vrai",
+                "Faux"
+              ],
+              "correctIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 1 : décision binaire à seuil optimal (6 pts)",
+        "context": "Après filtrage adapté et échantillonnage sans IES, la variable de décision s'écrit z = a + n, avec a ∈ {−A, +A}, A = 1 V, P(a = +A) = 0,8, et n gaussien centré de variance σ² = 0,25 V². On décide +A si z > S. On donne : Q(2) ≈ 2,275·10^-2 ; Q(2,347) ≈ 9,47·10^-3 ; Q(1,653) ≈ 4,92·10^-2.",
+        "items": [
+          {
+            "id": "x-tn-1-e1a",
+            "points": 1.5,
+            "conceptId": "tn-erreur",
+            "question": {
+              "type": "numeric",
+              "text": "Calculer le seuil de décision optimal S (en V).",
+              "explanation": "Règle MAP : décider +A si 0,8·f(z|+A) > 0,2·f(z|−A). Avec des densités gaussiennes : exp(2Az/σ²) > 0,2/0,8, soit z > S = (σ²/(2A))·ln(0,2/0,8) = 0,125 × ln(0,25) = 0,125 × (−1,386) ≈ −0,173 V. Le seuil se déplace vers −A, le symbole le moins probable.",
+              "answer": -0.1733,
+              "tolerance": 0.02,
+              "unit": "V"
+            }
+          },
+          {
+            "id": "x-tn-1-e1b",
+            "points": 1.5,
+            "conceptId": "tn-erreur",
+            "question": {
+              "type": "numeric",
+              "text": "Probabilité d'erreur binaire si l'on garde le seuil S = 0.",
+              "explanation": "Avec S = 0, les deux erreurs ont la même probabilité Q(A/σ) = Q(1/0,5) = Q(2) ≈ 2,275·10^-2, quelles que soient les probabilités a priori.",
+              "answer": 0.02275,
+              "tolerance": 0.03,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e1c",
+            "points": 1.5,
+            "conceptId": "tn-erreur",
+            "question": {
+              "type": "numeric",
+              "text": "Probabilité d'erreur binaire avec le seuil optimal.",
+              "explanation": "Pb = P(+A)·Q((A − S)/σ) + P(−A)·Q((A + S)/σ) = 0,8·Q(1,1733/0,5) + 0,2·Q(0,8267/0,5) = 0,8·Q(2,347) + 0,2·Q(1,653) ≈ 0,8 × 9,47·10^-3 + 0,2 × 4,92·10^-2 ≈ 1,74·10^-2. Gain d'environ 24 % par rapport au seuil 0.",
+              "answer": 0.0174,
+              "tolerance": 0.04,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e1d",
+            "points": 1.5,
+            "conceptId": "tn-filtre",
+            "question": {
+              "type": "numeric",
+              "text": "La variable z est normalisée de sorte que A² = Eb et σ² = N0/2. Que vaut Eb/N0 en dB ?",
+              "explanation": "A²/σ² = 2Eb/N0 = 1/0,25 = 4, donc Eb/N0 = 2, soit 10·log10(2) ≈ 3,01 dB : un rapport faible, d'où des probabilités d'erreur de l'ordre de 10^-2.",
+              "answer": 3.01,
+              "tolerance": 0.02,
+              "unit": "dB"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 2 : dimensionnement d'une liaison en bande de base (4 pts)",
+        "context": "Un canal passe-bas de bande B = 4 kHz doit transporter une MDA-M avec un filtrage global en cosinus surélevé de facteur α = 0,25, sans interférence entre symboles.",
+        "items": [
+          {
+            "id": "x-tn-1-e2a",
+            "points": 1,
+            "conceptId": "tn-nyquist",
+            "question": {
+              "type": "numeric",
+              "text": "Rapidité de modulation maximale (en bauds).",
+              "explanation": "B = R(1 + α)/2, donc Rmax = 2B/(1 + α) = 8000/1,25 = 6400 bauds.",
+              "answer": 6400,
+              "tolerance": 0.01,
+              "unit": "bauds"
+            }
+          },
+          {
+            "id": "x-tn-1-e2b",
+            "points": 1,
+            "conceptId": "tn-chaine",
+            "question": {
+              "type": "numeric",
+              "text": "Plus petit ordre M (puissance de 2) permettant d'atteindre Db = 16 kbit/s.",
+              "explanation": "log2(M) ≥ Db/Rmax = 16 000/6400 = 2,5 : il faut 3 bits par symbole, M = 8.",
+              "answer": 8,
+              "tolerance": 0,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e2c",
+            "points": 1,
+            "conceptId": "tn-chaine",
+            "question": {
+              "type": "numeric",
+              "text": "Débit binaire obtenu avec ce M à la rapidité maximale (bit/s).",
+              "explanation": "Db = Rmax·log2(8) = 6400 × 3 = 19 200 bit/s, au-delà des 16 kbit/s demandés.",
+              "answer": 19200,
+              "tolerance": 0.01,
+              "unit": "bit/s"
+            }
+          },
+          {
+            "id": "x-tn-1-e2d",
+            "points": 1,
+            "conceptId": "tn-nyquist",
+            "question": {
+              "type": "single-choice",
+              "text": "À bande B fixée, quel est l'effet d'une augmentation de α ?",
+              "explanation": "Rmax = 2B/(1 + α) diminue quand α augmente, mais la réponse décroît plus vite (1/t³) : l'œil s'ouvre horizontalement et le système tolère mieux les erreurs d'instant d'échantillonnage. Le critère de Nyquist reste vérifié pour tout α.",
+              "choices": [
+                "La rapidité maximale augmente",
+                "Une interférence entre symboles apparaît",
+                "Le RSB au point de décision double",
+                "La rapidité maximale diminue mais l'œil s'ouvre horizontalement"
+              ],
+              "correctIndex": 3
+            }
+          }
+        ]
+      },
+      {
+        "title": "Exercice 3 : MAQ-8 rectangulaire et borne de l'union (6 pts)",
+        "context": "La constellation MAQ-8 a pour points c = a + jb avec a ∈ {±1, ±3} et b ∈ {±1} (en volts, filtre de mise en forme d'énergie unité). Le bruit est gaussien de DSP N0/2 sur chaque voie et un codage de Gray est utilisé. On rappelle Ps ≤ N̄·Q(dmin/√(2N0)) et l'on donne Q(3,162) ≈ 7,83·10^-4.",
+        "items": [
+          {
+            "id": "x-tn-1-e3a",
+            "points": 1,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "numeric",
+              "text": "Nombre moyen de voisins à la distance minimale, N̄.",
+              "explanation": "dmin = 2. Les 4 points extérieurs (a = ±3) ont 2 voisins (un horizontal, un vertical) ; les 4 points intérieurs (a = ±1) en ont 3. N̄ = (4×2 + 4×3)/8 = 2,5.",
+              "answer": 2.5,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e3b",
+            "points": 1,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "numeric",
+              "text": "Distance minimale dmin entre deux points (V).",
+              "explanation": "Deux points voisins diffèrent de 2 sur une seule coordonnée, par exemple (1, 1) et (3, 1) ou (1, 1) et (1, −1) : dmin = 2.",
+              "answer": 2,
+              "tolerance": 0.01,
+              "unit": "V"
+            }
+          },
+          {
+            "id": "x-tn-1-e3c",
+            "points": 1,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "numeric",
+              "text": "Énergie moyenne par symbole Es.",
+              "explanation": "Es = E[a²] + E[b²] = (1 + 9)/2 + 1 = 6 (impulsion d'énergie unité).",
+              "answer": 6,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e3d",
+            "points": 1,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "numeric",
+              "text": "Énergie moyenne par bit Eb.",
+              "explanation": "Eb = Es/log2(8) = 6/3 = 2.",
+              "answer": 2,
+              "tolerance": 0.01,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e3e",
+            "points": 1,
+            "conceptId": "tn-erreur",
+            "question": {
+              "type": "numeric",
+              "text": "Probabilité d'erreur binaire approchée pour Eb/N0 = 10 dB.",
+              "explanation": "dmin/√(2N0) = 2/√(2N0) = √(2/N0) = √(Eb/N0) puisque Eb = 2. Pour Eb/N0 = 10 : √10 ≈ 3,162. Ps ≈ 2,5·Q(3,162) ≈ 1,96·10^-3 et, avec Gray, Pb ≈ Ps/3 ≈ 6,5·10^-4.",
+              "answer": 0.000652,
+              "tolerance": 0.04,
+              "unit": ""
+            }
+          },
+          {
+            "id": "x-tn-1-e3f",
+            "points": 1,
+            "conceptId": "tn-porteuse",
+            "question": {
+              "type": "numeric",
+              "text": "Dégradation (en dB) par rapport à la MDA-2 à fort RSB.",
+              "explanation": "MAQ-8 : Pb ≈ (N̄/3)·Q(√(Eb/N0)), soit κ = 1 ; MDA-2 : Q(√(2Eb/N0)), κ = 2. Dégradation 10·log10(2) ≈ 3,01 dB, en échange de 3 bits par symbole au lieu d'un.",
+              "answer": 3.01,
+              "tolerance": 0.02,
+              "unit": "dB"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
