@@ -31,6 +31,16 @@ export const routes: Routes = [
     title: 'Contact · Fhemt ?',
   },
   {
+    path: 'mentions-legales',
+    loadComponent: () => import('./pages/legal/legal-notice').then((m) => m.LegalNotice),
+    title: 'Mentions légales · Fhemt ?',
+  },
+  {
+    path: 'confidentialite',
+    loadComponent: () => import('./pages/legal/privacy').then((m) => m.Privacy),
+    title: 'Confidentialité · Fhemt ?',
+  },
+  {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
     title: 'Connexion · Fhemt ?',

@@ -5,6 +5,7 @@
 // l'application avec leur propre base, sur un port libre.
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 
 import { createAuthMiddleware } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
@@ -22,17 +23,28 @@ import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
 import { userRoutes } from './routes/users.js';
 
+// Les en-têtes de sécurité (helmet), pour une API qui ne renvoie que du JSON :
+//  - Content-Security-Policy « default-src 'none' » : une réponse de l'API ouverte dans un
+//    onglet ne peut rien charger ni exécuter ; frame-ancestors 'none' : jamais dans un cadre ;
+//  - Strict-Transport-Security : le navigateur n'utilise plus que HTTPS pendant un an ;
+//  - X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer ;
+//  - Cross-Origin-Resource-Policy same-site : fhemt.me et api.fhemt.me sont le même site.
+export const SECURITY_HEADERS = {
+  contentSecurityPolicy: { useDefaults: false, directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
+  strictTransportSecurity: { maxAge: 31_536_000, includeSubDomains: true },
+  referrerPolicy: { policy: 'no-referrer' },
+  xFrameOptions: { action: 'deny' },
+  crossOriginResourcePolicy: { policy: 'same-site' },
+};
+
 export function createApp({ config, services, loginLimiter, resetLimiters, messageLimiter, database }) {
   const app = express();
   app.disable('x-powered-by'); // ne pas annoncer la technologie du serveur
   if (config.production) app.set('trust proxy', 1); // derrière l'hébergeur (Render) : la vraie IP
 
+  app.use(helmet(SECURITY_HEADERS));
   app.use(cors({ origin: config.corsOrigins }));
   app.use(express.json({ limit: '50kb' })); // aucun formulaire du site n'en envoie plus
-  app.use((req, res, next) => {
-    res.set('X-Content-Type-Options', 'nosniff');
-    next();
-  });
 
   const { requireUser, optionalUser } = createAuthMiddleware(services.auth);
   const deps = { ...services, requireUser, optionalUser, loginLimiter, resetLimiters, messageLimiter };

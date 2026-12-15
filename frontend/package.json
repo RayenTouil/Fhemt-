@@ -5,8 +5,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "build:demo": "ng build --configuration demo",
+    "build": "ng build && node scripts/csp.mjs",
+    "build:demo": "ng build --configuration demo && node scripts/csp.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",

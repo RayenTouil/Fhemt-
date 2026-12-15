@@ -559,3 +559,35 @@ describe('GET /api/health (test de santé, avec la base)', () => {
     }
   });
 });
+
+describe('sécurité : en-têtes (helmet) et CORS', () => {
+  test('chaque réponse porte les en-têtes de sécurité', async () => {
+    const { headers } = await call('GET', '/health');
+    assert.match(headers.get('strict-transport-security'), /max-age=31536000; includeSubDomains/);
+    assert.equal(headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(headers.get('content-security-policy'), "default-src 'none';frame-ancestors 'none'");
+    assert.equal(headers.get('x-frame-options'), 'DENY');
+    assert.equal(headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(headers.get('x-powered-by'), null);
+  });
+
+  test('CORS : seul le site autorisé peut lire les réponses ; jamais « * » en production', async () => {
+    const prod = loadConfig({ NODE_ENV: 'production', FHEMT_TOKEN_SECRET: 'x'.repeat(32), APP_URL: 'https://fhemt.me/' });
+    assert.deepEqual(prod.corsOrigins, ['https://fhemt.me']);
+    const listed = loadConfig({ CORS_ORIGINS: 'https://fhemt.me, https://www.fhemt.me' });
+    assert.deepEqual(listed.corsOrigins, ['https://fhemt.me', 'https://www.fhemt.me']);
+
+    const strict = await createContainer({ ...config, corsOrigins: ['https://fhemt.me'] }, { llm: new FakeLlmClient(() => ''), email });
+    const app = createApp(strict).listen(0);
+    await once(app, 'listening');
+    try {
+      const url = `http://127.0.0.1:${app.address().port}/api/health`;
+      const allowed = await fetch(url, { headers: { origin: 'https://fhemt.me' } });
+      assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://fhemt.me');
+      const other = await fetch(url, { headers: { origin: 'https://site-pirate.example' } });
+      assert.equal(other.headers.get('access-control-allow-origin'), null);
+    } finally {
+      app.close();
+    }
+  });
+});

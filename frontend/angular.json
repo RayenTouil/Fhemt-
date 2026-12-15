@@ -43,6 +43,7 @@
                 }
               ],
               "outputHashing": "all",
+              "security": { "autoCsp": true },
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -71,6 +72,7 @@
                 }
               ],
               "outputHashing": "all",
+              "security": { "autoCsp": true },
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
