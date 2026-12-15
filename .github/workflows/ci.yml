@@ -45,9 +45,15 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm test
+      # Toutes les routes de données demandent un jeton : on se connecte avec un compte de
+      # démonstration, puis on lit le catalogue des cours avec ce jeton.
       - name: L'API démarre et répond
         run: |
           node src/server.js &
           sleep 3
           curl -sf http://localhost:3000/api/health
-          curl -sf http://localhost:3000/api/concepts > /dev/null
+          TOKEN=$(curl -sf -X POST http://localhost:3000/api/auth/login \
+            -H 'content-type: application/json' \
+            -d '{"email":"amira@fhemt.tn","password":"fhemt-demo"}' \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).token))')
+          curl -sf http://localhost:3000/api/courses -H "authorization: Bearer $TOKEN" > /dev/null
