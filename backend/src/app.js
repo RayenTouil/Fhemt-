@@ -21,7 +21,7 @@ import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
 import { userRoutes } from './routes/users.js';
 
-export function createApp({ config, services, loginLimiter }) {
+export function createApp({ config, services, loginLimiter, database }) {
   const app = express();
   app.disable('x-powered-by'); // ne pas annoncer la technologie du serveur
   if (config.production) app.set('trust proxy', 1); // derrière l'hébergeur (Render) : la vraie IP
@@ -49,12 +49,28 @@ export function createApp({ config, services, loginLimiter }) {
   app.use('/api/teacher', teacherRoutes(deps));
   app.use('/api/users', userRoutes(deps));
 
-  // Test de santé : ouvre http://localhost:3000/api/health pour vérifier que l'API tourne.
-  app.get('/api/health', (req, res) => {
-    res.json({ ok: true, service: 'fhemt-backend', time: new Date().toISOString() });
+  // Test de santé : ouvre http://localhost:3000/api/health pour vérifier que l'API tourne ET
+  // que la base répond (un « ping »). Sinon 503 : l'hébergeur et le réveil planifié le voient.
+  app.get('/api/health', async (req, res) => {
+    const time = new Date().toISOString();
+    try {
+      await withTimeout(database.ping(), 5000);
+      res.json({ ok: true, service: 'fhemt-backend', database: 'ok', time });
+    } catch {
+      res.status(503).json({ ok: false, service: 'fhemt-backend', database: 'indisponible', time });
+    }
   });
 
   app.use('/api', notFoundHandler); // toute autre adresse sous /api : une erreur 404 en JSON
   app.use(errorHandler);
   return app;
+}
+
+// Une promesse qui abandonne après `ms` millisecondes (une base qui ne répond pas du tout).
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(() => reject(new Error('délai dépassé')), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }

@@ -17,8 +17,17 @@ export function loadConfig(env = process.env) {
   return {
     port: Number(env.PORT) || 3000,
     production,
+    // Base de données : MongoDB si MONGODB_URI est définie (production, Atlas), sinon le
+    // fichier JSON (développement sans réseau et tests). Le choix se fait dans container.js.
+    mongoUri: env.MONGODB_URI || '',
+    mongoDb: env.MONGODB_DB || 'fhemt',
     dbFile: env.FHEMT_DB_FILE || path.join(DATA_DIR, 'db.json'),
     seedDir: path.join(DATA_DIR, 'seed'),
+    // Les deux comptes créés par « npm run db:seed » en production (aucun compte de démonstration).
+    seedAccounts: {
+      admin: { email: env.SEED_ADMIN_EMAIL || '', password: env.SEED_ADMIN_PASSWORD || '' },
+      teacher: { email: env.SEED_TEACHER_EMAIL || '', password: env.SEED_TEACHER_PASSWORD || '' },
+    },
     tokenSecret,
     tokenTtlSeconds: Number(env.FHEMT_TOKEN_TTL) || 12 * 60 * 60, // 12 h
     // Origines autorisées à appeler l'API depuis un navigateur (séparées par des virgules).

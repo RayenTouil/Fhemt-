@@ -8,7 +8,8 @@ Le produit, les fonctionnalités et l'API sont décrits dans le [README principa
 ```bash
 npm install
 npm start          # http://localhost:4200, attend l'API sur http://localhost:3000 (voir ../backend)
-npm run build      # compilation de production dans dist/fhemt/browser (mode démo, voir plus bas)
+npm run build      # compilation de production dans dist/fhemt/browser (sans public/demo)
+npm run build:demo # la même, en mode démo sans serveur (pour le parcours e2e)
 npm test           # tests unitaires (Vitest)
 npm run lint       # ESLint (TypeScript, Angular, accessibilité des templates)
 npm run format     # met le code en forme avec Prettier (format:check vérifie seulement)

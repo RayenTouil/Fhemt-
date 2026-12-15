@@ -10,11 +10,14 @@
     "reset": "node --env-file-if-exists=.env src/reset.js",
     "test": "node --test",
     "eval:ai": "node --env-file-if-exists=.env eval/ai-eval.js",
-    "seed:build": "node scripts/build-seed.mjs"
+    "seed:build": "node scripts/build-seed.mjs",
+    "db:check": "node --env-file-if-exists=.env scripts/db-check.mjs",
+    "db:seed": "node --env-file-if-exists=.env scripts/db-seed.mjs"
   },
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "mongodb": "^7.10.0"
   }
 }

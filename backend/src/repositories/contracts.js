@@ -5,9 +5,10 @@
 // contrats (principe d'inversion des dépendances) ; ils reçoivent une implémentation dans
 // leur constructeur (voir container.js).
 //
-// Implémentation actuelle : repositories/json (un fichier JSON, pour le MVP).
-// Implémentation prévue  : repositories/mongo, qui étendra les mêmes classes.
-// Passer à MongoDB = écrire ces classes et changer UNE ligne dans container.js.
+// Deux implémentations : repositories/mongo (MongoDB Atlas, en production) et repositories/json
+// (un fichier JSON, pour développer hors ligne et pour les tests). container.js choisit l'une
+// ou l'autre ; les mêmes tests de contrat (test/contracts/) vérifient qu'elles se comportent
+// exactement de la même façon.
 //
 // Toutes les méthodes sont asynchrones (elles renvoient une Promise), comme le sera
 // n'importe quelle vraie base de données. Elles renvoient des COPIES : modifier un objet

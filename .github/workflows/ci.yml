@@ -37,6 +37,15 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    # Un serveur MongoDB 8 jetable, le temps du job : les tests de contrat MongoDB et le
+    # démarrage de l'API sur MongoDB l'utilisent. Aucun test n'écrit dans la base Atlas.
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_TEST_URI: mongodb://localhost:27017
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,13 +57,16 @@ jobs:
       - run: npm test
       # Toutes les routes de données demandent un jeton : on se connecte avec un compte de
       # démonstration, puis on lit le catalogue des cours avec ce jeton.
-      - name: L'API démarre et répond
+      - name: L'API démarre et répond (fichier JSON)
+        run: PORT=3000 sh scripts/smoke.sh
+      # La même chose sur MongoDB : import des cours (deux fois : la seconde n'ajoute rien),
+      # puis démarrage de l'API sur cette base.
+      - name: L'API démarre et répond (MongoDB)
+        env:
+          MONGODB_URI: mongodb://localhost:27017
+          MONGODB_DB: fhemt_ci
         run: |
-          node src/server.js &
-          sleep 3
-          curl -sf http://localhost:3000/api/health
-          TOKEN=$(curl -sf -X POST http://localhost:3000/api/auth/login \
-            -H 'content-type: application/json' \
-            -d '{"email":"amira@fhemt.tn","password":"fhemt-demo"}' \
-            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).token))')
-          curl -sf http://localhost:3000/api/courses -H "authorization: Bearer $TOKEN" > /dev/null
+          npm run db:seed -- --demo
+          npm run db:seed -- --demo | tee second-run.txt
+          grep -q "Rien à ajouter" second-run.txt
+          PORT=3001 sh scripts/smoke.sh

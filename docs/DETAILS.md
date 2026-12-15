@@ -153,7 +153,7 @@ Les cinq dernières lignes ont été ajoutées par la version finale. La validat
 
 ### Performance
 
-Mesuré sur la version compilée en mode démo, servie en local avec compression gzip comme sur GitHub Pages (`npm run build` puis `npm run serve:dist`).
+Mesuré sur la version compilée en mode démo, servie en local avec compression gzip comme sur GitHub Pages (`npm run build:demo` puis `npm run serve:dist`).
 
 **Lighthouse** (Performance / Accessibilité / Bonnes pratiques / SEO) :
 
@@ -169,7 +169,7 @@ Les points perdus avant venaient des contrastes et de l'absence de `robots.txt`.
 <details>
 <summary><strong>Mesurer une page protégée soi-même dans Chrome DevTools</strong></summary>
 
-1. `npm run build` puis `npm run serve:dist` dans `frontend/`, et ouvre http://localhost:4300 dans Chrome.
+1. `npm run build:demo` puis `npm run serve:dist` dans `frontend/`, et ouvre http://localhost:4300 dans Chrome.
 2. Connecte-toi avec un compte de démonstration (par exemple `amira@fhemt.tn`, ou `teacher@fhemt.tn` pour les pages enseignant), mot de passe `fhemt-demo`.
 3. Ouvre la page à mesurer (par exemple `/dashboard`), puis **F12** → onglet **Lighthouse**.
 4. Choisis **Mobile** ou **Desktop** et les quatre catégories, puis clique sur **Analyze page load**.
@@ -346,9 +346,10 @@ Pour brancher fhemt.me sur la vraie API, il suffit d'héberger le backend (fichi
 | `npx ng test --watch=false` | `frontend/` | 50 tests Vitest : composants partagés, services, mode démo (dont les examens) |
 | `npm run lint` | `frontend/` | ESLint (TypeScript, Angular, accessibilité des templates) |
 | `npm run format:check` | `frontend/` | Prettier : la mise en forme est homogène (`npm run format` la corrige) |
-| `npm run build` | `frontend/` | compilation de production (TypeScript strict, budgets de taille) |
+| `npm run build` | `frontend/` | compilation de production (TypeScript strict, budgets de taille ; sans `public/demo`) |
+| `npm run build:demo` | `frontend/` | la même compilation en mode démo, sans serveur (pour le parcours e2e) |
 | `npm run serve:dist` | `frontend/` | sert le site compilé sur http://localhost:4300 (pour Lighthouse et le parcours) |
-| `npm run e2e` | `frontend/` | le parcours complet dans Chrome, Edge et Firefox, à 360 et 1280 px (prérequis : `npm i --no-save puppeteer-core`, et `serve:dist` lancé) |
+| `npm run e2e` | `frontend/` | le parcours complet dans Chrome, Edge et Firefox, à 360 et 1280 px (prérequis : `npm i --no-save puppeteer-core`, puis `build:demo` et `serve:dist` lancé) |
 
 À chaque push, GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) lance ESLint, Prettier, la compilation et les tests du frontend, puis les tests du backend, et vérifie que l'API démarre et répond : elle se connecte avec un compte de démonstration et lit le catalogue des cours avec le jeton reçu.
 
