@@ -1,6 +1,6 @@
 // Le profil de l'utilisateur connecté (page /profile). Jamais l'e-mail ni le rôle.
-import { hasErrors, validateProfile } from '../../../shared/validation.js';
-import { BadRequestError, UnauthorizedError, ValidationError } from '../domain/errors.js';
+import { hasErrors, validateProfile } from '../../../../shared/validation.js';
+import { BadRequestError, UnauthorizedError, ValidationError } from '../../domain/errors.js';
 
 export class ProfileService {
   constructor({ users }) {

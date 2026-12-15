@@ -89,7 +89,7 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
-    loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
+    loadComponent: () => import('./features/profile/profile').then((m) => m.Profile),
     canActivate: [authGuard],
     title: 'Mon profil · Fhemt ?',
   },

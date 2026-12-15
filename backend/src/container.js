@@ -26,7 +26,7 @@ import { CourseAccessPolicy } from './services/CourseAccessPolicy.js';
 import { CourseService } from './services/CourseService.js';
 import { ExamService } from './services/ExamService.js';
 import { LearningService } from './services/LearningService.js';
-import { ProfileService } from './services/ProfileService.js';
+import { ProfileService } from './modules/users/profile.service.js';
 import { TeacherService } from './services/TeacherService.js';
 
 export async function createContainer(config, { llm, embedder } = {}) {

@@ -1,6 +1,7 @@
 // Les implémentations JSON des contrats de repositories/contracts.js.
 // Chaque classe ÉTEND son contrat : partout où un service attend un UserRepository, on peut
-// lui donner un JsonUserRepository aujourd'hui, un MongoUserRepository demain.
+// lui donner un JsonUserRepository ou un MongoUserRepository. Les domaines déjà migrés dans
+// src/modules/ y ont leur implémentation ; elle est seulement branchée ici.
 import {
   AnswerRepository,
   ChapterRepository,
@@ -14,11 +15,10 @@ import {
   MasteryRepository,
   MessageRepository,
   QuestionRepository,
-  UserRepository,
 } from '../contracts.js';
+import { JsonUserRepository } from '../../modules/users/user.json.js';
 import { newId, now } from '../ids.js';
-
-const copy = (value) => (value == null ? null : structuredClone(value));
+import { copy } from './copy.js';
 
 export class JsonCourseRepository extends CourseRepository {
   constructor(db) {
@@ -158,40 +158,6 @@ export class JsonQuestionRepository extends QuestionRepository {
       if (!question) return null;
       Object.assign(question, changes, { updatedAt: now() });
       return copy(question);
-    });
-  }
-}
-
-export class JsonUserRepository extends UserRepository {
-  constructor(db) {
-    super();
-    this.db = db;
-  }
-  async findById(id) {
-    return copy(this.db.collection('users').find((u) => u.id === id));
-  }
-  async findByEmail(email) {
-    const wanted = String(email).toLowerCase();
-    return copy(this.db.collection('users').find((u) => u.email.toLowerCase() === wanted));
-  }
-  async findByRole(role) {
-    return copy(this.db.collection('users').filter((u) => u.role === role));
-  }
-  create({ email, name, role }) {
-    return this.db.transaction((d) => {
-      const user = { id: newId('u'), email: email.toLowerCase(), name, role, createdAt: now() };
-      d.users.push(user);
-      return copy(user);
-    });
-  }
-  update(id, { name, preferences }) {
-    return this.db.transaction((d) => {
-      const user = d.users.find((u) => u.id === id);
-      if (!user) return null;
-      if (name !== undefined) user.name = name;
-      if (preferences !== undefined) user.preferences = { ...user.preferences, ...preferences };
-      user.updatedAt = now();
-      return copy(user);
     });
   }
 }

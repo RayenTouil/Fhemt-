@@ -7,7 +7,8 @@ import path from 'node:path';
 import { loadConfig } from '../src/config.js';
 import { UserRepository } from '../src/repositories/contracts.js';
 import { JsonFileDatabase } from '../src/repositories/json/JsonFileDatabase.js';
-import { createJsonRepositories, JsonUserRepository } from '../src/repositories/json/repositories.js';
+import { createJsonRepositories } from '../src/repositories/json/repositories.js';
+import { JsonUserRepository } from '../src/modules/users/user.json.js';
 
 const { seedDir } = loadConfig({});
 const tmpFile = (name) => path.join(os.tmpdir(), `fhemt-${name}-${process.pid}-${Date.now()}.json`);

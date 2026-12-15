@@ -5,25 +5,18 @@
 // contrats (principe d'inversion des dépendances) ; ils reçoivent une implémentation dans
 // leur constructeur (voir container.js).
 //
-// Implémentation actuelle : repositories/json (un fichier JSON, pour le MVP).
-// Implémentation prévue  : repositories/mongo, qui étendra les mêmes classes.
-// Passer à MongoDB = écrire ces classes et changer UNE ligne dans container.js.
+// Deux implémentations : repositories/json (un fichier JSON) et repositories/mongo (MongoDB),
+// choisies dans container.js.
+//
+// Migration vers src/modules/ (docs/conception/03, §3.2) : le contrat d'un domaine déjà migré
+// vit dans son module ; ce fichier le ré-exporte, pour que rien d'autre ne change.
 //
 // Toutes les méthodes sont asynchrones (elles renvoient une Promise), comme le sera
 // n'importe quelle vraie base de données. Elles renvoient des COPIES : modifier un objet
 // reçu ne modifie jamais la base sans passer par une méthode du repository.
+import { AbstractRepository } from './abstract-repository.js';
 
-class AbstractRepository {
-  constructor() {
-    if (new.target === AbstractRepository || Object.getPrototypeOf(new.target) === AbstractRepository) {
-      throw new TypeError(`${new.target.name} est abstraite : utilise une implémentation (ex. Json${new.target.name}).`);
-    }
-  }
-
-  notImplemented(method) {
-    return Promise.reject(new Error(`${this.constructor.name}.${method}() n'est pas implémentée.`));
-  }
-}
+export { UserRepository } from '../modules/users/user.repository.js';
 
 export class CourseRepository extends AbstractRepository {
   /** @returns {Promise<object[]>} */
@@ -80,19 +73,6 @@ export class QuestionRepository extends AbstractRepository {
   /** @returns {Promise<object>} la question créée */
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object|null>} la question modifiée, null si elle n'existe pas */
-  update(id, changes) { return this.notImplemented('update'); }
-}
-
-export class UserRepository extends AbstractRepository {
-  /** @returns {Promise<object|null>} */
-  findById(id) { return this.notImplemented('findById'); }
-  /** @returns {Promise<object|null>} recherche insensible à la casse */
-  findByEmail(email) { return this.notImplemented('findByEmail'); }
-  /** @returns {Promise<object[]>} */
-  findByRole(role) { return this.notImplemented('findByRole'); }
-  /** @returns {Promise<object>} */
-  create(data) { return this.notImplemented('create'); }
-  /** @returns {Promise<object|null>} */
   update(id, changes) { return this.notImplemented('update'); }
 }
 

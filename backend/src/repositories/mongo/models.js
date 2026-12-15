@@ -14,26 +14,11 @@
 //    pas les mêmes champs qu'une question à choix. La validation fine de ce contenu est faite
 //    par shared/question-types.js et shared/validation.js.
 import mongoose from 'mongoose';
+import { userSchema } from '../../modules/users/user.mongo.js';
 
 const { Schema } = mongoose;
 const required = (type) => ({ type, required: true });
 const options = (strict) => ({ versionKey: false, id: false, strict });
-
-const user = new Schema(
-  {
-    id: required(String),
-    email: { type: String, required: true, lowercase: true, trim: true },
-    name: required(String),
-    role: { type: String, required: true, enum: ['student', 'teacher', 'admin'] },
-    preferences: Schema.Types.Mixed,
-    createdAt: String,
-    updatedAt: String,
-  },
-  options(true),
-);
-user.index({ id: 1 }, { unique: true });
-user.index({ email: 1 }, { unique: true });
-user.index({ role: 1 });
 
 // Les empreintes des mots de passe, À PART des comptes (voir contracts.js).
 const credential = new Schema(
@@ -140,7 +125,7 @@ export const SCHEMAS = {
   chapters: chapter,
   lessons: lesson,
   questions: question,
-  users: user,
+  users: userSchema,
   credentials: credential,
   mastery,
   messages: message,
