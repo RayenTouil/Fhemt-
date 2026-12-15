@@ -35,6 +35,23 @@ test('jeton : valide, puis refusé s’il est modifié, signé avec un autre sec
   assert.equal(tokens.verify(token), null); // expiré
 });
 
+test('limite par échecs : retryAfter ne compte rien, reset oublie la clé', () => {
+  let now = 0;
+  const limiter = new RateLimiter({ max: 2, windowMs: 60_000, now: () => now });
+  assert.equal(limiter.retryAfter('k'), 0);
+  limiter.record('k');
+  assert.equal(limiter.retryAfter('k'), 0); // 1 échec sur 2 permis
+  limiter.record('k');
+  assert.equal(limiter.retryAfter('k'), 60); // 2 échecs : il faut attendre
+  assert.equal(limiter.retryAfter('k'), 60); // regarder ne compte pas
+  limiter.reset('k');
+  assert.equal(limiter.retryAfter('k'), 0);
+  limiter.record('k');
+  limiter.record('k');
+  now = 60_000; // la fenêtre se rouvre
+  assert.equal(limiter.retryAfter('k'), 0);
+});
+
 test('limite : 3 tentatives permises, la 4e attend, puis la fenêtre se rouvre', () => {
   let now = 0;
   const limiter = new RateLimiter({ max: 3, windowMs: 60_000, now: () => now });

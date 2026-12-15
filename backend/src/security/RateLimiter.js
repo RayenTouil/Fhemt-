@@ -19,15 +19,39 @@ export class RateLimiter {
 
   // Compte une tentative. Renvoie 0 si elle est permise, sinon le nombre de secondes à attendre.
   hit(key) {
+    this.record(key);
+    const entry = this.#hits.get(key);
+    return entry.count > this.#max ? this.#secondsLeft(entry) : 0;
+  }
+
+  // Le nombre de secondes à attendre si la clé a déjà épuisé ses tentatives, sinon 0.
+  // Ne compte rien : utile quand seuls les ÉCHECS comptent (la connexion).
+  retryAfter(key) {
+    const entry = this.#live(key);
+    return entry && entry.count >= this.#max ? this.#secondsLeft(entry) : 0;
+  }
+
+  // Compte une tentative, sans rien vérifier.
+  record(key) {
     const now = this.#now();
     if (this.#hits.size > 10_000) this.#sweep(now); // la mémoire ne grossit pas sans fin
+    const entry = this.#live(key);
+    if (entry) entry.count += 1;
+    else this.#hits.set(key, { count: 1, resetAt: now + this.#windowMs });
+  }
+
+  // Oublie la clé (après une connexion réussie, par exemple).
+  reset(key) {
+    this.#hits.delete(key);
+  }
+
+  #live(key) {
     const entry = this.#hits.get(key);
-    if (!entry || entry.resetAt <= now) {
-      this.#hits.set(key, { count: 1, resetAt: now + this.#windowMs });
-      return 0;
-    }
-    entry.count += 1;
-    return entry.count > this.#max ? Math.ceil((entry.resetAt - now) / 1000) : 0;
+    return entry && entry.resetAt > this.#now() ? entry : null;
+  }
+
+  #secondsLeft(entry) {
+    return Math.ceil((entry.resetAt - this.#now()) / 1000);
   }
 
   #sweep(now) {

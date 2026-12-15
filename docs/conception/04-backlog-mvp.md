@@ -22,7 +22,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
 | MVP-AUTH-1 | En tant que visiteur, je veux créer un compte | nom, e-mail unique, mot de passe ≥ 8 ; rôle `student` imposé par le serveur ; 409 si l'e-mail existe | ✅ |
-| MVP-AUTH-2 | En tant qu'utilisateur, je veux me connecter et me déconnecter | jeton valable 12 h ; déconnexion efface la session ; redirection selon le rôle (étudiant → tableau de bord, enseignant → espace enseignant) | ⚠️ (vérifier la déconnexion ; bug : les connexions réussies comptent dans la limite de tentatives) |
+| MVP-AUTH-2 | En tant qu'utilisateur, je veux me connecter et me déconnecter | jeton valable 12 h ; déconnexion efface la session ; redirection selon le rôle (étudiant → tableau de bord, enseignant → espace enseignant) | ⚠️ (vérifier la déconnexion ; la limite ne compte plus que les échecs ✅) |
 | MVP-AUTH-3 | En tant qu'utilisateur, je veux des pages claires quand l'accès est refusé | page 401 (« connecte-toi ») avec retour à la page demandée ; page 403 (« réservé aux enseignants ») ; page 404 | ⚠️ (404 seulement) |
 | MVP-AUTH-4 | En tant qu'admin, je veux changer le rôle d'un compte | `PATCH /api/admin/users/:id/role` ; refusé (403) à tout autre rôle | ❌ |
 | MVP-AUTH-5 | En tant qu'utilisateur, je veux modifier mon profil | nom et préférences ; jamais l'e-mail ni le rôle | ✅ |
