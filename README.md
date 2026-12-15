@@ -199,7 +199,7 @@ Pour remettre les données de démonstration à zéro : `npm run reset` dans `ba
 
 ### Activer l'assistant IA (facultatif)
 
-Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. Pour l'activer, choisir **une** des deux options :
+L'IA est **désactivée par défaut jusqu'à la V3** du projet ([décision D11](docs/conception/03-architecture-et-choix.md)) : le MVP se concentre sur les cours, les leçons, les quiz et les examens. Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. Pour l'activer en développement, choisir **une** des deux options :
 
 | | Option A · Ollama | Option B · Groq |
 |---|---|---|
@@ -212,11 +212,11 @@ Sans IA, tout fonctionne : les boutons de l'assistant sont simplement cachés. P
 ollama pull qwen2.5:3b              # le modèle qui répond (environ 2 Go)
 ollama pull qwen3-embedding:0.6b    # le modèle qui cherche dans les leçons par le sens (640 Mo)
 cd Fhemt-/backend
-cp .env.example .env                # ce fichier contient déjà les réglages pour Ollama
+cp .env.example .env                # puis remplacer AI_PROVIDER=none par AI_PROVIDER=ollama
 npm run dev
 ```
 
-**Option B · Groq :** copier `backend/.env.example` en `backend/.env`. Dans ce nouveau fichier, remplacer la ligne `AI_PROVIDER=ollama` par `AI_PROVIDER=groq`, puis ajouter la clé :
+**Option B · Groq :** copier `backend/.env.example` en `backend/.env`. Dans ce nouveau fichier, remplacer la ligne `AI_PROVIDER=none` par `AI_PROVIDER=groq`, puis ajouter la clé :
 
 ```bash
 AI_PROVIDER=groq
