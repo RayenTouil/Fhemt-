@@ -1,16 +1,16 @@
 <app-page-header
   eyebrow="À propos"
   heading="Fhemt ? : « as-tu compris ? »"
-  subtitle="Un projet web de Sup'Com pour savoir, concept par concept, ce qu'on a vraiment compris avant un examen."
+  subtitle="Pour savoir, chapitre par chapitre, ce qu'on a vraiment compris avant un examen."
 />
 
 <div class="about">
   <section class="card" aria-labelledby="about-why">
-    <h2 id="about-why">Pourquoi ce projet ?</h2>
+    <h2 id="about-why">Pourquoi Fhemt ?</h2>
     <p>
       <span lang="ar">فهمت؟</span> (« Fhemt ? ») veut dire « as-tu compris ? » en arabe tunisien.
-      C'est la question que se pose chaque étudiant avant un examen de Communications numériques,
-      sans avoir de réponse précise : une note de 12/20 ne dit pas <em>quoi</em> réviser.
+      C'est la question que se pose chaque étudiant avant un examen, sans avoir de réponse précise :
+      une note de 12/20 ne dit pas <em>quoi</em> réviser.
     </p>
     <p>
       Fhemt ? mesure la maîtrise <strong>concept par concept</strong>, tient compte des prérequis
@@ -21,40 +21,22 @@
   </section>
 
   <section aria-labelledby="about-team">
-    <h2 id="about-team">L'équipe</h2>
+    <h2 id="about-team">L'équipe fondatrice</h2>
     <ul class="grid grid--3 team">
       @for (member of team; track member.name) {
         <li class="card team__member">
           <span class="team__avatar" aria-hidden="true">{{ member.initials }}</span>
           <div>
             <h3>{{ member.name }}</h3>
-            <p class="muted small">Étudiant ingénieur · Sup'Com</p>
+            <p class="muted small">Cofondateur</p>
             @if (member.role) {
               <p class="small">{{ member.role }}</p>
             }
           </div>
         </li>
       }
-      <li class="card team__member">
-        <span class="team__avatar team__avatar--alt" aria-hidden="true">MN</span>
-        <div>
-          <h3>Dr. Maroua Nouioua</h3>
-          <p class="muted small">Encadrante · Projet web 2025/2026</p>
-        </div>
-      </li>
     </ul>
-  </section>
-
-  <section aria-labelledby="about-steps">
-    <h2 id="about-steps">Les étapes du projet</h2>
-    <ol class="timeline">
-      @for (step of milestones; track step.title) {
-        <li class="timeline__item">
-          <h3>{{ step.title }}</h3>
-          <p class="muted">{{ step.text }}</p>
-        </li>
-      }
-    </ol>
+    <p class="muted small">Merci à Dr. Maroua Nouioua pour ses conseils et son accompagnement.</p>
   </section>
 
   <section class="card" aria-labelledby="about-stack">
@@ -77,7 +59,7 @@
 
   <section class="card about__cta">
     <h2>Une question, une idée ?</h2>
-    <p class="muted">Écris-nous : chaque message est lu par l'équipe.</p>
+    <p class="muted">Écris-nous depuis la page Contact.</p>
     <div class="state__actions">
       <a class="btn btn--primary" routerLink="/contact">Nous écrire</a>
       <a class="btn btn--ghost" routerLink="/login">Essayer Fhemt ?</a>

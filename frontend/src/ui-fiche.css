@@ -801,7 +801,7 @@
 }
 
 /* =====================================================================
-   Objectif 4 : les nouveaux composants et pages, en version fiche
+   Composants et pages ajoutés ensuite, en version fiche
    ===================================================================== */
 
 /* ---- menu burger (petits écrans) -------------------------------------------------- */
@@ -907,20 +907,8 @@
   font-size: 1.2rem;
   border-radius: 50% 44% 54% 46% / 46% 54% 44% 56%;
 }
-:root[data-ui='fiche'] .team__avatar--alt {
-  color: var(--pen);
-  border-color: var(--pen);
-}
 :root[data-ui='fiche'] .team__avatar--lg {
   font-size: 1.8rem;
-}
-:root[data-ui='fiche'] .timeline {
-  border-left: 2px dashed var(--rule);
-}
-:root[data-ui='fiche'] .timeline__item::before {
-  background: var(--hl-yellow);
-  border-color: var(--ink);
-  border-width: 2px;
 }
 :root[data-ui='fiche'] .stack dt,
 :root[data-ui='fiche'] .faq dt {

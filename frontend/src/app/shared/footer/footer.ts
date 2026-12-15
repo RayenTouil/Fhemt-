@@ -18,10 +18,8 @@ import { RouterLink } from '@angular/router';
           </li>
         </ul>
       </nav>
-      <p>Fhemt ? · Projet web Sup'Com 2025/2026 · {{ stage }}</p>
+      <p>© 2026 Fhemt ?</p>
     </footer>
   `,
 })
-export class Footer {
-  readonly stage = 'Objectif 4';
-}
+export class Footer {}
