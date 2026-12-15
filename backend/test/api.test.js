@@ -122,6 +122,14 @@ describe('authentification', () => {
     assert.equal((await login('yasmine@fhemt.tn')).status, 429); // même le bon mot de passe attend
     assert.equal((await login('teacher@fhemt.tn')).status, 200); // les autres comptes passent
   });
+
+  test('les connexions réussies ne comptent pas, et une réussite efface les échecs', async () => {
+    for (let i = 0; i < config.loginAttempts * 2; i++) assert.equal((await login('youssef@fhemt.tn')).status, 200);
+    for (let i = 0; i < config.loginAttempts - 1; i++) assert.equal((await login('youssef@fhemt.tn', 'faux-' + i)).status, 401);
+    assert.equal((await login('youssef@fhemt.tn')).status, 200); // remet le compteur à zéro
+    for (let i = 0; i < config.loginAttempts - 1; i++) assert.equal((await login('youssef@fhemt.tn', 'faux-' + i)).status, 401);
+    assert.equal((await login('youssef@fhemt.tn')).status, 200);
+  });
 });
 
 describe('quiz et maîtrise', () => {
