@@ -12,7 +12,8 @@ import {
   ExamRepository,
   LessonRepository,
   MasteryRepository,
-  MessageRepository,
+  ContactMessageRepository,
+  PasswordResetRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
@@ -208,6 +209,39 @@ export class MongoUserRepository extends UserRepository {
     if (preferences !== undefined) set.preferences = { ...user.preferences, ...preferences };
     return fromDoc(await this.#r.col.findOneAndUpdate({ _id: id }, { $set: set }, { returnDocument: 'after' }));
   }
+  async setPasswordChangedAt(id, at) {
+    await this.#r.col.updateOne({ _id: id }, { $set: { passwordChangedAt: at } });
+  }
+}
+
+// expiresAt est rangé comme une VRAIE date MongoDB (l'index TTL ne marche qu'avec des dates)
+// et rendu à l'application au format ISO, comme partout ailleurs.
+const resetFromDoc = (doc) => {
+  const row = fromDoc(doc);
+  if (row?.expiresAt instanceof Date) row.expiresAt = row.expiresAt.toISOString();
+  return row;
+};
+
+export class MongoPasswordResetRepository extends PasswordResetRepository {
+  #r;
+  constructor(db) {
+    super();
+    this.#r = new MongoRepository(db, 'passwordResets');
+  }
+  async create({ userId, tokenHash, expiresAt }) {
+    const row = { id: newId('pr'), userId, tokenHash, expiresAt, usedAt: null, createdAt: now() };
+    await this.#r.col.insertOne({ ...toDoc(row, this.#r.db.nextSeq()), expiresAt: new Date(expiresAt) });
+    return structuredClone(row);
+  }
+  async findByTokenHash(tokenHash) {
+    return resetFromDoc(await this.#r.col.findOne({ tokenHash }));
+  }
+  async markUsed(id) {
+    return (await this.#r.col.updateOne({ _id: id, usedAt: null }, { $set: { usedAt: now() } })).modifiedCount === 1;
+  }
+  async invalidateForUser(userId) {
+    await this.#r.col.updateMany({ userId, usedAt: null }, { $set: { usedAt: now() } });
+  }
 }
 
 export class MongoCredentialRepository extends CredentialRepository {
@@ -324,7 +358,7 @@ export class MongoConversationRepository extends ConversationRepository {
 }
 
 // Les messages du formulaire de contact (collection « contactMessages »).
-export class MongoMessageRepository extends MessageRepository {
+export class MongoContactMessageRepository extends ContactMessageRepository {
   #r;
   constructor(db) {
     super();
@@ -381,7 +415,8 @@ export function createMongoRepositories(db) {
     credentials: new MongoCredentialRepository(db),
     mastery: new MongoMasteryRepository(db),
     answers: new MongoAnswerRepository(db),
-    messages: new MongoMessageRepository(db),
+    contactMessages: new MongoContactMessageRepository(db),
+    passwordResets: new MongoPasswordResetRepository(db),
     conversations: new MongoConversationRepository(db),
     exams: new MongoExamRepository(db),
     examAttempts: new MongoExamAttemptRepository(db),

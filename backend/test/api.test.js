@@ -13,13 +13,16 @@ import { createApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { createContainer } from '../src/container.js';
 import { FakeLlmClient } from '../src/ai/LlmClient.js';
+import { InMemoryEmailSender } from '../src/notifications/EmailSender.js';
 
 const DEMO_PASSWORD = 'fhemt-demo';
 const config = {
   ...loadConfig({}),
   dbFile: path.join(os.tmpdir(), `fhemt-test-${process.pid}.json`),
   loginAttempts: 5,
+  contactTo: 'equipe@fhemt.me',
 };
+const email = new InMemoryEmailSender(); // les e-mails « envoyés » par l'API
 
 let server;
 let base;
@@ -30,7 +33,7 @@ let fakeReply = () => 'Réponse simulée du tuteur.';
 before(async () => {
   fs.rmSync(config.dbFile, { force: true }); // une base neuve, créée depuis les seeds
   // L'IA est simulée : aucun appel réseau, aucune clé. `fakeReply` décide de la réponse.
-  container = await createContainer(config, { llm: new FakeLlmClient((...args) => fakeReply(...args)) });
+  container = await createContainer(config, { llm: new FakeLlmClient((...args) => fakeReply(...args)), email });
   server = createApp(container).listen(0); // port 0 = un port libre choisi par le système
   await once(server, 'listening');
   base = `http://127.0.0.1:${server.address().port}/api`;
@@ -414,9 +417,38 @@ describe('POST /api/contact (création d’un message)', () => {
   test('enregistre un message valide (201)', async () => {
     const { status, body } = await call('POST', '/contact', { body: valid });
     assert.equal(status, 201);
-    const saved = (await container.repositories.messages.findAll()).find((m) => m.id === body.id);
+    const saved = (await container.repositories.contactMessages.findAll()).find((m) => m.id === body.id);
     assert.equal(saved.email, 'youssef@fhemt.tn');
     assert.equal(saved.userId, null); // envoyé sans être connecté
+  });
+
+  test('envoie le message par e-mail à l’équipe, « Répondre à » = la personne', async () => {
+    email.sent.length = 0;
+    const { body } = await call('POST', '/contact', { body: { ...valid, name: '<b>Ali</b>' } });
+    assert.equal(email.sent.length, 1);
+    const [sent] = email.sent;
+    assert.equal(sent.to, 'equipe@fhemt.me');
+    assert.equal(sent.replyTo, 'youssef@fhemt.tn');
+    assert.match(sent.subject, /Suggestion/);
+    assert.ok(sent.text.includes(valid.message) && sent.text.includes(body.id));
+    assert.ok(sent.html.includes('&lt;b&gt;Ali&lt;/b&gt;')); // échappé dans la version HTML
+    assert.ok(!sent.html.includes('<b>Ali</b>'));
+  });
+
+  test('si l’e-mail échoue, le message reste enregistré et la réponse est la même (201)', async () => {
+    const logged = [];
+    const original = console.error;
+    console.error = (line) => logged.push(line);
+    email.fail = true;
+    try {
+      const { status, body } = await call('POST', '/contact', { body: valid });
+      assert.equal(status, 201);
+      assert.ok((await container.repositories.contactMessages.findAll()).some((m) => m.id === body.id));
+      assert.match(logged.join('\n'), /e-mail non envoyé/);
+    } finally {
+      email.fail = false;
+      console.error = original;
+    }
   });
 
   test('refuse un e-mail invalide et un message vide (400)', async () => {

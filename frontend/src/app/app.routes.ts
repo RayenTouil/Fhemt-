@@ -35,6 +35,18 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
     title: 'Connexion · Fhemt ?',
   },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./pages/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+    title: 'Mot de passe oublié · Fhemt ?',
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./pages/reset-password/reset-password').then((m) => m.ResetPassword),
+    title: 'Nouveau mot de passe · Fhemt ?',
+  },
 
   // Cours et leçons (connexion obligatoire)
   {

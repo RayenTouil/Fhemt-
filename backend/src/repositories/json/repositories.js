@@ -12,7 +12,8 @@ import {
   ExamRepository,
   LessonRepository,
   MasteryRepository,
-  MessageRepository,
+  ContactMessageRepository,
+  PasswordResetRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
@@ -195,6 +196,44 @@ export class JsonUserRepository extends UserRepository {
       return copy(user);
     });
   }
+  async setPasswordChangedAt(id, at) {
+    await this.db.transaction((d) => {
+      const user = d.users.find((u) => u.id === id);
+      if (user) user.passwordChangedAt = at;
+    });
+  }
+}
+
+export class JsonPasswordResetRepository extends PasswordResetRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  create({ userId, tokenHash, expiresAt }) {
+    return this.db.transaction((d) => {
+      // Les demandes expirées ne servent plus à rien : on les retire au passage.
+      d.passwordResets = d.passwordResets.filter((r) => Date.parse(r.expiresAt) > Date.now());
+      const row = { id: newId('pr'), userId, tokenHash, expiresAt, usedAt: null, createdAt: now() };
+      d.passwordResets.push(row);
+      return copy(row);
+    });
+  }
+  async findByTokenHash(tokenHash) {
+    return copy(this.db.collection('passwordResets').find((r) => r.tokenHash === tokenHash));
+  }
+  markUsed(id) {
+    return this.db.transaction((d) => {
+      const row = d.passwordResets.find((r) => r.id === id);
+      if (!row || row.usedAt) return false;
+      row.usedAt = now();
+      return true;
+    });
+  }
+  async invalidateForUser(userId) {
+    await this.db.transaction((d) => {
+      for (const row of d.passwordResets) if (row.userId === userId && !row.usedAt) row.usedAt = now();
+    });
+  }
 }
 
 export class JsonCredentialRepository extends CredentialRepository {
@@ -305,7 +344,7 @@ export class JsonConversationRepository extends ConversationRepository {
   }
 }
 
-export class JsonMessageRepository extends MessageRepository {
+export class JsonContactMessageRepository extends ContactMessageRepository {
   constructor(db) {
     super();
     this.db = db;
@@ -313,12 +352,12 @@ export class JsonMessageRepository extends MessageRepository {
   create(data) {
     return this.db.transaction((d) => {
       const message = { id: newId('m'), ...data, createdAt: now() };
-      d.messages.push(message);
+      d.contactMessages.push(message);
       return copy(message);
     });
   }
   async findAll() {
-    return copy(this.db.collection('messages'));
+    return copy(this.db.collection('contactMessages'));
   }
 }
 
@@ -372,7 +411,8 @@ export function createJsonRepositories(db) {
     credentials: new JsonCredentialRepository(db),
     mastery: new JsonMasteryRepository(db),
     answers: new JsonAnswerRepository(db),
-    messages: new JsonMessageRepository(db),
+    contactMessages: new JsonContactMessageRepository(db),
+    passwordResets: new JsonPasswordResetRepository(db),
     conversations: new JsonConversationRepository(db),
     exams: new JsonExamRepository(db),
     examAttempts: new JsonExamAttemptRepository(db),

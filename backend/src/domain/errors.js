@@ -52,6 +52,19 @@ export class NotFoundError extends AppError {
   }
 }
 
+// Un lien « mot de passe oublié » inutilisable. `code` dit pourquoi au site, qui affiche le
+// bon message : 'invalid' (faux ou inconnu), 'expired' (plus de 30 min), 'used' (déjà servi).
+export class ResetLinkError extends AppError {
+  constructor(code, message) {
+    super(message, 400);
+    this.code = code;
+  }
+
+  toJSON() {
+    return { error: this.message, code: this.code };
+  }
+}
+
 export class ConflictError extends AppError {
   constructor(message) {
     super(message, 409);

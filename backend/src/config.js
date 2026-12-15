@@ -28,6 +28,13 @@ export function loadConfig(env = process.env) {
       admin: { email: env.SEED_ADMIN_EMAIL || '', password: env.SEED_ADMIN_PASSWORD || '' },
       teacher: { email: env.SEED_TEACHER_EMAIL || '', password: env.SEED_TEACHER_PASSWORD || '' },
     },
+    // E-mails : par l'API de Resend si RESEND_API_KEY existe, sinon écrits dans les logs.
+    resendApiKey: env.RESEND_API_KEY || '',
+    mailFrom: env.MAIL_FROM || 'Fhemt ? <noreply@fhemt.me>',
+    // La boîte de l'équipe, qui reçoit les messages du formulaire de contact.
+    contactTo: env.CONTACT_TO || '',
+    // L'adresse du site (les liens des e-mails, ex. « mot de passe oublié »), sans « / » final.
+    appUrl: (env.APP_URL || 'http://localhost:4200').replace(/\/+$/, ''),
     tokenSecret,
     tokenTtlSeconds: Number(env.FHEMT_TOKEN_TTL) || 12 * 60 * 60, // 12 h
     // Origines autorisées à appeler l'API depuis un navigateur (séparées par des virgules).
@@ -35,6 +42,9 @@ export function loadConfig(env = process.env) {
     // Tentatives de connexion permises par (adresse IP, e-mail) et par fenêtre de 15 min.
     loginAttempts: Number(env.FHEMT_LOGIN_ATTEMPTS) || 10,
     loginWindowMs: 15 * 60 * 1000,
+    // « Mot de passe oublié », par fenêtre de 15 min : demandes par IP et par adresse (pas
+    // d'envoi d'e-mails en masse), essais de lien par IP.
+    resetLimits: { perIp: 10, perEmail: 3, attemptsPerIp: 10, windowMs: 15 * 60 * 1000 },
     // IA : AI_PROVIDER = ollama (modèle local), groq (API en ligne) ou none.
     // Par défaut : groq s'il y a une clé, sinon aucune IA (le reste fonctionne normalement).
     aiProvider: (env.AI_PROVIDER || (env.GROQ_API_KEY ? 'groq' : 'none')).toLowerCase(),

@@ -87,7 +87,6 @@ const seeds: Record<string, object> = {
     { id: 'u-prof', email: 'prof@fhemt.tn', name: 'Prof', role: 'teacher' },
   ],
   'demo/mastery.json': [],
-  'demo/messages.json': [],
   // Un examen blanc de 20 points : une question de cours, un exercice en deux étapes.
   'demo/exams.json': [
     {
@@ -260,6 +259,16 @@ describe('DemoApi (mode démo)', () => {
     expect(res.ok).toBe(true);
     const saved = JSON.parse(localStorage.getItem('fhemt.demo') ?? '{}');
     expect(saved.messages[0].email).toBe('v@exemple.tn');
+  });
+
+  it('mot de passe oublié : la fonction demande le serveur (503)', async () => {
+    await expect(run(api.forgotPassword())).rejects.toMatchObject({
+      status: 503,
+      error: { error: 'Cette fonction nécessite le serveur.' },
+    });
+    await expect(run(api.resetPassword())).rejects.toMatchObject({
+      status: 503,
+    });
   });
 
   it('une bonne réponse fait monter la maîtrise de 20 points', async () => {

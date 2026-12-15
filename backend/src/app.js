@@ -21,7 +21,7 @@ import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
 import { userRoutes } from './routes/users.js';
 
-export function createApp({ config, services, loginLimiter, database }) {
+export function createApp({ config, services, loginLimiter, resetLimiters, database }) {
   const app = express();
   app.disable('x-powered-by'); // ne pas annoncer la technologie du serveur
   if (config.production) app.set('trust proxy', 1); // derrière l'hébergeur (Render) : la vraie IP
@@ -34,7 +34,7 @@ export function createApp({ config, services, loginLimiter, database }) {
   });
 
   const { requireUser, optionalUser } = createAuthMiddleware(services.auth);
-  const deps = { ...services, requireUser, optionalUser, loginLimiter };
+  const deps = { ...services, requireUser, optionalUser, loginLimiter, resetLimiters };
 
   app.use('/api/auth', authRoutes(deps));
   app.use('/api/courses', courseRoutes(deps));

@@ -11,7 +11,9 @@
 // chemins et les mêmes titres : ajouter une page à l'un sans l'autre fait échouer `ng test`.
 //
 // index: true  = page publique, annoncée aux moteurs de recherche ;
-// index: false = page réservée (connexion obligatoire) : <meta name="robots" content="noindex">.
+// index: false = <meta name="robots" content="noindex"> : toute page réservée (connexion
+//                obligatoire), et les pages publiques sans intérêt pour un moteur de recherche
+//                (le lien « nouveau mot de passe » reçu par e-mail).
 
 export const SITE_URL = 'https://fhemt.me';
 
@@ -43,6 +45,19 @@ export const PAGES = [
     description:
       'Connecte-toi ou crée ton compte Fhemt ? pour suivre ta maîtrise, chapitre par chapitre.',
     index: true,
+  },
+  {
+    path: 'forgot-password',
+    title: 'Mot de passe oublié · Fhemt ?',
+    description:
+      'Mot de passe oublié ? Reçois par e-mail un lien pour choisir un nouveau mot de passe Fhemt ?.',
+    index: false,
+  },
+  {
+    path: 'reset-password',
+    title: 'Nouveau mot de passe · Fhemt ?',
+    description: 'Choisis un nouveau mot de passe pour ton compte Fhemt ?.',
+    index: false,
   },
   {
     path: 'courses',

@@ -26,6 +26,8 @@ export const INDEXES = {
   conversations: [{ key: { userId: 1, threadKey: 1 }, unique: true }, { key: { courseId: 1 } }],
   examAttempts: [{ key: { userId: 1, examId: 1 } }, { key: { examId: 1 } }],
   contactMessages: [{ key: { createdAt: 1 } }],
+  // TTL : MongoDB supprime lui-même une demande dès que expiresAt est passée (à la minute près).
+  passwordResets: [{ key: { tokenHash: 1 }, unique: true }, { key: { expiresAt: 1 }, expireAfterSeconds: 0 }, { key: { userId: 1 } }],
 };
 
 // Le client MongoDB de l'application. ignoreUndefined : un champ « undefined » n'est pas
