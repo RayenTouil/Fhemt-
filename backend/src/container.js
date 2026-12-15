@@ -14,8 +14,11 @@ import { createLlmClient } from './ai/LlmClient.js';
 import { createEmbedder } from './ai/knowledge/Embedder.js';
 import { InMemoryCourseIndex } from './ai/knowledge/CourseIndex.js';
 import { JsonFileDatabase } from './repositories/json/JsonFileDatabase.js';
+import { migrateJsonData } from './repositories/json/migrations.js';
 import { createJsonRepositories } from './repositories/json/repositories.js';
 import { MongoDatabase } from './repositories/mongo/MongoDatabase.js';
+import { ConsoleEmailSender } from './notifications/EmailSender.js';
+import { ResendEmailSender } from './notifications/ResendEmailSender.js';
 import { createMongoRepositories } from './repositories/mongo/repositories.js';
 import { PasswordHasher } from './security/PasswordHasher.js';
 import { RateLimiter } from './security/RateLimiter.js';
@@ -29,7 +32,8 @@ import { LearningService } from './services/LearningService.js';
 import { ProfileService } from './services/ProfileService.js';
 import { TeacherService } from './services/TeacherService.js';
 
-export async function createContainer(config, { llm, embedder } = {}) {
+// Les options remplacent une dépendance externe (tests) : llm, embedder, email.
+export async function createContainer(config, { llm, embedder, email } = {}) {
   const { db, opened, repositories, label } = await openDatabase(config);
   // Ce que le serveur et GET /api/health savent de la base : son nom, un test, la fermeture.
   const database = { label, opened, ping: () => db.ping(), close: () => db.close() };
@@ -39,6 +43,7 @@ export async function createContainer(config, { llm, embedder } = {}) {
   const course = new CourseService({ ...repositories, access });
   const shared = { ...repositories, access, courseService: course };
   llm ??= createLlmClient(config);
+  email ??= createEmailSender(config);
   const services = {
     auth: new AuthService({ ...repositories, hasher: new PasswordHasher(), tokens }),
     course,
@@ -46,7 +51,7 @@ export async function createContainer(config, { llm, embedder } = {}) {
     teacher: new TeacherService(shared),
     profile: new ProfileService(repositories),
     exams: new ExamService(shared),
-    contact: new ContactService(repositories),
+    contact: new ContactService({ ...repositories, email, contactTo: config.contactTo }),
   };
   // Un seul quota IA par utilisateur, partagé par toutes les fonctions IA.
   const aiLimiter = new RateLimiter({ max: config.aiRequestsPerHour, windowMs: 60 * 60 * 1000 });
@@ -65,7 +70,14 @@ export async function createContainer(config, { llm, embedder } = {}) {
 
   const loginLimiter = new RateLimiter({ max: config.loginAttempts, windowMs: config.loginWindowMs });
 
-  return { config, db, opened, database, repositories, services, loginLimiter, llm, knowledge };
+  return { config, db, opened, database, repositories, services, loginLimiter, llm, knowledge, email };
+}
+
+// Resend s'il y a une clé ; sinon les e-mails sont écrits dans les logs (en production, sans
+// leur contenu : un lien de réinitialisation ne doit pas traîner dans les journaux).
+function createEmailSender(config) {
+  if (config.resendApiKey) return new ResendEmailSender({ apiKey: config.resendApiKey, from: config.mailFrom });
+  return new ConsoleEmailSender({ showBody: !config.production });
 }
 
 // LE choix de la base, fait ici seulement. L'URI n'est jamais journalisée : seul le nom de la base.
@@ -75,28 +87,7 @@ async function openDatabase(config) {
     const opened = await db.open();
     return { db, opened, repositories: createMongoRepositories(db), label: `MongoDB (${config.mongoDb})` };
   }
-  const db = new JsonFileDatabase({ file: config.dbFile, seedDir: config.seedDir, migrate: migrateToCourses });
+  const db = new JsonFileDatabase({ file: config.dbFile, seedDir: config.seedDir, migrate: migrateJsonData });
   const opened = await db.open();
   return { db, opened, repositories: createJsonRepositories(db), label: 'fichier JSON' };
-}
-
-// Une base créée avant les cours (un seul cours implicite) : ses chapitres sont rattachés au
-// cours « Communications numériques » des seeds, et ses étudiants y sont inscrits.
-const LEGACY_COURSE = 'c-comnum';
-function migrateToCourses(data) {
-  let changed = false;
-  for (const concept of data.concepts) {
-    if (!concept.courseId) {
-      concept.courseId = LEGACY_COURSE;
-      changed = true;
-    }
-  }
-  if (changed) {
-    for (const user of data.users.filter((u) => u.role === 'student')) {
-      if (!data.enrollments.some((e) => e.userId === user.id && e.courseId === LEGACY_COURSE)) {
-        data.enrollments.push({ userId: user.id, courseId: LEGACY_COURSE, enrolledAt: new Date().toISOString() });
-      }
-    }
-  }
-  return changed;
 }

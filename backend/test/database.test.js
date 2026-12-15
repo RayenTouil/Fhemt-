@@ -7,6 +7,7 @@ import path from 'node:path';
 import { loadConfig } from '../src/config.js';
 import { UserRepository } from '../src/repositories/contracts.js';
 import { JsonFileDatabase } from '../src/repositories/json/JsonFileDatabase.js';
+import { migrateJsonData } from '../src/repositories/json/migrations.js';
 import { createJsonRepositories, JsonUserRepository } from '../src/repositories/json/repositories.js';
 
 const { seedDir } = loadConfig({});
@@ -30,9 +31,9 @@ test('une ancienne base est complétée sans perdre ses données', async () => {
       answers: [],
     });
     assert.equal((await repos.users.findById('u-old')).name, 'Ancien'); // données gardées
-    assert.deepEqual(await repos.messages.findAll(), []); // nouvelle collection ajoutée
-    await repos.messages.create({ name: 'Test', email: 't@t.tn', subject: 'Autre', message: 'Bonjour à tous' });
-    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).messages.length, 1); // et enregistrée
+    assert.deepEqual(await repos.contactMessages.findAll(), []); // nouvelle collection ajoutée
+    await repos.contactMessages.create({ name: 'Test', email: 't@t.tn', subject: 'Autre', message: 'Bonjour à tous' });
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).contactMessages.length, 1); // et enregistrée
   } finally {
     fs.rmSync(file, { force: true });
   }
@@ -78,4 +79,20 @@ test('les repositories renvoient des copies : modifier un objet ne modifie pas l
 test('un contrat est abstrait ; son implémentation JSON le respecte', () => {
   assert.throws(() => new UserRepository(), /abstraite/);
   assert.ok(new JsonUserRepository(null) instanceof UserRepository);
+});
+
+test('une ancienne base : ses messages de contact passent dans « contactMessages »', async () => {
+  const file = tmpFile('contact');
+  const old = { id: 'm-old', name: 'Ancien', email: 'a@a.tn', subject: 'Autre', message: 'Un vieux message', createdAt: '2026-01-01T00:00:00.000Z' };
+  try {
+    fs.writeFileSync(file, JSON.stringify({ users: [], concepts: [], enrollments: [], messages: [old] }));
+    const db = new JsonFileDatabase({ file, seedDir, migrate: migrateJsonData });
+    await db.open();
+    assert.deepEqual(await createJsonRepositories(db).contactMessages.findAll(), [old]);
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(saved.messages, undefined);
+    assert.equal(saved.contactMessages.length, 1);
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
 });

@@ -292,12 +292,12 @@ L'objectif 1 décrivait une architecture événementielle plus large. La prioris
 |---|---|---|
 | Angular | ✅ 18 pages et le panneau « Assistant », mode démo | — |
 | Node.js + Express | ✅ API REST en couches, contrôle des rôles et de la propriété des cours | vérification du jeton Firebase |
-| **MongoDB** | ➖ remplacé par un fichier JSON (`data/db.json`), derrière des contrats de repositories | MongoDB Atlas (offre gratuite) : de nouvelles implémentations des repositories et `container.js`, sans toucher aux services ni aux routes |
+| **MongoDB** | ✅ MongoDB Atlas (offre gratuite M0, Paris) derrière les contrats de repositories ; le fichier JSON reste pour développer hors ligne et pour les tests | — |
 | Connexion Google **Firebase** | ➖ e-mail + mot de passe, jetons signés, rôle côté serveur | à faire |
 | **Tuteur IA et RAG** (prévu : FastAPI + Qdrant + Groq) | ✅ construit dans l'API Node.js : agent avec outils, recherche dans les leçons (index en mémoire au lieu de Qdrant), Ollama ou Groq | Qdrant si le nombre de cours le demande |
 | **Cloudinary** (fichiers du cours) | ➖ les leçons sont écrites dans le site, pas déposées en PDF | si l'on accepte des PDF |
 | Cache **Redis** / événements **RabbitMQ** | ➖ pas nécessaires à cette échelle : la mémoire de l'assistant est dans la base et ses réponses arrivent en direct (streaming) | si l'IA ralentit les autres requêtes |
-| E-mails **Mailjet** | ➖ exclus | optionnel |
+| E-mails (prévu : **Mailjet**) | ✅ **Resend**, par son API HTTP (Render gratuit bloque le SMTP) : formulaire de contact | — |
 | Hébergement | ✅ GitHub Pages sur fhemt.me (mode démo, sans IA) | API hébergée sur Render ([`render.yaml`](../render.yaml)) |
 
 <details>

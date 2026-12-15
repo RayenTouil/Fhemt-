@@ -12,7 +12,7 @@ import {
   ExamRepository,
   LessonRepository,
   MasteryRepository,
-  MessageRepository,
+  ContactMessageRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
@@ -305,7 +305,7 @@ export class JsonConversationRepository extends ConversationRepository {
   }
 }
 
-export class JsonMessageRepository extends MessageRepository {
+export class JsonContactMessageRepository extends ContactMessageRepository {
   constructor(db) {
     super();
     this.db = db;
@@ -313,12 +313,12 @@ export class JsonMessageRepository extends MessageRepository {
   create(data) {
     return this.db.transaction((d) => {
       const message = { id: newId('m'), ...data, createdAt: now() };
-      d.messages.push(message);
+      d.contactMessages.push(message);
       return copy(message);
     });
   }
   async findAll() {
-    return copy(this.db.collection('messages'));
+    return copy(this.db.collection('contactMessages'));
   }
 }
 
@@ -372,7 +372,7 @@ export function createJsonRepositories(db) {
     credentials: new JsonCredentialRepository(db),
     mastery: new JsonMasteryRepository(db),
     answers: new JsonAnswerRepository(db),
-    messages: new JsonMessageRepository(db),
+    contactMessages: new JsonContactMessageRepository(db),
     conversations: new JsonConversationRepository(db),
     exams: new JsonExamRepository(db),
     examAttempts: new JsonExamAttemptRepository(db),

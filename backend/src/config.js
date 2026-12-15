@@ -28,6 +28,13 @@ export function loadConfig(env = process.env) {
       admin: { email: env.SEED_ADMIN_EMAIL || '', password: env.SEED_ADMIN_PASSWORD || '' },
       teacher: { email: env.SEED_TEACHER_EMAIL || '', password: env.SEED_TEACHER_PASSWORD || '' },
     },
+    // E-mails : par l'API de Resend si RESEND_API_KEY existe, sinon écrits dans les logs.
+    resendApiKey: env.RESEND_API_KEY || '',
+    mailFrom: env.MAIL_FROM || 'Fhemt ? <noreply@fhemt.me>',
+    // La boîte de l'équipe, qui reçoit les messages du formulaire de contact.
+    contactTo: env.CONTACT_TO || '',
+    // L'adresse du site (les liens des e-mails, ex. « mot de passe oublié »), sans « / » final.
+    appUrl: (env.APP_URL || 'http://localhost:4200').replace(/\/+$/, ''),
     tokenSecret,
     tokenTtlSeconds: Number(env.FHEMT_TOKEN_TTL) || 12 * 60 * 60, // 12 h
     // Origines autorisées à appeler l'API depuis un navigateur (séparées par des virgules).

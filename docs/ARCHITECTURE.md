@@ -23,8 +23,8 @@ flowchart TB
   SVC["Couche services<br/>AuthService, LearningService, TeacherService…<br/><i>cas d'utilisation, sans Express</i>"]
   RULES["shared/<br/>learning-rules.js, validation.js<br/><i>règles pures, partagées avec le frontend</i>"]
   CONTRACTS["Contrats<br/>repositories/contracts.js<br/><i>classes abstraites</i>"]
-  JSON["Implémentation JSON (MVP)<br/>repositories/json/*"]
-  MONGO["Implémentation MongoDB<br/>(prévue)"]
+  JSON["Implémentation JSON<br/>repositories/json/*<br/><i>développement hors ligne, tests</i>"]
+  MONGO["Implémentation MongoDB<br/>repositories/mongo/*<br/><i>production (Atlas)</i>"]
   ROOT["container.js<br/><i>racine de composition</i>"]
 
   HTTP --> SVC
@@ -34,11 +34,17 @@ flowchart TB
   MONGO -. implémente .-> CONTRACTS
   ROOT -. assemble .-> HTTP
   ROOT -. choisit .-> JSON
+  ROOT -. choisit .-> MONGO
 ```
 
-`container.js` est le **seul** fichier qui connaît les classes concrètes. Passer à MongoDB, c'est
-écrire `repositories/mongo/*` (qui étendent les mêmes contrats) et changer deux lignes dans
-`container.js` : aucun service ni aucune route ne change.
+`container.js` est le **seul** fichier qui connaît les classes concrètes. Il choisit MongoDB si
+`MONGODB_URI` est définie, sinon le fichier JSON : aucun service ni aucune route ne voit la
+différence. Les mêmes tests de contrat (`backend/test/contracts/`) tournent sur les deux
+implémentations (MongoDB dans la CI, avec un service `mongo:8`).
+
+Même principe pour les services externes : l'envoi d'e-mails (`EmailSender`, implémenté par
+`ResendEmailSender`, `ConsoleEmailSender` et `InMemoryEmailSender` pour les tests) et le modèle
+de langage (`LlmClient`).
 
 ## 3. Diagramme de classes
 
@@ -83,7 +89,7 @@ classDiagram
     <<abstract>>
     +record(entry) Promise~void~
   }
-  class MessageRepository {
+  class ContactMessageRepository {
     <<abstract>>
     +create(data) Promise~Message~
     +findAll() Promise~Message[]~
@@ -104,7 +110,18 @@ classDiagram
   class JsonQuestionRepository
   class JsonMasteryRepository
   class JsonAnswerRepository
-  class JsonMessageRepository
+  class JsonContactMessageRepository
+
+  %% ---------- Implémentation MongoDB (mêmes contrats) ----------
+  class MongoDatabase {
+    -client
+    +open() Promise
+    +ping() Promise
+    +close() Promise
+    +collection(name) Collection
+  }
+  class MongoUserRepository
+  class MongoMasteryRepository
 
   UserRepository <|-- JsonUserRepository
   CredentialRepository <|-- JsonCredentialRepository
@@ -112,9 +129,13 @@ classDiagram
   QuestionRepository <|-- JsonQuestionRepository
   MasteryRepository <|-- JsonMasteryRepository
   AnswerRepository <|-- JsonAnswerRepository
-  MessageRepository <|-- JsonMessageRepository
+  ContactMessageRepository <|-- JsonContactMessageRepository
   JsonUserRepository --> JsonFileDatabase
   JsonMasteryRepository --> JsonFileDatabase
+  UserRepository <|-- MongoUserRepository
+  MasteryRepository <|-- MongoMasteryRepository
+  MongoUserRepository --> MongoDatabase
+  MongoMasteryRepository --> MongoDatabase
 
   %% ---------- Sécurité ----------
   class PasswordHasher {
@@ -155,6 +176,10 @@ classDiagram
   class ContactService {
     +send(input, userId)
   }
+  class EmailSender {
+    <<abstract>>
+    +send(email) Promise~id~
+  }
 
   AuthService --> UserRepository
   AuthService --> CredentialRepository
@@ -169,7 +194,8 @@ classDiagram
   TeacherService --> UserRepository
   TeacherService --> MasteryRepository
   ProfileService --> UserRepository
-  ContactService --> MessageRepository
+  ContactService --> ContactMessageRepository
+  ContactService --> EmailSender
 
   %% ---------- Erreurs ----------
   class AppError {
@@ -192,8 +218,8 @@ classDiagram
 ### Où est le polymorphisme, et pourquoi
 
 1. **Repositories.** Les services manipulent un `UserRepository`, jamais un `JsonUserRepository`.
-   N'importe quelle sous-classe peut être substituée (principe de Liskov) : JSON aujourd'hui,
-   MongoDB demain, une base en mémoire pour des tests. Un contrat ne peut pas être instancié
+   N'importe quelle sous-classe peut être substituée (principe de Liskov) : MongoDB en
+   production, le fichier JSON en développement et dans les tests. Un contrat ne peut pas être instancié
    directement (`new UserRepository()` lève une erreur), et une méthode oubliée dans une
    implémentation échoue clairement (« n'est pas implémentée »).
 2. **Erreurs.** Le gestionnaire d'erreurs ne connaît que `AppError` : il demande son `status` et

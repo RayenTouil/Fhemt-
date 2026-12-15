@@ -87,7 +87,6 @@ const seeds: Record<string, object> = {
     { id: 'u-prof', email: 'prof@fhemt.tn', name: 'Prof', role: 'teacher' },
   ],
   'demo/mastery.json': [],
-  'demo/messages.json': [],
   // Un examen blanc de 20 points : une question de cours, un exercice en deux étapes.
   'demo/exams.json': [
     {

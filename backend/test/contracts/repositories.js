@@ -18,7 +18,7 @@ const CONTRACTS = {
   credentials: contracts.CredentialRepository,
   mastery: contracts.MasteryRepository,
   answers: contracts.AnswerRepository,
-  messages: contracts.MessageRepository,
+  contactMessages: contracts.ContactMessageRepository,
   conversations: contracts.ConversationRepository,
   exams: contracts.ExamRepository,
   examAttempts: contracts.ExamAttemptRepository,
@@ -249,10 +249,10 @@ export function defineRepositoryContract(label, open, seed, { skip = false } = {
     });
 
     it('messages de contact : création et liste', async () => {
-      const created = await repos.messages.create({ name: 'Test', email: 't@t.tn', subject: 'Autre', message: 'Bonjour à tous' });
+      const created = await repos.contactMessages.create({ name: 'Test', email: 't@t.tn', subject: 'Autre', message: 'Bonjour à tous' });
       assert.match(created.id, /^m-/);
       assert.ok(created.createdAt);
-      assert.deepEqual(await repos.messages.findAll(), [created]);
+      assert.deepEqual(await repos.contactMessages.findAll(), [created]);
     });
 
     it('examens blancs et copies : lecture, enregistrement, ordre', async () => {

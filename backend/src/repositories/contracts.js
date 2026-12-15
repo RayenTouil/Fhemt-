@@ -170,7 +170,9 @@ export class ExamAttemptRepository extends AbstractRepository {
   findByExam(examId) { return this.notImplemented('findByExam'); }
 }
 
-export class MessageRepository extends AbstractRepository {
+// Les messages du formulaire de contact (à ne pas confondre avec la messagerie entre
+// utilisateurs ni avec les conversations de l'assistant IA).
+export class ContactMessageRepository extends AbstractRepository {
   /** @returns {Promise<object>} */
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object[]>} */

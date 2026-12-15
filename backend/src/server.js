@@ -17,6 +17,12 @@ try {
 console.log(`Base : ${container.database.label}`);
 if (container.opened.created) console.log(`${config.dbFile} créé à partir des fichiers seed.`);
 if (container.opened.empty) console.warn('Base vide : lance « npm run db:seed » pour importer les cours.');
+console.log(
+  config.resendApiKey
+    ? `E-mails : Resend (expéditeur ${config.mailFrom}).`
+    : 'E-mails : écrits dans ce terminal (RESEND_API_KEY absente, aucun envoi).',
+);
+if (!config.contactTo) console.warn('CONTACT_TO absente : les messages de contact sont enregistrés sans e-mail.');
 if (!config.production && !process.env.FHEMT_TOKEN_SECRET) {
   console.warn('FHEMT_TOKEN_SECRET absent : secret de développement utilisé (interdit en production).');
 }

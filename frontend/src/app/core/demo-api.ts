@@ -120,7 +120,7 @@ interface DemoState {
   credentials: Credential[];
   examAttempts: StoredAttempt[];
 }
-type LocalCollection = 'credentials' | 'examAttempts';
+type LocalCollection = 'credentials' | 'examAttempts' | 'messages';
 type SeededCollection = Exclude<keyof DemoState, LocalCollection>;
 const SEEDED: SeededCollection[] = [
   'users',
@@ -130,7 +130,6 @@ const SEEDED: SeededCollection[] = [
   'lessons',
   'questions',
   'mastery',
-  'messages',
   'exams',
 ];
 
@@ -174,6 +173,7 @@ export class DemoApi implements ApiContract {
           ...Object.fromEntries(SEEDED.filter((k) => stored?.[k]).map((k) => [k, stored![k]])),
           credentials: stored?.credentials ?? [],
           examAttempts: stored?.examAttempts ?? [],
+          messages: stored?.messages ?? [],
         } as DemoState;
         if (stored) {
           const added = mergeNewSeed(

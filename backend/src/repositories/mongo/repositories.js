@@ -12,7 +12,7 @@ import {
   ExamRepository,
   LessonRepository,
   MasteryRepository,
-  MessageRepository,
+  ContactMessageRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
@@ -324,7 +324,7 @@ export class MongoConversationRepository extends ConversationRepository {
 }
 
 // Les messages du formulaire de contact (collection « contactMessages »).
-export class MongoMessageRepository extends MessageRepository {
+export class MongoContactMessageRepository extends ContactMessageRepository {
   #r;
   constructor(db) {
     super();
@@ -381,7 +381,7 @@ export function createMongoRepositories(db) {
     credentials: new MongoCredentialRepository(db),
     mastery: new MongoMasteryRepository(db),
     answers: new MongoAnswerRepository(db),
-    messages: new MongoMessageRepository(db),
+    contactMessages: new MongoContactMessageRepository(db),
     conversations: new MongoConversationRepository(db),
     exams: new MongoExamRepository(db),
     examAttempts: new MongoExamAttemptRepository(db),
