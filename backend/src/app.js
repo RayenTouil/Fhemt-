@@ -19,7 +19,7 @@ import { masteryRoutes } from './routes/mastery.js';
 import { pathRoutes } from './routes/path.js';
 import { quizRoutes } from './routes/quiz.js';
 import { teacherRoutes } from './routes/teacher.js';
-import { userRoutes } from './routes/users.js';
+import { userRoutes } from './modules/users/user.routes.js';
 
 export function createApp({ config, services, loginLimiter, database }) {
   const app = express();

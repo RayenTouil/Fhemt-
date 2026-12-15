@@ -19,15 +19,10 @@ import {
   MasteryRepository,
   MessageRepository,
   QuestionRepository,
-  UserRepository,
 } from '../contracts.js';
+import { MongoUserRepository } from '../../modules/users/user.mongo.js';
 import { newId, now } from '../ids.js';
-
-const HIDDEN = { _id: 0 };
-const AFTER = { returnDocument: 'after', projection: HIDDEN, lean: true };
-const DUPLICATE_KEY = 11000; // code d'erreur MongoDB : un index unique refuse l'écriture
-const isDuplicate = (err) => err?.code === DUPLICATE_KEY;
-const escapeRegExp = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+import { AFTER, HIDDEN, escapeRegExp, isDuplicate } from './queries.js';
 
 export class MongoCourseRepository extends CourseRepository {
   constructor(db) {
@@ -148,34 +143,6 @@ export class MongoQuestionRepository extends QuestionRepository {
   }
   update(id, changes) {
     return this.model.findOneAndUpdate({ id }, { $set: { ...changes, updatedAt: now() } }, AFTER);
-  }
-}
-
-export class MongoUserRepository extends UserRepository {
-  constructor(db) {
-    super();
-    this.model = db.model('users');
-  }
-  findById(id) {
-    return this.model.findOne({ id }, HIDDEN).lean();
-  }
-  findByEmail(email) {
-    return this.model.findOne({ email: String(email).toLowerCase() }, HIDDEN).lean();
-  }
-  findByRole(role) {
-    return this.model.find({ role }, HIDDEN).sort({ _id: 1 }).lean();
-  }
-  async create({ email, name, role }) {
-    const user = { id: newId('u'), email: email.toLowerCase(), name, role, createdAt: now() };
-    await this.model.create(user);
-    return user;
-  }
-  // Seuls le nom et les préférences changent ; les préférences reçues complètent les anciennes.
-  update(id, { name, preferences }) {
-    const set = { updatedAt: now() };
-    if (name !== undefined) set.name = name;
-    for (const [key, value] of Object.entries(preferences ?? {})) set[`preferences.${key}`] = value;
-    return this.model.findOneAndUpdate({ id }, { $set: set }, AFTER);
   }
 }
 
