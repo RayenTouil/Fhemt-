@@ -1,6 +1,7 @@
 {
   "name": "fhemt",
   "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -13,7 +14,8 @@
     "format:check": "prettier --check .",
     "serve:dist": "node scripts/serve-dist.mjs",
     "e2e": "node e2e/parcours.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "images": "node scripts/make-images.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.1",
@@ -37,7 +39,7 @@
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "typescript-eslint": "8.72.2",
+    "typescript-eslint": "8.76.0",
     "vitest": "^5.0.0"
   }
 }

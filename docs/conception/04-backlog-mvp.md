@@ -83,7 +83,7 @@ Chaque histoire devient une carte du tableau GitHub Projects et une branche `fea
 | ID | Histoire | Critères d'acceptation | État |
 |---|---|---|---|
 | MVP-QLT-1 | Règle des 3 clics | chaque tâche clé de l'objectif 2 §3 atteinte en ≤ 3 clics après connexion (tableau vérifié) | ⚠️ |
-| MVP-QLT-2 | Responsive et accessible | 0 erreur axe, 360 / 768 / 1280 px, sans débordement horizontal (bugs actuels du sélecteur de cours : 60 px de trop à 360 px, et il affiche le premier cours au lieu du cours choisi) | ⚠️ |
+| MVP-QLT-2 | Responsive et accessible | 0 erreur axe, 360 / 768 / 1280 px, sans débordement horizontal (sélecteur de cours : débordement corrigé par Rayen ✅ ; il affiche encore le premier cours au lieu du cours choisi) | ⚠️ |
 | MVP-QLT-3 | Performance | Lighthouse ≥ 90 dans les 4 catégories sur les pages publiques | ✅ |
 | MVP-QLT-4 | Parcours e2e | le scénario de démo (`01` §1.5) automatisé dans Chrome, Edge, Firefox | ⚠️ |
 | MVP-QLT-5 | Mise en production | à la porte de validation : fhemt.me publié avec l'adresse de l'API de production, base `fhemt` remplie par le seed | ❌ |

@@ -36,9 +36,9 @@ npm run deploy     # vérifie l'API de production, compile et publie le site sur
 | `src/styles.css`                                              | le design system : variables (couleurs, espacements, rayons, ombres), composants, animations                                                                       |
 | `src/ui-fiche.css`                                            | le second habillage, « fiche de révision »                                                                                                                         |
 | `src/environments/`                                           | `apiUrl` en développement (localhost) et en production (API sur Render) ; la configuration `local` garde l'adresse locale                                          |
-| `public/`                                                     | favicon SVG, `robots.txt`, `sitemap.xml`                                                                                                                           |
+| `public/`                                                     | favicon (SVG et `.ico`), `og-image.png` (aperçu de partage), `robots.txt`                                                                                          |
 | `e2e/parcours.mjs`                                            | le parcours complet dans de vrais navigateurs                                                                                                                      |
-| `scripts/`                                                    | `deploy.mjs` (publication sur fhemt.me), `serve-dist.mjs` (serveur local du site compilé)                                                                          |
+| `scripts/`                                                    | `deploy.mjs` (publication sur fhemt.me), `routes.mjs` (les pages du site), `make-images.mjs` (`npm run images`), `serve-dist.mjs` (serveur local du site compilé)  |
 
 ## Adresse de l'API
 
@@ -53,7 +53,13 @@ Le site parle toujours à la vraie API Express : `http://localhost:3000/api` en 
 npm run deploy
 ```
 
-Le script vérifie d'abord que l'API de production répond (sinon il s'arrête), puis compile le site, le copie dans le dépôt `RayenTouil.github.io` (celui que GitHub Pages sert sur
-fhemt.me) avec `CNAME`, `404.html` et `.nojekyll`, puis fait un commit et un push. `404.html` est une copie
-d'`index.html` : GitHub Pages ne connaît pas les routes Angular (`/dashboard`, `/quiz/…`), il renvoie cette page
-et Angular affiche la bonne.
+Le script vérifie d'abord que l'API de production répond (sinon il s'arrête, sauf avec `--dry-run`), puis compile le site, le copie dans le dépôt `RayenTouil.github.io` (celui que GitHub Pages sert sur
+fhemt.me), puis fait un commit et un push. GitHub Pages ne connaît pas les routes Angular : le script écrit donc
+une page par route sans paramètre de `scripts/routes.mjs` (`about.html`, `teacher/questions.html`…), chacune avec
+son titre, sa description, son adresse canonique et ses balises de partage ; GitHub Pages sert `/about` avec
+`about.html` et répond 200. Les routes avec paramètre (`/quiz/…`, `/courses/…`) sont servies par `404.html`, une
+copie d'`index.html` (non indexée). Le script génère aussi `sitemap.xml` (pages publiques), ajoute `CNAME` et
+`.nojekyll`, et s'arrête sans rien publier si une route n'a pas son fichier.
+
+`npm run deploy -- --dry-run` prépare le même site dans `dist/site` sans rien publier.
+`npm run images` refait `public/og-image.png` et `public/favicon.ico` à partir des SVG (avec Chrome ou Edge).

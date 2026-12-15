@@ -1,11 +1,12 @@
-# Intégration continue : à chaque push, GitHub vérifie que le code du frontend est propre
-# (ESLint, Prettier), qu'il compile et que ses tests passent, puis que les tests de l'API passent
-# et qu'elle démarre et répond. Une croix rouge = quelque chose est cassé.
+# Intégration continue : à chaque push sur main et sur chaque pull request, GitHub vérifie que
+# le code du frontend est propre (ESLint, Prettier), qu'il compile et que ses tests passent, puis
+# que les tests de l'API passent et qu'elle démarre et répond. Une croix rouge = quelque chose est
+# cassé. (Une branche de travail est vérifiée par sa pull request.)
 name: CI
 
 on:
   push:
-    branches: [main, Rayen, objectif-4, 'refactor/**']
+    branches: [main]
   pull_request:
 
 jobs:

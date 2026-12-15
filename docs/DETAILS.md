@@ -49,7 +49,7 @@ Le prototype de l'objectif 3 devient une version quasi finale : toutes les pages
 
 ### Plan du site
 
-Le sujet de notre objectif 2 portait sur la découverte produit (personas, MVP, SWOT) : il ne contenait pas de plan du site. Le voici, tel qu'il est routé dans [`app.routes.ts`](../frontend/src/app/app.routes.ts). Les pages publiques sont aussi déclarées aux moteurs de recherche dans [`public/sitemap.xml`](../frontend/public/sitemap.xml).
+Le sujet de notre objectif 2 portait sur la découverte produit (personas, MVP, SWOT) : il ne contenait pas de plan du site. Le voici, tel qu'il est routé dans [`app.routes.ts`](../frontend/src/app/app.routes.ts). Les pages publiques sont aussi déclarées aux moteurs de recherche dans `sitemap.xml`, généré à la publication à partir de [`scripts/routes.mjs`](../frontend/scripts/routes.mjs).
 
 Le plan ci-dessous est celui de la version finale : 18 pages, plus le panneau « Assistant » présent sur toutes les pages une fois connecté (sauf pendant un examen blanc).
 
@@ -107,7 +107,7 @@ Les **cartes** et les **boutons** restent des classes CSS du design system (`.ca
 | `/pages` | `src/app/pages/` | une page par route (`home`, `login`, `dashboard`, `contact`…) |
 | `/components` | `src/app/shared/` | les composants réutilisables ci-dessus |
 | `/hooks` | `src/app/core/` | services, guards, modèles, règles de validation. L'équivalent d'un hook React comme `useFetch` est **`rxResource`** d'Angular : chaque page l'utilise pour obtenir `value()`, `isLoading()`, `error()` et `reload()` |
-| `/assets` | `public/` | favicon, `robots.txt`, `sitemap.xml`, données du mode démo |
+| `/assets` | `public/` | favicon, image de partage, `robots.txt`, données du mode démo |
 
 Le design reste celui de l'objectif 2 (bleu marine, rouge, or sur fond crème) : toutes les couleurs, rayons, ombres et espacements sont des variables CSS dans [`styles.css`](../frontend/src/styles.css), avec une échelle d'espacement de 4 px comme Material Design et Tailwind. Aucune page n'écrit de couleur en dur. Tout fonctionne aussi dans le second habillage, le **mode fiche de révision** ([`ui-fiche.css`](../frontend/src/ui-fiche.css)).
 
@@ -377,7 +377,7 @@ Fhemt/
 │   ├── src/styles.css           le design system (variables, composants, animations)
 │   ├── src/ui-fiche.css         le second habillage : « fiche de révision »
 │   ├── src/environments/        adresse de l'API (dev : localhost, prod : vide = mode démo)
-│   ├── public/                  favicon, robots.txt, sitemap.xml, demo/ (copie des seeds)
+│   ├── public/                  favicon, og-image.png, robots.txt, demo/ (copie des seeds)
 │   ├── e2e/parcours.mjs         le parcours complet dans de vrais navigateurs
 │   └── scripts/                 deploy.mjs (publication sur fhemt.me), serve-dist.mjs
 ├── backend/                     API REST Node.js + Express 5

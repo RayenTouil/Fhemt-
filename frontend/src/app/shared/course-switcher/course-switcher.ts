@@ -9,9 +9,44 @@ import { CourseContext } from '../../core/course-context';
 //   mode 'study' : les cours où je suis inscrit (ou que j'enseigne) ;
 //   mode 'teach' : les cours que je peux modifier.
 // Si aucun cours n'est choisi (ou si le choix n'est plus valable), le premier est pris.
+//
+// Sur téléphone, le sélecteur ne dépasse jamais l'écran : il prend au plus la largeur disponible
+// (min-width: 0 permet à un élément flex de rétrécir) et le nom du cours est coupé proprement.
 @Component({
   selector: 'app-course-switcher',
   imports: [RouterLink],
+  styles: `
+    :host {
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .course-switcher {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0;
+      min-width: 0;
+    }
+    .course-switcher__label {
+      flex: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    select {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 22rem;
+      text-overflow: ellipsis;
+    }
+    a {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  `,
   template: `
     @if (options().length > 1) {
       <label class="course-switcher">

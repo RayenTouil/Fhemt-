@@ -4,4 +4,7 @@
 export const environment = {
   production: true,
   apiUrl: 'https://fhemt-api.onrender.com/api',
+  // Une vraie plateforme n'affiche pas de comptes de démonstration ni leur mot de passe.
+  // Le temps d'une présentation, on peut les montrer en passant cette valeur à true.
+  showDemoAccounts: false,
 };

@@ -76,22 +76,24 @@
       }
     </p>
 
-    <div class="demo">
-      <p class="muted">
-        Comptes de démonstration (clique pour remplir · mot de passe
-        <code>{{ demoPassword }}</code
-        >) :
-      </p>
-      <ul class="demo__list">
-        @for (account of demo; track account.email) {
-          <li>
-            <button type="button" class="demo__item" (click)="fill(account)">
-              <strong>{{ account.name }}</strong>
-              <span class="muted">{{ account.hint }}</span>
-            </button>
-          </li>
-        }
-      </ul>
-    </div>
+    @if (showDemoAccounts) {
+      <div class="demo">
+        <p class="muted">
+          Comptes de démonstration (clique pour remplir · mot de passe
+          <code>{{ demoPassword }}</code
+          >) :
+        </p>
+        <ul class="demo__list">
+          @for (account of demo; track account.email) {
+            <li>
+              <button type="button" class="demo__item" (click)="fill(account)">
+                <strong>{{ account.name }}</strong>
+                <span class="muted">{{ account.hint }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
   </div>
 </section>

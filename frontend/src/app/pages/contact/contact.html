@@ -1,7 +1,7 @@
 <app-page-header
   eyebrow="Contact"
   heading="Écris à l'équipe Fhemt ?"
-  subtitle="Une question sur le cours, un problème sur le site, une idée : on lit tous les messages."
+  subtitle="Une question sur un cours, un problème sur le site, une idée : on lit tous les messages."
 />
 
 <div class="split">
@@ -11,10 +11,7 @@
       @if (sent()) {
         <div class="alert alert--success state--sent">
           <h2 id="contact-form-title">Merci {{ form.controls.name.value }} !</h2>
-          <p>
-            Ton message « {{ form.controls.subject.value }} » est bien arrivé. On te répond à
-            l'adresse {{ form.controls.email.value }}.
-          </p>
+          <p>Message envoyé. On te répond à {{ form.controls.email.value }}.</p>
           <button type="button" class="btn btn--small" (click)="writeAnother()">
             Écrire un autre message
           </button>

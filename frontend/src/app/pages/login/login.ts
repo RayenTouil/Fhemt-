@@ -8,6 +8,7 @@ import { fieldError } from '../../core/forms';
 import { AuthSession } from '../../core/models';
 import { UiModeService } from '../../core/ui-mode';
 import { EMAIL_PATTERN, LIMITS } from '../../core/validation';
+import { environment } from '../../../environments/environment';
 import { FieldControl, FormField } from '../../shared/form-field/form-field';
 
 type Mode = 'login' | 'register';
@@ -32,6 +33,8 @@ export class Login {
   readonly mode = signal<Mode>('login');
   readonly limits = LIMITS;
   readonly demoPassword = DEMO_PASSWORD;
+  // Les comptes de démonstration et leur mot de passe public : seulement en mode démo.
+  readonly showDemoAccounts = environment.showDemoAccounts;
 
   // Le formulaire réactif : un FormControl par champ, avec ses règles.
   readonly form = inject(NonNullableFormBuilder).group({
