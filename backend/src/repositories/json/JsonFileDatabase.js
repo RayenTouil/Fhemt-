@@ -24,14 +24,27 @@ export const COLLECTIONS = [
   'users',
   'credentials',
   'mastery',
-  'messages',
+  'contactMessages',
+  'passwordResets',
+  'inboxThreads',
+  'directMessages',
   'answers',
   'conversations',
   'exams',
   'examAttempts',
 ];
 // Collections créées vides, sans fichier seed (données produites par l'utilisation).
-const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts'];
+const RUNTIME_ONLY = ['answers', 'conversations', 'examAttempts', 'contactMessages', 'passwordResets', 'inboxThreads', 'directMessages'];
+
+// Les fichiers seed (data/seed, qui contient déjà les cours de data/packs : npm run seed:build),
+// lus en un objet { collection: [...] }. Sert aussi à npm run db:seed (MongoDB).
+export async function loadSeed(seedDir) {
+  const seed = Object.fromEntries(RUNTIME_ONLY.map((n) => [n, []]));
+  for (const name of COLLECTIONS.filter((n) => !RUNTIME_ONLY.includes(n))) {
+    seed[name] = JSON.parse(await fs.readFile(path.join(seedDir, `${name}.json`), 'utf8'));
+  }
+  return seed;
+}
 
 export class JsonFileDatabase {
   #file;
@@ -84,6 +97,17 @@ export class JsonFileDatabase {
     });
   }
 
+  // Test de santé (GET /api/health) : un fichier en mémoire répond toujours.
+  async ping() {
+    if (!this.#data) throw new Error('La base n’est pas ouverte.');
+    return true;
+  }
+
+  // Arrêt du serveur : attend la fin des écritures en cours.
+  async close() {
+    await this.#queue;
+  }
+
   // Lecture : une collection en mémoire. Les repositories en renvoient des copies.
   collection(name) {
     if (!this.#data) throw new Error('La base n’est pas ouverte : appelle open() d’abord.');
@@ -113,11 +137,7 @@ export class JsonFileDatabase {
     await fs.rename(tmp, this.#file);
   }
 
-  async #loadSeed() {
-    const seed = Object.fromEntries(RUNTIME_ONLY.map((n) => [n, []]));
-    for (const name of COLLECTIONS.filter((n) => !RUNTIME_ONLY.includes(n))) {
-      seed[name] = JSON.parse(await fs.readFile(path.join(this.#seedDir, `${name}.json`), 'utf8'));
-    }
-    return seed;
+  #loadSeed() {
+    return loadSeed(this.#seedDir);
   }
 }

@@ -27,9 +27,9 @@ export class Interaction {
     return this.parse(raw, input);
   }
 
-  // Pour une sortie JSON : le SCHÉMA que la réponse doit respecter (sorties structurées).
-  // Avec Ollama, la génération est contrainte par ce schéma ; ex. un identifiant de chapitre
-  // est une « enum » des chapitres réels : le modèle ne peut pas en inventer un.
+  // Pour une sortie JSON : le SCHÉMA que la réponse doit respecter (ex. un identifiant de
+  // chapitre est une « enum » des chapitres réels). Groq répond en mode JSON, puis parse()
+  // vérifie la forme et écarte ce qui n'existe pas (un chapitre inventé n'est jamais affiché).
   schema() {
     return null;
   }

@@ -1,0 +1,166 @@
+<app-page-header
+  eyebrow="Messagerie"
+  heading="Messages"
+  subtitle="Tes échanges avec tes enseignants ou tes étudiants, cours par cours."
+/>
+
+@if (demo) {
+  <p class="alert alert--info">
+    La messagerie nécessite le serveur : elle n'existe pas sur la version de démonstration.
+  </p>
+} @else {
+  <div class="inbox" [class.inbox--open]="open()">
+    <!-- À gauche : les conversations -->
+    <section class="card inbox__list" aria-labelledby="inbox-list-title">
+      <h2 id="inbox-list-title" class="inbox__title">Conversations</h2>
+      @if (threads.error()) {
+        <app-error-state [message]="errorMessage(threads.error())" (retry)="threads.reload()" />
+      } @else if (!threads.hasValue()) {
+        <app-skeleton variant="list" [count]="3" label="Chargement des conversations…" />
+      } @else if (threads.value().threads.length === 0) {
+        <p class="muted small">
+          Aucune conversation pour l'instant. Pour écrire à ton enseignant, ouvre un de tes cours et
+          choisis « Écrire à l'enseignant ».
+        </p>
+      } @else {
+        <ul class="inbox__threads" role="list">
+          @for (t of threads.value().threads; track t.id) {
+            <li>
+              <a
+                class="inbox__thread"
+                [class.is-active]="t.id === threadId()"
+                [class.is-unread]="unreadIn(t) > 0"
+                [routerLink]="['/messages', t.id]"
+                [attr.aria-current]="t.id === threadId() ? 'page' : null"
+              >
+                <span class="inbox__thread-top">
+                  <span class="inbox__name">{{ t.other.name }}</span>
+                  <time class="inbox__time" [attr.datetime]="t.lastMessageAt">{{
+                    when(t.lastMessageAt)
+                  }}</time>
+                </span>
+                <span class="inbox__course">
+                  {{ t.course ? t.course.code + ' · ' + t.course.title : roleOf(t.other.role) }}
+                </span>
+                <span class="inbox__preview">
+                  @if (t.lastMessage) {
+                    @if (t.lastMessage.senderId === me()?.id) {
+                      <span class="muted">Toi : </span>
+                    }
+                    {{ t.lastMessage.preview }}
+                  } @else {
+                    <span class="muted">Pas encore de message</span>
+                  }
+                </span>
+                @if (unreadIn(t) > 0) {
+                  <span class="inbox__unread">
+                    <span aria-hidden="true">{{ unreadIn(t) }}</span>
+                    <span class="visually-hidden"
+                      >{{ unreadIn(t) }}
+                      {{ unreadIn(t) > 1 ? 'messages non lus' : 'message non lu' }}</span
+                    >
+                  </span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- À droite : la conversation ouverte, ou un nouveau message -->
+    <section class="card inbox__conversation" aria-labelledby="conversation-title">
+      @if (open()) {
+        <a class="inbox__back btn btn--small btn--ghost" routerLink="/messages"
+          >← Toutes les conversations</a
+        >
+      }
+
+      @if (threadId()) {
+        @if (conversation.error()) {
+          <h2 id="conversation-title" class="visually-hidden">Conversation</h2>
+          <app-error-state
+            heading="Cette conversation n'a pas pu s'ouvrir."
+            [message]="errorMessage(conversation.error())"
+            (retry)="conversation.reload()"
+          />
+        } @else if (!conversation.hasValue()) {
+          <h2 id="conversation-title" class="visually-hidden">Conversation</h2>
+          <app-skeleton variant="list" [count]="3" label="Chargement de la conversation…" />
+        } @else {
+          @let c = conversation.value();
+          <header class="inbox__head">
+            <h2 id="conversation-title">{{ c.thread.other.name }}</h2>
+            <p class="muted small">
+              {{ roleOf(c.thread.other.role) }}
+              @if (c.thread.course) {
+                · {{ c.thread.course.code }} · {{ c.thread.course.title }}
+              }
+            </p>
+          </header>
+          <ol
+            class="inbox__messages"
+            #scroller
+            tabindex="0"
+            aria-label="Messages de la conversation"
+          >
+            @for (m of c.messages; track m.id) {
+              <li class="inbox__message" [class.is-mine]="mine(m)">
+                <span class="visually-hidden">{{ mine(m) ? 'Toi' : c.thread.other.name }} :</span>
+                <p class="inbox__text">{{ m.text }}</p>
+                <time class="inbox__time" [attr.datetime]="m.at">{{ when(m.at) }}</time>
+              </li>
+            } @empty {
+              <li class="muted small">Pas encore de message dans cette conversation.</li>
+            }
+          </ol>
+          <ng-container *ngTemplateOutlet="composer" />
+        }
+      } @else if (to()) {
+        @if (draft.error()) {
+          <h2 id="conversation-title">Nouveau message</h2>
+          <p class="alert alert--error" role="alert">{{ errorMessage(draft.error()) }}</p>
+        } @else if (!draft.value()) {
+          <h2 id="conversation-title" class="visually-hidden">Nouveau message</h2>
+          <app-skeleton variant="list" [count]="2" label="Préparation du message…" />
+        } @else {
+          @let d = draft.value()!;
+          <header class="inbox__head">
+            <h2 id="conversation-title">Nouveau message à {{ d.recipient.name }}</h2>
+            <p class="muted small">
+              {{ roleOf(d.recipient.role) }}
+              @if (d.course) {
+                · {{ d.course.code }} · {{ d.course.title }}
+              }
+            </p>
+          </header>
+          <ng-container *ngTemplateOutlet="composer" />
+        }
+      } @else {
+        <h2 id="conversation-title" class="visually-hidden">Conversation</h2>
+        <app-empty-state
+          heading="Choisis une conversation"
+          message="Ses messages s'afficheront ici."
+        />
+      }
+
+      <!-- Annonce après l'envoi (lecteurs d'écran) -->
+      <p class="visually-hidden" aria-live="polite">{{ status() }}</p>
+    </section>
+  </div>
+}
+
+<ng-template #composer>
+  <form class="inbox__form" [formGroup]="form" (ngSubmit)="send()" novalidate>
+    <app-form-field
+      label="Ton message"
+      [hint]="length() + ' / ' + limits.max + ' caractères'"
+      [error]="textError()"
+    >
+      <textarea appFieldControl formControlName="text" rows="3" required></textarea>
+    </app-form-field>
+    <button class="btn btn--primary" type="submit" [disabled]="sending()">
+      {{ sending() ? 'Envoi…' : 'Envoyer' }}
+    </button>
+  </form>
+</ng-template>

@@ -12,14 +12,16 @@ import {
   ExamRepository,
   LessonRepository,
   MasteryRepository,
-  MessageRepository,
+  ContactMessageRepository,
+  PasswordResetRepository,
+  InboxRepository,
+  DirectMessageRepository,
   QuestionRepository,
   UserRepository,
 } from '../contracts.js';
+import { newId, now } from '../common.js';
 
-// Un identifiant court et unique : préfixe + date + hasard (ex. « m-mi3k2x-4f1a »).
-export const newId = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-const now = () => new Date().toISOString();
+export { newId };
 const copy = (value) => (value == null ? null : structuredClone(value));
 
 export class JsonCourseRepository extends CourseRepository {
@@ -196,6 +198,44 @@ export class JsonUserRepository extends UserRepository {
       return copy(user);
     });
   }
+  async setPasswordChangedAt(id, at) {
+    await this.db.transaction((d) => {
+      const user = d.users.find((u) => u.id === id);
+      if (user) user.passwordChangedAt = at;
+    });
+  }
+}
+
+export class JsonPasswordResetRepository extends PasswordResetRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  create({ userId, tokenHash, expiresAt }) {
+    return this.db.transaction((d) => {
+      // Les demandes expirées ne servent plus à rien : on les retire au passage.
+      d.passwordResets = d.passwordResets.filter((r) => Date.parse(r.expiresAt) > Date.now());
+      const row = { id: newId('pr'), userId, tokenHash, expiresAt, usedAt: null, createdAt: now() };
+      d.passwordResets.push(row);
+      return copy(row);
+    });
+  }
+  async findByTokenHash(tokenHash) {
+    return copy(this.db.collection('passwordResets').find((r) => r.tokenHash === tokenHash));
+  }
+  markUsed(id) {
+    return this.db.transaction((d) => {
+      const row = d.passwordResets.find((r) => r.id === id);
+      if (!row || row.usedAt) return false;
+      row.usedAt = now();
+      return true;
+    });
+  }
+  async invalidateForUser(userId) {
+    await this.db.transaction((d) => {
+      for (const row of d.passwordResets) if (row.userId === userId && !row.usedAt) row.usedAt = now();
+    });
+  }
 }
 
 export class JsonCredentialRepository extends CredentialRepository {
@@ -306,7 +346,7 @@ export class JsonConversationRepository extends ConversationRepository {
   }
 }
 
-export class JsonMessageRepository extends MessageRepository {
+export class JsonContactMessageRepository extends ContactMessageRepository {
   constructor(db) {
     super();
     this.db = db;
@@ -314,16 +354,15 @@ export class JsonMessageRepository extends MessageRepository {
   create(data) {
     return this.db.transaction((d) => {
       const message = { id: newId('m'), ...data, createdAt: now() };
-      d.messages.push(message);
+      d.contactMessages.push(message);
       return copy(message);
     });
   }
   async findAll() {
-    return copy(this.db.collection('messages'));
+    return copy(this.db.collection('contactMessages'));
   }
 }
 
-// Fabrique : toutes les implémentations JSON branchées sur la même base.
 export class JsonExamRepository extends ExamRepository {
   constructor(db) {
     super();
@@ -362,6 +401,76 @@ export class JsonExamAttemptRepository extends ExamAttemptRepository {
   }
 }
 
+// Les fils de la messagerie.
+const byLastMessage = (a, b) => String(b.lastMessageAt).localeCompare(String(a.lastMessageAt));
+
+export class JsonInboxRepository extends InboxRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  async findById(id) {
+    return copy(this.db.collection('inboxThreads').find((t) => t.id === id));
+  }
+  async findForUser(userId) {
+    // Le plus récent d'abord ; à égalité, le dernier créé d'abord (comme MongoDB).
+    const mine = this.db.collection('inboxThreads').filter((t) => t.participants.includes(userId));
+    return copy(mine.reverse().sort(byLastMessage));
+  }
+  findOrCreate({ participants, courseId = null }) {
+    const sorted = [...participants].sort();
+    const pairKey = sorted.join('|');
+    return this.db.transaction((d) => {
+      let thread = d.inboxThreads.find((t) => t.pairKey === pairKey && t.courseId === courseId);
+      if (!thread) {
+        const at = now();
+        thread = { id: newId('th'), participants: sorted, pairKey, courseId, lastMessage: null, lastMessageAt: at, unread: Object.fromEntries(sorted.map((id) => [id, 0])), createdAt: at };
+        d.inboxThreads.push(thread);
+      }
+      return copy(thread);
+    });
+  }
+  async recordMessage(threadId, recipientId, { senderId, preview, at }) {
+    await this.db.transaction((d) => {
+      const thread = d.inboxThreads.find((t) => t.id === threadId);
+      if (!thread) return;
+      thread.lastMessage = { senderId, preview, at };
+      thread.lastMessageAt = at;
+      thread.unread[recipientId] = (thread.unread[recipientId] ?? 0) + 1;
+    });
+  }
+  async markRead(threadId, userId) {
+    await this.db.transaction((d) => {
+      const thread = d.inboxThreads.find((t) => t.id === threadId);
+      if (thread?.unread[userId]) thread.unread[userId] = 0;
+    });
+  }
+  async unreadTotal(userId) {
+    return this.db
+      .collection('inboxThreads')
+      .filter((t) => t.participants.includes(userId))
+      .reduce((sum, t) => sum + (t.unread[userId] ?? 0), 0);
+  }
+}
+
+export class JsonDirectMessageRepository extends DirectMessageRepository {
+  constructor(db) {
+    super();
+    this.db = db;
+  }
+  create({ threadId, senderId, text }) {
+    return this.db.transaction((d) => {
+      const message = { id: newId('dm'), threadId, senderId, text, at: now() };
+      d.directMessages.push(message);
+      return copy(message);
+    });
+  }
+  async findByThread(threadId, limit = 200) {
+    return copy(this.db.collection('directMessages').filter((m) => m.threadId === threadId).slice(-limit));
+  }
+}
+
+// Fabrique : toutes les implémentations JSON branchées sur la même base.
 export function createJsonRepositories(db) {
   return {
     courses: new JsonCourseRepository(db),
@@ -373,7 +482,10 @@ export function createJsonRepositories(db) {
     credentials: new JsonCredentialRepository(db),
     mastery: new JsonMasteryRepository(db),
     answers: new JsonAnswerRepository(db),
-    messages: new JsonMessageRepository(db),
+    contactMessages: new JsonContactMessageRepository(db),
+    passwordResets: new JsonPasswordResetRepository(db),
+    inboxThreads: new JsonInboxRepository(db),
+    directMessages: new JsonDirectMessageRepository(db),
     conversations: new JsonConversationRepository(db),
     exams: new JsonExamRepository(db),
     examAttempts: new JsonExamAttemptRepository(db),

@@ -5,9 +5,10 @@
 // contrats (principe d'inversion des dépendances) ; ils reçoivent une implémentation dans
 // leur constructeur (voir container.js).
 //
-// Implémentation actuelle : repositories/json (un fichier JSON, pour le MVP).
-// Implémentation prévue  : repositories/mongo, qui étendra les mêmes classes.
-// Passer à MongoDB = écrire ces classes et changer UNE ligne dans container.js.
+// Deux implémentations : repositories/mongo (MongoDB Atlas, en production) et repositories/json
+// (un fichier JSON, pour développer hors ligne et pour les tests). container.js choisit l'une
+// ou l'autre ; les mêmes tests de contrat (test/contracts/) vérifient qu'elles se comportent
+// exactement de la même façon.
 //
 // Toutes les méthodes sont asynchrones (elles renvoient une Promise), comme le sera
 // n'importe quelle vraie base de données. Elles renvoient des COPIES : modifier un objet
@@ -94,6 +95,12 @@ export class UserRepository extends AbstractRepository {
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object|null>} */
   update(id, changes) { return this.notImplemented('update'); }
+  /**
+   * Note la date du dernier changement de mot de passe : les jetons de session émis AVANT
+   * sont refusés (AuthService.authenticate), ce qui déconnecte les anciennes sessions.
+   * @returns {Promise<void>}
+   */
+  setPasswordChangedAt(id, at) { return this.notImplemented('setPasswordChangedAt'); }
 }
 
 // Les mots de passe sont rangés À PART des utilisateurs : un objet User renvoyé par l'API
@@ -127,6 +134,57 @@ export class AnswerRepository extends AbstractRepository {
    * @returns {Promise<object[]>} de la plus récente à la plus ancienne
    */
   findRecent({ userId = null, conceptIds, limit = 50 }) { return this.notImplemented('findRecent'); }
+}
+
+// Les demandes « mot de passe oublié » : { id, userId, tokenHash, expiresAt, usedAt, createdAt }.
+// On ne garde que l'EMPREINTE (SHA-256) du jeton envoyé par e-mail, jamais le jeton lui-même :
+// quelqu'un qui lirait la base ne pourrait pas s'en servir.
+export class PasswordResetRepository extends AbstractRepository {
+  /** @returns {Promise<object>} la demande enregistrée */
+  create({ userId, tokenHash, expiresAt }) { return this.notImplemented('create'); }
+  /** @returns {Promise<object|null>} */
+  findByTokenHash(tokenHash) { return this.notImplemented('findByTokenHash'); }
+  /**
+   * Marque la demande comme utilisée, de façon ATOMIQUE : deux requêtes simultanées avec le même
+   * lien ne peuvent pas réussir toutes les deux.
+   * @returns {Promise<boolean>} vrai si c'est cet appel qui l'a marquée
+   */
+  markUsed(id) { return this.notImplemented('markUsed'); }
+  /** @returns {Promise<void>} toutes les demandes encore valables de cet utilisateur deviennent inutilisables */
+  invalidateForUser(userId) { return this.notImplemented('invalidateForUser'); }
+}
+
+// LA MESSAGERIE entre utilisateurs (distincte des conversations de l'assistant IA).
+// Un FIL relie deux personnes, à propos d'un cours (ou sans cours, pour l'administrateur) :
+// { id, participants: [a, b] (triés), pairKey: 'a|b', courseId, lastMessage: { senderId, preview,
+//   at } | null, lastMessageAt, unread: { [userId]: nombre de messages non lus }, createdAt }.
+export class InboxRepository extends AbstractRepository {
+  /** @returns {Promise<object|null>} */
+  findById(id) { return this.notImplemented('findById'); }
+  /** @returns {Promise<object[]>} les fils d'une personne, du plus récent au plus ancien */
+  findForUser(userId) { return this.notImplemented('findForUser'); }
+  /**
+   * Le fil entre ces deux personnes pour ce cours ; créé s'il n'existe pas (jamais en double).
+   * @returns {Promise<object>}
+   */
+  findOrCreate({ participants, courseId }) { return this.notImplemented('findOrCreate'); }
+  /**
+   * Note un nouveau message : aperçu, date, et un non-lu de plus pour le destinataire.
+   * @returns {Promise<void>}
+   */
+  recordMessage(threadId, recipientId, { senderId, preview, at }) { return this.notImplemented('recordMessage'); }
+  /** @returns {Promise<void>} plus aucun message non lu pour cette personne dans ce fil */
+  markRead(threadId, userId) { return this.notImplemented('markRead'); }
+  /** @returns {Promise<number>} le total de ses messages non lus, tous fils confondus */
+  unreadTotal(userId) { return this.notImplemented('unreadTotal'); }
+}
+
+// Les messages d'un fil : { id, threadId, senderId, text, at }.
+export class DirectMessageRepository extends AbstractRepository {
+  /** @returns {Promise<object>} le message enregistré */
+  create({ threadId, senderId, text }) { return this.notImplemented('create'); }
+  /** @returns {Promise<object[]>} les `limit` derniers messages du fil, du plus ancien au plus récent */
+  findByThread(threadId, limit) { return this.notImplemented('findByThread'); }
 }
 
 // La mémoire de l'assistant : UNE conversation par utilisateur et par « fil » (un chapitre,
@@ -169,7 +227,9 @@ export class ExamAttemptRepository extends AbstractRepository {
   findByExam(examId) { return this.notImplemented('findByExam'); }
 }
 
-export class MessageRepository extends AbstractRepository {
+// Les messages du formulaire de contact (à ne pas confondre avec la messagerie entre
+// utilisateurs ni avec les conversations de l'assistant IA).
+export class ContactMessageRepository extends AbstractRepository {
   /** @returns {Promise<object>} */
   create(data) { return this.notImplemented('create'); }
   /** @returns {Promise<object[]>} */

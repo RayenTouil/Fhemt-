@@ -23,8 +23,8 @@ flowchart TB
   SVC["Couche services<br/>AuthService, LearningService, TeacherService…<br/><i>cas d'utilisation, sans Express</i>"]
   RULES["shared/<br/>learning-rules.js, validation.js<br/><i>règles pures, partagées avec le frontend</i>"]
   CONTRACTS["Contrats<br/>repositories/contracts.js<br/><i>classes abstraites</i>"]
-  JSON["Implémentation JSON (MVP)<br/>repositories/json/*"]
-  MONGO["Implémentation MongoDB<br/>(prévue)"]
+  JSON["Implémentation JSON<br/>repositories/json/*<br/><i>développement hors ligne, tests</i>"]
+  MONGO["Implémentation MongoDB<br/>repositories/mongo/*<br/><i>production (Atlas)</i>"]
   ROOT["container.js<br/><i>racine de composition</i>"]
 
   HTTP --> SVC
@@ -34,11 +34,17 @@ flowchart TB
   MONGO -. implémente .-> CONTRACTS
   ROOT -. assemble .-> HTTP
   ROOT -. choisit .-> JSON
+  ROOT -. choisit .-> MONGO
 ```
 
-`container.js` est le **seul** fichier qui connaît les classes concrètes. Passer à MongoDB, c'est
-écrire `repositories/mongo/*` (qui étendent les mêmes contrats) et changer deux lignes dans
-`container.js` : aucun service ni aucune route ne change.
+`container.js` est le **seul** fichier qui connaît les classes concrètes. Il choisit MongoDB si
+`MONGODB_URI` est définie, sinon le fichier JSON : aucun service ni aucune route ne voit la
+différence. Les mêmes tests de contrat (`backend/test/contracts/`) tournent sur les deux
+implémentations (MongoDB dans la CI, avec un service `mongo:8`).
+
+Même principe pour les services externes : l'envoi d'e-mails (`EmailSender`, implémenté par
+`ResendEmailSender`, `ConsoleEmailSender` et `InMemoryEmailSender` pour les tests) et le modèle
+de langage (`LlmClient`).
 
 ## 3. Diagramme de classes
 
@@ -83,10 +89,23 @@ classDiagram
     <<abstract>>
     +record(entry) Promise~void~
   }
-  class MessageRepository {
+  class ContactMessageRepository {
     <<abstract>>
     +create(data) Promise~Message~
     +findAll() Promise~Message[]~
+  }
+  class InboxRepository {
+    <<abstract>>
+    +findForUser(userId) Promise~Thread[]~
+    +findOrCreate(participants, courseId) Promise~Thread~
+    +recordMessage(threadId, recipientId, last) Promise~void~
+    +markRead(threadId, userId) Promise~void~
+    +unreadTotal(userId) Promise~number~
+  }
+  class DirectMessageRepository {
+    <<abstract>>
+    +create(data) Promise~DirectMessage~
+    +findByThread(threadId, limit) Promise~DirectMessage[]~
   }
 
   %% ---------- Implémentation JSON ----------
@@ -104,7 +123,18 @@ classDiagram
   class JsonQuestionRepository
   class JsonMasteryRepository
   class JsonAnswerRepository
-  class JsonMessageRepository
+  class JsonContactMessageRepository
+
+  %% ---------- Implémentation MongoDB (mêmes contrats) ----------
+  class MongoDatabase {
+    -client
+    +open() Promise
+    +ping() Promise
+    +close() Promise
+    +collection(name) Collection
+  }
+  class MongoUserRepository
+  class MongoMasteryRepository
 
   UserRepository <|-- JsonUserRepository
   CredentialRepository <|-- JsonCredentialRepository
@@ -112,9 +142,13 @@ classDiagram
   QuestionRepository <|-- JsonQuestionRepository
   MasteryRepository <|-- JsonMasteryRepository
   AnswerRepository <|-- JsonAnswerRepository
-  MessageRepository <|-- JsonMessageRepository
+  ContactMessageRepository <|-- JsonContactMessageRepository
   JsonUserRepository --> JsonFileDatabase
   JsonMasteryRepository --> JsonFileDatabase
+  UserRepository <|-- MongoUserRepository
+  MasteryRepository <|-- MongoMasteryRepository
+  MongoUserRepository --> MongoDatabase
+  MongoMasteryRepository --> MongoDatabase
 
   %% ---------- Sécurité ----------
   class PasswordHasher {
@@ -155,6 +189,16 @@ classDiagram
   class ContactService {
     +send(input, userId)
   }
+  class InboxService {
+    +list(user)
+    +open(user, threadId)
+    +start(user, input)
+    +reply(user, threadId, input)
+  }
+  class EmailSender {
+    <<abstract>>
+    +send(email) Promise~id~
+  }
 
   AuthService --> UserRepository
   AuthService --> CredentialRepository
@@ -169,7 +213,10 @@ classDiagram
   TeacherService --> UserRepository
   TeacherService --> MasteryRepository
   ProfileService --> UserRepository
-  ContactService --> MessageRepository
+  ContactService --> ContactMessageRepository
+  ContactService --> EmailSender
+  InboxService --> InboxRepository
+  InboxService --> DirectMessageRepository
 
   %% ---------- Erreurs ----------
   class AppError {
@@ -192,8 +239,8 @@ classDiagram
 ### Où est le polymorphisme, et pourquoi
 
 1. **Repositories.** Les services manipulent un `UserRepository`, jamais un `JsonUserRepository`.
-   N'importe quelle sous-classe peut être substituée (principe de Liskov) : JSON aujourd'hui,
-   MongoDB demain, une base en mémoire pour des tests. Un contrat ne peut pas être instancié
+   N'importe quelle sous-classe peut être substituée (principe de Liskov) : MongoDB en
+   production, le fichier JSON en développement et dans les tests. Un contrat ne peut pas être instancié
    directement (`new UserRepository()` lève une erreur), et une méthode oubliée dans une
    implémentation échoue clairement (« n'est pas implémentée »).
 2. **Erreurs.** Le gestionnaire d'erreurs ne connaît que `AppError` : il demande son `status` et
@@ -353,7 +400,7 @@ ancrée dans le cours.
 | Des leçons, pas seulement des quiz | `Lesson` (sections, formules, exemple résolu), une par chapitre |
 | De vrais exercices | 5 types de questions polymorphes, 3 niveaux de difficulté, indices, corrigé détaillé |
 | « Est-ce ton cours ? » | `CourseAccessPolicy` : voir / étudier / éditer, règles dans `shared/access-rules.js` |
-| Une plateforme intelligente | `AiService` derrière le contrat `LlmClient` (Ollama en local, ou Groq) |
+| Une plateforme intelligente | `AiService` derrière le contrat `LlmClient` (Groq, API en ligne) |
 
 ### Modèle du domaine (complété)
 
@@ -447,7 +494,6 @@ classDiagram
     +complete(messages, options) Promise~string~
     +completeJson(messages, options) Promise~object~
   }
-  class OllamaClient { baseUrl; model; timeout; +ready() }
   class GroqClient { -apiKey; model; timeout }
   class DisabledLlmClient { enabled = false }
   class FakeLlmClient { calls }
@@ -458,7 +504,6 @@ classDiagram
     +insights(user, courseId)
     +generate(user, input)
   }
-  LlmClient <|-- OllamaClient
   LlmClient <|-- GroqClient
   LlmClient <|-- DisabledLlmClient
   LlmClient <|-- FakeLlmClient
@@ -469,11 +514,12 @@ classDiagram
 ```
 
 - **Choix du fournisseur** : la fabrique `createLlmClient(config)` lit `AI_PROVIDER`
-  (`ollama`, `groq`, `none`) ; c'est le seul endroit qui connaît les classes concrètes.
-  Passer de Groq à Ollama n'a demandé qu'une sous-classe et un cas de plus : aucune ligne
-  d'`AiService` n'a changé (principe ouvert/fermé).
-- **Ollama (local)** : aucune clé, et les données ne quittent pas le serveur. `ready()`
-  vérifie qu'Ollama répond et que le modèle est téléchargé : sinon le site cache les boutons IA.
+  (`groq` ou `none`) ; c'est le seul endroit qui connaît les classes concrètes. Ajouter un
+  fournisseur = une sous-classe et un cas de plus : aucune ligne d'`AiService` ne change
+  (principe ouvert/fermé).
+- **Groq (en ligne)** : la clé `GROQ_API_KEY` reste sur le serveur ; la question et les
+  passages du cours utiles sont envoyés à Groq. Quand Groq est très demandé (429), l'utilisateur
+  lit « L'assistant est très demandé, réessaie dans une minute » (503, code `ai_busy`).
 - **Ancrage dans le cours** : chaque demande contient la leçon (tuteur, générateur), le corrigé
   (explication d'une erreur) ou les résultats (bilan, analyse de classe).
 - **Le modèle ne décide de rien seul** : les exercices générés passent par `validateQuestion`
@@ -495,7 +541,7 @@ sequenceDiagram
   participant A as AiService
   participant C as CourseAccessPolicy
   participant L as LessonRepository
-  participant G as LlmClient (Ollama ou Groq)
+  participant G as LlmClient (Groq)
 
   E->>P: « Pourquoi fe ≥ 2B ? »
   P->>R: POST /api/ai/tutor { conceptId, message, history }

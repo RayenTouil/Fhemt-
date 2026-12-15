@@ -11,7 +11,9 @@
 // chemins et les mêmes titres : ajouter une page à l'un sans l'autre fait échouer `ng test`.
 //
 // index: true  = page publique, annoncée aux moteurs de recherche ;
-// index: false = page réservée (connexion obligatoire) : <meta name="robots" content="noindex">.
+// index: false = <meta name="robots" content="noindex"> : toute page réservée (connexion
+//                obligatoire), et les pages publiques sans intérêt pour un moteur de recherche
+//                (le lien « nouveau mot de passe » reçu par e-mail).
 
 export const SITE_URL = 'https://fhemt.me';
 
@@ -38,11 +40,43 @@ export const PAGES = [
     index: true,
   },
   {
+    path: 'mentions-legales',
+    title: 'Mentions légales · Fhemt ?',
+    description: 'Qui publie Fhemt ?, qui héberge le site et sous quelle licence est son code.',
+    index: true,
+  },
+  {
+    path: 'confidentialite',
+    title: 'Confidentialité · Fhemt ?',
+    description:
+      "Ce que Fhemt ? enregistre, où, combien de temps, et comment demander l'accès à tes données ou leur suppression.",
+    index: true,
+  },
+  {
     path: 'login',
     title: 'Connexion · Fhemt ?',
     description:
       'Connecte-toi ou crée ton compte Fhemt ? pour suivre ta maîtrise, chapitre par chapitre.',
     index: true,
+  },
+  {
+    path: 'forgot-password',
+    title: 'Mot de passe oublié · Fhemt ?',
+    description:
+      'Mot de passe oublié ? Reçois par e-mail un lien pour choisir un nouveau mot de passe Fhemt ?.',
+    index: false,
+  },
+  {
+    path: 'reset-password',
+    title: 'Nouveau mot de passe · Fhemt ?',
+    description: 'Choisis un nouveau mot de passe pour ton compte Fhemt ?.',
+    index: false,
+  },
+  {
+    path: 'messages',
+    title: 'Messages · Fhemt ?',
+    description: 'La messagerie de Fhemt ? : écris à tes enseignants ou à tes étudiants.',
+    index: false,
   },
   {
     path: 'courses',

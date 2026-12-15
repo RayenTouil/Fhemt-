@@ -13,6 +13,7 @@ export {
   validateConcept,
   validateContact,
   validateCourse,
+  validateDirectMessage,
   validateLesson,
   validateLogin,
   validateProfile,

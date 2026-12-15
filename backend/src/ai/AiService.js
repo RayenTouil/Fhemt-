@@ -36,9 +36,9 @@ export class AiService {
   }
 
   // enabled : le site affiche les fonctions IA ; search : comment l'assistant cherche dans le
-  // cours ('semantic' = par le sens et par les mots, 'lexical' = par les mots).
+  // cours ('lexical' = par les mots, BM25).
   async status() {
-    return { enabled: await this.llm.ready(), search: this.knowledge?.semantic ? 'semantic' : 'lexical' };
+    return { enabled: await this.llm.ready(), search: 'lexical' };
   }
 
   #spend(user) {

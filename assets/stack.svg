@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" lang="fr" aria-label="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. IA : Ollama (modèle local) et Groq (en ligne). Prochaines étapes : MongoDB, Firebase Auth, Render (l'API en ligne).">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" lang="fr" aria-label="Langages : HTML, CSS, TypeScript, JavaScript, JSON. Frontend et backend : Angular 22, Node.js, Express 5, RxJS. Qualité et mise en ligne : Vitest, node:test, GitHub Actions, GitHub Pages, Namecheap. Données et services : MongoDB Atlas, Render (l'API en ligne), Resend (e-mails), Groq (IA). Prochaine étape : la connexion avec un compte Google.">
   <title>Fhemt ? — langages et technologies</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2550"/><stop offset="1" stop-color="#13428C"/></linearGradient>
@@ -113,42 +113,42 @@
       <circle cx="723.0" cy="145" r="5" fill="#DE3723"/>
       <text x="736.0" y="150" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Namecheap</text>
     </g>
-    <text x="32" y="197" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#E8A33D" opacity="0">IA<animate attributeName="opacity" from="0" to="1" begin="0.55s" dur="0.5s" fill="freeze"/></text>
+    <text x="32" y="197" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#E8A33D" opacity="0">DONNÉES · SERVICES<animate attributeName="opacity" from="0" to="1" begin="0.55s" dur="0.5s" fill="freeze"/></text>
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0.94s" dur="0.35s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="0.94s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
-      <rect x="200.0" y="176" width="94.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
-      <circle cx="217.0" cy="193" r="5" fill="#FFFFFF"/>
-      <text x="230.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Ollama</text>
+      <rect x="200.0" y="176" width="150.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <circle cx="217.0" cy="193" r="5" fill="#47A248"/>
+      <text x="230.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">MongoDB Atlas</text>
     </g>
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="1.00s" dur="0.35s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.00s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
-      <rect x="304.0" y="176" width="76.8" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
-      <circle cx="321.0" cy="193" r="5" fill="#F55036"/>
-      <text x="334.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Groq</text>
+      <rect x="360.0" y="176" width="89.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <circle cx="377.0" cy="193" r="5" fill="#46E3B7"/>
+      <text x="390.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Render</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.06s" dur="0.35s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.06s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
+      <rect x="459.0" y="176" width="90.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <circle cx="476.0" cy="193" r="5" fill="#B8C2D3"/>
+      <text x="489.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Resend</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="1.12s" dur="0.35s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.12s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
+      <rect x="559.0" y="176" width="76.8" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <circle cx="576.0" cy="193" r="5" fill="#F55036"/>
+      <text x="589.0" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Groq</text>
     </g>
     <text x="32" y="245" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#9FB3D6" opacity="0">PROCHAINES ÉTAPES<animate attributeName="opacity" from="0" to="1" begin="0.70s" dur="0.5s" fill="freeze"/></text>
     <g opacity="0">
-      <animate attributeName="opacity" from="0" to="0.55" begin="1.06s" dur="0.35s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.06s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
-      <rect x="200.0" y="224" width="111.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="4 3"/>
-      <circle cx="217.0" cy="241" r="5" fill="#47A248"/>
-      <text x="230.0" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">MongoDB</text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" from="0" to="0.55" begin="1.12s" dur="0.35s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.12s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
-      <rect x="321.0" y="224" width="134.2" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="4 3"/>
-      <circle cx="338.0" cy="241" r="5" fill="#FFCA28"/>
-      <text x="351.0" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Firebase Auth</text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" from="0" to="0.55" begin="1.18s" dur="0.35s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.18s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
-      <rect x="465.2" y="224" width="89.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="4 3"/>
-      <circle cx="482.2" cy="241" r="5" fill="#46E3B7"/>
-      <text x="495.2" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Render</text>
+      <animate attributeName="opacity" from="0" to="0.55" begin="1.20s" dur="0.35s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="1.20s" dur="0.45s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1" fill="freeze"/>
+      <rect x="200.0" y="224" width="166.0" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="4 3"/>
+      <circle cx="217.0" cy="241" r="5" fill="#4285F4"/>
+      <text x="230.0" y="246" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F2F5FA">Connexion Google</text>
     </g>
   </g>
 </svg>

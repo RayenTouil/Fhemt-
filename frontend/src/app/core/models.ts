@@ -236,6 +236,34 @@ export interface Heatmap {
   blockingConcept: { id: string; title: string; average: number } | null;
 }
 
+// ---- Messagerie (GET/POST /api/inbox) ------------------------------------------------
+// De l'autre personne, le serveur ne donne que son nom et son rôle (jamais son e-mail).
+export interface InboxPerson {
+  id: string | null;
+  name: string;
+  role: Role | null;
+}
+export interface InboxThread {
+  id: string;
+  other: InboxPerson;
+  course: CourseRef | null;
+  lastMessage: { senderId: string; preview: string; at: string } | null;
+  lastMessageAt: string;
+  unread: number;
+}
+export interface DirectMessage {
+  id: string;
+  threadId: string;
+  senderId: string;
+  text: string;
+  at: string;
+}
+export interface InboxPrepare {
+  recipient: InboxPerson;
+  course: CourseRef | null;
+  threadId: string | null;
+}
+
 // ---- IA ---------------------------------------------------------------------------
 export interface ChatMessage {
   role: 'user' | 'assistant';

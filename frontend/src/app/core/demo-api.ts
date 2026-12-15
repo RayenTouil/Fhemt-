@@ -34,6 +34,7 @@ import { typeOf } from '@fhemt/shared/question-types.js';
 import type { ExamSource } from '@fhemt/shared/exam-rules.js';
 import { mergeNewSeed } from '@fhemt/shared/seed-merge.js';
 import type { ExamHost, StoredAttempt } from './demo-exams';
+import { DEMO_PASSWORD } from './demo-password';
 import { ApiContract } from './api';
 import { AuthService } from './auth';
 import {
@@ -53,11 +54,14 @@ import {
   CourseDetail,
   CourseInput,
   CourseSummary,
+  DirectMessage,
   ExamResponse,
   ExamResult,
   ExamSummary,
   GenerateResponse,
   Heatmap,
+  InboxPrepare,
+  InboxThread,
   Lesson,
   LessonResponse,
   MasteryResponse,
@@ -120,7 +124,7 @@ interface DemoState {
   credentials: Credential[];
   examAttempts: StoredAttempt[];
 }
-type LocalCollection = 'credentials' | 'examAttempts';
+type LocalCollection = 'credentials' | 'examAttempts' | 'messages';
 type SeededCollection = Exclude<keyof DemoState, LocalCollection>;
 const SEEDED: SeededCollection[] = [
   'users',
@@ -130,14 +134,16 @@ const SEEDED: SeededCollection[] = [
   'lessons',
   'questions',
   'mastery',
-  'messages',
   'exams',
 ];
 
-// Le mot de passe des comptes de démonstration (le même que dans backend/data/seed).
-export const DEMO_PASSWORD = 'fhemt-demo';
+// Le mot de passe des comptes de démonstration : core/demo-password.ts.
+export { DEMO_PASSWORD };
 const BAD_CREDENTIALS = 'E-mail ou mot de passe incorrect.';
 const NOT_LOGGED_IN = "Connecte-toi d'abord.";
+// Les fonctions de la version de production (e-mails, messagerie…) ne sont pas recopiées
+// dans le mode démo : elles ont besoin du vrai serveur.
+const SERVER_ONLY = 'Cette fonction nécessite le serveur.';
 const AI_DISABLED =
   "L'IA a besoin du serveur (sa clé ne peut pas être publiée sur un site statique). Lance le backend pour l'essayer.";
 const STORAGE_KEY = 'fhemt.demo';
@@ -174,6 +180,7 @@ export class DemoApi implements ApiContract {
           ...Object.fromEntries(SEEDED.filter((k) => stored?.[k]).map((k) => [k, stored![k]])),
           credentials: stored?.credentials ?? [],
           examAttempts: stored?.examAttempts ?? [],
+          messages: stored?.messages ?? [],
         } as DemoState;
         if (stored) {
           const added = mergeNewSeed(
@@ -571,6 +578,35 @@ export class DemoApi implements ApiContract {
       this.save();
       return of({ user: { ...user } });
     });
+  }
+
+  // « Mot de passe oublié » : il faut envoyer un e-mail, donc le serveur (503).
+  forgotPassword(): Observable<{ ok: boolean; message: string }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+
+  resetPassword(): Observable<{ ok: boolean; message: string }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+
+  // La messagerie relie de vraies personnes : seulement avec le serveur (503).
+  inbox(): Observable<{ threads: InboxThread[]; unread: number }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxUnread(): Observable<{ unread: number }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxPrepare(): Observable<InboxPrepare> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxThread(): Observable<{ thread: InboxThread; messages: DirectMessage[] }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxStart(): Observable<{ threadId: string; message: DirectMessage }> {
+    return this.fail(503, SERVER_ONLY);
+  }
+  inboxReply(): Observable<{ threadId: string; message: DirectMessage }> {
+    return this.fail(503, SERVER_ONLY);
   }
 
   // POST /api/contact : ouvert à tous, même sans compte.

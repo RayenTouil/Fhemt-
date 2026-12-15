@@ -25,6 +25,7 @@ export const LIMITS = {
   lessonIntro: { min: 10, max: 1500 },
   lessonBody: { min: 10, max: 4000 },
   tutorMessage: { min: 2, max: 1000 },
+  directMessage: { min: 1, max: 2000 },
 };
 
 export const CONTACT_SUBJECTS = ['Question sur le cours', 'Signaler un problème', 'Suggestion', 'Autre'];
@@ -44,6 +45,13 @@ function checkEmail(errors, value) {
   else if (value.length > LIMITS.email.max || !EMAIL_PATTERN.test(value)) {
     errors.email = 'Saisis une adresse e-mail valide (ex. : toi@supcom.tn).';
   }
+}
+
+// La règle d'un NOUVEAU mot de passe (inscription et réinitialisation) : 8 à 128 caractères.
+function checkNewPassword(errors, password) {
+  if (!password) errors.password = 'Ce champ est obligatoire.';
+  else if (password.length > LIMITS.password.max) errors.password = `${LIMITS.password.max} caractères maximum.`;
+  else if (password.length < LIMITS.password.min) errors.password = `Au moins ${LIMITS.password.min} caractères.`;
 }
 
 // POST /api/auth/login : on vérifie seulement la forme (le mot de passe n'est jamais nettoyé).
@@ -66,9 +74,36 @@ export function validateRegistration(body = {}) {
   const { value: login, errors } = validateLogin(body);
   const value = { ...login, name: text(body.name) };
   checkText(errors, 'name', value.name, LIMITS.name);
-  if (value.password && value.password.length < LIMITS.password.min) {
-    errors.password = `Au moins ${LIMITS.password.min} caractères.`;
-  }
+  checkNewPassword(errors, value.password);
+  return { value, errors };
+}
+
+// POST /api/auth/forgot-password : seulement une adresse bien formée.
+export function validateForgotPassword(body = {}) {
+  const value = { email: text(body.email).toLowerCase() };
+  const errors = {};
+  checkEmail(errors, value.email);
+  return { value, errors };
+}
+
+// POST /api/auth/reset-password : le jeton du lien reçu par e-mail et le nouveau mot de passe,
+// avec la même règle qu'à l'inscription.
+export function validateResetPassword(body = {}) {
+  const value = {
+    token: text(body.token),
+    password: typeof body.password === 'string' ? body.password : '',
+  };
+  const errors = {};
+  if (!value.token || value.token.length > 200) errors.token = 'Lien incomplet : demande un nouveau lien.';
+  checkNewPassword(errors, value.password);
+  return { value, errors };
+}
+
+// POST /api/inbox et /api/inbox/:threadId : un message de la messagerie (1 à 2 000 caractères).
+export function validateDirectMessage(body = {}) {
+  const value = { text: text(body.text) };
+  const errors = {};
+  checkText(errors, 'text', value.text, LIMITS.directMessage);
   return { value, errors };
 }
 

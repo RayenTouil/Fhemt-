@@ -31,9 +31,31 @@ export const routes: Routes = [
     title: 'Contact · Fhemt ?',
   },
   {
+    path: 'mentions-legales',
+    loadComponent: () => import('./pages/legal/legal-notice').then((m) => m.LegalNotice),
+    title: 'Mentions légales · Fhemt ?',
+  },
+  {
+    path: 'confidentialite',
+    loadComponent: () => import('./pages/legal/privacy').then((m) => m.Privacy),
+    title: 'Confidentialité · Fhemt ?',
+  },
+  {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
     title: 'Connexion · Fhemt ?',
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./pages/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+    title: 'Mot de passe oublié · Fhemt ?',
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./pages/reset-password/reset-password').then((m) => m.ResetPassword),
+    title: 'Nouveau mot de passe · Fhemt ?',
   },
 
   // Cours et leçons (connexion obligatoire)
@@ -54,6 +76,20 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/lesson/lesson').then((m) => m.LessonPage),
     canActivate: [authGuard],
     title: 'Leçon · Fhemt ?',
+  },
+
+  // Messagerie (connexion obligatoire)
+  {
+    path: 'messages',
+    loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+    title: 'Messages · Fhemt ?',
+  },
+  {
+    path: 'messages/:threadId',
+    loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
+    canActivate: [authGuard],
+    title: 'Messages · Fhemt ?',
   },
 
   // Espace étudiant (connexion obligatoire)

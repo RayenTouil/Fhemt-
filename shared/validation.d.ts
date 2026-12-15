@@ -11,6 +11,10 @@ export interface LoginInput {
 export interface RegistrationInput extends LoginInput {
   name: string;
 }
+export interface ResetPasswordInput {
+  token: string;
+  password: string;
+}
 export interface ContactValue {
   name: string;
   email: string;
@@ -47,12 +51,25 @@ export declare const LIMITS: {
   readonly lessonIntro: Limit;
   readonly lessonBody: Limit;
   readonly tutorMessage: Limit;
+  readonly directMessage: Limit;
 };
 export declare const CONTACT_SUBJECTS: readonly string[];
 export declare const UI_MODES: readonly UiMode[];
 
 export declare function validateLogin(input: Partial<LoginInput>): {
   value: LoginInput;
+  errors: FieldErrors;
+};
+export declare function validateDirectMessage(input: { text?: string }): {
+  value: { text: string };
+  errors: FieldErrors;
+};
+export declare function validateForgotPassword(input: { email?: string }): {
+  value: { email: string };
+  errors: FieldErrors;
+};
+export declare function validateResetPassword(input: Partial<ResetPasswordInput>): {
+  value: ResetPasswordInput;
   errors: FieldErrors;
 };
 export declare function validateRegistration(input: Partial<RegistrationInput>): {

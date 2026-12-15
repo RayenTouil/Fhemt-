@@ -6,6 +6,7 @@ import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { AssistantPanel } from './shared/assistant-panel/assistant-panel';
 import { DEMO_MODE } from './core/api';
+import { ServerWake } from './core/server-wake';
 
 // La coquille de l'application : la barre de navigation en haut, la page courante au milieu
 // (<router-outlet> : le routeur y affiche la page de l'URL), le pied de page en bas, et le
@@ -19,11 +20,19 @@ import { DEMO_MODE } from './core/api';
     <app-navbar />
     @if (demo) {
       <aside class="demo-banner" aria-label="Mode démo">
-        <strong>Mode démo</strong> · ce site public n'a pas de serveur derrière lui : les données et
+        <strong>Mode démo</strong> · cette version n'a pas de serveur derrière elle : les données et
         les règles s'exécutent dans ton navigateur et ta progression reste sur cet appareil. La
-        version complète, avec l'API Express, se lance en local (voir le README).
+        version complète est en ligne sur fhemt.me.
       </aside>
     }
+    <!-- Annoncé par les lecteurs d'écran ; vide la plupart du temps -->
+    <div class="wake-status" role="status" aria-live="polite">
+      @if (wake.waking()) {
+        <p class="alert alert--info wake-banner">
+          Le serveur se réveille, cela peut prendre jusqu'à une minute…
+        </p>
+      }
+    </div>
     <main #main id="contenu" class="page" tabindex="-1">
       <router-outlet />
     </main>
@@ -37,6 +46,7 @@ import { DEMO_MODE } from './core/api';
 })
 export class App {
   readonly demo = DEMO_MODE;
+  readonly wake = inject(ServerWake);
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {

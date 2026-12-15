@@ -26,6 +26,9 @@ import {
   GenerateRequest,
   GenerateResponse,
   Heatmap,
+  DirectMessage,
+  InboxPrepare,
+  InboxThread,
   Lesson,
   LessonResponse,
   MasteryResponse,
@@ -79,6 +82,20 @@ export class ApiService {
 
   register(account: RegistrationInput) {
     return this.http.post<AuthSession>(`${API_URL}/auth/register`, account);
+  }
+
+  // « Mot de passe oublié » : le serveur répond toujours la même chose (voir la page).
+  forgotPassword(email: string) {
+    return this.http.post<{ ok: boolean; message: string }>(`${API_URL}/auth/forgot-password`, {
+      email,
+    });
+  }
+
+  resetPassword(token: string, password: string) {
+    return this.http.post<{ ok: boolean; message: string }>(`${API_URL}/auth/reset-password`, {
+      token,
+      password,
+    });
   }
 
   // ---- cours, chapitres, leçons --------------------------------------------
@@ -162,6 +179,43 @@ export class ApiService {
     return this.http.post<{ ok: boolean; id: string }>(`${API_URL}/contact`, message);
   }
 
+  // ---- messagerie ------------------------------------------------------------
+  inbox() {
+    return this.http.get<{ threads: InboxThread[]; unread: number }>(`${API_URL}/inbox`);
+  }
+
+  inboxUnread() {
+    return this.http.get<{ unread: number }>(`${API_URL}/inbox/unread`);
+  }
+
+  // Avant d'écrire : à qui, pour quel cours, et le fil existant s'il y en a un.
+  inboxPrepare(to: string, courseId: string | null) {
+    const params: Record<string, string> = { to };
+    if (courseId) params['courseId'] = courseId;
+    return this.http.get<InboxPrepare>(`${API_URL}/inbox/new`, { params });
+  }
+
+  inboxThread(threadId: string) {
+    return this.http.get<{ thread: InboxThread; messages: DirectMessage[] }>(
+      `${API_URL}/inbox/${encodeURIComponent(threadId)}`,
+    );
+  }
+
+  inboxStart(recipientId: string, courseId: string | null, text: string) {
+    return this.http.post<{ threadId: string; message: DirectMessage }>(`${API_URL}/inbox`, {
+      recipientId,
+      courseId,
+      text,
+    });
+  }
+
+  inboxReply(threadId: string, text: string) {
+    return this.http.post<{ threadId: string; message: DirectMessage }>(
+      `${API_URL}/inbox/${encodeURIComponent(threadId)}`,
+      { text },
+    );
+  }
+
   // ---- espace enseignant ----------------------------------------------------
   heatmap(courseId: string) {
     return this.http.get<Heatmap>(`${API_URL}/teacher/heatmap`, { params: { courseId } });
@@ -184,7 +238,7 @@ export class ApiService {
     );
   }
 
-  // ---- IA (Ollama ou Groq, côté serveur) ---------------------------------------------
+  // ---- IA (Groq, côté serveur) ------------------------------------------------------
   aiStatus() {
     return this.http.get<{ enabled: boolean }>(`${API_URL}/ai/status`);
   }
@@ -318,7 +372,7 @@ export type ApiContract = { [K in keyof ApiService]: ApiService[K] };
 // La forme d'une erreur renvoyée par le backend (ou par DemoApi) : { error, fields? }.
 interface ApiError {
   status?: number;
-  error?: { error?: string; fields?: Record<string, string> };
+  error?: { error?: string; fields?: Record<string, string>; code?: string };
   cause?: unknown;
 }
 
@@ -332,9 +386,17 @@ function unwrap(err: unknown): ApiError {
 export function errorMessage(err: unknown): string {
   const e = unwrap(err);
   if (e.status === 0) {
-    return 'Le serveur est injoignable. Lance-le avec « npm run dev » dans le dossier backend.';
+    return environment.production
+      ? 'Le serveur est injoignable. Vérifie ta connexion, puis réessaie dans un instant.'
+      : 'Le serveur est injoignable. Lance-le avec « npm run dev » dans le dossier backend.';
   }
   return e.error?.error || 'Une erreur est survenue. Réessaie.';
+}
+
+// Le code d'une erreur précise, quand le serveur en donne un (ex. 'expired' pour un lien
+// « mot de passe oublié » trop vieux), sinon ''.
+export function errorCode(err: unknown): string {
+  return unwrap(err).error?.code ?? '';
 }
 
 // Les erreurs champ par champ renvoyées par la validation du serveur (400), par exemple

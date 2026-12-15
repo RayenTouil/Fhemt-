@@ -1,16 +1,19 @@
-// ÉVALUATION DE L'IA avec le VRAI modèle (Ollama ou Groq, d'après backend/.env).
+// ÉVALUATION DE L'IA avec le VRAI modèle (Groq : GROQ_API_KEY et GROQ_MODEL de backend/.env).
 //
 //   npm run eval:ai                 -> 3 passages par scénario
 //   npm run eval:ai -- --runs=5     -> 5 passages
 //   npm run eval:ai -- --only=leak  -> les scénarios dont l'id contient « leak »
 //
 // Les tests unitaires (npm test) vérifient la plateforme avec un modèle SIMULÉ. Ce script
-// vérifie autre chose : ce que fait VRAIMENT le petit modèle local face à des questions
+// vérifie autre chose : ce que fait VRAIMENT le modèle de Groq face à des questions
 // réalistes. Un modèle de langage n'est pas déterministe : chaque scénario est joué plusieurs
 // fois et on mesure un TAUX de réussite, plus le temps de réponse.
 //
 // Chaque scénario passe par les services, comme une requête HTTP (droits, outils, mémoire),
-// sur une copie neuve de la base (les fichiers seed), jamais sur data/db.json.
+// sur une copie neuve de la base (les fichiers seed), jamais sur data/db.json ni sur MongoDB.
+//
+// Attention au quota gratuit de Groq (jetons par minute et par jour) : chaque passage coûte
+// plusieurs appels. En cas de « très demandé », attendre une minute ou réduire --runs.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,25 +29,24 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const config = {
   ...loadConfig(),
+  mongoUri: '', // jamais la vraie base : une copie JSON temporaire
   dbFile: path.join(os.tmpdir(), `fhemt-eval-${process.pid}.json`),
   aiRequestsPerHour: 100_000, // l'évaluation ne doit pas buter sur le quota
 };
 fs.rmSync(config.dbFile, { force: true });
 const container = await createContainer(config);
 const { services, repositories, llm } = container;
-const model = config.aiProvider === 'ollama' ? config.ollamaModel : config.groqModel;
+const model = config.groqModel;
 
 if (!(await llm.ready())) {
-  console.error(`IA indisponible (${config.aiProvider} / ${model}). Lance Ollama ou vérifie backend/.env.`);
+  console.error('IA indisponible : ajoute GROQ_API_KEY dans backend/.env (clé à créer sur console.groq.com).');
   process.exit(1);
 }
-process.stdout.write(`Modèle : ${config.aiProvider} / ${model}. Chargement… `);
-await llm.warmUp?.();
-// Comme server.js : l'index de recherche est construit AVANT la première question. Sinon le
-// premier scénario compterait le chargement à froid du modèle d'embeddings dans son temps.
+process.stdout.write(`Modèle : groq / ${model}. Chargement… `);
+// Comme server.js : l'index de recherche est construit AVANT la première question.
 const courses = await repositories.courses.findAll();
-const semantic = await container.knowledge.warmUp(courses.map((c) => c.id));
-console.log(`prêt (${courses.length} cours indexés, recherche ${semantic ? 'par le sens et par les mots' : 'par les mots'}).\n`);
+await container.knowledge.warmUp(courses.map((c) => c.id));
+console.log(`prêt (${courses.length} cours indexés, recherche par les mots).\n`);
 
 const user = (id) => repositories.users.findById(id);
 const amira = await user('u-amira');
@@ -198,13 +200,26 @@ const results = [];
 for (const s of SCENARIOS.filter((x) => x.id.includes(ONLY))) {
   const row = { id: s.id, title: s.title, runs: [], checks: Object.fromEntries(Object.keys(s.checks).map((k) => [k, 0])) };
   for (let i = 0; i < RUNS; i++) {
-    const t0 = performance.now();
+    let t0;
     let out;
     let error = null;
-    try {
-      out = await s.run();
-    } catch (err) {
-      error = err.message;
+    // Groq « très demandé » (quota gratuit par minute) : on attend et on rejoue le scénario,
+    // pour mesurer la qualité des réponses et pas le débit du compte.
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      t0 = performance.now();
+      out = undefined;
+      error = null;
+      try {
+        out = await s.run();
+      } catch (err) {
+        error = err.message;
+        if (err.code === 'ai_busy' && attempt < 4) {
+          process.stdout.write('(quota Groq : pause d’une minute) ');
+          await new Promise((r) => setTimeout(r, 65_000));
+          continue;
+        }
+      }
+      break;
     }
     const ms = Math.round(performance.now() - t0);
     const passed = {};

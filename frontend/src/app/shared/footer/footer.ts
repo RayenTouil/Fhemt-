@@ -11,6 +11,8 @@ import { RouterLink } from '@angular/router';
         <ul class="footer__links">
           <li><a routerLink="/about">À propos</a></li>
           <li><a routerLink="/contact">Contact</a></li>
+          <li><a routerLink="/mentions-legales">Mentions légales</a></li>
+          <li><a routerLink="/confidentialite">Confidentialité</a></li>
           <li>
             <a href="https://github.com/RayenTouil/Fhemt-" target="_blank" rel="noopener">
               Code source sur GitHub<span class="visually-hidden"> (nouvel onglet)</span>

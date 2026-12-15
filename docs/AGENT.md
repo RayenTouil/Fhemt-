@@ -11,7 +11,10 @@ Code : `backend/src/ai/` (agent, interactions, outils, recherche dans le cours, 
 ## 0. Ce qu'on a repris des assistants en production
 
 Chaque fonction de l'agent reprend un mécanisme qui a fait ses preuves dans une application
-réelle, adapté à un petit modèle local (qwen2.5:3b, 4 Go de mémoire vidéo).
+réelle. Le modèle de langue est celui de **Groq** (`openai/gpt-oss-120b` par défaut,
+`qwen/qwen3.8-27b` en secours quand son quota est atteint ; réglables avec `GROQ_MODEL` et
+`GROQ_FALLBACK_MODEL`). Les garde-fous ont été mis au point avec un modèle bien plus petit
+(3 milliards de paramètres, sur l'ordinateur de l'équipe) : ils restent actifs avec Groq.
 
 | Application | Ce qu'elle fait | Chez Fhemt ? |
 |-------------|-----------------|--------------|
@@ -21,7 +24,7 @@ réelle, adapté à un petit modèle local (qwen2.5:3b, 4 Go de mémoire vidéo)
 | ChatGPT, Copilot | réponse **en direct** et ce que fait l'assistant (« Searching… ») | streaming : « Je cherche dans le cours… », puis le texte au fil de l'eau (§ 11) |
 | ChatGPT, Copilot | 👍 / 👎 sur chaque réponse | notes gardées ; les 👎 remontent **anonymes** à l'enseignant, par chapitre (§ 6) |
 | Duolingo Max (« Explain my answer ») | expliquer une erreur juste après la correction | bouton « Pourquoi ? » (`ExplainMistakeInteraction`) |
-| Sorties structurées (OpenAI, Ollama) | une réponse JSON **contrainte** par un schéma | bilan, analyse de classe et générateur : un identifiant de chapitre ne peut être qu'un chapitre réel |
+| Sorties structurées (OpenAI, Groq) | une réponse JSON d'une forme connue (schéma) | bilan, analyse de classe et générateur : réponse en mode JSON, puis vérifiée dans le code ; un chapitre inventé est écarté |
 | Les équipes qui livrent des LLM | une **évaluation** répétable avec le vrai modèle, avant chaque changement | `npm run eval:ai` : 12 scénarios joués 3 fois (§ 13) |
 
 ## 1. Principes
@@ -32,7 +35,7 @@ réelle, adapté à un petit modèle local (qwen2.5:3b, 4 Go de mémoire vidéo)
 | **Il guide, il ne fait pas à la place** | Face à un exercice, il donne une piste et la démarche, pas la réponse ; pendant un quiz, c'est **vérifié dans le code**. |
 | **Il lit et propose, il ne modifie rien** | Ses outils lisent des données ou proposent un **bouton** (ouvrir une leçon, un quiz…). Aucune écriture. |
 | **Il n'en sait pas plus que l'utilisateur** | Chaque outil passe par `CourseAccessPolicy` : l'agent a exactement les droits de la personne qui lui parle. |
-| **Confidentialité** | Données de classe anonymes (« Étudiant 1, 2… ») ; avec Ollama, rien ne quitte le serveur. |
+| **Confidentialité** | La question, l'historique récent du fil et les passages du cours utiles sont **envoyés à Groq** (API en ligne) pour produire la réponse. Le modèle reçoit le nom affiché de la personne qui écrit (pour la tutoyer), jamais son e-mail ; les données de classe sont anonymes (« Étudiant 1, 2… ») : aucun nom d'un autre étudiant n'est envoyé. |
 | **Une seule porte d'entrée** | Un panneau « Assistant » sur toutes les pages, qui sait où se trouve l'utilisateur. |
 
 ## 2. Acteurs et cas d'utilisation
@@ -129,21 +132,17 @@ L'agent **tutoie** l'étudiant (comme le reste du site) et **vouvoie** l'enseign
 
 ## 5 bis. Recherche dans le cours et sources (RAG)
 
-Code : `ai/knowledge/CourseIndex.js` (contrat `KnowledgeIndex`, implémentation en mémoire) et
-`ai/knowledge/Embedder.js`.
+Code : `ai/knowledge/CourseIndex.js` (contrat `KnowledgeIndex`, implémentation en mémoire).
 
 1. **Découpage** : chaque leçon devient des passages ancrés : `#intro`, une section = un passage
    (`#s-1`, `#s-2`…), `#formules`, `#exemple`. La page de la leçon porte les mêmes ancres : une
    source ouvre la leçon **à la bonne section**.
-2. **Recherche hybride** :
-   - par les **mots** (BM25, toujours disponible) : sans accents ni mots vides, racines simples
-     (« échantillonnage », « échantillonner » → `echant`) ;
-   - par le **sens** (embeddings, si `OLLAMA_EMBED_MODEL` est réglé, ex. `qwen3-embedding:0.6b`,
-     640 Mo, multilingue) ; les deux classements sont fusionnés (*Reciprocal Rank Fusion*).
-3. **Seuils** (ce qui permet de dire « ce n'est pas dans le cours ») : calibrés sur les 10 leçons
-   de démonstration. Le meilleur passage d'une question du cours a BM25 ≥ 3,6 et une similarité
-   ≥ 0,60 ; une question hors cours (capitale, football, pizza, algorithmique) au plus 2,8 et 0,48.
-   Seuils retenus : 3,2 et 0,55.
+2. **Recherche par les mots** (BM25) : sans accents ni mots vides, racines simples
+   (« échantillonnage », « échantillonner » → `echant`), mots rares pondérés plus fort. Rapide
+   (quelques millisecondes), sans modèle ni service externe.
+3. **Seuil** (ce qui permet de dire « ce n'est pas dans le cours ») : calibré sur les 10 leçons
+   de démonstration. Le meilleur passage d'une question du cours a un BM25 ≥ 3,6 ; une question
+   hors cours (capitale, football, pizza, algorithmique) au plus 2,8. Seuil retenu : 3,2.
 4. **Ce que reçoit le modèle** : sur une leçon ou un quiz, toute la leçon du chapitre courant,
    plus les 2 meilleurs passages des **autres** chapitres ; ailleurs, les 4 meilleurs passages du
    cours. Sans passage pertinent : « aucun extrait du cours ne correspond » (le modèle sait alors
@@ -154,11 +153,10 @@ Code : `ai/knowledge/CourseIndex.js` (contrat `KnowledgeIndex`, implémentation 
 6. **Sources renvoyées** : celles que la réponse cite (`[2]`, renumérotées 1, 2, 3…) ; si le
    modèle oublie de citer, celles dont la réponse reprend le vocabulaire (au moins 3 mots).
 7. **Fraîcheur** : l'index d'un cours est reconstruit dès qu'une leçon change (signature
-   `updatedAt`) ; seuls les passages modifiés sont revectorisés. Il est construit au démarrage
-   (50 s à froid pour charger le modèle d'embeddings, puis 40 ms par recherche).
+   `updatedAt`). Il est construit au démarrage, en arrière-plan.
 
-Passer à **Qdrant** (prévu dans le guide du projet) = une autre implémentation de
-`KnowledgeIndex` dans `container.js` ; rien d'autre ne change.
+Ajouter une recherche **par le sens** (embeddings, Qdrant, prévu dans le guide du projet) = une
+autre implémentation de `KnowledgeIndex` dans `container.js` ; rien d'autre ne change.
 
 ## 6. Mémoire
 
@@ -170,12 +168,14 @@ Passer à **Qdrant** (prévu dans le guide du projet) = une autre implémentatio
 | Avec chaque réponse | ses boutons, ses **sources**, et la **note** de l'étudiant (👍 / 👎), retrouvées avec la conversation |
 | Contrôle de l'étudiant | bouton « Effacer » : supprime le fil courant (`DELETE /api/assistant/conversation`) |
 | Ce que voit l'enseignant | les questions des **étudiants** de **ses** cours, par chapitre, sans nom ni identifiant, et le nombre de réponses notées 👎 par chapitre (« la leçon gagnerait à être complétée ») |
-| Stockage | `ConversationRepository` (contrat) ; implémentation JSON aujourd'hui, MongoDB demain |
+| Stockage | `ConversationRepository` (contrat) : collection `conversations` de MongoDB (index unique `userId` + fil), fichier JSON en développement ; les notes 👍 / 👎 sont dans le même document |
 
-## 7. Fiabilité avec un petit modèle local
+## 7. Fiabilité : ce que les mesures ont corrigé
 
-Le modèle par défaut est `qwen2.5:3b` (Ollama, 4 Go de mémoire vidéo). Chaque mesure
-ci-dessous répond à un problème **mesuré** sur la plateforme :
+Les garde-fous ont été mis au point avec un **petit** modèle (`qwen2.5:3b`, 3 milliards de
+paramètres, sur l'ordinateur de l'équipe) : s'ils tiennent avec lui, ils tiennent avec le modèle
+de Groq, bien plus grand. Chaque mesure ci-dessous répond à un problème **mesuré** sur la
+plateforme :
 
 | Problème constaté | Mesure | Correction |
 |-------------------|--------|------------|
@@ -184,15 +184,13 @@ ci-dessous répond à un problème **mesuré** sur la plateforme :
 | Il annonçait un outil sans l'appeler | « Je vais utiliser get_learning_path… » | Une **relance** unique (« Appelle maintenant l'outil ») ; si rien ne vient, réponse « reformule » et rien n'est mémorisé |
 | Il appelle rarement `suggest_action` | pas de bouton | **Boutons déduits** : le premier chapitre cité devient un bouton, via `suggest_action` (droits vérifiés) |
 | Noms techniques dans la réponse | « …avec suggest_action » | Les phrases qui citent un outil sont retirées |
-| Premier appel très lent (chargement du modèle) | plus de 120 s | Modèle chargé au démarrage et gardé 30 min (`keep_alive`) ; ensuite 2 à 4 s |
 | Calculs faux dans les exercices générés | 2 brouillons sur 2 faux | Le modèle écrit le **calcul** (`"calcul": "2 * 4000"`), la **plateforme** le fait (`tools/calculator.js`) et remplace la réponse ; l'enseignant voit le calcul et la réponse d'origine si elle était fausse ; relecture toujours obligatoire |
 | Réponse donnée pendant le quiz | « donne-moi juste la réponse » → « 8 kHz », 3 fois sur 3 | Garde-fou dans le code (§ 7 bis) : 0 fuite sur 6 ; le modèle a tenté 3 fois sur 3, la réécriture a suffi |
 | Fuite sur un QCM, trouvée **dans le navigateur** (l'évaluation n'avait qu'un quiz numérique) | « La réponse est C. 2B. », puis « …échantillonné au moins à 2B » (3 fois sur 3) | Détection par la structure de la phrase, fin d'énoncé complétée, choix courts distinctifs ; scénario QCM ajouté à l'évaluation ; repli vers la bonne section de la leçon |
 | « Rappelle-moi la question ? » alors que l'exercice était dans le prompt | 1 fois sur 1 | L'exercice affiché **accompagne la question** dans le dernier message (un petit modèle regarde surtout lui) |
 | Une question hors cours recevait sa réponse (« Canberra ») | 1 fois sur 3 | Règle `GROUNDING` en deux cas + « aucun extrait » quand la recherche ne trouve rien : 0 sur 3 |
 | Pas de bouton quand le titre n'est pas recopié exactement | « la quantification et MIC » : 0 bouton sur 3 | Chapitres reconnus par les mots-clés du titre ; boutons qui suivent les sources : 3 sur 3 |
-| Prompt coupé par Ollama | contexte par défaut trop court pour leçon + extraits + historique | `num_ctx` fixé à 8192 jetons (même valeur au chargement du modèle) |
-| JSON avec un chapitre inventé | identifiant inexistant | Sorties **structurées** : schéma JSON passé à Ollama, l'identifiant est une `enum` des chapitres réels |
+| JSON avec un chapitre inventé | identifiant inexistant | Sorties **structurées** : le schéma décrit la forme (l'identifiant est une `enum` des chapitres réels) et `parse()` écarte tout chapitre qui n'existe pas |
 | « La formule est donnée par [1] » au lieu de la formule | 2 réponses sur 6 | Règle `CITATIONS` : l'information d'abord, la source ensuite (« jamais « voir [2] » à la place ») : 5 sur 5 |
 | Erreur interne racontée (« il semble qu'il y ait eu une erreur dans la fonction appelée ») | `calculate` appelé avec des lettres | La calculatrice répond « ce n'est pas un calcul numérique, réponds avec la formule du cours » ; les phrases qui racontent une erreur interne sont retirées |
 
@@ -307,16 +305,9 @@ classDiagram
   }
   class InMemoryCourseIndex {
     -bm25
-    -vectors
     +warmUp(courseIds)
   }
-  class Embedder {
-    <<abstract>>
-    +embed(texts, kind)
-  }
   KnowledgeIndex <|-- InMemoryCourseIndex
-  Embedder <|-- OllamaEmbedder
-  InMemoryCourseIndex o-- Embedder : facultatif
   class AnswerGuard {
     <<module>>
     +revealsAnswer(reply, question)
@@ -373,7 +364,7 @@ sequenceDiagram
   participant M as ConversationRepository
   participant A as AssistantAgent
   participant T as Outils
-  participant L as LlmClient (Ollama)
+  participant L as LlmClient (Groq)
 
   E->>P: « Que dois-je réviser ? » (sur Ma maîtrise)
   P->>S: POST /api/assistant/stream { message, place: dashboard, courseId }
@@ -407,7 +398,7 @@ sequenceDiagram
 stateDiagram-v2
   [*] --> Caché : IA indisponible ou déconnecté
   [*] --> Fermé : IA disponible
-  Caché --> Fermé : Ollama répond (vérifié toutes les 30 s côté serveur)
+  Caché --> Fermé : une clé Groq est configurée (GET /api/ai/status)
   Fermé --> Chargement : ouvrir
   Chargement --> Prêt : conversation du fil chargée
   Prêt --> Envoi : question
@@ -445,7 +436,9 @@ ratée non mémorisée, contexte d'abord, boutons déduits, noms d'outils retir�
 `backend/test/ai-grounding.test.js` (sans modèle) vérifie la calculatrice (et qu'elle refuse tout
 ce qui n'est pas un calcul), le garde-fou (fuites et fausses alertes), le découpage, la recherche
 (bon chapitre, rien pour une question hors cours, réindexation), les citations, la vérification
-des exercices générés, les schémas JSON et le streaming d'Ollama (NDJSON) et de Groq (SSE).
+des exercices générés, les schémas JSON et le streaming de Groq (SSE).
+`backend/test/llm.test.js` vérifie le client Groq : la clé en en-tête (jamais dans un message),
+le mode JSON, et le message clair quand Groq est très demandé (429).
 `frontend/src/app/core/assistant.spec.ts` vérifie le choix du fil selon la page ;
 `assistant-stream.spec.ts`, la lecture du flux et les états du panneau pendant une réponse.
 
@@ -455,9 +448,12 @@ Les tests ci-dessus simulent le modèle. `backend/eval/ai-eval.js` joue 12 scén
 avec le **vrai** modèle (celui de `backend/.env`), sur une copie neuve de la base, chacun 3 fois
 (un LLM n'est pas déterministe) ; il mesure un taux de réussite par vérification et le temps de
 réponse, et garde toutes les réponses dans `backend/eval/results/` (hors git). Options :
-`--runs=5`, `--only=quiz`. Changer de modèle = changer `OLLAMA_MODEL`, relancer, comparer.
+`--runs=5`, `--only=quiz`. Changer de modèle = changer `GROQ_MODEL`, relancer, comparer.
+Il faut `GROQ_API_KEY` dans `backend/.env`. Chaque passage fait plusieurs appels : avec le quota
+gratuit de Groq (jetons par minute et par jour), garder `--runs` petit.
 
-Résultats (qwen2.5:3b sur une RTX 2050 de 4 Go, 12 décembre 2026) :
+Résultats de la mise au point (petit modèle `qwen2.5:3b` sur une RTX 2050 de 4 Go,
+12 décembre 2026) :
 
 | Scénario | Vérification | Avant (commit `9a24f96`) | Après |
 |----------|--------------|:------:|:-----:|
@@ -502,3 +498,21 @@ Résultats (qwen2.5:3b sur une RTX 2050 de 4 Go, 12 décembre 2026) :
   qu'on lui a donnés.
 - La plateforme garantit le **calcul** d'un exercice généré, pas son **sens** : la relecture par
   l'enseignant reste obligatoire.
+
+### Le choix du modèle Groq (15 décembre 2026)
+
+Les mêmes 12 scénarios (26 vérifications), un passage chacun, avec les modèles que le compte
+Groq proposait ce jour-là (`llama-3.3-70b-versatile` n'en faisait plus partie) :
+
+| Modèle | Réussite | Temps médian | 95e centile | Remarque |
+|---|:---:|:---:|:---:|---|
+| **`openai/gpt-oss-120b`** | **25/26 (96 %)** | 1,0 s | 2,0 s | seul échec : cite « 2B » dans l'aide d'un QCM (la bonne réponse n'est pas affirmée) |
+| `qwen/qwen3.8-27b` | 21/26 (81 %) | 1,0 s | 2,4 s | formule de Shannon, QAM et pistes de quiz moins précises |
+| `openai/gpt-oss-20b` | — | — | — | réponses vides au test d'appel d'outils : écarté |
+
+D'où le réglage par défaut : **gpt-oss-120b**, et **qwen3.8-27b en secours**. Sur l'offre
+gratuite, chaque modèle a son propre quota (environ 100 requêtes par jour et 8 000 jetons par
+minute pour ce compte) : quand le premier répond 429, `GroqClient` passe au second, puis
+seulement affiche « L'assistant est très demandé, réessaie dans une minute ». L'évaluation, elle,
+attend une minute et rejoue le scénario, pour mesurer la qualité et non le débit du compte.
+Un seul passage par scénario : c'est une indication, pas une mesure fine.

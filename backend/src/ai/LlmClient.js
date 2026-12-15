@@ -2,15 +2,14 @@
 //
 // AiService ne connaît que LlmClient : il lui envoie des messages et reçoit du texte (ou du
 // JSON). Implémentations :
-//   - OllamaClient      : un modèle qui tourne SUR LA MACHINE avec Ollama (aucune clé, les
-//                         données ne quittent pas le serveur) ;
-//   - GroqClient        : l'API de Groq (compatible OpenAI), avec la clé de backend/.env ;
+//   - GroqClient        : l'API de Groq (compatible OpenAI), avec la clé GROQ_API_KEY. La
+//                         question et les passages du cours utiles sont envoyés à Groq ;
 //   - DisabledLlmClient : aucune clé configurée -> les fonctions IA répondent « non configurée »,
 //                         et tout le reste de la plateforme fonctionne normalement ;
 //   - FakeLlmClient     : pour les tests (réponses écrites à l'avance, aucun appel réseau).
 // Le fournisseur est choisi par createLlmClient() (en bas de ce fichier) d'après AI_PROVIDER.
 // Ajouter un fournisseur (Anthropic, OpenAI, Gemini…) = une sous-classe de plus et un cas de plus.
-import { BadGatewayError, ServiceUnavailableError } from '../domain/errors.js';
+import { AiBusyError, BadGatewayError, ServiceUnavailableError } from '../domain/errors.js';
 
 export class LlmClient {
   constructor() {
@@ -22,7 +21,7 @@ export class LlmClient {
   }
 
   // Le fournisseur répond-il en ce moment ? (GET /api/ai/status : le site cache les boutons IA
-  // sinon.) Par défaut : configuré = prêt ; OllamaClient vérifie vraiment.
+  // sinon.) Configuré = prêt.
   async ready() {
     return this.enabled;
   }
@@ -30,8 +29,8 @@ export class LlmClient {
   /**
    * @param {{ role: 'system'|'user'|'assistant', content: string }[]} messages
    * @param {{ json?: boolean, schema?: object, maxTokens?: number, temperature?: number }} options
-   *   schema : un schéma JSON que la réponse DOIT respecter. Ollama s'en sert pour CONTRAINDRE
-   *   la génération (le modèle ne peut pas produire autre chose) ; ailleurs il sert de mode JSON.
+   *   schema : la forme JSON attendue ; avec Groq, la réponse est demandée en mode JSON et
+   *   l'appelant vérifie ensuite qu'elle respecte cette forme.
    * @returns {Promise<string>} le texte de la réponse (du JSON si json: true)
    */
   // eslint-disable-next-line no-unused-vars
@@ -119,10 +118,14 @@ export class GroqClient extends LlmClient {
     };
   }
 
-  constructor({ apiKey, model, baseUrl = 'https://api.groq.com/openai/v1', timeoutMs = 30_000, fetchImpl = fetch }) {
+  // fallbackModels : modèles essayés, dans l'ordre, quand le précédent répond 429. Sur l'offre
+  // gratuite de Groq, chaque modèle a son propre quota (requêtes par jour, jetons par minute) :
+  // un modèle de secours double la capacité.
+  constructor({ apiKey, model, fallbackModels = [], baseUrl = 'https://api.groq.com/openai/v1', timeoutMs = 30_000, fetchImpl = fetch }) {
     super();
     this.#apiKey = apiKey;
     this.model = model;
+    this.fallbackModels = fallbackModels.filter((m) => m && m !== model);
     this.baseUrl = baseUrl;
     this.timeoutMs = timeoutMs;
     this.fetch = fetchImpl;
@@ -167,19 +170,26 @@ export class GroqClient extends LlmClient {
   }
 
   async #post(body, { raw = false } = {}) {
+    const models = [this.model, ...this.fallbackModels];
     let res;
-    try {
-      res = await this.fetch(`${this.baseUrl}/chat/completions`, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${this.#apiKey}`, 'content-type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(this.timeoutMs),
-      });
-    } catch (err) {
-      const timeout = err?.name === 'TimeoutError';
-      throw new ServiceUnavailableError(timeout ? "L'IA met trop de temps à répondre. Réessaie." : "L'IA est injoignable.");
+    for (const [i, model] of models.entries()) {
+      try {
+        res = await this.fetch(`${this.baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${this.#apiKey}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ ...body, model }),
+          signal: AbortSignal.timeout(this.timeoutMs),
+        });
+      } catch (err) {
+        const timeout = err?.name === 'TimeoutError';
+        throw new ServiceUnavailableError(timeout ? "L'IA met trop de temps à répondre. Réessaie." : "L'IA est injoignable.");
+      }
+      // Quota du modèle atteint : le modèle de secours, s'il y en a un.
+      if (res.status !== 429 || i === models.length - 1) break;
+      await res.body?.cancel?.().catch(() => {});
     }
-    if (res.status === 429) throw new ServiceUnavailableError("L'IA est très sollicitée en ce moment. Réessaie dans une minute.");
+    // Trop de demandes chez Groq (limite du compte gratuit) : un message clair, pas une erreur 500.
+    if (res.status === 429) throw new AiBusyError();
     if (res.status === 401 || res.status === 403) {
       console.error('Groq : clé refusée (vérifie GROQ_API_KEY).');
       throw new ServiceUnavailableError("L'IA n'est pas disponible (clé refusée par le fournisseur).");
@@ -192,178 +202,13 @@ export class GroqClient extends LlmClient {
   }
 }
 
-// Ollama (https://ollama.com) : un modèle local, servi sur http://localhost:11434.
-// API native : POST /api/chat { model, messages, stream: false, format: 'json'?, options }.
-export class OllamaClient extends LlmClient {
-  #lastCheck = { at: -Infinity, ok: false };
-
-  constructor({
-    baseUrl = 'http://localhost:11434',
-    model,
-    timeoutMs = 120_000,
-    keepAlive = '30m',
-    think,
-    numCtx = 8192,
-    fetchImpl = fetch,
-    now = () => Date.now(),
-  }) {
-    super();
-    // Modèles « qui réfléchissent » (qwen3, deepseek-r1…) : think=false les fait répondre
-    // directement (plus rapide). Non envoyé si non configuré (les autres modèles l'ignorent).
-    this.think = think;
-    // Taille du contexte (en jetons). Ollama COUPE le début d'un prompt trop long, donc le
-    // message système et ses règles en premier : on fixe une taille suffisante (8192 jetons,
-    // environ 300 Mo de mémoire pour un modèle de 3B).
-    this.numCtx = numCtx;
-    this.baseUrl = baseUrl.replace(/\/+$/, '');
-    this.model = model;
-    this.timeoutMs = timeoutMs; // un modèle local sur un portable peut être lent
-    // Combien de temps Ollama garde le modèle en mémoire après une demande (par défaut 5 min
-    // chez Ollama) : recharger le modèle peut prendre plus d'une minute au premier appel.
-    this.keepAlive = keepAlive;
-    this.fetch = fetchImpl;
-    this.now = now;
-  }
-
-  // Ollama tourne-t-il, et le modèle est-il téléchargé ? Résultat gardé 30 s.
-  async ready() {
-    if (this.now() - this.#lastCheck.at < 30_000) return this.#lastCheck.ok;
-    let ok = false;
-    try {
-      const res = await this.fetch(`${this.baseUrl}/api/tags`, { signal: AbortSignal.timeout(2000) });
-      const names = res.ok ? ((await res.json()).models ?? []).map((m) => m.name) : [];
-      ok = names.some((n) => n === this.model || n === `${this.model}:latest`);
-    } catch {
-      ok = false;
-    }
-    this.#lastCheck = { at: this.now(), ok };
-    return ok;
-  }
-
-  // Charge le modèle en mémoire (GPU) sans rien générer : appelé au démarrage du serveur pour
-  // que le premier étudiant n'attende pas le chargement. Ne lève jamais d'erreur.
-  async warmUp() {
-    try {
-      const res = await this.fetch(`${this.baseUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        // Même num_ctx que les vraies demandes : sinon Ollama rechargerait le modèle au premier appel.
-        body: JSON.stringify({ model: this.model, messages: [], keep_alive: this.keepAlive, options: { num_ctx: this.numCtx } }),
-        signal: AbortSignal.timeout(this.timeoutMs * 2),
-      });
-      return res.ok;
-    } catch {
-      return false;
-    }
-  }
-
-  async complete(messages, { json = false, schema, maxTokens = 1024, temperature = 0.3 } = {}) {
-    const message = await this.#chatRequest({
-      messages,
-      // Avec un schéma, Ollama CONTRAINT la génération : la sortie respecte la forme demandée.
-      ...(schema ? { format: schema } : json ? { format: 'json' } : {}),
-      options: { temperature, num_predict: maxTokens, num_ctx: this.numCtx },
-    });
-    const content = message?.content;
-    if (typeof content !== 'string' || !content.trim()) throw new BadGatewayError("L'IA locale a renvoyé une réponse vide.");
-    return content.trim();
-  }
-
-  // Format natif d'Ollama : les arguments d'un outil sont un OBJET, et un résultat d'outil
-  // porte le nom de l'outil (tool_name).
-  async chat(messages, { tools = [], maxTokens = 1024, temperature = 0.3, onDelta } = {}) {
-    const message = await this.#chatRequest({
-      stream: !!onDelta,
-      onDelta,
-      messages: messages.map((m) => {
-        if (m.role === 'tool') return { role: 'tool', tool_name: m.name, content: m.content };
-        if (m.toolCalls?.length) {
-          return {
-            role: 'assistant',
-            content: m.content ?? '',
-            tool_calls: m.toolCalls.map((c) => ({ function: { name: c.name, arguments: c.arguments ?? {} } })),
-          };
-        }
-        return { role: m.role, content: m.content };
-      }),
-      ...(tools.length ? { tools: tools.map((t) => ({ type: 'function', function: t })) } : {}),
-      options: { temperature, num_predict: maxTokens, num_ctx: this.numCtx },
-    });
-    return {
-      content: (message?.content ?? '').trim(),
-      toolCalls: (message?.tool_calls ?? []).map((c, i) => ({
-        id: `call_${i}`,
-        name: c.function?.name,
-        arguments: typeof c.function?.arguments === 'string' ? safeJson(c.function.arguments) : (c.function?.arguments ?? {}),
-      })),
-    };
-  }
-
-  async #chatRequest({ stream = false, onDelta, ...extra }) {
-    let res;
-    try {
-      res = await this.fetch(`${this.baseUrl}/api/chat`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          model: this.model,
-          stream,
-          keep_alive: this.keepAlive,
-          ...(this.think !== undefined ? { think: this.think } : {}),
-          ...extra,
-        }),
-        signal: AbortSignal.timeout(this.timeoutMs),
-      });
-    } catch (err) {
-      if (err?.name === 'TimeoutError') {
-        throw new ServiceUnavailableError("L'IA locale met trop de temps à répondre. Réessaie, ou choisis un modèle plus léger.");
-      }
-      throw new ServiceUnavailableError("L'IA locale (Ollama) est injoignable : lance Ollama sur le serveur (« ollama serve »).");
-    }
-    if (res.status === 404) {
-      throw new ServiceUnavailableError(`Le modèle « ${this.model} » n'est pas installé : lance « ollama pull ${this.model} ».`);
-    }
-    if (!res.ok) {
-      console.error(`Ollama : réponse ${res.status}`, (await res.text()).slice(0, 300));
-      throw new BadGatewayError("L'IA locale a renvoyé une erreur. Réessaie.");
-    }
-    if (!stream) return (await res.json())?.message;
-    // Streaming : une ligne JSON par morceau ; les appels d'outils arrivent dans un morceau.
-    const message = { content: '', tool_calls: [] };
-    for await (const line of lines(res.body)) {
-      const chunk = safeJson(line);
-      if (chunk.error) throw new BadGatewayError("L'IA locale a renvoyé une erreur. Réessaie.");
-      const part = chunk.message ?? {};
-      if (part.content) {
-        message.content += part.content;
-        onDelta?.(part.content);
-      }
-      if (part.tool_calls?.length) message.tool_calls.push(...part.tool_calls);
-    }
-    return message;
-  }
-}
-
 // Fabrique : le seul endroit qui choisit le fournisseur, d'après la configuration
-// (AI_PROVIDER = ollama | groq | none ; par défaut groq s'il y a une clé, sinon aucun).
+// (AI_PROVIDER = groq | none ; par défaut groq s'il y a une clé, sinon aucun).
 export function createLlmClient(config) {
-  switch (config.aiProvider) {
-    case 'ollama':
-      return new OllamaClient({
-        baseUrl: config.ollamaUrl,
-        model: config.ollamaModel,
-        timeoutMs: config.ollamaTimeoutMs,
-        keepAlive: config.ollamaKeepAlive,
-        think: config.ollamaThink,
-        numCtx: config.ollamaNumCtx,
-      });
-    case 'groq':
-      return config.groqApiKey
-        ? new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel })
-        : new DisabledLlmClient();
-    default:
-      return new DisabledLlmClient();
+  if (config.aiProvider === 'groq' && config.groqApiKey) {
+    return new GroqClient({ apiKey: config.groqApiKey, model: config.groqModel, fallbackModels: config.groqFallbackModels });
   }
+  return new DisabledLlmClient();
 }
 
 // Pour les tests : `respond(messages, options)` renvoie le texte voulu ; les appels sont gardés.
@@ -389,7 +234,7 @@ export class FakeLlmClient extends LlmClient {
   }
 }
 
-// Les lignes d'un flux HTTP (NDJSON d'Ollama, SSE de Groq), au fur et à mesure.
+// Les lignes d'un flux HTTP (Server-Sent Events de Groq), au fur et à mesure.
 async function* lines(body) {
   const decoder = new TextDecoder();
   let buffer = '';

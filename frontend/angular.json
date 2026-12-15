@@ -43,10 +43,44 @@
                 }
               ],
               "outputHashing": "all",
+              "security": { "autoCsp": true },
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "src/app/core/api-provider.ts",
+                  "with": "src/app/core/api-provider.prod.ts"
+                }
+              ],
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": ["demo/**"]
+                }
+              ]
+            },
+            "demo": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "400kB",
+                  "maximumError": "500kB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "security": { "autoCsp": true },
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
                 }
               ]
             },
@@ -63,6 +97,9 @@
           "configurations": {
             "production": {
               "buildTarget": "fhemt:build:production"
+            },
+            "demo": {
+              "buildTarget": "fhemt:build:demo"
             },
             "development": {
               "buildTarget": "fhemt:build:development"

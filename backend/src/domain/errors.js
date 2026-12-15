@@ -52,6 +52,19 @@ export class NotFoundError extends AppError {
   }
 }
 
+// Un lien « mot de passe oublié » inutilisable. `code` dit pourquoi au site, qui affiche le
+// bon message : 'invalid' (faux ou inconnu), 'expired' (plus de 30 min), 'used' (déjà servi).
+export class ResetLinkError extends AppError {
+  constructor(code, message) {
+    super(message, 400);
+    this.code = code;
+  }
+
+  toJSON() {
+    return { error: this.message, code: this.code };
+  }
+}
+
 export class ConflictError extends AppError {
   constructor(message) {
     super(message, 409);
@@ -69,6 +82,18 @@ export class TooManyRequestsError extends AppError {
 export class ServiceUnavailableError extends AppError {
   constructor(message) {
     super(message, 503);
+  }
+}
+
+// Le fournisseur d'IA refuse pour l'instant (trop de demandes chez lui : Groq répond 429).
+// Ce n'est ni une panne ni le quota de l'utilisateur : un message clair, et réessayer plus tard.
+export class AiBusyError extends AppError {
+  constructor() {
+    super("L'assistant est très demandé, réessaie dans une minute.", 503);
+    this.code = 'ai_busy';
+  }
+  toJSON() {
+    return { error: this.message, code: this.code };
   }
 }
 

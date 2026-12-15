@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ApiService, DEMO_MODE, errorMessage, fieldErrors } from '../../core/api';
 import { AuthService } from '../../core/auth';
-import { DEMO_PASSWORD } from '../../core/demo-api';
+import { DEMO_PASSWORD } from '../../core/demo-password';
 import { fieldError } from '../../core/forms';
 import { AuthSession } from '../../core/models';
 import { UiModeService } from '../../core/ui-mode';
@@ -17,7 +17,7 @@ type Mode = 'login' | 'register';
 // serveur décide du rôle). Le serveur renvoie un jeton signé que l'application garde.
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, FormField, FieldControl],
+  imports: [ReactiveFormsModule, RouterLink, FormField, FieldControl],
   templateUrl: './login.html',
 })
 export class Login {

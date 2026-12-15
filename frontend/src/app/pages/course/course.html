@@ -27,6 +27,14 @@
         @if (d.canStudy) {
           <a class="btn btn--primary" routerLink="/path">Mon parcours</a>
         }
+        @if (d.enrolled && !d.canEdit && isStudent()) {
+          <a
+            class="btn btn--ghost"
+            routerLink="/messages"
+            [queryParams]="{ to: d.course.ownerId, course: d.course.id }"
+            >Écrire à l'enseignant</a
+          >
+        }
       </div>
     </app-page-header>
 

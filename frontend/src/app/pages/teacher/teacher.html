@@ -129,7 +129,16 @@
             <tbody>
               @for (s of d.students; track s.id) {
                 <tr>
-                  <th scope="row">{{ s.name }}</th>
+                  <th scope="row">
+                    {{ s.name }}
+                    <a
+                      class="heatmap__write"
+                      routerLink="/messages"
+                      [queryParams]="{ to: s.id, course: d.course.id }"
+                      [attr.aria-label]="'Écrire à ' + s.name"
+                      >Écrire</a
+                    >
+                  </th>
                   @for (c of d.concepts; track c.id) {
                     <td
                       [attr.data-status]="statusOf(s.levels[c.id])"

@@ -1,0 +1,185 @@
+/* La messagerie (/messages) : la liste des conversations et la conversation ouverte.
+   Styles chargés avec la page (ils ne pèsent pas sur le premier affichage du site).
+   :host-context([data-ui='fiche']) = la version fiche (attribut posé sur <html>). */
+.inbox {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  align-items: start;
+}
+.inbox__title {
+  font-size: 1.05rem;
+  margin: 0 0 var(--space-3);
+}
+.inbox__threads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.inbox__thread {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--space-3);
+  padding-right: var(--space-10);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.inbox__thread:hover {
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+.inbox__thread.is-active {
+  background: var(--surface-blue);
+  border-color: var(--line);
+}
+.inbox__thread-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.inbox__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inbox__thread.is-unread .inbox__name,
+.inbox__thread.is-unread .inbox__preview {
+  font-weight: 700;
+  color: var(--ink);
+}
+.inbox__time {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.inbox__course,
+.inbox__preview {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inbox__unread {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.inbox__back {
+  display: none;
+  margin-bottom: var(--space-3);
+}
+.inbox__head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.inbox__head p {
+  margin: 0.15rem 0 0;
+}
+.inbox__messages {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: min(60vh, 32rem);
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: var(--space-3);
+}
+.inbox__message {
+  align-self: flex-start;
+  max-width: min(85%, 36rem);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-xs);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+.inbox__message.is-mine {
+  align-self: flex-end;
+  background: var(--surface-blue);
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-xs);
+}
+/* Le texte tel qu'il a été écrit : retours à la ligne gardés, mots très longs coupés. */
+.inbox__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.inbox__message .inbox__time {
+  display: block;
+  margin-top: 0.2rem;
+  text-align: right;
+}
+.inbox__form textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+/* Téléphone : la liste OU la conversation, pas les deux. */
+@media (max-width: 760px) {
+  .inbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inbox--open .inbox__list,
+  .inbox:not(.inbox--open) .inbox__conversation {
+    display: none;
+  }
+  .inbox__back {
+    display: inline-flex;
+  }
+  .inbox__message {
+    max-width: 92%;
+  }
+}
+
+/* Version fiche : fiches bristol, stylo rouge pour les non-lus. */
+:host-context([data-ui='fiche']) .inbox__unread {
+  background: var(--pen);
+}
+:host-context([data-ui='fiche']) .inbox__thread:hover {
+  background: var(--fiche-hover);
+  border-color: var(--fiche-line);
+}
+:host-context([data-ui='fiche']) .inbox__thread.is-active {
+  background: linear-gradient(transparent 60%, var(--hl-yellow-soft) 60%);
+  border-color: var(--fiche-line);
+}
+:host-context([data-ui='fiche']) .inbox__thread.is-unread .inbox__name,
+:host-context([data-ui='fiche']) .inbox__thread.is-unread .inbox__preview {
+  color: var(--ink);
+}
+:host-context([data-ui='fiche']) .inbox__messages {
+  border-color: var(--fiche-dash);
+  border-style: dashed;
+  border-inline: 0;
+}
+:host-context([data-ui='fiche']) .inbox__message {
+  background: var(--paper);
+  border: 1.5px solid var(--fiche-line);
+  color: var(--graphite);
+}
+:host-context([data-ui='fiche']) .inbox__message.is-mine {
+  background: var(--fiche-hover);
+  color: var(--ink);
+  border-color: var(--fiche-btn-line);
+}
