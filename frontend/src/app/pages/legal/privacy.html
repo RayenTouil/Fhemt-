@@ -1,0 +1,190 @@
+<app-page-header
+  eyebrow="Informations"
+  heading="Confidentialité"
+  subtitle="Ce que Fhemt ? enregistre, où, combien de temps, et comment demander l'accès ou la suppression."
+/>
+
+<div class="legal">
+  <section class="card" aria-labelledby="privacy-short">
+    <h2 id="privacy-short">En bref</h2>
+    <ul>
+      <li>
+        Fhemt ? enregistre ce qu'il faut pour suivre ta progression : ton compte, tes réponses, tes
+        messages et tes conversations avec l'assistant.
+      </li>
+      <li>Aucune publicité, aucun outil de mesure d'audience, aucun cookie.</li>
+      <li>
+        Ton mot de passe n'est jamais enregistré en clair : seule une empreinte (scrypt) est gardée.
+      </li>
+      <li>
+        Pour consulter ou supprimer tes données, écris-nous avec le
+        <a routerLink="/contact">formulaire de contact</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-stored">
+    <h2 id="privacy-stored">Ce qui est enregistré dans la base de données</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Quoi</th>
+            <th scope="col">Détail</th>
+            <th scope="col">Qui le voit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Ton compte</th>
+            <td data-label="Détail">
+              nom, adresse e-mail, rôle (étudiant, enseignant ou administrateur), empreinte du mot
+              de passe, date de création, préférences d'affichage (habillage, animations), date du
+              dernier changement de mot de passe
+            </td>
+            <td data-label="Qui le voit">
+              toi ; ton nom apparaît aussi chez les enseignants de tes cours et l'administrateur
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Tes cours</th>
+            <td data-label="Détail">les cours auxquels tu es inscrit, et la date d'inscription</td>
+            <td data-label="Qui le voit">toi et les enseignants de ces cours</td>
+          </tr>
+          <tr>
+            <th scope="row">Ta progression</th>
+            <td data-label="Détail">
+              ton niveau de maîtrise par chapitre ; chacune de tes réponses aux exercices (la
+              question, ta réponse, le résultat, la date) ; tes copies d'examens blancs (réponses,
+              note, date)
+            </td>
+            <td data-label="Qui le voit">
+              toi ; tes niveaux par chapitre, chez les enseignants de tes cours et l'administrateur
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">La messagerie</th>
+            <td data-label="Détail">
+              les conversations (les deux personnes, le cours), les messages, leur date, lus ou non
+            </td>
+            <td data-label="Qui le voit">seulement les deux personnes de la conversation</td>
+          </tr>
+          <tr>
+            <th scope="row">L'assistant IA</th>
+            <td data-label="Détail">
+              tes questions et ses réponses (les 50 derniers messages de chaque conversation), et
+              tes notes 👍 / 👎
+            </td>
+            <td data-label="Qui le voit">
+              toi ; les enseignants de tes cours voient les questions posées sur leurs chapitres
+              <strong>sans ton nom</strong>, et le nombre de 👎
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Le formulaire de contact</th>
+            <td data-label="Détail">
+              nom, adresse e-mail, sujet, message, date (et ton compte si tu étais connecté)
+            </td>
+            <td data-label="Qui le voit">l'équipe Fhemt ?</td>
+          </tr>
+          <tr>
+            <th scope="row">« Mot de passe oublié »</th>
+            <td data-label="Détail">
+              l'empreinte du lien envoyé par e-mail et son heure d'expiration (30 minutes)
+            </td>
+            <td data-label="Qui le voit">personne</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-browser">
+    <h2 id="privacy-browser">Ce qui reste dans ton navigateur</h2>
+    <p>
+      Fhemt ? n'utilise pas de cookie. Il range dans le stockage local de ton navigateur
+      (<code>localStorage</code>) : ton jeton de connexion (valable 12 heures), le dernier cours
+      choisi, tes préférences d'affichage et le brouillon d'un examen blanc en cours. Le bouton «
+      Déconnexion » efface le jeton.
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-services">
+    <h2 id="privacy-services">Les services qui reçoivent des données</h2>
+    <ul>
+      <li><strong>GitHub Pages</strong> (GitHub, Inc., États-Unis) sert les pages du site.</li>
+      <li>
+        <strong>Render</strong> (serveurs à Francfort, Allemagne) fait tourner l'API. Comme tout
+        hébergeur, il peut garder des journaux techniques (adresse IP, adresse demandée).
+      </li>
+      <li>
+        <strong>MongoDB Atlas</strong> (serveurs à Paris, France) garde la base de données décrite
+        plus haut.
+      </li>
+      <li>
+        <strong>Resend</strong> envoie les e-mails : le lien « mot de passe oublié » (à ton adresse)
+        et les messages du formulaire de contact (à l'équipe).
+      </li>
+      <li>
+        <strong>Groq</strong> (États-Unis) fait fonctionner l'assistant IA. Quand tu lui écris, il
+        reçoit ta question, les 10 derniers messages de la conversation, les passages du cours
+        utiles et ton nom affiché (pour te répondre), jamais ton adresse e-mail. Les données d'une
+        classe envoyées pour l'analyse de l'enseignant sont anonymes (« Étudiant 1, 2… »).
+      </li>
+      <li>
+        <strong>Google Fonts</strong> : seulement si tu choisis l'habillage « fiche », ton
+        navigateur télécharge ses polices chez Google, qui voit alors ton adresse IP.
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-duration">
+    <h2 id="privacy-duration">Combien de temps</h2>
+    <ul>
+      <li>
+        Ton compte, ta progression, tes messages et tes conversations avec l'assistant sont gardés
+        tant que ton compte existe. Aucune suppression automatique n'est programmée pour l'instant.
+      </li>
+      <li>
+        Chaque conversation avec l'assistant garde ses 50 derniers messages ; le bouton « Effacer »
+        du panneau supprime la conversation tout de suite.
+      </li>
+      <li>Les liens « mot de passe oublié » sont supprimés automatiquement une fois expirés.</li>
+      <li>
+        Les messages du formulaire de contact sont gardés ; aucune suppression automatique n'est
+        programmée pour l'instant.
+      </li>
+      <li>
+        Les tentatives de connexion (adresse IP et e-mail) sont comptées en mémoire pendant 15
+        minutes pour bloquer les attaques, sans être enregistrées dans la base.
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-rights">
+    <h2 id="privacy-rights">Consulter, corriger ou supprimer tes données</h2>
+    <ul>
+      <li>Ton nom et tes préférences se modifient dans ton <a routerLink="/profile">profil</a>.</li>
+      <li>
+        Pour changer ton mot de passe : « <a routerLink="/forgot-password">Mot de passe oublié</a>
+        ». Les sessions ouvertes avant le changement sont alors fermées.
+      </li>
+      <li>
+        Pour recevoir une copie de tes données ou faire supprimer ton compte et tout ce qui s'y
+        rattache, écris-nous avec le <a routerLink="/contact">formulaire de contact</a>, depuis
+        l'adresse de ton compte.
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="privacy-security">
+    <h2 id="privacy-security">Sécurité</h2>
+    <p>
+      Les échanges passent par HTTPS. Les mots de passe sont gardés sous forme d'empreinte, les
+      jetons de connexion sont signés et expirent après 12 heures, le nombre de tentatives de
+      connexion est limité, et le site interdit tout script qui ne vient pas de lui
+      (Content-Security-Policy).
+    </p>
+    <p class="muted small">Dernière mise à jour : 15 décembre 2026.</p>
+  </section>
+</div>

@@ -20,6 +20,7 @@ export function loadConfig(env = process.env) {
   if (!AI_PROVIDERS.includes(aiProvider)) {
     throw new Error(`AI_PROVIDER doit valoir ${AI_PROVIDERS.join(' ou ')} (reçu : « ${aiProvider} »).`);
   }
+  const appUrl = (env.APP_URL || 'http://localhost:4200').replace(/\/+$/, '');
   return {
     port: Number(env.PORT) || 3000,
     production,
@@ -40,11 +41,17 @@ export function loadConfig(env = process.env) {
     // La boîte de l'équipe, qui reçoit les messages du formulaire de contact.
     contactTo: env.CONTACT_TO || '',
     // L'adresse du site (les liens des e-mails, ex. « mot de passe oublié »), sans « / » final.
-    appUrl: (env.APP_URL || 'http://localhost:4200').replace(/\/+$/, ''),
+    appUrl,
     tokenSecret,
     tokenTtlSeconds: Number(env.FHEMT_TOKEN_TTL) || 12 * 60 * 60, // 12 h
     // Origines autorisées à appeler l'API depuis un navigateur (séparées par des virgules).
-    corsOrigins: env.CORS_ORIGINS ? env.CORS_ORIGINS.split(',').map((o) => o.trim()) : '*',
+    // Les sites qui peuvent appeler l'API depuis un navigateur. En production, jamais « * » :
+    // CORS_ORIGINS, ou à défaut l'adresse du site (APP_URL).
+    corsOrigins: env.CORS_ORIGINS
+      ? env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+      : production
+        ? [appUrl]
+        : '*',
     // Tentatives de connexion permises par (adresse IP, e-mail) et par fenêtre de 15 min.
     loginAttempts: Number(env.FHEMT_LOGIN_ATTEMPTS) || 10,
     loginWindowMs: 15 * 60 * 1000,

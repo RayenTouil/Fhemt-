@@ -1,0 +1,68 @@
+/* Les pages légales (mentions légales, confidentialité) : du texte, des lignes de lecture
+   confortables. Styles chargés avec ces pages seulement. */
+.legal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 48rem;
+}
+.legal h2 {
+  font-size: 1.15rem;
+  margin: 0 0 var(--space-2);
+}
+.legal p,
+.legal li {
+  overflow-wrap: anywhere;
+}
+.legal ul {
+  padding-left: var(--space-5);
+  margin: var(--space-2) 0;
+}
+.legal li + li {
+  margin-top: var(--space-1);
+}
+.legal .table-wrap {
+  overflow-x: auto;
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+.legal th[scope='col'] {
+  color: var(--muted);
+  font-weight: 600;
+}
+/* Téléphone : le tableau devient une fiche par ligne, chaque cellule dit ce qu'elle contient. */
+@media (max-width: 600px) {
+  .legal thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .legal tr {
+    display: block;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .legal th[scope='row'],
+  .legal td {
+    display: block;
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+  .legal td::before {
+    content: attr(data-label) ' : ';
+    font-weight: 600;
+    color: var(--muted);
+  }
+}

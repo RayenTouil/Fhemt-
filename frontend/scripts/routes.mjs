@@ -40,6 +40,19 @@ export const PAGES = [
     index: true,
   },
   {
+    path: 'mentions-legales',
+    title: 'Mentions légales · Fhemt ?',
+    description: 'Qui publie Fhemt ?, qui héberge le site et sous quelle licence est son code.',
+    index: true,
+  },
+  {
+    path: 'confidentialite',
+    title: 'Confidentialité · Fhemt ?',
+    description:
+      "Ce que Fhemt ? enregistre, où, combien de temps, et comment demander l'accès à tes données ou leur suppression.",
+    index: true,
+  },
+  {
     path: 'login',
     title: 'Connexion · Fhemt ?',
     description:
